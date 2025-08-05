@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 	_ "go.chromium.org/luci/server/tq/txn/datastore"
 
+	"go.chromium.org/infra/experimental/dynamicvar"
 	version_compare "go.chromium.org/infra/libs/version"
 	"go.chromium.org/infra/unifiedfleet/app/acl"
 	"go.chromium.org/infra/unifiedfleet/app/config"
@@ -57,6 +58,7 @@ func ConfigLoader() *config.Loader {
 // ServerMain runs the main server process.
 func ServerMain(cfgLoader *config.Loader) func(*server.Server) error {
 	return func(srv *server.Server) error {
+		srv.Context = dynamicvar.Set(srv.Context, "cloud-project", srv.Options.CloudProject)
 		// We closely follow the profiler-enabling documentation available at the following URL:
 		// https://cloud.google.com/profiler/docs/profiling-go#enabling-profiler-api
 		cfg := profiler.Config{
