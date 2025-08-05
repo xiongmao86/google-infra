@@ -29,6 +29,7 @@ const (
 type FleetServerImpl struct {
 	ufspb.UnimplementedFleetServer
 	importPageSize int
+	cloudProject string
 }
 
 func (fs *FleetServerImpl) getImportPageSize() int {

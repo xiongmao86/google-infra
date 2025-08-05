@@ -9,12 +9,15 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
+	"time"
 
 	"cloud.google.com/go/pubsub"
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 
+	"go.chromium.org/infra/libs/skylab/jsonutil"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/infra/unifiedfleet/app/config"
 )
@@ -98,4 +101,27 @@ func PublishHaRTAssetInfoRequest(ctx context.Context, assets []string) error {
 	}
 
 	return errors.Join(errs...)
+}
+
+// PublishHeartbeat publishes a heartbeat event (containing no useful information, just that the service is alive) to another project.
+func PublishHeartbeat(ctx context.Context, myProject string, theirProject string) (*ufspb.Heartbeat, error) {
+	client, err := pubsub.NewClient(ctx, theirProject)
+	if err != nil {
+		return nil, errors.Fmt("failed to publish heartbeat %w", err)
+	}
+	utcNow := time.Now().UTC()
+	req := &ufspb.Heartbeat{
+		SourceCloudProject: myProject,
+		Timestamp:          timestamppb.New(utcNow),
+	}
+	data, err := jsonutil.JSONPBMarshaller.MarshalToString(req)
+	if err != nil {
+		return nil, err
+	}
+	topic := client.Topic("heartbeat")
+	_ = topic.Publish(ctx, &pubsub.Message{
+		Data: []byte(data),
+	})
+
+	return req, nil
 }
