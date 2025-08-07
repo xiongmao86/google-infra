@@ -196,8 +196,8 @@ func cmdStepTest(ctx context.Context, spec *buildSpec, stepName, testID string, 
 	// We need *any* dummy command here. Let's pick something we know we have and that we know won't do anything bad.
 	// TODO(mknyszek): Do something better here. Ideally we'd just "echo 'This is a dummy command.'" or something,
 	// but I'm not actually sure how to do that portably.
-	trArgs = append(trArgs, toolPath(ctx, "rdb"), "-help")
-	trCmd := exec.Command(toolPath(ctx, "rdb"), trArgs...)
+	trArgs = append(trArgs, "rdb", "-help")
+	trCmd := exec.Command("rdb", trArgs...)
 
 	// N.B. Do not propagate any errors produced in trying to send the test off.
 	// The step will still appear as failed in the UI, but it won't abort the
