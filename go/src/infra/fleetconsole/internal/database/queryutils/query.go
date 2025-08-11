@@ -52,8 +52,9 @@ type Query struct {
 
 func NewQueryBuilder(t *Table) *QueryBuilder {
 	return &QueryBuilder{
-		table:      t,
-		parameters: &QueryParameters{nextValueName: 1},
+		table:       t,
+		parameters:  &QueryParameters{nextValueName: 1},
+		sqlLangType: PostgresLangType,
 	}
 }
 

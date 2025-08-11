@@ -36,13 +36,13 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 				run_target=EXCLUDED.run_target,
 				state=EXCLUDED.state,
 				hostname=EXCLUDED.hostname
-			`)).WithArgs("device1", "lab1", "hostgroup1", "runtarget1", "state1", "hostname1").WillReturnResult(sqlmock.NewResult(0, 1))
+			`)).WithArgs("device1", "lab1", "{hostgroup1, hostgroup2}", "runtarget1", "state1", "hostname1").WillReturnResult(sqlmock.NewResult(0, 1))
 
 		mockDevices := []device{
 			{
 				id:        "device1",
 				labName:   "lab1",
-				hostGroup: "hostgroup1",
+				hostGroup: []string{"hostgroup1", "hostgroup2"},
 				runTarget: "runtarget1",
 				state:     "state1",
 				hostname:  "hostname1",

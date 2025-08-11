@@ -11,9 +11,25 @@ type ColumnType int32
 
 const (
 	ColumnTypeString ColumnType = iota
-	ColumnTypeInt64  ColumnType = iota
+	ColumnTypeInt64
 	ColumnTypeJSONB
+	ColumnTypeArray
 )
+
+func (c ColumnType) String() string {
+	switch c {
+	case ColumnTypeString:
+		return "ColumnTypeString"
+	case ColumnTypeInt64:
+		return "ColumnTypeInt64"
+	case ColumnTypeJSONB:
+		return "ColumnTypeJSONB"
+	case ColumnTypeArray:
+		return "ColumnTypeArray"
+	default:
+		return "ColumnTypeUnknown"
+	}
+}
 
 // Column represents the schema of a Database column.
 type Column struct {

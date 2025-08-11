@@ -45,29 +45,29 @@ func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_
 }
 
 type host struct {
-	hostname   string
-	host_group string
-	state      string
+	hostname  string
+	hostGroup []string
+	state     string
 }
 
 type device struct {
 	id        string
 	hostname  string
 	labName   string
-	hostGroup string
+	hostGroup []string
 	runTarget string
 	state     string
 }
 
 func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord) (*host, []device) {
 	hostname := labResource.HostEntry.Identifier["host_name"]
-	host_group := ""
+	var hostGroup []string
 	for _, attr := range labResource.HostEntry.Attribute {
 		if attr.Name == "host_group" {
-			host_group = attr.Value
+			hostGroup = append(hostGroup, attr.Value)
 		}
 	}
-	if hostname == "" || host_group == "" {
+	if hostname == "" || len(hostGroup) == 0 {
 		return nil, nil
 	}
 
@@ -78,14 +78,14 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			hostState = res.Value // TODO: double check if this is right
 		}
 		if res.Name == "lab_location" {
-			hostState = res.Value
+			labName = res.Value
 		}
 	}
 
 	host := &host{
-		hostname:   hostname,
-		host_group: host_group,
-		state:      hostState,
+		hostname:  hostname,
+		hostGroup: hostGroup,
+		state:     hostState,
 	}
 
 	// Using a map to avoid duplicate ids
@@ -111,7 +111,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			devices[id] = device{
 				id:        id,
 				labName:   labName,
-				hostGroup: host_group,
+				hostGroup: hostGroup,
 				runTarget: runTarget,
 				state:     state,
 				hostname:  hostname,
