@@ -107,13 +107,13 @@ func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *ap
 		return fmt.Errorf("reading Mobly results: %w", err)
 	}
 
-	testCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd)
+	allTestCaseResults, givenTestCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd)
 	if err != nil {
 		return fmt.Errorf("translating Mobly results: %w", err)
 	}
-	resp.TestCaseResults = append(resp.TestCaseResults, testCaseResults...)
+	resp.TestCaseResults = append(resp.TestCaseResults, allTestCaseResults...)
+	resp.GivenTestResults = append(resp.GivenTestResults, givenTestCaseResults...)
 	return nil
-
 }
 
 // RunTests executes Mobly tests.
