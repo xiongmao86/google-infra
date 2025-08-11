@@ -9,6 +9,8 @@ import (
 	"database/sql"
 
 	"go.chromium.org/luci/common/errors"
+
+	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
 func updateAndroidHostsTable(ctx context.Context, db *sql.DB, host *host) error {
@@ -24,7 +26,9 @@ func updateAndroidHostsTable(ctx context.Context, db *sql.DB, host *host) error 
 	_, err := db.ExecContext(
 		ctx,
 		query,
-		host.hostname, host.host_group, host.state,
+		host.hostname,
+		queryutils.ToPostgresArrayString(host.hostGroup),
+		host.state,
 	)
 	if err != nil {
 		return errors.Fmt("failed to update android hosts: %w", err)

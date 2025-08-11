@@ -46,7 +46,7 @@ func TestCalculateSlo(t *testing.T) {
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
-			(host_group = $2) AND
+			(host_group @> ARRAY[$2]) AND
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
@@ -88,7 +88,7 @@ func TestCalculateSlo(t *testing.T) {
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
-			(host_group = $2) AND
+			(host_group @> ARRAY[$2]) AND
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
@@ -128,7 +128,7 @@ func TestCalculateSlo(t *testing.T) {
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
-			(host_group = $2) AND
+			(host_group @> ARRAY[$2]) AND
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
@@ -167,7 +167,7 @@ func TestCalculateSlo(t *testing.T) {
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
-			(host_group = $2) AND
+			(host_group @> ARRAY[$2]) AND
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).

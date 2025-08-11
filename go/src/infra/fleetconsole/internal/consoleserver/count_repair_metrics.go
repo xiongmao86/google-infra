@@ -63,7 +63,7 @@ func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) 
 				COUNT(CASE WHEN state = 'MISSING' THEN 1 END) AS offline_devices
 			FROM android_devices WHERE
 				lab_name in (SELECT unnest(lab_names) FROM agg_table)
-				AND host_group in (SELECT unnest(host_groups) FROM agg_table)
+				AND host_group && (SELECT host_groups::text[] FROM agg_table)
 				AND run_target in (SELECT unnest(run_targets) FROM agg_table)
 		),
 		host_count as (
@@ -71,7 +71,7 @@ func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) 
 				COUNT(*) as total_hosts,
 				COUNT(CASE WHEN state = 'LAB_MISSING' THEN 1 END) AS offline_hosts
 			FROM android_hosts WHERE
-				host_group in (SELECT unnest(host_groups) FROM agg_table)
+				host_group && (SELECT host_groups::text[] FROM agg_table)
 		)
 
 		SELECT
