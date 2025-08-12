@@ -1,0 +1,46 @@
+package: infra/tools/luci/luci-auth-ssh-helper/${platform}
+description: SSH helper to proxy auth plugins for git-credential-luci
+platforms:
+  - aix-ppc64
+  - dragonfly-amd64
+  - freebsd-386
+  - freebsd-amd64
+  - freebsd-arm64
+  - freebsd-armv7l
+  - freebsd-riscv64
+  - illumos-amd64
+  - linux-386
+  - linux-amd64
+  - linux-arm64
+  - linux-armv6l
+  - linux-loong64
+  - linux-mips
+  - linux-mips64
+  - linux-mips64le
+  - linux-mipsle
+  - linux-ppc64
+  - linux-ppc64le
+  - linux-riscv64
+  - linux-s390x
+  - mac-amd64
+  - mac-arm64
+  - netbsd-386
+  - netbsd-amd64
+  - netbsd-arm64
+  - netbsd-armv7l
+  - openbsd-386
+  - openbsd-amd64
+  - openbsd-arm64
+  - openbsd-armv7l
+  - openbsd-ppc64
+  - openbsd-riscv64
+  - solaris-amd64
+  - windows-386
+  - windows-amd64
+  - windows-arm64
+go_packages:
+  - go.chromium.org/luci/auth/client/cmd/luci-auth-ssh-helper
+root: ../../go/bin
+data:
+  - file: luci-auth-ssh-helper${exe_suffix}
+  - version_file: .versions/luci-auth-ssh-helper${exe_suffix}.cipd_version
