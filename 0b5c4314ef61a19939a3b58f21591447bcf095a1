@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa2fd23_6c10efe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-08-12T16:18:25Z",
+      "side": 1,
+      "message": "This seems fine to me and the implementation matches how I understand the spec as well.",
+      "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b505240_4dbacba8",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-08-12T16:18:25Z",
+      "side": 1,
+      "message": "Are you planning to resolve this in this CL, or in a follow-up? What would be the right way to handle this status code?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 43
+      },
+      "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
