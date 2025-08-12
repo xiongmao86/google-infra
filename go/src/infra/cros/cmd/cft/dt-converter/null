@@ -1,0 +1,2 @@
+# go.chromium.org/infra/cros/cmd/cft/dt-converter/internal/runner
+internal/runner/runner.go:85:36: result.TFParams undefined (type *Result has no field or method TFParams)

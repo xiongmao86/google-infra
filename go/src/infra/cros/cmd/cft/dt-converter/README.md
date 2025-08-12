@@ -38,5 +38,13 @@ dt-converter run -unit <unit1> -mode <mode1> -labservice <labservice_address> [-
 **Example:**
 
 ```bash
-dt-converter run -unit unit1 -unit unit2 -mode tf -mode mh -labservice localhost:123 -lsnexus lsnexus1 -lsnexus lsnexus2
+dt-converter run -labservice localhost:1485 -unit chromeos8-row28-rack17-host6 -mode tf -mode mh -lsnexus localhost:9100 2>/dev/null
+```
+
+**Start local labservice**
+
+```bash
+$ cd cr/infra/go/src/infra/cros/cmd/labservice
+$ go build
+$ ./labservice  -addr 0.0.0.0:1485 -service-account-json ~/.ssh/service-account.json -ufs-service ufs.api.cr.dev
 ```
