@@ -16,6 +16,24 @@
       "message": "This shouldn\u0027t go inside the CFT folder since it is it\u0027s own service owned by the fleet team.",
       "revId": "283d95322f13995c1153de77bd74cba809d9edc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803404a1_18e94306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-12T19:02:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1bde3551_b4f5a735",
+      "revId": "283d95322f13995c1153de77bd74cba809d9edc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
