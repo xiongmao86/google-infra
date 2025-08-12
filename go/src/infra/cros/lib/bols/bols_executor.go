@@ -224,6 +224,7 @@ func (r *BolsExecutor) UpdateServoFirmware(ctx context.Context, req *bols.Update
 
 	// 1. Get parameters from request.
 	forceUpdate := req.GetForce()
+	channel := normalizeFirmwareChannel(req.GetChannel())
 	servoTargetTypes := make(map[string]struct{})
 	for _, t := range req.GetTargets() {
 		servoTargetTypes[t.GetServoType()] = struct{}{}
@@ -263,7 +264,7 @@ func (r *BolsExecutor) UpdateServoFirmware(ctx context.Context, req *bols.Update
 	var failedMessages []string
 	for _, device := range devicesToUpdate {
 		r.logger.Println(ctx, "Updating device: %s", device.GetType())
-		err := r.updateDevice(ctx, device, forceUpdate)
+		err := r.updateDevice(ctx, device, channel, forceUpdate)
 		if err != nil {
 			r.logger.Println(ctx, "Failed to update device %s: %v", device.GetType(), err)
 			failedDevices = append(failedDevices, device)
@@ -285,8 +286,8 @@ func (r *BolsExecutor) UpdateServoFirmware(ctx context.Context, req *bols.Update
 }
 
 // updateDevice runs the firmware update for a single servo device.
-func (r *BolsExecutor) updateDevice(ctx context.Context, device *bols.ServoTopologyItem, forceUpdate bool) error {
-	err := r.runUpdater(ctx, device, forceUpdate)
+func (r *BolsExecutor) updateDevice(ctx context.Context, device *bols.ServoTopologyItem, channel string, forceUpdate bool) error {
+	err := r.runUpdater(ctx, device, channel, forceUpdate)
 	if err == nil {
 		r.logger.Println(ctx, "Successfully updated device %s", device.GetType())
 		return nil
@@ -296,10 +297,11 @@ func (r *BolsExecutor) updateDevice(ctx context.Context, device *bols.ServoTopol
 }
 
 // runUpdater executes the servo_updater command.
-func (r *BolsExecutor) runUpdater(ctx context.Context, device *bols.ServoTopologyItem, force bool) error {
+func (r *BolsExecutor) runUpdater(ctx context.Context, device *bols.ServoTopologyItem, channel string, force bool) error {
 	args := []string{
 		"-b", device.GetType(),
 		"-s", device.GetSerial(),
+		"-c", channel,
 		"--reboot",
 	}
 	if force {
@@ -313,4 +315,20 @@ func (r *BolsExecutor) runUpdater(ctx context.Context, device *bols.ServoTopolog
 	}
 	r.logger.Println(ctx, "servo_updater output: %s", string(out))
 	return nil
+}
+
+// normalizeFirmwareChannel converts the FirmwareChannel enum to its string representation.
+func normalizeFirmwareChannel(channel bols.UpdateServoFirmwareRequest_FirmwareChannel) string {
+	switch channel {
+	case bols.UpdateServoFirmwareRequest_FIRMWARE_CHANNEL_PREV:
+		return "prev"
+	case bols.UpdateServoFirmwareRequest_FIRMWARE_CHANNEL_DEV:
+		return "dev"
+	case bols.UpdateServoFirmwareRequest_FIRMWARE_CHANNEL_ALPHA:
+		return "alpha"
+	case bols.UpdateServoFirmwareRequest_FIRMWARE_CHANNEL_STABLE:
+		return "stable"
+	default:
+		return "stable"
+	}
 }
