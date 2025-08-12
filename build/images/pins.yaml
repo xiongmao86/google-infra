@@ -53,7 +53,7 @@ pins:
   digest: sha256:2e114d20aa6371fd271f854aa3d6b2b7d2e70e797bb3ea44fb677afec60db22c
 - image: mcr.microsoft.com/windows/nanoserver
   tag: "1809"
-  digest: sha256:c357ed591af7b24f2d4a12b1947da5e6ebe559d89f41471f6928902c7cda7206
+  digest: sha256:6ed6115f11187aa2105503cad9f057c8ed9c900be3352ba1fb0343e9e4b15f6b
 - image: mcr.microsoft.com/windows/servercore
   tag: ltsc2019
-  digest: sha256:2a7cfebaed9241227ad68b1fc7cb764867ea1c56624ece03f926eb8bdf0c998f
+  digest: sha256:0f967dbb28a1637e6fb8d6a552a3cca69121ccef4e0c6631f8231097016ec9f8
