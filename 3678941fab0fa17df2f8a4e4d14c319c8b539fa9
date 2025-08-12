@@ -22,6 +22,48 @@
       },
       "revId": "3678941fab0fa17df2f8a4e4d14c319c8b539fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e0464a_261035c0",
+        "filename": "go/src/infra/cros/cmd/dt-converter/internal/converter/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-12T22:39:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "8aa5f3d8_c8ee4c6e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 84
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d1845218_3975acec",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/dt-converter/internal/converter/utils.go",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "// addLSNexus adds lsnexus endpoints to the args map.\n// It returns an error if the args map is nil, the duts list is empty, or the lsnexuses list is empty.\n// It also returns an error if the number of lsnexus endpoints is less than the number of duts.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3678941fab0fa17df2f8a4e4d14c319c8b539fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
