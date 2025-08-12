@@ -59,7 +59,7 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"),
 			queryutils.CountAll(nil),
 		).
-		WithWhereClause(fmt.Sprintf(`lab_name = "%s" host_group = "%s" run_target = "%s"`,
+		WithWhereClause(fmt.Sprintf(`lab_name = "%s" host_group : "%s" run_target = "%s"`,
 			runTargetLabNameHostGroup.LabName,
 			runTargetLabNameHostGroup.HostGroup,
 			runTargetLabNameHostGroup.RunTarget,

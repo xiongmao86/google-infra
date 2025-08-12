@@ -39,7 +39,7 @@ func updateAndroidDevicesTable(ctx context.Context, db *sql.DB, devices []device
 	for i, device := range devices {
 		values[i*FIELDS_PER_DEVICE] = device.id
 		values[i*FIELDS_PER_DEVICE+1] = device.labName
-		values[i*FIELDS_PER_DEVICE+2] = device.hostGroup
+		values[i*FIELDS_PER_DEVICE+2] = queryutils.ToPostgresArrayString(device.hostGroup)
 		values[i*FIELDS_PER_DEVICE+3] = device.runTarget
 		values[i*FIELDS_PER_DEVICE+4] = device.state
 		values[i*FIELDS_PER_DEVICE+5] = device.hostname

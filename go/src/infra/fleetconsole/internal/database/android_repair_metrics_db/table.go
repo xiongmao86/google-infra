@@ -13,7 +13,7 @@ var (
 	Id             = queryutils.NewColumn("id").Build()
 	Priority       = queryutils.NewColumn("priority").Build()
 	LabName        = queryutils.NewColumn("lab_name").Build()
-	HostGroup      = queryutils.NewColumn("host_group").Build()
+	HostGroup      = queryutils.NewColumn("host_group").WithColumnType(queryutils.ColumnTypeArray).Build()
 	RunTarget      = queryutils.NewColumn("run_target").Build()
 	MinimumRepairs = queryutils.NewColumn("minimum_repairs").Build()
 	DevicesOffline = queryutils.NewColumn("devices_offline").Build()
