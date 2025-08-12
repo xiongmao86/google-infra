@@ -86,6 +86,30 @@
       },
       "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85eb8dd0_eaece54a",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-12T16:31:16Z",
+      "side": 1,
+      "message": "We could check whether `name` contains `/compressed-blobs/`, but I don\u0027t think this matters in practice.\n\nRBE backends are already quite different here. I was talking to the RE API working group today about whether to possible change the spec to always return `digest.Size()` instead of having this odd special case of `-1` for compressed blobs.",
+      "parentUuid": "262e94d3_b3561f0d",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 9
+      },
+      "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
