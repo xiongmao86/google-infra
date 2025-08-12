@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdefe7a2_17eaa13c",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-12T19:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "120d7f85_d233ff10",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50f52f7_2399eacd",
