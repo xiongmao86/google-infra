@@ -63,19 +63,19 @@ type servod struct {
 func (s *servod) Prepare(ctx context.Context, pool *ssh.Pool) error {
 	stat, err := s.getStatus(ctx, pool)
 	if err != nil {
-		return errors.Annotate(err, "prepare servod").Err()
+		return errors.Fmt("prepare servod: %w", err)
 	}
 	switch stat {
 	case servodNotRunning:
 		err = s.start(ctx, pool)
 		if err != nil {
-			return errors.Annotate(err, "prepare servod").Err()
+			return errors.Fmt("prepare servod: %w", err)
 		}
 		return nil
 	case servodRunning:
 		return nil
 	}
-	return errors.Reason("prepare servod %s:%d: fail to start", s.host, s.port).Err()
+	return errors.Fmt("prepare servod %s:%d: fail to start", s.host, s.port)
 }
 
 // getStatus return status of servod daemon on the servo-host.
@@ -91,19 +91,19 @@ func (s *servod) getStatus(ctx context.Context, pool *ssh.Pool) (status, error) 
 		return servodNotRunning, nil
 	}
 	log.Println(ctx, "Status check: %s", r.Stderr)
-	return servodUndefined, errors.Reason("servo status %q: fail to check status", s.host).Err()
+	return servodUndefined, errors.Fmt("servo status %q: fail to check status", s.host)
 }
 
 // start starts servod daemon on servo-host.
 func (s *servod) start(ctx context.Context, pool *ssh.Pool) error {
 	params, err := s.getParams()
 	if err != nil {
-		return errors.Annotate(err, "start servod").Err()
+		return errors.Fmt("start servod: %w", err)
 	}
 	cmd := strings.Join(append([]string{"start", "servod"}, params...), " ")
 	r := ssh.Run(ctx, pool, s.host, cmd)
 	if r.ExitCode != 0 {
-		return errors.Reason("start servod: %s", r.Stderr).Err()
+		return errors.Fmt("start servod: %s", r.Stderr)
 	}
 	// Waiting to start servod.
 	// TODO(otabek@): Replace to use servod tool to wait servod start.
@@ -117,7 +117,7 @@ func (s *servod) Stop(ctx context.Context, pool *ssh.Pool) error {
 	r := ssh.Run(ctx, pool, s.host, fmt.Sprintf("stop servod PORT=%d", s.port))
 	if r.ExitCode != 0 {
 		log.Println(ctx, "stop servod: %s", r.Stderr)
-		return errors.Reason("stop servod: %s", r.Stderr).Err()
+		return errors.Fmt("stop servod: %s", r.Stderr)
 	}
 	// Wait to teardown the servod.
 	log.Println(ctx, "Stop servod: waiting %d seconds to fully teardown the daemon.", stopServodTimeout)
@@ -130,18 +130,18 @@ func (s *servod) CallWithProxy(ctx context.Context, pool *ssh.Pool, method strin
 	if s.proxy == nil {
 		p, err := newProxy(pool, s.host, s.port)
 		if err != nil {
-			return nil, errors.Annotate(err, "call servod").Err()
+			return nil, errors.Fmt("call servod: %w", err)
 		}
 		s.proxy = p
 	}
 	newAddr := s.proxy.LocalAddr()
 	host, portString, err := net.SplitHostPort(newAddr)
 	if err != nil {
-		return nil, errors.Annotate(err, "call servod %q", newAddr).Err()
+		return nil, errors.Fmt("call servod %q: %w", newAddr, err)
 	}
 	port, err := strconv.Atoi(portString)
 	if err != nil {
-		return nil, errors.Annotate(err, "call servod %q", newAddr).Err()
+		return nil, errors.Fmt("call servod %q: %w", newAddr, err)
 	}
 	return s.Call(ctx, host, port, method, args)
 }
@@ -157,7 +157,7 @@ func (s *servod) Call(ctx context.Context, host string, port int, method string,
 	val := &xmlrpc_value.Value{}
 	err := c.Run(ctx, call, val)
 	if err != nil {
-		return nil, errors.Annotate(err, "call servod: %s", method).Err()
+		return nil, errors.Fmt("call servod: %s: %w", method, err)
 	}
 	return val, nil
 }
@@ -166,7 +166,7 @@ func (s *servod) Call(ctx context.Context, host string, port int, method string,
 func (s *servod) Close() error {
 	if s.proxy != nil {
 		if err := s.proxy.Close(); err != nil {
-			return errors.Annotate(err, "close servod").Err()
+			return errors.Fmt("close servod: %w", err)
 		}
 	}
 	return nil

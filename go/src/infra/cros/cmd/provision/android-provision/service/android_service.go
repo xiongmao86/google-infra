@@ -124,7 +124,7 @@ func NewAndroidServiceFromAndroidProvisionRequest(dutClient api.DutServiceClient
 				imagePath = parseOSVersion(osImage.GetOsVersion())
 			}
 			if imagePath == nil {
-				return nil, errors.Reason("invalid provision request or unsupported Android OS version").Err()
+				return nil, errors.New("invalid provision request or unsupported Android OS version")
 			}
 			androidOs = &AndroidOS{ImagePath: imagePath}
 		}
@@ -163,7 +163,7 @@ func NewAndroidServiceFromExistingConnection(conn commonutils.ServiceAdapterInte
 			imagePath = parseOSVersion(osImage.GetOsVersion())
 		}
 		if imagePath == nil {
-			return nil, errors.Reason("invalid provision request or unsupported Android OS version").Err()
+			return nil, errors.New("invalid provision request or unsupported Android OS version")
 		}
 		androidOs = &AndroidOS{ImagePath: imagePath}
 	}
@@ -226,7 +226,7 @@ func (svc *AndroidService) MarshalResponseMetadata() (*anypb.Any, error) {
 func (svc *AndroidService) UnmarshalRequestMetadata(req *api.InstallRequest) error {
 	m := api.AndroidProvisionRequestMetadata{}
 	if err := req.Metadata.UnmarshalTo(&m); err != nil {
-		return errors.Reason("improperly formatted input proto metadata, %s", err).Err()
+		return errors.Fmt("improperly formatted input proto metadata, %s", err)
 	}
 	if osImage := m.GetAndroidOsImage(); osImage != nil {
 		var imagePath *ImagePath
@@ -237,7 +237,7 @@ func (svc *AndroidService) UnmarshalRequestMetadata(req *api.InstallRequest) err
 			imagePath = parseOSVersion(osImage.GetOsVersion())
 		}
 		if imagePath == nil {
-			return errors.Reason("invalid provision request or unsupported Android OS version").Err()
+			return errors.New("invalid provision request or unsupported Android OS version")
 		}
 		svc.OS = &AndroidOS{ImagePath: imagePath}
 	}

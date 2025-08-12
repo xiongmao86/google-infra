@@ -104,13 +104,13 @@ func (ex *ContainerExecutor) startContainerCommandExecution(
 		cmd.BuildState.Build().GetId())
 
 	if err != nil {
-		return errors.Annotate(err, "start container cmd err: ").Err()
+		return errors.Fmt("start container cmd err: : %w", err)
 	}
 	cmd.ContainerInstance = containerInstance
 	cmd.Endpoint = endpoint
 	logsLoc, err := containerInstance.GetLogsLocation()
 	if err != nil {
-		return errors.Annotate(err, "Failed to get container logs:").Err()
+		return errors.Fmt("Failed to get container logs:: %w", err)
 	}
 
 	go func() {
@@ -175,7 +175,7 @@ func (ex *ContainerExecutor) Start(
 			} else {
 				resp, err := ex.Ctr.CreateNetwork(ctx, contReq.Network)
 				if err != nil {
-					return nil, nil, errors.Annotate(err, "error processing container: ").Err()
+					return nil, nil, errors.Fmt("error processing container: : %w", err)
 				}
 				id = resp.GetNetwork().GetId()
 			}
@@ -194,7 +194,7 @@ func (ex *ContainerExecutor) Start(
 	// Process container.
 	serverAddress, err := containerInstance.ProcessContainer(ctx, template)
 	if err != nil {
-		return nil, nil, errors.Annotate(err, "error processing container: ").Err()
+		return nil, nil, errors.Fmt("error processing container: : %w", err)
 	}
 	endpoint, err := common.GetIPEndpoint(serverAddress)
 	if err != nil {

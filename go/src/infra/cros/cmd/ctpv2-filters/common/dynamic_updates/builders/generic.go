@@ -72,7 +72,7 @@ func (builder *GenericTaskBuilder) AddStopRequest(stop *interfaces.GenericTaskMe
 func (builder *GenericTaskBuilder) addGenericRequest(rpc string, req *interfaces.GenericTaskMessageRequest) error {
 	genericValues, err := common.ConvertProtoMapToAnyMap(req.StaticInputs)
 	if err != nil {
-		return errors.Annotate(err, "failed to add stop request's static inputs").Err()
+		return errors.Fmt("failed to add stop request's static inputs: %w", err)
 	}
 
 	genericMessage := &api.GenericMessage{

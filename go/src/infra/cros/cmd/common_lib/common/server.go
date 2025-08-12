@@ -43,7 +43,7 @@ func ConnectWithService(ctx context.Context, serverAddress string) (*grpc.Client
 	// TODO(azrahman): remove deprecated use.
 	conn, err := grpc.DialContext(ctx, serverAddress, getGrpcDialOpts(ctx)...)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during connecting to service address %s: ", serverAddress).Err()
+		return nil, errors.Fmt("error during connecting to service address %s: : %w", serverAddress, err)
 	}
 
 	return conn, nil
@@ -65,7 +65,7 @@ func ConnectWithCloudService(ctx context.Context, endpoint *labapi.IpEndpoint, a
 	defer cancel()
 	conn, err := grpc.Dial(serviceAddress, getCloudGrpcDialOpts(ctx, endpoint.GetAddress(), audience)...)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during connecting to service address %s: ", serviceAddress).Err()
+		return nil, errors.Fmt("error during connecting to service address %s: : %w", serviceAddress, err)
 	}
 
 	return conn, nil

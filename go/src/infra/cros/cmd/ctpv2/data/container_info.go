@@ -33,7 +33,7 @@ func (contInfo *ContainerInfo) GetKey() string {
 func (contInfo *ContainerInfo) GetImagePath() (string, error) {
 	imagePath, err := common.CreateImagePath(contInfo.ImageInfo)
 	if err != nil {
-		return "", errors.Annotate(err, "error getting container image path: ").Err()
+		return "", errors.Fmt("error getting container image path: : %w", err)
 	}
 	return imagePath, nil
 }
@@ -41,7 +41,7 @@ func (contInfo *ContainerInfo) GetImagePath() (string, error) {
 // GetEndpointString gets the service endpoint in string where the container service is running.
 func (contInfo *ContainerInfo) GetEndpointString() (string, error) {
 	if contInfo.ServiceEndpoint == nil {
-		return "", errors.Reason("cannot get endpoint string for nil service endpoint.").Err()
+		return "", errors.New("cannot get endpoint string for nil service endpoint.")
 	}
 	return fmt.Sprintf("%s:%d", contInfo.ServiceEndpoint.GetAddress(), contInfo.ServiceEndpoint.GetPort()), nil
 }

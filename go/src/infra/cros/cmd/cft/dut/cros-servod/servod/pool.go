@@ -38,7 +38,7 @@ func NewPool() *Pool {
 func (p *Pool) Close() error {
 	for k, s := range p.servos {
 		if err := s.Close(); err != nil {
-			return errors.Annotate(err, "close pool").Err()
+			return errors.Fmt("close pool: %w", err)
 		}
 		delete(p.servos, k)
 	}
@@ -55,7 +55,7 @@ func (p *Pool) Get(servoAddr string, servodPort int32, getParams getServoParams)
 	}
 	s, err := p.init(servoAddr, servodPort, getParams)
 	if err != nil {
-		return nil, errors.Annotate(err, "get from pool").Err()
+		return nil, errors.Fmt("get from pool: %w", err)
 	}
 	return s, nil
 }
@@ -63,13 +63,13 @@ func (p *Pool) Get(servoAddr string, servodPort int32, getParams getServoParams)
 // init creates new servod instance and places it in the cache.
 func (p *Pool) init(servoAddr string, servodPort int32, getParams getServoParams) (*servod, error) {
 	if getParams == nil {
-		return nil, errors.Reason("init servod: getParams is not provided").Err()
+		return nil, errors.New("init servod: getParams is not provided")
 	}
 	if servoAddr == "" {
-		return nil, errors.Reason("init servod: servoAddr is empty").Err()
+		return nil, errors.New("init servod: servoAddr is empty")
 	}
 	if servodPort > 9999 || servodPort < 1 {
-		return nil, errors.Reason("init servod: servodPort expected to in range 1-9999").Err()
+		return nil, errors.New("init servod: servodPort expected to in range 1-9999")
 	}
 	s := &servod{
 		host:      servoAddr,

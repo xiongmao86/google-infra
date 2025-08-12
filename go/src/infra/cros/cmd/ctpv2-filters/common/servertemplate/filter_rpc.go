@@ -105,11 +105,11 @@ func (s *GenericFilterServiceServer) Execute(ctx context.Context, req *api.Inter
 	executor := s.ExecutionGenerator()
 	err = executor.Init(commonFlagset, os.Args[2:])
 	if err != nil {
-		return nil, errors.Annotate(err, "Init: failed to parse args").Err()
+		return nil, errors.Fmt("Init: failed to parse args: %w", err)
 	}
 	rspn, err := executor.Executor(req, logger, commonParams)
 	if err != nil {
-		return nil, errors.Annotate(err, "Executor: failed to run").Err()
+		return nil, errors.Fmt("Executor: failed to run: %w", err)
 	}
 	logger.Printf("Execute RPC Command was successful")
 
@@ -144,7 +144,7 @@ func (s *GenericFilterServiceServer) ExecuteWithStream(stream api.GenericFilterS
 
 	testplan, err = s.execute(testplan, logger, args.Args, commonParams)
 	if err != nil {
-		return errors.Annotate(err, "Executor: failed to run").Err()
+		return errors.Fmt("Executor: failed to run: %w", err)
 	}
 
 	logger.Printf("Execute RPC Command was successful")
@@ -152,7 +152,7 @@ func (s *GenericFilterServiceServer) ExecuteWithStream(stream api.GenericFilterS
 	// No more message streaming should occur past this point.
 	err = clientCommunicationHandler.SendInternalTestplan(testplan)
 	if err != nil {
-		return errors.Annotate(err, "Executor: failed to send InternalTestplan").Err()
+		return errors.Fmt("Executor: failed to send InternalTestplan: %w", err)
 	}
 	// Receive an empty testplan as ack to close server after success.
 	clientCommunicationHandler.GetInternalTestplan()

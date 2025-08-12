@@ -44,12 +44,12 @@ func NewClient(ctx context.Context) (ufsAPI.FleetClient, error) {
 	authFlags := authcli.Flags{}
 	authOpts, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+		return nil, errors.Fmt("create UFS client: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	httpClient, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+		return nil, errors.Fmt("create UFS client: %w", err)
 	}
 	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       httpClient,
@@ -72,7 +72,7 @@ func prpcOptionWithUserAgent(userAgent string) *prpc.Options {
 func SafeUpdateUFSDUTState(ctx context.Context, dutName string, dutState dutstate.State) error {
 	currentDUTState, err := GetDutStateFromUFS(ctx, dutName)
 	if err != nil {
-		return errors.Annotate(err, "update dut state").Err()
+		return errors.Fmt("update dut state: %w", err)
 	}
 	if dutStatesSafeForOverwrite[currentDUTState] {
 		logging.Infof(ctx, "Overwriting dut state...")
@@ -86,11 +86,11 @@ func SafeUpdateUFSDUTState(ctx context.Context, dutName string, dutState dutstat
 func updateDUTStateToUFS(ctx context.Context, dutName string, dutState dutstate.State) error {
 	ufsClient, err := NewClient(ctx)
 	if err != nil {
-		return errors.Annotate(err, "update dut state").Err()
+		return errors.Fmt("update dut state: %w", err)
 	}
 	err = dutstate.Update(ctx, ufsClient, dutName, dutState)
 	if err != nil {
-		return errors.Annotate(err, "update dut state").Err()
+		return errors.Fmt("update dut state: %w", err)
 	}
 	return nil
 }
@@ -99,7 +99,7 @@ func updateDUTStateToUFS(ctx context.Context, dutName string, dutState dutstate.
 func GetDutStateFromUFS(ctx context.Context, dutName string) (dutstate.State, error) {
 	ufsClient, err := NewClient(ctx)
 	if err != nil {
-		return "", errors.Annotate(err, "get dut state").Err()
+		return "", errors.Fmt("get dut state: %w", err)
 	}
 	info := dutstate.Read(ctx, ufsClient, dutName)
 	logging.Infof(ctx, "Received DUT state from UFS: %s", info.State)

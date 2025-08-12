@@ -93,7 +93,7 @@ func (s *PostTestServiceServer) RunActivity(ctx context.Context, req *api.RunAct
 	s.logger.Printf("Start to run post process activity: %s", req)
 	resp, err := parseAndRunCmds(req.Request, s.logger, s.dutClient, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "PostService: failed to run RunActivity RPC Command").Err()
+		return nil, errors.Fmt("PostService: failed to run RunActivity RPC Command: %w", err)
 	}
 	s.logger.Printf("PostService RunActivity RPC Command: %s was successful", req)
 	s.logger.Printf("Returning %q", resp)
@@ -112,7 +112,7 @@ func (s *PostTestServiceServer) RunActivities(ctx context.Context, req *api.RunA
 	s.logger.Printf("Start to run post process activities: %s", req)
 	resp, err := parseCommandsAndRun(req, s.logger, s.dutClient)
 	if err != nil {
-		return nil, errors.Annotate(err, "PostService: failed to run RunActivities RPC Command").Err()
+		return nil, errors.Fmt("PostService: failed to run RunActivities RPC Command: %w", err)
 	}
 	s.logger.Printf("PostService RunActivities RPC Command: %s was successful", req)
 	s.logger.Printf("Returning: %q", resp)

@@ -35,7 +35,7 @@ func NewModifyGenerator(focalTaskFinder *api.FocalTaskFinder) *ModifyGenerator {
 func (gen *ModifyGenerator) AddModification(payload proto.Message, instructions map[string]string) error {
 	payloadAny, err := anypb.New(payload)
 	if err != nil {
-		return errors.Annotate(err, "failed to marshal modification payload to any, %v", payload).Err()
+		return errors.Fmt("failed to marshal modification payload to any, %v: %w", payload, err)
 	}
 
 	gen.Modifications = append(gen.Modifications, &api.UpdateAction_Modify_Modification{

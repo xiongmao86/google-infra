@@ -28,7 +28,7 @@ func UpdateShaStorage(ctx context.Context, firestoreDatabaseName string, contain
 
 	firestoreClient, err := common.EstablishFirestoreConnection(ctx, firestoreDatabaseName, option.WithCredentialsFile(creds))
 	if err != nil {
-		err = errors.Annotate(err, "failed to initialize firestore client").Err()
+		err = errors.Fmt("failed to initialize firestore client: %w", err)
 		return
 	}
 	defer func() {
@@ -41,7 +41,7 @@ func UpdateShaStorage(ctx context.Context, firestoreDatabaseName string, contain
 	collectionName := common.GetFirestoreCollection(tag)
 	err = addContainerInfoToStorage(ctx, firestoreClient, collectionName, containerInfo)
 	if err != nil {
-		err = errors.Annotate(err, "failed to upload container info").Err()
+		err = errors.Fmt("failed to upload container info: %w", err)
 		return
 	}
 
@@ -53,7 +53,7 @@ func UpdateShaStorage(ctx context.Context, firestoreDatabaseName string, contain
 func RevertShas(ctx context.Context, containerNames []string, firestoreDatabaseName, creds, tag string) (err error) {
 	firestoreClient, err := common.EstablishFirestoreConnection(ctx, firestoreDatabaseName, option.WithCredentialsFile(creds))
 	if err != nil {
-		err = errors.Annotate(err, "failed to initialize firestore client").Err()
+		err = errors.Fmt("failed to initialize firestore client: %w", err)
 		return
 	}
 	defer func() {

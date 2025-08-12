@@ -36,7 +36,7 @@ func (c *ResolveImagePathCommand) Execute(log *log.Logger) error {
 			board := c.svc.DUT.Board
 			buildId, ok := boardToBuildId[board]
 			if !ok {
-				err := errors.Reason("Android image not found for %s board", board).Err()
+				err := errors.Fmt("Android image not found for %s board", board)
 				log.Printf("ResolveImagePathCommand Failure: %v", err)
 				return err
 			}
@@ -49,7 +49,7 @@ func (c *ResolveImagePathCommand) Execute(log *log.Logger) error {
 			if len(s) == 5 {
 				buildId, board := s[3], s[4]
 				if board != c.svc.DUT.Board {
-					err := errors.Reason("Invalid provision request - %s image for %s board", board, c.svc.DUT.Board).Err()
+					err := errors.Fmt("Invalid provision request - %s image for %s board", board, c.svc.DUT.Board)
 					log.Printf("ResolveImagePathCommand Failure: %v", err)
 					return err
 				}

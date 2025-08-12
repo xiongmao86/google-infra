@@ -144,7 +144,7 @@ func List(ctx context.Context) (_ []string, err error) {
 	var keys []*datastore.Key
 	query := datastore.NewQuery("stateRecord")
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
-		return nil, errors.Annotate(err, "nodestore list").Err()
+		return nil, errors.Fmt("nodestore list: %w", err)
 	}
 
 	IDs := make([]string, len(keys))
@@ -175,7 +175,7 @@ func (n *NodeStore) Create(ctx context.Context, timestamp time.Time) (err error)
 		return err
 	}
 	if exists.Any() {
-		return errors.Reason("nodestore create: entity already exists").Err()
+		return errors.New("nodestore create: entity already exists")
 	}
 
 	s := scheduler.New(timestamp)
@@ -186,12 +186,12 @@ func (n *NodeStore) Create(ctx context.Context, timestamp time.Time) (err error)
 	}
 	bytes, err := proto.Marshal(p)
 	if err != nil {
-		return errors.Annotate(err, "nodestore create").Err()
+		return errors.Fmt("nodestore create: %w", err)
 	}
 
 	nodeIDs, err := writeNodes(ctx, bytes, n.qsPoolID, 0)
 	if err != nil {
-		return errors.Annotate(err, "nodestore create").Err()
+		return errors.Fmt("nodestore create: %w", err)
 	}
 
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
@@ -201,14 +201,14 @@ func (n *NodeStore) Create(ctx context.Context, timestamp time.Time) (err error)
 			return err
 		}
 		if exists.Any() {
-			return errors.Reason("entity already exists").Err()
+			return errors.New("entity already exists")
 		}
 
 		record.NodeIDs = nodeIDs
 		return datastore.Put(ctx, record)
 	}, nil)
 	if err != nil {
-		return errors.Annotate(err, "nodestore create").Err()
+		return errors.Fmt("nodestore create: %w", err)
 	}
 	return nil
 }
@@ -230,7 +230,7 @@ func (n *NodeStore) Run(ctx context.Context, o Operator) (err error) {
 		case errors.Contains(err, errWrongGeneration):
 			// In-memory cache was wrong generation; try slow path.
 		default:
-			return errors.Annotate(err, "nodestore run").Err()
+			return errors.Fmt("nodestore run: %w", err)
 		}
 	}
 
@@ -240,7 +240,7 @@ func (n *NodeStore) Run(ctx context.Context, o Operator) (err error) {
 		span.SetAttributes(attribute.Bool("nodestore.Run.cached", false))
 		sg, err := n.loadState(ctx)
 		if err != nil {
-			return errors.Annotate(err, "nodestore run").Err()
+			return errors.Fmt("nodestore run: %w", err)
 		}
 
 		err = n.tryRun(ctx, o, sg)
@@ -251,7 +251,7 @@ func (n *NodeStore) Run(ctx context.Context, o Operator) (err error) {
 		case errors.Contains(err, errWrongGeneration):
 			// Contention against some other writer; try again.
 		default:
-			return errors.Annotate(err, "nodestore run").Err()
+			return errors.Fmt("nodestore run: %w", err)
 		}
 	}
 
@@ -265,7 +265,7 @@ func (n *NodeStore) Get(ctx context.Context) (t *types.QScheduler, err error) {
 
 	sg, err := n.loadState(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "nodestore get").Err()
+		return nil, errors.Fmt("nodestore get: %w", err)
 	}
 
 	return &types.QScheduler{
@@ -283,7 +283,7 @@ func (n *NodeStore) Clean(ctx context.Context) (ns int, err error) {
 
 	sg, err := n.loadState(ctx)
 	if err != nil {
-		return 0, errors.Annotate(err, "nodestore clean").Err()
+		return 0, errors.Fmt("nodestore clean: %w", err)
 	}
 
 	// Cleanup nodes that are more than 100 generations old.
@@ -293,11 +293,11 @@ func (n *NodeStore) Clean(ctx context.Context) (ns int, err error) {
 
 	var keys []*datastore.Key
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
-		return 0, errors.Annotate(err, "nodestore clean").Err()
+		return 0, errors.Fmt("nodestore clean: %w", err)
 	}
 
 	if err = datastore.Delete(ctx, keys); err != nil {
-		return 0, errors.Annotate(err, "nodestore clean").Err()
+		return 0, errors.Fmt("nodestore clean: %w", err)
 	}
 
 	return len(keys), nil
@@ -314,23 +314,23 @@ func (n *NodeStore) Delete(ctx context.Context) (err error) {
 
 	exists, err := datastore.Exists(ctx, record)
 	if err != nil {
-		return errors.Annotate(err, "nodestore delete").Err()
+		return errors.Fmt("nodestore delete: %w", err)
 	}
 	// Only try deleting top level record if it exists.
 	if exists.Any() {
 		if err := datastore.Delete(ctx, record); err != nil {
-			return errors.Annotate(err, "nodestore delete").Err()
+			return errors.Fmt("nodestore delete: %w", err)
 		}
 	}
 
 	query := datastore.NewQuery("stateNode").Eq("PoolID", n.qsPoolID)
 	var keys []*datastore.Key
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
-		return errors.Annotate(err, "nodestore delete").Err()
+		return errors.Fmt("nodestore delete: %w", err)
 	}
 
 	if err := datastore.Delete(ctx, keys); err != nil {
-		return errors.Annotate(err, "nodestore delete").Err()
+		return errors.Fmt("nodestore delete: %w", err)
 	}
 
 	return nil
@@ -347,7 +347,7 @@ func (n *NodeStore) tryRun(ctx context.Context, o Operator, sg *stateAndGenerati
 		Scheduler:   scheduler.NewFromProto(sg.state.Scheduler),
 	}
 	if err := o.Modify(ctx, q); err != nil {
-		return errors.Annotate(err, "nodestore try").Err()
+		return errors.Fmt("nodestore try: %w", err)
 	}
 	p := &blob.QSchedulerPoolState{
 		Reconciler: q.Reconciler.ToProto(),
@@ -355,12 +355,12 @@ func (n *NodeStore) tryRun(ctx context.Context, o Operator, sg *stateAndGenerati
 	}
 	bytes, err := proto.Marshal(p)
 	if err != nil {
-		return errors.Annotate(err, "nodestore try").Err()
+		return errors.Fmt("nodestore try: %w", err)
 	}
 
 	IDs, err := writeNodes(ctx, bytes, n.qsPoolID, sg.generation+1)
 	if err != nil {
-		return errors.Annotate(err, "nodestore try").Err()
+		return errors.Fmt("nodestore try: %w", err)
 	}
 
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) error {
@@ -387,7 +387,7 @@ func (n *NodeStore) tryRun(ctx context.Context, o Operator, sg *stateAndGenerati
 	}, nil)
 
 	if err != nil {
-		return errors.Annotate(err, "nodestore try").Err()
+		return errors.Fmt("nodestore try: %w", err)
 	}
 
 	n.setCached(&stateAndGeneration{p, sg.generation + 1})
@@ -417,12 +417,12 @@ func (n *NodeStore) loadState(ctx context.Context) (s *stateAndGeneration, err e
 
 	record := &stateRecord{PoolID: n.qsPoolID}
 	if err := datastore.Get(ctx, record); err != nil {
-		return nil, errors.Annotate(err, "nodestore load").Err()
+		return nil, errors.Fmt("nodestore load: %w", err)
 	}
 
 	state, err := loadNodes(ctx, record.NodeIDs)
 	if err != nil {
-		return nil, errors.Annotate(err, "nodestore load").Err()
+		return nil, errors.Fmt("nodestore load: %w", err)
 	}
 
 	return &stateAndGeneration{state: state, generation: record.Generation}, nil
@@ -502,7 +502,7 @@ func writeNodes(ctx context.Context, bytes []byte, poolID string, generation int
 	})
 	logging.Debugf(ctx, "writeNodes: took %v to write %d bytes (%d nodes) to datastore using %d workers with err %v", time.Since(start), len(bytes), len(nodes), workers, err)
 	if err != nil {
-		return nil, errors.Annotate(err, "write nodes").Err()
+		return nil, errors.Fmt("write nodes: %w", err)
 	}
 	return IDs, nil
 }
@@ -535,7 +535,7 @@ func loadNodes(ctx context.Context, nodeIDs []string) (s *blob.QSchedulerPoolSta
 		}
 
 		if _, err := buffer.Write(node.QSchedulerPoolStateDataShard); err != nil {
-			return nil, errors.Annotate(err, "load nodes").Err()
+			return nil, errors.Fmt("load nodes: %w", err)
 		}
 	}
 

@@ -46,19 +46,19 @@ func GcloudAuth(ctx context.Context, registry, dockerKeyFile string) (err error)
 
 	_, _, err = activateServiceAccount(ctx, dockerKeyFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to activate service account").Err()
+		err = errors.Fmt("failed to activate service account: %w", err)
 		return
 	}
 
 	password, _, err := getPassword(context.Background())
 	if err != nil {
-		err = errors.Annotate(err, "failed to get password").Err()
+		err = errors.Fmt("failed to get password: %w", err)
 		return
 	}
 
 	_, _, err = login(ctx, registry, password)
 	if err != nil {
-		err = errors.Annotate(err, "failed to login").Err()
+		err = errors.Fmt("failed to login: %w", err)
 		return
 	}
 
@@ -147,7 +147,7 @@ func buildAndPush(ctx context.Context, imageCache *sync.Map, repo *Repository, d
 	if _, exists := imageCache.Load(localname); !exists {
 		_, _, err = buildImage(ctx, dir, localname)
 		if err != nil {
-			err = errors.Annotate(err, "failed to build image").Err()
+			err = errors.Fmt("failed to build image: %w", err)
 			return
 		}
 		imageCache.Store(localname, true)

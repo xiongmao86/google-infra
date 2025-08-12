@@ -78,7 +78,7 @@ func pushContainerInfoToFirestore(ctx context.Context, client *firestore.Client,
 
 	writeJobResults, err := common.BatchSet(ctx, collection, client, items)
 	if err != nil {
-		err = errors.Annotate(err, "failed to upload container SHAs").Err()
+		err = errors.Fmt("failed to upload container SHAs: %w", err)
 		return
 	}
 

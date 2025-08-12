@@ -262,13 +262,13 @@ func downloadSources(ctx context.Context, destPath string, sources *metadata.Pub
 			log.Printf("Google storage file %s not found, continuing without sources", sources.GsPath)
 			return false, nil
 		}
-		return false, errors.Annotate(err, "downloading sources.jsonpb").Err()
+		return false, errors.Fmt("downloading sources.jsonpb: %w", err)
 	}
 
 	sourcesProto := &rdb_pb.Sources{}
 	err = files.ReadProtoJSONFile(ctx, destPath, sourcesProto)
 	if err != nil {
-		return false, errors.Annotate(err, "reading sources.jsonpb").Err()
+		return false, errors.Fmt("reading sources.jsonpb: %w", err)
 	}
 
 	// IsDirty indicates whether the source code tested is completely
@@ -284,7 +284,7 @@ func downloadSources(ctx context.Context, destPath string, sources *metadata.Pub
 
 	err = commonutils.WriteProtoJsonFile(ctx, destPath, sourcesProto)
 	if err != nil {
-		return false, errors.Annotate(err, "writing sources.jsonpb").Err()
+		return false, errors.Fmt("writing sources.jsonpb: %w", err)
 	}
 	return true, nil
 }

@@ -143,9 +143,8 @@ func (tecfg *CmdExecutionConfig) Execute(ctx context.Context) error {
 	// Process main configs
 	cmds, err := tecfg.processCommandConfig(ctx, tecfg.Configs.MainConfigs)
 	if err != nil {
-		return errors.Annotate(
-			err,
-			"error during processing main configs for config type %s: ", tecfg.GetConfigType()).Err()
+		return errors.Fmt("error during processing main configs for config type %s: : %w", tecfg.GetConfigType(), err)
+
 	}
 	if len(cmds) == 0 {
 		return fmt.Errorf("no valid commands found for config type %s", tecfg.GetConfigType())
@@ -154,7 +153,7 @@ func (tecfg *CmdExecutionConfig) Execute(ctx context.Context) error {
 	// Process cleanup configs
 	cleanupCmds, err := tecfg.processCommandConfig(ctx, tecfg.Configs.CleanupConfigs)
 	if err != nil {
-		return errors.Annotate(err, "error during processing clean up configs for config type %s: ", tecfg.GetConfigType()).Err()
+		return errors.Fmt("error during processing clean up configs for config type %s: : %w", tecfg.GetConfigType(), err)
 	}
 
 	err = tecfg.executeCommands(ctx, cmds, tecfg.Configs.MainConfigs, false, false)
@@ -168,7 +167,7 @@ func (tecfg *CmdExecutionConfig) Execute(ctx context.Context) error {
 		if cleanupErr != nil {
 			err = fmt.Errorf("main error: %w; cleanup error: %w", err, cleanupErr)
 		}
-		return errors.Annotate(err, "error during executing config type %s: ", tecfg.GetConfigType()).Err()
+		return errors.Fmt("error during executing config type %s: : %w", tecfg.GetConfigType(), err)
 	}
 
 	return nil
@@ -185,12 +184,12 @@ func (tecfg *CmdExecutionConfig) processCommandConfig(
 		tecfg.StateKeeper.AppendToAIExecutionContext(fmt.Sprintf("Processing cmd: %s %s", cmdConfig.CommandType, cmdConfig.ExecutorType))
 		if err != nil {
 			tecfg.StateKeeper.AppendToAIExecutionContext(fmt.Sprintf("Error occurred: %s", err))
-			return nil, errors.Annotate(err, "error during getting command for cmd type %s and executor type %s: ", cmdConfig.CommandType, cmdConfig.ExecutorType).Err()
+			return nil, errors.Fmt("error during getting command for cmd type %s and executor type %s: : %w", cmdConfig.CommandType, cmdConfig.ExecutorType, err)
 		}
 		logging.Infof(ctx, "Processing cmd: %T", cmd)
 		if err := cmd.Instantiate(ctx, tecfg.StateKeeper); err != nil {
 			tecfg.StateKeeper.AppendToAIExecutionContext(fmt.Sprintf("Error occurred: %s", err))
-			return nil, errors.Annotate(err, "error while instantiation command for cmd type %s and executor type %s: ", cmdConfig.CommandType, cmdConfig.ExecutorType).Err()
+			return nil, errors.Fmt("error while instantiation command for cmd type %s and executor type %s: : %w", cmdConfig.CommandType, cmdConfig.ExecutorType, err)
 		}
 		tecfg.StateKeeper.AppendToAIExecutionContext("Processed.")
 		cmds = append(cmds, cmd)

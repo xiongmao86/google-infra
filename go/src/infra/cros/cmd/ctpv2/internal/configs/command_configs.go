@@ -69,62 +69,62 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.FilterExecutionCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewFilterExecutionCmd(exec)
 
 	case commoncommands.CtrServiceStartAsyncCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewCtrServiceStartAsyncCmd(exec)
 
 	case commoncommands.CtrServiceStopCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewCtrServiceStopCmd(exec)
 
 	case commoncommands.GcloudAuthCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewGcloudAuthCmd(exec)
 	case commoncommands.ContainerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerStartCmd(exec)
 
 	case commoncommands.ContainerReadLogsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerReadLogsCmd(exec)
 
 	case commoncommands.ContainerCloseLogsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerCloseLogsCmd(exec)
 
 	case commoncommands.ContainerManagerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerManagerStartCmd(exec)
 
 	case commoncommands.ContainerManagerStopCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerManagerStopCmd(exec)
 

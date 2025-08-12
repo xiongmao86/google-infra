@@ -40,7 +40,7 @@ func newProxy(pool *ssh.Pool, host string, remotePort int32, errFuncs ...func(er
 	connFunc := func() (net.Conn, error) {
 		conn, err := pool.Get(host)
 		if err != nil {
-			return nil, errors.Annotate(err, "get proxy %q: fail to get client from pool", host).Err()
+			return nil, errors.Fmt("get proxy %q: fail to get client from pool: %w", host, err)
 		}
 		defer func() { pool.Put(host, conn) }()
 		// Establish connection with remote server.
@@ -98,7 +98,7 @@ func (p *proxy) Close() error {
 // and copies data between it and src. It closes src before returning.
 func (p *proxy) handleConn(src net.Conn) error {
 	if p.closed {
-		return errors.Reason("handle connection: proxy closed").Err()
+		return errors.New("handle connection: proxy closed")
 	}
 	defer func() { src.Close() }()
 

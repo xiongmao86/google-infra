@@ -123,13 +123,13 @@ func FakeHwTarget(board, model, variant string) *HwTarget {
 func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper, isLED bool, tags []string) (*buildbucketpb.ScheduleBuildRequest, error) {
 	err := populateHelper(ctx, trHelper)
 	if err != nil {
-		return nil, errors.Annotate(err, "unable to build up context: ").Err()
+		return nil, errors.Fmt("unable to build up context: : %w", err)
 	}
 
 	// Create bb request
 	reqArgs, err := GenerateArgs(ctx, trHelper)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while creating req: ").Err()
+		return nil, errors.Fmt("error while creating req: : %w", err)
 	}
 	testRunnerBuildID := common.TestRunnerBuilderID(trHelper.config)
 	// Check for VM.
@@ -471,13 +471,13 @@ func GenerateArgs(ctx context.Context, trHelper *TrV2ReqHelper) (*request.Args, 
 
 	labels, err := createLabels(trHelper)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while creating labels: ").Err()
+		return nil, errors.Fmt("error while creating labels: : %w", err)
 	}
 	args.SchedulableLabels = labels
 
 	secondaryLabels, err := createSecondaryLabels(trHelper)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while creating secondary labels: ").Err()
+		return nil, errors.Fmt("error while creating secondary labels: : %w", err)
 	}
 	args.SecondaryDevicesLabels = secondaryLabels
 
@@ -497,7 +497,7 @@ func GenerateArgs(ctx context.Context, trHelper *TrV2ReqHelper) (*request.Args, 
 
 	tags, err := createSwarmingTags(ctx, trHelper)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while creating tags: ").Err()
+		return nil, errors.Fmt("error while creating tags: : %w", err)
 	}
 	args.SwarmingTags = tags
 
@@ -794,7 +794,7 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 
 	dynamicRequest, err := builder.BuildRequest(ctx, trHelper.isAlRun)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to build base dynamic request").Err()
+		return nil, errors.Fmt("failed to build base dynamic request: %w", err)
 	}
 
 	if err = dynamicupdates.AddUserDefinedDynamicUpdates(
@@ -802,7 +802,7 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		trHelper.suiteInfo.SuiteMetadata.DynamicUpdates,
 		trHelper.lookupTable); err != nil {
 
-		return nil, errors.Annotate(err, "failed to add user defined dynamic updates to trv2 request").Err()
+		return nil, errors.Fmt("failed to add user defined dynamic updates to trv2 request: %w", err)
 	}
 
 	if err = dynamicupdates.AddUserDefinedDynamicUpdates(
@@ -810,7 +810,7 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		trHelper.schedUnit.GetSecondaryDynamicUpdates(),
 		trHelper.lookupTable); err != nil {
 
-		return nil, errors.Annotate(err, "failed to add secondary user defined dynamic updates to trv2 request").Err()
+		return nil, errors.Fmt("failed to add secondary user defined dynamic updates to trv2 request: %w", err)
 	}
 
 	if trHelper.suiteInfo.GetSuiteRequest().GetSkipProvision() {

@@ -147,19 +147,19 @@ func executeRequests(
 	ctpv2PreConfig := configs.NewCtpv2ExecutionConfig(0, configs.Ctpv2PreExecutionConfigType, cmdCfg, sk)
 	err = ctpv2PreConfig.GenerateConfig(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during generating pre execution configs: ").Err()
+		return nil, errors.Fmt("error during generating pre execution configs: : %w", err)
 	}
 
 	ctpv2PostConfig := configs.NewCtpv2ExecutionConfig(0, configs.Ctpv2PostExecutionConfigType, cmdCfg, sk)
 	err = ctpv2PostConfig.GenerateConfig(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during generating post execution configs: ").Err()
+		return nil, errors.Fmt("error during generating post execution configs: : %w", err)
 	}
 
 	// Execute pre configs
 	err = ctpv2PreConfig.Execute(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during executing pre execution configs: ").Err()
+		return nil, errors.Fmt("error during executing pre execution configs: : %w", err)
 	}
 
 	// Execute Ctpv2 Reqs
@@ -191,7 +191,7 @@ func executeRequests(
 	// Execute post configs
 	err = ctpv2PostConfig.Execute(ctx)
 	if err != nil {
-		return buildOutput, errors.Annotate(err, "error during executing post execution configs: ").Err()
+		return buildOutput, errors.Fmt("error during executing post execution configs: : %w", err)
 	}
 
 	if sk.ExecuteResponses != nil {
@@ -389,7 +389,7 @@ func executeFiltersInLuciBuild(
 	err = ctpv2Config.GenerateConfig(ctx)
 	if err != nil {
 		// Do not return err as we want to collect the testResults
-		err = errors.Annotate(err, "error during generating filter configs: ").Err()
+		err = errors.Fmt("error during generating filter configs: : %w", err)
 		logging.Infof(ctx, err.Error())
 	}
 
@@ -397,7 +397,7 @@ func executeFiltersInLuciBuild(
 	err = ctpv2Config.Execute(ctx)
 	if err != nil {
 		// Do not return err as we want to collect the testResults
-		err = errors.Annotate(err, "error during executing hw test configs: ").Err()
+		err = errors.Fmt("error during executing hw test configs: : %w", err)
 		logging.Infof(ctx, err.Error())
 	}
 

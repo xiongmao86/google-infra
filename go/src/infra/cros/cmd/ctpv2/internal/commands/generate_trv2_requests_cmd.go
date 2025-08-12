@@ -87,7 +87,7 @@ func (cmd *GenerateTrv2RequestsCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -105,7 +105,7 @@ func (cmd *GenerateTrv2RequestsCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 	// set cmd to nil, to release memory
 	cmd = nil
@@ -369,7 +369,7 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateReq(ctx context.Context, trReq *data
 	if err != nil {
 		logging.Infof(ctx, "error while generating req: %s", err)
 		cmd.ObserveTrReqGenFail(ctx, trReq, key, "unable to build task")
-		return nil, errors.Annotate(err, "error while generating req:").Err()
+		return nil, errors.Fmt("error while generating req:: %w", err)
 	}
 
 	cmd.ObserveTrReqGenSuccess(ctx, trReq, key)

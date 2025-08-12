@@ -31,7 +31,7 @@ func ManualExecution(name, firestoreDatabaseName string, containerItem *common.C
 	containerInfos.Store(name, containerItem)
 
 	if shaErr := UpdateShaStorage(ctx, firestoreDatabaseName, containerInfos, "", tag); shaErr != nil {
-		shaErr = errors.Annotate(shaErr, "failed to update SHAs").Err()
+		shaErr = errors.Fmt("failed to update SHAs: %w", shaErr)
 		return
 	}
 }

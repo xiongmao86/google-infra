@@ -61,18 +61,18 @@ func AnyStringInGerritList(ctx context.Context, c clientThatSendsRequests, list 
 func fetchFileFromURL(ctx context.Context, c clientThatSendsRequests, url string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "fetch file %q: create request", url).Err()
+		return nil, errors.Fmt("fetch file %q: create request: %w", url, err)
 	}
 	resp, err := sendHTTPRequestWithRetries(c, req, true)
 	if err != nil {
-		return nil, errors.Annotate(err, "fetch file %q", url).Err()
+		return nil, errors.Fmt("fetch file %q: %w", url, err)
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, errors.Reason("fetch file %q: response code: %d", url, resp.StatusCode).Err()
+		return nil, errors.Fmt("fetch file %q: response code: %d", url, resp.StatusCode)
 	}
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, errors.Annotate(err, "fetch file %q: read body", url).Err()
+		return nil, errors.Fmt("fetch file %q: read body: %w", url, err)
 	}
 	bs, err := base64.StdEncoding.DecodeString(string(data))
 	return bs, errors.WrapIf(err, "fetch file %q: decode data", url)
@@ -118,7 +118,7 @@ func SilentLoginHTTPClient(ctx context.Context, authOpts auth.Options) (*http.Cl
 	ga := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	c, err := ga.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "initializing silent-login HTTP client").Err()
+		return nil, errors.Fmt("initializing silent-login HTTP client: %w", err)
 	}
 	return c, nil
 }
@@ -127,7 +127,7 @@ func SilentLoginHTTPClient(ctx context.Context, authOpts auth.Options) (*http.Cl
 func GCPHTTPClient(ctx context.Context, rpcOpts ...luciauth.RPCOption) (*http.Client, error) {
 	t, err := luciauth.GetRPCTransport(ctx, luciauth.AsSelf, rpcOpts...)
 	if err != nil {
-		return nil, errors.Annotate(err, "creating transport for GAE HTTP client").Err()
+		return nil, errors.Fmt("creating transport for GAE HTTP client: %w", err)
 	}
 	return &http.Client{Transport: t}, nil
 }

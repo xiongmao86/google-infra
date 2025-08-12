@@ -43,20 +43,20 @@ func (c *CIPD) Describe(cipdPackageProto *api.CIPDPackage, describeTags, describ
 	}
 	client, err := cipd.NewClientFromEnv(c.ctx, clientOptions)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	defer client.Close(c.ctx)
 	pkgVersion, err := c.getVersion(cipdPackageProto)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	pin, err := client.ResolveVersion(c.ctx, cipdPackageProto.GetName(), pkgVersion)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	d, err := client.DescribeInstance(c.ctx, pin, &cipd.DescribeInstanceOpts{DescribeTags: describeTags, DescribeRefs: describeRefs})
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	return d, nil
 }
@@ -71,15 +71,15 @@ func (c *CIPD) FetchInstanceTo(cipdPackageProto *api.CIPDPackage, packageName, i
 	}
 	client, err := cipd.NewClientFromEnv(c.ctx, clientOptions)
 	if err != nil {
-		return errors.Annotate(err, "fetch instance to").Err()
+		return errors.Fmt("fetch instance to: %w", err)
 	}
 	defer client.Close(c.ctx)
 	if err := os.MkdirAll(filepath.Dir(filePath), 0755); err != nil {
-		return errors.Annotate(err, "fetch instance to").Err()
+		return errors.Fmt("fetch instance to: %w", err)
 	}
 	out, err := os.OpenFile(filePath, os.O_CREATE|os.O_WRONLY, 0666)
 	if err != nil {
-		return errors.Annotate(err, "fetch instance to").Err()
+		return errors.Fmt("fetch instance to: %w", err)
 	}
 	defer func() {
 		out.Close()
@@ -104,6 +104,6 @@ func (c *CIPD) getVersion(cipdPackageProto *api.CIPDPackage) (string, error) {
 	case *api.CIPDPackage_InstanceId:
 		return cipdPackageProto.GetInstanceId(), nil
 	default:
-		return "", errors.Reason("unknown CIPD version type: %T", v).Err()
+		return "", errors.Fmt("unknown CIPD version type: %T", v)
 	}
 }

@@ -75,7 +75,7 @@ func anyHandler(storage *InjectableStorage, value string) (obj any, err error) {
 	objKey := strings.TrimPrefix(value, matches[0])
 	obj, err = storage.Get(objKey)
 	if err != nil {
-		err = errors.Annotate(err, "failed to get obj %s", objKey).Err()
+		err = errors.Fmt("failed to get obj %s: %w", objKey, err)
 		return
 	}
 

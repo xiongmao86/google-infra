@@ -195,13 +195,13 @@ func (s *ServodService) RunCli(cs model.CliSubcommand, a model.CliArgs, stdin io
 // getStartServodCommand returns either a start servo command for labstation
 func (s *ServodService) getStartServodCmdLabstation(a model.CliArgs) (string, error) {
 	if a.Board == "" {
-		return "", errors.Reason("Board not specified").Err()
+		return "", errors.New("Board not specified")
 	}
 	if a.Model == "" {
-		return "", errors.Reason("Model not specified").Err()
+		return "", errors.New("Model not specified")
 	}
 	if a.SerialName == "" {
-		return "", errors.Reason("SerialName not specified").Err()
+		return "", errors.New("SerialName not specified")
 	}
 	return fmt.Sprintf("start servod %s", getStartServodEnv(a, "")), nil
 }

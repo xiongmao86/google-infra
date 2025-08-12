@@ -28,7 +28,7 @@ func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConf
 
 	dir, err := os.MkdirTemp("", fmt.Sprintf("uprev_%s", config.Name))
 	if err != nil {
-		err = errors.Annotate(err, "failed to create temporary directory for %s", config.Name).Err()
+		err = errors.Fmt("failed to create temporary directory for %s: %w", config.Name, err)
 		return
 	}
 	defer func() {
@@ -39,25 +39,25 @@ func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConf
 	}()
 
 	if err = WriteDockerfile(dir, config.Name); err != nil {
-		err = errors.Annotate(err, "failed to write Dockerfile").Err()
+		err = errors.Fmt("failed to write Dockerfile: %w", err)
 		return
 	}
 
 	for _, resource := range config.Resources {
 		if err = WriteResource(dir, resource); err != nil {
-			err = errors.Annotate(err, "failed to write %s", resource).Err()
+			err = errors.Fmt("failed to write %s: %w", resource, err)
 			return
 		}
 	}
 
 	if err = ensureCipdPackages(ctx, dir, config, cipdLabel); err != nil {
-		err = errors.Annotate(err, "failed to ensure CIPD packages").Err()
+		err = errors.Fmt("failed to ensure CIPD packages: %w", err)
 		return
 	}
 
 	if config.Prepper != nil {
 		if err = config.Prepper(ctx, dir); err != nil {
-			err = errors.Annotate(err, "failed to populate directory").Err()
+			err = errors.Fmt("failed to populate directory: %w", err)
 			return
 		}
 	}
@@ -72,14 +72,14 @@ func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConf
 	// Will have exactly one repository after upstream mapping.
 	repo := config.Repositories[0]
 	if containerInfoItem, err = buildAndPush(ctx, imageCache, repo, dir, config.ContainerName, config.Entrypoint, containerTag); err != nil {
-		err = errors.Annotate(err, "failed to build and push image").Err()
+		err = errors.Fmt("failed to build and push image: %w", err)
 		return
 	}
 
 	// Deploy the container to Cloud Run.
 	if config.CloudRunConfig != nil {
 		if err = DeployFilterToCloudRun(ctx, containerInfoItem.Digest, imageTag, config); err != nil {
-			err = errors.Annotate(err, "failed to deploy to Cloud Run").Err()
+			err = errors.Fmt("failed to deploy to Cloud Run: %w", err)
 			return
 		}
 	}
@@ -97,7 +97,7 @@ func ensureCipdPackages(ctx context.Context, dir string, config *UprevConfig, ci
 	authOpts := chromeinfra.DefaultAuthOptions()
 	cipdClient, err := common.CreateCIPDClient(ctx, authOpts, cipdHost, dir)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create CIPD client").Err()
+		err = errors.Fmt("failed to create CIPD client: %w", err)
 		return
 	}
 
@@ -112,7 +112,7 @@ func ensureCipdPackages(ctx context.Context, dir string, config *UprevConfig, ci
 
 	_, err = common.EnsureCIPDPackages(ctx, cipdClient, authOpts, cipdHost, "", cipdPackages...)
 	if err != nil {
-		err = errors.Annotate(err, "Failed to ensure cipd packages").Err()
+		err = errors.Fmt("Failed to ensure cipd packages: %w", err)
 		return
 	}
 

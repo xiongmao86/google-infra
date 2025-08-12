@@ -92,7 +92,7 @@ func (c *FlashOsCommand) flashPartition(partition string) error {
 			return err
 		}
 	}
-	return errors.Reason("cannot find '%s' image", partition).Err()
+	return errors.Fmt("cannot find '%s' image", partition)
 }
 
 func (c *FlashOsCommand) flashAll() error {
@@ -108,7 +108,7 @@ func (c *FlashOsCommand) flashAll() error {
 			return err
 		}
 	}
-	return errors.Reason("cannot find update zip file").Err()
+	return errors.New("cannot find update zip file")
 }
 
 func (c *FlashOsCommand) fetchOSInfo() error {

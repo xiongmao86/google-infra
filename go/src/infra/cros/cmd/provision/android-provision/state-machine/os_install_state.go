@@ -38,7 +38,7 @@ func (s OSInstallState) Execute(ctx context.Context, log *log.Logger) (*anypb.An
 			log.Println("State: Revert AndroidOSInstallState")
 			for ; i >= 0; i-- {
 				if e := cmds[i].Revert(); e != nil {
-					err = errors.Annotate(err, "failure while reverting %s", e).Err()
+					err = errors.Fmt("failure while reverting %s: %w", e, err)
 					break
 				}
 			}

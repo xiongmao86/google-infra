@@ -157,7 +157,7 @@ func NewFaultError(code int, reason string) FaultError {
 // xmlBooleanToBool converts the strings '1' or '0' into boolean.
 func xmlBooleanToBool(xmlBool string) (bool, error) {
 	if len(xmlBool) != 1 {
-		return false, errors.Reason("xmlBooleanToBool got %q; expected '1' or '0'", xmlBool).Err()
+		return false, errors.Fmt("xmlBooleanToBool got %q; expected '1' or '0'", xmlBool)
 	}
 	switch xmlBool[0] {
 	case '1':
@@ -165,7 +165,7 @@ func xmlBooleanToBool(xmlBool string) (bool, error) {
 	case '0':
 		return false, nil
 	default:
-		return false, errors.Reason("xmlBooleanToBool got %q; expected '1' or '0'", xmlBool).Err()
+		return false, errors.Fmt("xmlBooleanToBool got %q; expected '1' or '0'", xmlBool)
 	}
 }
 
@@ -192,7 +192,7 @@ func xmlIntegerToInt(xmlInt string) (int, error) {
 // intToXMLInteger converts a Go integer to an XML-RPC integer string.
 func intToXMLInteger(i int) (string, error) {
 	if i > math.MaxInt32 || i < math.MinInt32 {
-		return "", errors.Reason("intToXMLInteger needs a value that can fit in an int32: got %d, want between %d and %d", i, math.MinInt32, math.MaxInt32).Err()
+		return "", errors.Fmt("intToXMLInteger needs a value that can fit in an int32: got %d, want between %d and %d", i, math.MinInt32, math.MaxInt32)
 	}
 	return strconv.FormatInt(int64(i), 10), nil
 }
@@ -200,7 +200,7 @@ func intToXMLInteger(i int) (string, error) {
 // xmlDoubleToFloat64 converts double-like strings such as "1.5" into float64s.
 func xmlDoubleToFloat64(s string) (float64, error) {
 	if len(s) == 0 {
-		return 0.0, errors.Reason("xmlDoubleToFloat64 got empty xml value").Err()
+		return 0.0, errors.New("xmlDoubleToFloat64 got empty xml value")
 	}
 	return strconv.ParseFloat(s, 64)
 }
@@ -252,7 +252,7 @@ func newValue(in any) (value, error) {
 			return newValue(x.Double)
 		}
 	}
-	return value{}, errors.Reason("%q is not a supported type for newValue", reflect.TypeOf(in)).Err()
+	return value{}, errors.Fmt("%q is not a supported type for newValue", reflect.TypeOf(in))
 }
 
 // newParams creates a list of XML-RPC <params>.
@@ -312,12 +312,12 @@ func unpackValue(val value, out any) error {
 	switch o := out.(type) {
 	case *string:
 		if val.Str == nil {
-			return errors.Reason("value %s is not a string value", val).Err()
+			return errors.Fmt("value %s is not a string value", val)
 		}
 		*o = *val.Str
 	case *bool:
 		if val.Boolean == nil {
-			return errors.Reason("value %s is not a boolean value", val).Err()
+			return errors.Fmt("value %s is not a boolean value", val)
 		}
 		v, err := xmlBooleanToBool(*val.Boolean)
 		if err != nil {
@@ -326,7 +326,7 @@ func unpackValue(val value, out any) error {
 		*o = v
 	case *int:
 		if val.Int == nil {
-			return errors.Reason("value %s is not an int value", val).Err()
+			return errors.Fmt("value %s is not an int value", val)
 		}
 		i, err := xmlIntegerToInt(*val.Int)
 		if err != nil {
@@ -335,7 +335,7 @@ func unpackValue(val value, out any) error {
 		*o = i
 	case *float64:
 		if val.Double == nil {
-			return errors.Reason("value %s is not a double value", val).Err()
+			return errors.Fmt("value %s is not a double value", val)
 		}
 		f, err := xmlDoubleToFloat64(*val.Double)
 		if err != nil {
@@ -344,7 +344,7 @@ func unpackValue(val value, out any) error {
 		*o = f
 	case *[]string:
 		if val.Array == nil {
-			return errors.Reason("value %s is not an array value", val).Err()
+			return errors.Fmt("value %s is not an array value", val)
 		}
 		for _, e := range val.Array.Values {
 			var i string
@@ -355,7 +355,7 @@ func unpackValue(val value, out any) error {
 		}
 	case *[]bool:
 		if val.Array == nil {
-			return errors.Reason("value %s is not an array value", val).Err()
+			return errors.Fmt("value %s is not an array value", val)
 		}
 		for _, e := range val.Array.Values {
 			var i bool
@@ -366,7 +366,7 @@ func unpackValue(val value, out any) error {
 		}
 	case *[]int:
 		if val.Array == nil {
-			return errors.Reason("value %s is not an array value", val).Err()
+			return errors.Fmt("value %s is not an array value", val)
 		}
 		for _, e := range val.Array.Values {
 			var i int
@@ -377,7 +377,7 @@ func unpackValue(val value, out any) error {
 		}
 	case *[]float64:
 		if val.Array == nil {
-			return errors.Reason("value %s is not an array value", val).Err()
+			return errors.Fmt("value %s is not an array value", val)
 		}
 		for _, e := range val.Array.Values {
 			var i float64
@@ -429,10 +429,10 @@ func unpackValue(val value, out any) error {
 				}
 			}
 		} else {
-			return errors.Reason("not implemented type of *xmlrpc.Value,  %#v", val).Err()
+			return errors.Fmt("not implemented type of *xmlrpc.Value,  %#v", val)
 		}
 	default:
-		return errors.Reason("%q is not a supported type for unpackValue %#v", reflect.TypeOf(out), out).Err()
+		return errors.Fmt("%q is not a supported type for unpackValue %#v", reflect.TypeOf(out), out)
 	}
 	return nil
 }
@@ -441,17 +441,17 @@ func unpackValue(val value, out any) error {
 func (r *methodResponse) unpack(out []any) error {
 	if r.Params == nil {
 		if len(out) != 0 {
-			return errors.Reason("response contains no args; want %d", len(out)).Err()
+			return errors.Fmt("response contains no args; want %d", len(out))
 		}
 		return nil
 	}
 	if len(*r.Params) != len(out) {
-		return errors.Reason("response contains %d arg(s); want %d", len(*r.Params), len(out)).Err()
+		return errors.Fmt("response contains %d arg(s); want %d", len(*r.Params), len(out))
 	}
 
 	for i, p := range *r.Params {
 		if err := unpackValue(p.Value, out[i]); err != nil {
-			return errors.Annotate(err, "failed to unpack response param at index %d", i).Err()
+			return errors.Fmt("failed to unpack response param at index %d: %w", i, err)
 		}
 	}
 
@@ -464,7 +464,7 @@ func (r *methodResponse) checkFault() error {
 		return nil
 	}
 	if r.Fault.Value.Struct == nil {
-		return errors.Reason("fault %s doesn't contain xml-rpc struct", r.Fault.Value).Err()
+		return errors.Fmt("fault %s doesn't contain xml-rpc struct", r.Fault.Value)
 	}
 	var rawFaultCode string
 	var faultString string
@@ -472,24 +472,24 @@ func (r *methodResponse) checkFault() error {
 		switch m.Name {
 		case "faultCode":
 			if m.Value.Int == nil {
-				return errors.Reason("faultCode %s doesn't provide integer value", m.Value).Err()
+				return errors.Fmt("faultCode %s doesn't provide integer value", m.Value)
 			}
 			rawFaultCode = *m.Value.Int
 		case "faultString":
 			if m.Value.Str == nil {
-				return errors.Reason("faultString %s doesn't provide string value", m.Value).Err()
+				return errors.Fmt("faultString %s doesn't provide string value", m.Value)
 			}
 			faultString = *m.Value.Str
 		default:
-			return errors.Reason("unexpected fault member name: %s", m.Name).Err()
+			return errors.Fmt("unexpected fault member name: %s", m.Name)
 		}
 	}
 	faultCode, err := xmlIntegerToInt(rawFaultCode)
 	if err != nil {
-		return errors.Annotate(err, "interpreting fault code").Err()
+		return errors.Fmt("interpreting fault code: %w", err)
 	}
 	if faultCode == 0 {
-		return errors.Reason("response contained a fault with unexpected code 0; want non-0: faultString=%s", faultString).Err()
+		return errors.Fmt("response contained a fault with unexpected code 0; want non-0: faultString=%s", faultString)
 	}
 	return NewFaultError(faultCode, faultString)
 }
@@ -507,7 +507,7 @@ func (r *XMLRpc) Run(ctx context.Context, cl Call, out ...any) error {
 	httpClient := &http.Client{Timeout: timeout}
 	resp, err := httpClient.Post(serverURL, "text/xml", bytes.NewBuffer(body))
 	if err != nil {
-		return errors.Annotate(err, "timeout = %v", timeout).Err()
+		return errors.Fmt("timeout = %v: %w", timeout, err)
 	}
 	defer func() { resp.Body.Close() }()
 

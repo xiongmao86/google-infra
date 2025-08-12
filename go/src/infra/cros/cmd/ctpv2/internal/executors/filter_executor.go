@@ -89,7 +89,7 @@ func (ex *FilterExecutor) filterExecutionCommandExecution(
 	if err != nil {
 		errorLog := step.Log("Filter Error")
 		_, _ = errorLog.Write([]byte(err.Error()))
-		return errors.Annotate(err, "Filter execution cmd err: ").Err()
+		return errors.Fmt("Filter execution cmd err: : %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, fitlerResp, "filter response")
@@ -118,7 +118,7 @@ func executeTestFinderAdaptor(ctx context.Context, conn *grpc.ClientConn, filter
 	// Call the TF client.
 	findTestResp, err := TFServiceClient.FindTests(ctx, req, maxRecvSizeOption, maxSendSizeOption)
 	if err != nil {
-		err = errors.Annotate(err, "filter grpc execution failure: ").Err()
+		err = errors.Fmt("filter grpc execution failure: : %w", err)
 		// log error but don't return it as we want enumeration error happening for this
 		logging.Infof(ctx, err.Error())
 		return filterReq, nil
@@ -127,7 +127,7 @@ func executeTestFinderAdaptor(ctx context.Context, conn *grpc.ClientConn, filter
 	logging.Infof(ctx, "Backfilling results")
 	err = common.FillTestCasesIntoTestPlan(filterReq, findTestResp)
 	if err != nil {
-		return nil, errors.Annotate(err, "Error in translated TestFinder: ").Err()
+		return nil, errors.Fmt("Error in translated TestFinder: : %w", err)
 	}
 	return filterReq, nil
 }
@@ -173,7 +173,7 @@ func FetchCrosTestFinder(ctx context.Context, cmd *commands.FilterExecutionCmd) 
 	buildContainerMetadata, err := common.FetchImageData(ctx, board, gcsPath)
 	if err != nil {
 		logging.Infof(ctx, fmt.Sprintf("failed to fetch container image data from %s, will continue without build containers. err: %s", gcsPath, err))
-		return nil, errors.Annotate(err, "failed to fetch container image data: ").Err()
+		return nil, errors.Fmt("failed to fetch container image data: : %w", err)
 	}
 
 	tf, ok := buildContainerMetadata[common.TestFinderContainerName]
@@ -237,7 +237,7 @@ func (ex *FilterExecutor) callExecute(ctx context.Context, cmd *commands.FilterE
 			logging.Infof(ctx, "Encountered error when executing cros-test-finder. Falling back to adaptor execution.")
 			resp, err = executeTestFinderAdaptor(ctx, conn, filterReq)
 			if err != nil {
-				err = errors.Annotate(err, "test finder adaptor filter err: ").Err()
+				err = errors.Fmt("test finder adaptor filter err: : %w", err)
 				return
 			}
 			logging.Infof(ctx, "Filter Adaptor Success")

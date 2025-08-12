@@ -26,7 +26,7 @@ func (lookup DynamicPlaceholderLookup) Get(key string) (val string, ok bool) {
 func Resolve(dynamicUpdate *api.UserDefinedDynamicUpdate, lookup map[string]string) (*api.UserDefinedDynamicUpdate, error) {
 	jsonBytes, err := protojson.Marshal(dynamicUpdate)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to marshal dynamic update").Err()
+		return nil, errors.Fmt("failed to marshal dynamic update: %w", err)
 	}
 
 	dynamicLookup := DynamicPlaceholderLookup(lookup)
@@ -42,7 +42,7 @@ func Resolve(dynamicUpdate *api.UserDefinedDynamicUpdate, lookup map[string]stri
 	}
 	err = unmarshaller.Unmarshal([]byte(resolvedJSONStr), resolvedUpdate)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal dynamic update").Err()
+		return nil, errors.Fmt("failed to unmarshal dynamic update: %w", err)
 	}
 
 	return resolvedUpdate, nil

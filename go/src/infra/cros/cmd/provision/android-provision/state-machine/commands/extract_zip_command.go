@@ -40,7 +40,7 @@ func (c *ExtractZipCommand) Execute(log *log.Logger) error {
 			err = c.extractCIPDPackages()
 		}
 	} else {
-		err = errors.Reason("provision stage is not set").Err()
+		err = errors.New("provision stage is not set")
 	}
 	if err != nil {
 		log.Printf("ExtractZipCommand Failure: %v", err)

@@ -61,19 +61,19 @@ func CreateTempDir(ctx context.Context, tempDirPattern string) (tempDir string, 
 // Ex: us-docker.pkg.dev/cros-registry/test-services/cros-provision:<tag>
 func CreateImagePath(i *buildapi.ContainerImageInfo) (string, error) {
 	if i.GetName() == "" {
-		return "", errors.Reason("create image path: name is empty").Err()
+		return "", errors.New("create image path: name is empty")
 	}
 	if i.GetRepository() == nil {
-		return "", errors.Reason("create image path: no repository info").Err()
+		return "", errors.New("create image path: no repository info")
 	}
 	r := i.GetRepository()
 	if r.GetHostname() == "" || r.GetProject() == "" {
-		return "", errors.Reason("create image path: repository info is missing").Err()
+		return "", errors.New("create image path: repository info is missing")
 	}
 
 	var path string
 	if len(i.GetDigest()) == 0 {
-		return "", errors.Reason("create image path: no digest found").Err()
+		return "", errors.New("create image path: no digest found")
 	} else if i.GetDigest() == "sha256:" {
 		tag := i.GetTags()[0]
 		path = fmt.Sprintf("%s/%s/%s:%s", r.GetHostname(), r.GetProject(), i.GetName(), tag)
@@ -100,7 +100,7 @@ func GetContainerImageFromMap(key string, imageMap map[string]*buildapi.Containe
 	}
 	imagePath, err := CreateImagePath(containerImageInfo)
 	if err != nil {
-		return "", errors.Annotate(err, "%s image path creation: ", key).Err()
+		return "", errors.Fmt("%s image path creation: : %w", key, err)
 	}
 
 	return imagePath, nil
@@ -109,11 +109,11 @@ func GetContainerImageFromMap(key string, imageMap map[string]*buildapi.Containe
 // CreateRegistryName creates the Registry name used for authing to docker.
 func CreateRegistryName(i *buildapi.ContainerImageInfo) (string, error) {
 	if i.GetRepository() == nil {
-		return "", errors.Reason("create image path: no repository info").Err()
+		return "", errors.New("create image path: no repository info")
 	}
 	r := i.GetRepository()
 	if r.GetHostname() == "" || r.GetProject() == "" {
-		return "", errors.Reason("create image path: repository info is missing").Err()
+		return "", errors.New("create image path: repository info is missing")
 	}
 	return fmt.Sprintf("%s/%s", r.GetHostname(), r.GetProject()), nil
 }
@@ -165,7 +165,7 @@ func FindFile(ctx context.Context, fileName string, rootDir string) (string, err
 		return filePath, nil
 	}
 
-	return "", errors.Reason("%s", fmt.Sprintf("file '%s' not found!", fileName)).Err()
+	return "", errors.Fmt("%s", fmt.Sprintf("file '%s' not found!", fileName))
 }
 
 // StreamLogAsync starts an async reading of log file.
@@ -293,28 +293,28 @@ func CheckIfFileExists(filePath string) error {
 		return nil
 		// File does not exist
 	} else if errors.Is(err, os.ErrNotExist) {
-		return errors.Annotate(err, "failed to find file at provided path %q : ", filePath).Err()
+		return errors.Fmt("failed to find file at provided path %q : : %w", filePath, err)
 		// Unexpected error
 	} else {
-		return errors.Annotate(err, "unexpected error while finding file at provided path %q : ", filePath).Err()
+		return errors.Fmt("unexpected error while finding file at provided path %q : : %w", filePath, err)
 	}
 }
 
 // WriteToExistingFile writes provided contents to existing file.
 func WriteToExistingFile(ctx context.Context, filePath string, contents string) error {
 	if err := CheckIfFileExists(filePath); err != nil {
-		return errors.Annotate(err, "could not find file at: %s", filePath).Err()
+		return errors.Fmt("could not find file at: %s: %w", filePath, err)
 	}
 
 	file, err := os.OpenFile(filePath, os.O_APPEND|os.O_WRONLY, 0600)
 	if err != nil {
-		return errors.Annotate(err, "error while opening file at: %s", filePath).Err()
+		return errors.Fmt("error while opening file at: %s: %w", filePath, err)
 	}
 	defer file.Close()
 
 	_, err = file.Write([]byte(contents))
 	if err != nil {
-		return errors.Annotate(err, "error while writing to file at: %s", filePath).Err()
+		return errors.Fmt("error while writing to file at: %s: %w", filePath, err)
 	}
 	return nil
 }
@@ -325,12 +325,12 @@ func WriteToExistingFile(ctx context.Context, filePath string, contents string) 
 // file contents will be written to writer simultaneously.
 func GetFileContentsInMap(ctx context.Context, filePath string, contentSeparator string, writer io.Writer) (map[string]string, error) {
 	if err := CheckIfFileExists(filePath); err != nil {
-		return nil, errors.Annotate(err, "could not find file at: %s", filePath).Err()
+		return nil, errors.Fmt("could not find file at: %s: %w", filePath, err)
 	}
 
 	file, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while opening file at: %s", filePath).Err()
+		return nil, errors.Fmt("error while opening file at: %s: %w", filePath, err)
 	}
 	defer file.Close()
 
@@ -348,7 +348,7 @@ func GetFileContentsInMap(ctx context.Context, filePath string, contentSeparator
 	}
 
 	if err := scanner.Err(); err != nil {
-		return nil, errors.Annotate(err, "error while scanning file contents at %q: ", filePath).Err()
+		return nil, errors.Fmt("error while scanning file contents at %q: : %w", filePath, err)
 	}
 
 	return fileContentsMap, nil
@@ -383,7 +383,7 @@ func GetCftServiceMetadataFromFile(ctx context.Context, metadataFilePath string,
 
 	fileContentsMap, err := GetFileContentsInMap(ctx, metadataFilePath, CftServiceMetadataLineContentSeparator, fileLog)
 	if err != nil {
-		return nil, errors.Annotate(err, "error while retrieving service metadata: ").Err()
+		return nil, errors.Fmt("error while retrieving service metadata: : %w", err)
 	}
 
 	return fileContentsMap, nil
@@ -456,15 +456,15 @@ func ReadProtoJSONFile(ctx context.Context, filePath string, outputProto proto.M
 func Decompress(from string) ([]byte, error) {
 	bs, err := base64.StdEncoding.DecodeString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "decompress").Err()
+		return nil, errors.Fmt("decompress: %w", err)
 	}
 	reader, err := zlib.NewReader(bytes.NewReader(bs))
 	if err != nil {
-		return nil, errors.Annotate(err, "decompress").Err()
+		return nil, errors.Fmt("decompress: %w", err)
 	}
 	bs, err = io.ReadAll(reader)
 	if err != nil {
-		return nil, errors.Annotate(err, "decompress").Err()
+		return nil, errors.Fmt("decompress: %w", err)
 	}
 	return bs, nil
 }

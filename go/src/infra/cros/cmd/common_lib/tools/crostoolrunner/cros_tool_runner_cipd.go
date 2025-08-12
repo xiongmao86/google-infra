@@ -44,7 +44,7 @@ func (ctrCipd *CtrCipdInfo) Initialize(ctx context.Context) error {
 		var err error
 		ctrCipd.CtrTempDirLoc, err = common.CreateTempDir(ctx, "ctr")
 		if err != nil {
-			return errors.Annotate(err, "error while creating temp dir for ctr: ").Err()
+			return errors.Fmt("error while creating temp dir for ctr: : %w", err)
 		}
 	}
 	if ctrCipd.IsInitialized {
@@ -53,12 +53,12 @@ func (ctrCipd *CtrCipdInfo) Initialize(ctx context.Context) error {
 
 	// Validation
 	if err := ctrCipd.Validate(ctx); err != nil {
-		return errors.Annotate(err, "ctr validation error: ").Err()
+		return errors.Fmt("ctr validation error: : %w", err)
 	}
 
 	// Ensure CTR
 	if err := ctrCipd.ensure(ctx); err != nil {
-		return errors.Annotate(err, "ctr ensure error: ").Err()
+		return errors.Fmt("ctr ensure error: : %w", err)
 	}
 
 	logging.Infof(ctx, "ctr initialization succeeded.")
@@ -74,7 +74,7 @@ func (ctrCipd *CtrCipdInfo) ensure(ctx context.Context) error {
 
 	path, err := os.Executable()
 	if err != nil {
-		return errors.Annotate(err, "error getting path for current executable: ").Err()
+		return errors.Fmt("error getting path for current executable: : %w", err)
 	}
 
 	cipdRoot := filepath.Dir(path)
@@ -82,7 +82,7 @@ func (ctrCipd *CtrCipdInfo) ensure(ctx context.Context) error {
 	authOpts := chromeinfra.DefaultAuthOptions()
 	cipdClient, err := common.CreateCIPDClient(ctx, authOpts, cipdHost, cipdRoot)
 	if err != nil {
-		return errors.Annotate(err, "error creating CIPD client: ").Err()
+		return errors.Fmt("error creating CIPD client: : %w", err)
 	}
 
 	_, err = common.EnsureCIPDPackage(
@@ -94,7 +94,7 @@ func (ctrCipd *CtrCipdInfo) ensure(ctx context.Context) error {
 		ctrCipd.Version,
 		"")
 	if err != nil {
-		return errors.Annotate(err, "cipd ensure package error: ").Err()
+		return errors.Fmt("cipd ensure package error: : %w", err)
 	}
 
 	ctrCipd.CtrPath = filepath.Join(cipdRoot, "cros-tool-runner")

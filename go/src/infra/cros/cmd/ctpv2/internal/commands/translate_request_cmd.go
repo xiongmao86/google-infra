@@ -61,7 +61,7 @@ func (cmd *TranslateRequestCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -79,7 +79,7 @@ func (cmd *TranslateRequestCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -137,7 +137,7 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 	req := step.Log("request received")
 	marsh := jsonpb.Marshaler{Indent: "  "}
 	if err = marsh.Marshal(req, cmd.CtpReq); err != nil {
-		err = errors.Annotate(err, "failed to marshal proto").Err()
+		err = errors.Fmt("failed to marshal proto: %w", err)
 	}
 
 	internalStruct := &testapi.InternalTestplan{}
@@ -168,7 +168,7 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 
 	translatedReq := step.Log("translated request")
 	if err = marsh.Marshal(translatedReq, internalStruct); err != nil {
-		err = errors.Annotate(err, "failed to marshal proto").Err()
+		err = errors.Fmt("failed to marshal proto: %w", err)
 	}
 
 	cmd.InternalTestPlan = internalStruct
@@ -305,7 +305,7 @@ func mergeMaps(inputMap map[string][]string, outputMap map[string][]string) {
 func newBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
 	hClient, err := httpClient(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "create buildbucket client").Err()
+		return nil, errors.Fmt("create buildbucket client: %w", err)
 	}
 	pClient := &prpc.Client{
 		C:    hClient,
@@ -317,7 +317,7 @@ func newBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
 func newRDBClient(ctx context.Context, host string) (resultpb.RecorderClient, error) {
 	hClient, err := httpClient(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "create recorder client").Err()
+		return nil, errors.Fmt("create recorder client: %w", err)
 	}
 	pClient := &prpc.Client{
 		C:    hClient,
@@ -332,7 +332,7 @@ func httpClient(ctx context.Context) (*http.Client, error) {
 	})
 	h, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create http client").Err()
+		return nil, errors.Fmt("create http client: %w", err)
 	}
 	return h, nil
 }

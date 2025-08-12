@@ -274,7 +274,7 @@ func (ex *ContainerManagerExecutor) startContainer(
 			network, err := ex.Ctr.GetOrCreateNetwork(ctx, contReq.Network)
 			id = network.GetId()
 			if err != nil {
-				return nil, nil, errors.Annotate(err, "error getting/creating network: ").Err()
+				return nil, nil, errors.Fmt("error getting/creating network: : %w", err)
 			}
 			ex.KnownNetworks[contReq.Network] = id
 		}
@@ -294,7 +294,7 @@ func (ex *ContainerManagerExecutor) startContainer(
 	logging.Infof(ctx, "Process container")
 	serverAddress, err := containerInstance.ProcessContainer(ctx, template)
 	if err != nil {
-		return nil, nil, errors.Annotate(err, "error processing container:").Err()
+		return nil, nil, errors.Fmt("error processing container:: %w", err)
 	}
 	endpoint, err := common.GetIPEndpoint(serverAddress)
 	if err != nil {

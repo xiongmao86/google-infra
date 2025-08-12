@@ -41,7 +41,7 @@ func (cont *TemplatedContainer) Initialize(
 
 	err := cont.AbstractContainer.InitializeBase(ctx)
 	if err != nil {
-		return errors.Annotate(err, "initialization failed for base container: ").Err()
+		return errors.Fmt("initialization failed for base container: : %w", err)
 	}
 
 	if template == nil {
@@ -51,39 +51,39 @@ func (cont *TemplatedContainer) Initialize(
 	switch t := template.Container.(type) {
 	case *api.Template_CrosDut:
 		if err = cont.initializeCrosDutTemplate(ctx, t.CrosDut); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-dut template: ").Err()
+			return errors.Fmt("initialization failed for cros-dut template: : %w", err)
 		}
 	case *api.Template_CrosProvision:
 		if err = cont.initializeCrosProvisionTemplate(ctx, t.CrosProvision); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-provision template: ").Err()
+			return errors.Fmt("initialization failed for cros-provision template: : %w", err)
 		}
 	case *api.Template_CrosTest:
 		if err = cont.initializeCrosTestTemplate(ctx, t.CrosTest); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-test template: ").Err()
+			return errors.Fmt("initialization failed for cros-test template: : %w", err)
 		}
 	case *api.Template_CrosTestFinder:
 		if err = cont.initializeCrosTestFinderTemplate(ctx, t.CrosTestFinder); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-test-finder template: ").Err()
+			return errors.Fmt("initialization failed for cros-test-finder template: : %w", err)
 		}
 	case *api.Template_PostProcess:
 		if err = cont.initializePostProcessTemplate(ctx, t.PostProcess); err != nil {
-			return errors.Annotate(err, "initialization failed for post-process template").Err()
+			return errors.Fmt("initialization failed for post-process template: %w", err)
 		}
 	case *api.Template_CrosPublish:
 		if err = cont.initializeCrosPublishTemplate(ctx, t.CrosPublish); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-publish template: ").Err()
+			return errors.Fmt("initialization failed for cros-publish template: : %w", err)
 		}
 	case *api.Template_CacheServer:
 		if err = cont.initializeCacheServerTemplate(ctx, t.CacheServer); err != nil {
-			return errors.Annotate(err, "initialization failed for cache-server template: ").Err()
+			return errors.Fmt("initialization failed for cache-server template: : %w", err)
 		}
 	case *api.Template_CrosVmProvision:
 		if err = cont.initializeCrosVMProvisionTemplate(ctx, t.CrosVmProvision); err != nil {
-			return errors.Annotate(err, "initialization failed for cros-vm-provision template: ").Err()
+			return errors.Fmt("initialization failed for cros-vm-provision template: : %w", err)
 		}
 	case *api.Template_Generic:
 		if err = cont.initializeGenericTemplate(ctx, t.Generic); err != nil {
-			return errors.Annotate(err, "initialization failed for generic template: ").Err()
+			return errors.Fmt("initialization failed for generic template: : %w", err)
 		}
 	default:
 		return fmt.Errorf("provided template %v not found", t)
@@ -255,7 +255,7 @@ func (cont *TemplatedContainer) StartContainer(ctx context.Context) (*api.StartC
 	var err error
 	cont.StartContainerResp, err = cont.ctr.StartTemplatedContainer(ctx, cont.StartTemplatedContainerReq)
 	if err != nil {
-		return nil, errors.Annotate(err, "error starting templated container: ").Err()
+		return nil, errors.Fmt("error starting templated container: : %w", err)
 	}
 
 	cont.state = ContainerStateStarted

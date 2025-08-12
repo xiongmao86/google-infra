@@ -70,7 +70,7 @@ func handleModifyAction(req *api.CrosTestRunnerDynamicRequest, modifyAction *api
 	for _, modification := range modifyAction.Modifications {
 		err = storage.Set("payload", modification.Payload)
 		if err != nil {
-			return errors.Annotate(err, "failed to add payload to injection storage").Err()
+			return errors.Fmt("failed to add payload to injection storage: %w", err)
 		}
 		for injectionPath, payloadKey := range modification.Instructions {
 			payloadKey = strings.Join([]string{"payload", payloadKey}, ".")
@@ -81,7 +81,7 @@ func handleModifyAction(req *api.CrosTestRunnerDynamicRequest, modifyAction *api
 				},
 			})
 			if err != nil {
-				return errors.Annotate(err, "failed to inject %s into %s", payloadKey, injectionPath).Err()
+				return errors.Fmt("failed to inject %s into %s: %w", payloadKey, injectionPath, err)
 			}
 		}
 	}

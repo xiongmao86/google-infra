@@ -23,7 +23,7 @@ import (
 func (s *ServodService) StartServer(port int32) error {
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
 	if err != nil {
-		return errors.Annotate(err, "Start servod server: failed to create listener at %d", port).Err()
+		return errors.Fmt("Start servod server: failed to create listener at %d: %w", port, err)
 	}
 
 	s.manager = lro.New()

@@ -74,7 +74,7 @@ func (s *ExecutionServiceServer) RunTests(ctx context.Context, req *api.CrosTest
 
 	resultsDir, err := s.loadResultsDir(req)
 	if err != nil {
-		return op, errors.Annotate(err, "RunTests: unable to determine results directory path").Err()
+		return op, errors.Fmt("RunTests: unable to determine results directory path: %w", err)
 	}
 	if err = updateShadowConfig(); err != nil {
 		return op, err
@@ -83,7 +83,7 @@ func (s *ExecutionServiceServer) RunTests(ctx context.Context, req *api.CrosTest
 	rspn, err := runTests(ctx, s.logger, resultsDir, s.tlwAddr, s.metadata, req)
 	if err != nil {
 		s.logger.Printf("Error running tests, %s", err)
-		return op, errors.Annotate(err, "RunTests: failed to run test").Err()
+		return op, errors.Fmt("RunTests: failed to run test: %w", err)
 	}
 	s.logger.Printf("Test RPC Command was successful")
 	// Note: We are setting the response on the LRO, rather than writing to a resultJson like CLI mode.

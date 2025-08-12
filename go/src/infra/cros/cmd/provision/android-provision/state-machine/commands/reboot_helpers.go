@@ -40,7 +40,7 @@ func waitForBootloaderMode(ctx context.Context, dut *service.DUTConnection, wait
 		}
 		retryCount -= 1
 		if retryCount <= 0 {
-			return errors.Reason("failed to wait for dut bootloader mode").Err()
+			return errors.New("failed to wait for dut bootloader mode")
 		}
 		time.Sleep(waitInRetry)
 	}
@@ -73,7 +73,7 @@ func waitForDevice(ctx context.Context, dut *service.DUTConnection, waitTimeout 
 					// If device is in unauthorized state for more than 90 seconds, return error.
 					// The device either broken or public key is missing.
 					if failureCount >= 16 {
-						return errors.Reason("dut state is '%s'", ds).Err()
+						return errors.Fmt("dut state is '%s'", ds)
 					}
 				}
 			}
@@ -85,7 +85,7 @@ func waitForDevice(ctx context.Context, dut *service.DUTConnection, waitTimeout 
 		time.Sleep(waitInRetry)
 	}
 	if successCount < stateCount {
-		return errors.Reason("failed to wait for dut normal mode").Err()
+		return errors.New("failed to wait for dut normal mode")
 	}
 	return nil
 }

@@ -166,7 +166,7 @@ func (a *AlStateInfo) sealInvocation(ctx context.Context, tree *androidapi.WorkU
 	// revision.
 	a.ATPWorkUnit, err = service.WorkUnitService.Get(a.ATPWorkUnit.Id)
 	if err != nil {
-		return errors.Annotate(err, "error while refreshing ATP WorkUnit").Err()
+		return errors.Fmt("error while refreshing ATP WorkUnit: %w", err)
 	}
 
 	// Set the top level WU to the same status as the tree's head.
@@ -175,14 +175,14 @@ func (a *AlStateInfo) sealInvocation(ctx context.Context, tree *androidapi.WorkU
 
 	_, err = service.WorkUnitService.Update(a.ATPWorkUnit.Id, a.ATPWorkUnit)
 	if err != nil {
-		return errors.Annotate(err, "error while updating ATP WorkUnit").Err()
+		return errors.Fmt("error while updating ATP WorkUnit: %w", err)
 	}
 
 	// Refresh the invocation in case we are not using the most up-to-date
 	// revision.
 	a.ATPInvocation, err = service.InvocationService.Get(ctx, a.ATPInvocation.InvocationId)
 	if err != nil {
-		return errors.Annotate(err, "error while refreshing ATP Invocation").Err()
+		return errors.Fmt("error while refreshing ATP Invocation: %w", err)
 	}
 
 	// Set the invocation to the same status as the tree's head.
@@ -191,7 +191,7 @@ func (a *AlStateInfo) sealInvocation(ctx context.Context, tree *androidapi.WorkU
 
 	_, err = service.InvocationService.Update(a.ATPInvocation.InvocationId, a.ATPInvocation)
 	if err != nil {
-		return errors.Annotate(err, "error while updating ATP Invocation").Err()
+		return errors.Fmt("error while updating ATP Invocation: %w", err)
 	}
 	return nil
 }

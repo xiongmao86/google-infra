@@ -57,7 +57,7 @@ func (ctr *CrosToolRunner) StartCTRServer(ctx context.Context) (err error) {
 	// Initialize if not already initialized.
 	if !ctr.IsInitialized {
 		if err = ctr.Initialize(ctx); err != nil {
-			return errors.Annotate(err, "CTR initialization error: ").Err()
+			return errors.Fmt("CTR initialization error: : %w", err)
 		}
 	}
 
@@ -72,7 +72,7 @@ func (ctr *CrosToolRunner) StartCTRServer(ctx context.Context) (err error) {
 			err = nil
 		} else {
 			logging.Infof(ctx, "error during ctr-start command: %s", err.Error())
-			return errors.Annotate(err, "error during ctr-start command: ").Err()
+			return errors.Fmt("error during ctr-start command: : %w", err)
 		}
 	}
 
@@ -116,7 +116,7 @@ func (ctr *CrosToolRunner) GetServerAddressFromServiceMetadata(ctx context.Conte
 	metadataLog := step.Log("Ctr service metadata")
 	serverAddress, err := common.GetCftLocalServerAddress(ctx, metaFilePath, metadataLog)
 	if err != nil {
-		return "", errors.Annotate(err, "Error during getting ctr server address: ").Err()
+		return "", errors.Fmt("Error during getting ctr server address: : %w", err)
 	}
 
 	return serverAddress, nil
@@ -141,7 +141,7 @@ func (ctr *CrosToolRunner) ConnectToCTRServer(
 	// Connect with service
 	conn, err := common.ConnectWithService(ctx, serverAddress)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during connecting to ctr server: ").Err()
+		return nil, errors.Fmt("error during connecting to ctr server: : %w", err)
 	}
 
 	// Successful connection confirms that the server is running.
@@ -178,7 +178,7 @@ func (ctr *CrosToolRunner) StopCTRServer(ctx context.Context) error {
 	common.WriteProtoToStepLog(ctx, step, &req, "StopServerRequest")
 	resp, err := ctr.CtrClient.Shutdown(ctx, &req, grpc.EmptyCallOption{})
 	if err != nil {
-		return errors.Annotate(err, "error during stopping ctr server").Err()
+		return errors.Fmt("error during stopping ctr server: %w", err)
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "StopServerResponse")
 
@@ -218,7 +218,7 @@ func (ctr *CrosToolRunner) StartContainer(
 	// Start container
 	resp, err := ctr.CtrClient.StartContainer(ctx, startContainerReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "error during starting container").Err()
+		return nil, errors.Fmt("error during starting container: %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, "StartContainerResponse")
@@ -246,7 +246,7 @@ func (ctr *CrosToolRunner) StartTemplatedContainer(
 	common.WriteProtoToStepLog(ctx, step, startContainerReq, "StartTemplatedContainerRequest")
 	resp, err := ctr.CtrClient.StartTemplatedContainer(ctx, startContainerReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "error during starting templated container").Err()
+		return nil, errors.Fmt("error during starting templated container: %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, "StartTemplatedContainerResponse")
@@ -299,7 +299,7 @@ func (ctr *CrosToolRunner) CreateNetwork(
 
 	resp, err := ctr.CtrClient.CreateNetwork(ctx, createNetworkReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "error during create network: ").Err()
+		return nil, errors.Fmt("error during create network: : %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, "CreateNetworkResponse")
@@ -335,7 +335,7 @@ func (ctr *CrosToolRunner) GetNetwork(
 
 	resp, err := ctr.CtrClient.GetNetwork(ctx, getNetworkReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "error during get network: ").Err()
+		return nil, errors.Fmt("error during get network: : %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, "GetNetworkResponse")
@@ -389,7 +389,7 @@ func (ctr *CrosToolRunner) GetContainer(
 	for !portFound && retryCount > 0 {
 		resp, err = ctr.CtrClient.GetContainer(ctx, getContainerReq, grpc.EmptyCallOption{})
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container: ").Err()
+			return nil, errors.Fmt("error during getting container: : %w", err)
 		}
 
 		if resp.GetContainer().GetPortBindings() != nil && len(resp.Container.GetPortBindings()) > 0 {
@@ -444,7 +444,7 @@ func (ctr *CrosToolRunner) GcloudAuth(
 	resp, err := backoff.RetryNotifyWithData(retryFunc, BackoffFunc(), notifyFunc)
 
 	if err != nil {
-		return nil, errors.Annotate(err, "error in gcloud auth: ").Err()
+		return nil, errors.Fmt("error in gcloud auth: : %w", err)
 	}
 
 	common.WriteProtoToStepLog(ctx, step, resp, "LoginRegistryResponse")

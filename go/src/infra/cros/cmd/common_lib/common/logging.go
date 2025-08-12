@@ -117,12 +117,12 @@ func WriteFileContentsToStepLog(ctx context.Context, step *build.Step, fileName 
 func WriteContainerLogToStepLog(ctx context.Context, container interfaces.ContainerInterface, step *build.Step, logTitle string) error {
 	logsLoc, err := container.GetLogsLocation()
 	if err != nil {
-		return errors.Annotate(err, "error during getting container log location: ").Err()
+		return errors.Fmt("error during getting container log location: : %w", err)
 	}
 
 	err = WriteFileContentsToStepLog(ctx, step, "log.txt", logsLoc, logTitle)
 	if err != nil {
-		return errors.Annotate(err, "error during writing container log contents: ").Err()
+		return errors.Fmt("error during writing container log contents: : %w", err)
 	}
 
 	return nil

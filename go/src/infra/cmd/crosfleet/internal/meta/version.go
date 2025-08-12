@@ -77,15 +77,15 @@ func (c *versionRun) innerRun(a subcommands.Application, args []string, env subc
 func findCrosfleetPackage() (*cipd.Package, error) {
 	d, err := executableDir()
 	if err != nil {
-		return nil, errors.Annotate(err, "find crosfleet package").Err()
+		return nil, errors.Fmt("find crosfleet package: %w", err)
 	}
 	root, err := findCIPDRootDir(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "find crosfleet package").Err()
+		return nil, errors.Fmt("find crosfleet package: %w", err)
 	}
 	pkgs, err := cipd.InstalledPackages("crosfleet")(root)
 	if err != nil {
-		return nil, errors.Annotate(err, "find crosfleet package").Err()
+		return nil, errors.Fmt("find crosfleet package: %w", err)
 	}
 	for _, p := range pkgs {
 		if !strings.HasPrefix(p.Package, "chromiumos/infra/crosfleet/") {
@@ -93,5 +93,5 @@ func findCrosfleetPackage() (*cipd.Package, error) {
 		}
 		return &p, nil
 	}
-	return nil, errors.Reason("find crosfleet package: not found").Err()
+	return nil, errors.New("find crosfleet package: not found")
 }

@@ -107,7 +107,7 @@ func (cont *AbstractContainer) InitializeBase(ctx context.Context) error {
 
 	tempDirLoc, err := common.CreateTempDir(ctx, cont.namePrefix)
 	if err != nil {
-		return errors.Annotate(err, "failed to create temp dir for %s", cont.namePrefix).Err()
+		return errors.Fmt("failed to create temp dir for %s: %w", cont.namePrefix, err)
 	}
 
 	cont.TempDirLoc = tempDirLoc
@@ -131,7 +131,7 @@ func (cont *AbstractContainer) GetContainer(ctx context.Context) (*api.GetContai
 	var err error
 	cont.GetContainerResp, err = cont.ctr.GetContainer(ctx, cont.Name)
 	if err != nil {
-		return nil, errors.Annotate(err, "error getting container %s", cont.Name).Err()
+		return nil, errors.Fmt("error getting container %s: %w", cont.Name, err)
 	}
 	return cont.GetContainerResp, err
 }
@@ -151,7 +151,7 @@ func (cont *AbstractContainer) StopContainer(ctx context.Context) error {
 
 	err := cont.ctr.StopContainer(ctx, cont.Name)
 	if err != nil {
-		return errors.Annotate(err, "error getting container %s", cont.Name).Err()
+		return errors.Fmt("error getting container %s: %w", cont.Name, err)
 	}
 
 	cont.state = ContainerStateStopped
@@ -166,21 +166,21 @@ func (cont *AbstractContainer) ProcessContainer(
 	template *api.Template) (string, error) {
 
 	if err := cont.ConcreteContainer.Initialize(ctx, template); err != nil {
-		return "", errors.Annotate(err, "error during initializing container: ").Err()
+		return "", errors.Fmt("error during initializing container: : %w", err)
 	}
 
 	if _, err := cont.ConcreteContainer.StartContainer(ctx); err != nil {
-		return "", errors.Annotate(err, "error during starting container: ").Err()
+		return "", errors.Fmt("error during starting container: : %w", err)
 	}
 
 	getContResp, err := cont.ConcreteContainer.GetContainer(ctx)
 	if err != nil {
-		return "", errors.Annotate(err, "error during getting container: ").Err()
+		return "", errors.Fmt("error during getting container: : %w", err)
 	}
 
 	serverAddress, err := common.GetServerAddressFromGetContResponse(getContResp)
 	if err != nil {
-		return "", errors.Annotate(err, "error getting server address: ").Err()
+		return "", errors.Fmt("error getting server address: : %w", err)
 	}
 
 	return serverAddress, nil

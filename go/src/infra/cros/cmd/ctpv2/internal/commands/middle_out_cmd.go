@@ -76,7 +76,7 @@ func (cmd *MiddleOutRequestCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -94,7 +94,7 @@ func (cmd *MiddleOutRequestCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 	// set cmd to nil, to release memory
 	cmd = nil
@@ -210,7 +210,7 @@ func (cmd *MiddleOutRequestCmd) Execute(ctx context.Context) error {
 			analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, &analytics.BqData{Step: key, Status: status, Duration: float32(time.Since(start).Seconds())}, cmd.InternalTestPlan, cmd.BuildState)
 		}
 
-		return errors.Annotate(err, "Failed to execute MiddleOPut: ").Err()
+		return errors.Fmt("Failed to execute MiddleOPut: : %w", err)
 	}
 	if cmd.BQClient != nil {
 		analytics.SoftInsertStepWInternalPlan(ctx, cmd.BQClient, &analytics.BqData{Step: key, Status: status, Duration: float32(time.Since(start).Seconds())}, cmd.InternalTestPlan, cmd.BuildState)

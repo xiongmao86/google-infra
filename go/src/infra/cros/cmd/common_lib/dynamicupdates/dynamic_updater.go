@@ -20,17 +20,17 @@ func AddUserDefinedDynamicUpdates(req *api.CrosTestRunnerDynamicRequest, dynamic
 	for _, dynamicUpdate := range dynamicUpdates {
 		dynamicUpdate, err := resolver.Resolve(dynamicUpdate, lookup)
 		if err != nil {
-			return errors.Annotate(err, "failed to resolve dynamic update placeholders").Err()
+			return errors.Fmt("failed to resolve dynamic update placeholders: %w", err)
 		}
 
 		focalIndex, err := finders.GetFocalTaskFinder(req, dynamicUpdate.FocalTaskFinder)
 		if err != nil {
-			return errors.Annotate(err, "failed to get relative position for dynamic update, %v", dynamicUpdate).Err()
+			return errors.Fmt("failed to get relative position for dynamic update, %v: %w", dynamicUpdate, err)
 		}
 
 		err = updaters.ProcessUpdateAction(req, dynamicUpdate.UpdateAction, focalIndex)
 		if err != nil {
-			return errors.Annotate(err, "failed to process update action for dynamic update, %v", dynamicUpdate).Err()
+			return errors.Fmt("failed to process update action for dynamic update, %v: %w", dynamicUpdate, err)
 		}
 	}
 

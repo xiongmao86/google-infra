@@ -247,7 +247,7 @@ func getCliSubcommand() (model.CliSubcommand, error) {
 			return model.CliCallServod, nil
 		}
 	}
-	return model.CliUnknown, errors.Reason("Unknown CLI subcommand").Err()
+	return model.CliUnknown, errors.New("Unknown CLI subcommand")
 }
 
 func MainInternal() int {

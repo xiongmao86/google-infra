@@ -40,7 +40,7 @@ func (s PackageFetchState) Execute(ctx context.Context, log *log.Logger) (*anypb
 			log.Println("State: Revert AndroidPackageFetchState")
 			for ; i >= 0; i-- {
 				if e := cmds[i].Revert(); e != nil {
-					err = errors.Annotate(err, "failure while reverting %s", e).Err()
+					err = errors.Fmt("failure while reverting %s: %w", e, err)
 					break
 				}
 			}

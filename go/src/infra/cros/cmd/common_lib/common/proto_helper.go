@@ -22,11 +22,11 @@ func CheckIfFieldDefinitionExists(msg proto.Message, fieldName string) (bool, er
 	dynMsg := dynamicpb.NewMessage(msg.ProtoReflect().Descriptor())
 	msg1, err := proto.Marshal(msg)
 	if err != nil {
-		return false, errors.Annotate(err, "failed while marshaling provided proto").Err()
+		return false, errors.Fmt("failed while marshaling provided proto: %w", err)
 	}
 	err = proto.Unmarshal(msg1, dynMsg)
 	if err != nil {
-		return false, errors.Annotate(err, "failed while unmarshalling dynamic proto").Err()
+		return false, errors.Fmt("failed while unmarshalling dynamic proto: %w", err)
 	}
 
 	return dynMsg.Descriptor().Fields().ByName(protoreflect.Name(fieldName)) != nil, nil

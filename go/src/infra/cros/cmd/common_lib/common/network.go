@@ -48,7 +48,7 @@ func GetHostIP() (string, error) {
 	cmd := exec.CommandContext(context.Background(), "hostname", "-I")
 	stdout, stderr, err := RunCommand(context.Background(), cmd, "hostname", nil, true)
 	if err != nil {
-		return "", errors.Annotate(err, "%s: %s", "unable to find localhost IP: ", stderr).Err()
+		return "", errors.Fmt("%s: %s: %w", "unable to find localhost IP: ", stderr, err)
 	}
 	if strings.TrimSpace(stdout) == "" {
 		return "", errors.New("unable to find localhost IP: hostname -I returns no results")

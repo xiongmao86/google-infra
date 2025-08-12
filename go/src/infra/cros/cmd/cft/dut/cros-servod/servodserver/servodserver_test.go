@@ -83,7 +83,7 @@ func TestServodServer_StartServodFailure(t *testing.T) {
 			var bOut, bErr bytes.Buffer
 			bOut.Write([]byte("not success!"))
 			bErr.Write([]byte("failed!"))
-			return bOut, bErr, errors.Reason("error message").Err()
+			return bOut, bErr, errors.New("error message")
 		},
 	)
 
@@ -166,7 +166,7 @@ func TestServodServer_StopServodFailure(t *testing.T) {
 			var bOut, bErr bytes.Buffer
 			bOut.Write([]byte("not success!"))
 			bErr.Write([]byte("failed!"))
-			return bOut, bErr, errors.Reason("error message").Err()
+			return bOut, bErr, errors.New("error message")
 		},
 	)
 
@@ -318,7 +318,7 @@ func TestServodServer_ExecCmdFailure(t *testing.T) {
 			var bOut, bErr bytes.Buffer
 			bOut.Write([]byte("not success!"))
 			bErr.Write([]byte("failed!"))
-			return bOut, bErr, errors.Reason("error message").Err()
+			return bOut, bErr, errors.New("error message")
 		},
 	)
 

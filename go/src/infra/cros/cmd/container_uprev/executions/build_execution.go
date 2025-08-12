@@ -146,7 +146,7 @@ func uprevContainers(ctx context.Context, wg *sync.WaitGroup, containerInfosByFi
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("Repository: %s", repoHostname))
 	defer step.End(err)
 	if err = internal.GcloudAuth(ctx, repoHostname, dockerKeyFile); err != nil {
-		err = errors.Annotate(err, "failed to Gcloud auth").Err()
+		err = errors.Fmt("failed to Gcloud auth: %w", err)
 		return
 	}
 

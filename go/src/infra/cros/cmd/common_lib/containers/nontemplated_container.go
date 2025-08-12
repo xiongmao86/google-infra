@@ -55,7 +55,7 @@ func (cont *NonTemplatedContainer) Initialize(
 
 	err := cont.AbstractContainer.InitializeBase(ctx)
 	if err != nil {
-		return errors.Annotate(err, "initialization failed for base container: ").Err()
+		return errors.Fmt("initialization failed for base container: : %w", err)
 	}
 
 	if cont.Network == "" {
@@ -94,7 +94,7 @@ func (cont *NonTemplatedContainer) StartContainer(ctx context.Context) (*api.Sta
 	var err error
 	cont.StartContainerResp, err = cont.ctr.StartContainer(ctx, cont.StartContainerReq)
 	if err != nil {
-		return nil, errors.Annotate(err, "error starting non-templated container: ").Err()
+		return nil, errors.Fmt("error starting non-templated container: : %w", err)
 	}
 
 	cont.state = ContainerStateStarted

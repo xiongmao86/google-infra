@@ -71,7 +71,7 @@ func (ex *CtrExecutor) startAsyncCommandExecution(
 	detachedCtx := common.IgnoreCancel(ctx)
 	err = ex.StartAsync(detachedCtx)
 	if err != nil {
-		return errors.Annotate(err, "Start ctr cmd err: ").Err()
+		return errors.Fmt("Start ctr cmd err: : %w", err)
 	}
 
 	return err
@@ -88,7 +88,7 @@ func (ex *CtrExecutor) stopCommandExecution(
 
 	err = ex.Stop(ctx)
 	if err != nil {
-		return errors.Annotate(err, "Stop ctr cmd err: ").Err()
+		return errors.Fmt("Stop ctr cmd err: : %w", err)
 	}
 
 	return err
@@ -107,7 +107,7 @@ func (ex *CtrExecutor) gcloudAuthCommandExecution(
 	if err != nil {
 		return &common.TestRunnerError{
 			Type: skylab_test_runner.TestRunnerErrorType_AUTH,
-			Err:  errors.Annotate(err, "gcloud auth cmd err: ").Err(),
+			Err:  errors.Fmt("gcloud auth cmd err: : %w", err),
 		}
 	}
 
@@ -120,7 +120,7 @@ func (ex *CtrExecutor) StartAsync(ctx context.Context) error {
 	err := ex.Ctr.Initialize(ctx)
 	if err != nil {
 		logging.Infof(ctx, fmt.Sprintf("cros-tool-runner initialization error: %s", err.Error()))
-		return errors.Annotate(err, "cros-tool-runner initialization error: ").Err()
+		return errors.Fmt("cros-tool-runner initialization error: : %w", err)
 	} else {
 		logging.Infof(ctx, "CTR initialization succeeded!")
 	}
@@ -129,19 +129,19 @@ func (ex *CtrExecutor) StartAsync(ctx context.Context) error {
 	err = ex.Ctr.StartCTRServerAsync(ctx)
 	if err != nil {
 		logging.Infof(ctx, "error during starting ctr server: %s", err.Error())
-		return errors.Annotate(err, "error during starting ctr server: ").Err()
+		return errors.Fmt("error during starting ctr server: : %w", err)
 	}
 
 	// Retrieve server address from metadata
 	serverAddress, err := ex.Ctr.GetServerAddressFromServiceMetadata(ctx)
 	if err != nil {
-		return errors.Annotate(err, "cros-tool-runner retrieve server address error: ").Err()
+		return errors.Fmt("cros-tool-runner retrieve server address error: : %w", err)
 	}
 
 	// Connect to server
 	_, err = ex.Ctr.ConnectToCTRServer(ctx, serverAddress)
 	if err != nil {
-		return errors.Annotate(err, "cros-tool-runner connect to server error: ").Err()
+		return errors.Fmt("cros-tool-runner connect to server error: : %w", err)
 	}
 
 	return nil
@@ -151,7 +151,7 @@ func (ex *CtrExecutor) StartAsync(ctx context.Context) error {
 func (ex *CtrExecutor) GcloudAuth(ctx context.Context, dockerKeyFileLocation string, useDockerKeyDirectly bool) error {
 	_, err := ex.Ctr.GcloudAuth(ctx, dockerKeyFileLocation, useDockerKeyDirectly)
 	if err != nil {
-		return errors.Annotate(err, "error during gcloud cmd: ").Err()
+		return errors.Fmt("error during gcloud cmd: : %w", err)
 	}
 
 	return nil
@@ -162,7 +162,7 @@ func (ex *CtrExecutor) Stop(ctx context.Context) error {
 	err := ex.Ctr.StopCTRServer(ctx)
 	if err != nil {
 		logging.Infof(ctx, "error during stopping ctr server: %s", err.Error())
-		return errors.Annotate(err, "error during stopping ctr server: ").Err()
+		return errors.Fmt("error during stopping ctr server: : %w", err)
 	}
 
 	return nil

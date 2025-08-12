@@ -43,12 +43,12 @@ func (f envFlags) Env() site.Environment {
 func httpClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get auth options").Err()
+		return nil, errors.Fmt("failed to get auth options: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
 	c, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
+		return nil, errors.Fmt("failed to create HTTP client: %w", err)
 	}
 	return c, nil
 }

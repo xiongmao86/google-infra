@@ -50,17 +50,17 @@ func (l *Loader) RegisterFlags(fs *flag.FlagSet) {
 // requests.
 func (l *Loader) Load() (*Config, error) {
 	if l.ConfigPath == "" {
-		return nil, errors.Reason("-qscheduler-config is required").Err()
+		return nil, errors.New("-qscheduler-config is required")
 	}
 
 	blob, err := ioutil.ReadFile(l.ConfigPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to open the config file").Err()
+		return nil, errors.Fmt("failed to open the config file: %w", err)
 	}
 
 	cfg := &Config{}
 	if err := proto.UnmarshalText(string(blob), cfg); err != nil {
-		return nil, errors.Annotate(err, "not a valid Config proto message").Err()
+		return nil, errors.Fmt("not a valid Config proto message: %w", err)
 	}
 
 	l.lastGood.Store(cfg)

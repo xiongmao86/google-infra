@@ -21,7 +21,7 @@ import (
 func NewBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
 	hClient, err := HTTPClient(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "create buildbucket client").Err()
+		return nil, errors.Fmt("create buildbucket client: %w", err)
 	}
 	pClient := &prpc.Client{
 		C:    hClient,
@@ -37,7 +37,7 @@ func HTTPClient(ctx context.Context) (*http.Client, error) {
 	})
 	h, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create http client").Err()
+		return nil, errors.Fmt("create http client: %w", err)
 	}
 	return h, nil
 }

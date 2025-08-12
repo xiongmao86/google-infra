@@ -50,7 +50,7 @@ func (s *TestFinderServiceServer) FindTests(ctx context.Context, req *api.CrosTe
 
 	rspn, err := FindTests(s.ServerLogger, req, defaultTestMetadataDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "FindTests: failed to find tests").Err()
+		return nil, errors.Fmt("FindTests: failed to find tests: %w", err)
 	}
 	s.ServerLogger.Printf("FindTest RPC Command was successful")
 	return rspn, nil

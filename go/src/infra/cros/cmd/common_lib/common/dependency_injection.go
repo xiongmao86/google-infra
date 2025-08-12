@@ -266,7 +266,7 @@ func getType(obj any) reflect.Type {
 func unmarshalInterfaceProtoMapToProto(protoMap map[string]any, proto protoreflect.ProtoMessage) error {
 	jsonBytes, err := json.Marshal(protoMap)
 	if err != nil {
-		return errors.Annotate(err, "failed to marshal to json").Err()
+		return errors.Fmt("failed to marshal to json: %w", err)
 	}
 
 	unmarshaller := protojson.UnmarshalOptions{
@@ -275,7 +275,7 @@ func unmarshalInterfaceProtoMapToProto(protoMap map[string]any, proto protorefle
 	}
 	err = unmarshaller.Unmarshal(jsonBytes, proto)
 	if err != nil {
-		return errors.Annotate(err, "failed to unmarshal to proto").Err()
+		return errors.Fmt("failed to unmarshal to proto: %w", err)
 	}
 
 	return nil

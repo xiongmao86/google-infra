@@ -61,7 +61,7 @@ func (cmd *TranslateV1ToV2Cmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -79,7 +79,7 @@ func (cmd *TranslateV1ToV2Cmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -329,7 +329,7 @@ func (cmd *TranslateV1ToV2Cmd) constructCtpReqFromEncodedTestJobMsg(ctx context.
 	err = populateCtpRequest(ctx, ctpReq, testJobMsg, cmd.BuildState)
 	if err != nil {
 		step.SetSummaryMarkdown(err.Error())
-		return errors.Annotate(err, "err while populating ctp request from testJobMsg: %s", err.Error()).Err()
+		return errors.Fmt("err while populating ctp request from testJobMsg: %s: %w", err.Error(), err)
 	}
 	common.WriteProtoToStepLog(ctx, step, ctpReq, "populated_ctp_req")
 
@@ -341,11 +341,11 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 	triggerType := getTriggerType(testJobMsg)
 	ctpReq.SuiteRequest, err = buildSuiteRequest(testJobMsg, buildState)
 	if err != nil {
-		return errors.Annotate(err, "build suite request err: %s", err.Error()).Err()
+		return errors.Fmt("build suite request err: %s: %w", err.Error(), err)
 	}
 	ctpReq.GroupedScheduleTargets, err = buildScheduleTargets(testJobMsg, buildState)
 	if err != nil {
-		return errors.Annotate(err, "build schedule targets err: %s", err.Error()).Err()
+		return errors.Fmt("build schedule targets err: %s: %w", err.Error(), err)
 	}
 	ctpReq.Pool = getSchedulingPool(testJobMsg)
 	if ctpReq.Pool == "" {

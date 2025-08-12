@@ -102,7 +102,7 @@ func (c *ResolveCIPDPackageCommand) resolvePackageName(cipdPackageProto *api.CIP
 		}
 		platform := common.OSVersionToGMSCorePlatformMap[osVersion]
 		if platform == "" {
-			return errors.Reason("missing GMSCore package platform for Android OS v.%s", osVersion).Err()
+			return errors.Fmt("missing GMSCore package platform for Android OS v.%s", osVersion)
 		}
 		dpi := "alldpi"
 		if apkDetails := cipdPackageProto.GetApkDetails(); apkDetails != nil {
@@ -112,7 +112,7 @@ func (c *ResolveCIPDPackageCommand) resolvePackageName(cipdPackageProto *api.CIP
 		}
 		cipdPackageProto.Name = filepath.Join(common.GMSCoreCIPDPath, fmt.Sprintf("gmscore_%s_arm64_%s_release_apk", platform, dpi))
 	default:
-		return errors.Reason("failed to resolve CIPD package from unsupported Android package: %s", p.String()).Err()
+		return errors.Fmt("failed to resolve CIPD package from unsupported Android package: %s", p.String())
 	}
 	return nil
 }

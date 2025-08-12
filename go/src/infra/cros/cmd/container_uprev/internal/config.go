@@ -41,7 +41,7 @@ var (
 func WriteDockerfile(dir string, name string) error {
 	dockerfile, err := Dockerfiles.ReadFile(fmt.Sprintf("dockerfiles/Dockerfile_%s", name))
 	if err != nil {
-		return errors.Annotate(err, "failed to read Dockerfile_%s", name).Err()
+		return errors.Fmt("failed to read Dockerfile_%s: %w", name, err)
 	}
 	return os.WriteFile(path.Join(dir, "Dockerfile"), dockerfile, common.FilePermission)
 }

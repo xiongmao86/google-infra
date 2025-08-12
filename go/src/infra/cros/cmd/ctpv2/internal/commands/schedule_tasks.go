@@ -104,7 +104,7 @@ func (cmd *ScheduleTasksCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -122,7 +122,7 @@ func (cmd *ScheduleTasksCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -328,12 +328,12 @@ func (cmd *ScheduleTasksCmd) Execute(ctx context.Context) error {
 		errmsg := "error while setting up scheduler"
 		cmd.ObserveSchedulerSetupFailure(ctx, errmsg)
 		logging.Infof(ctx, "%s: %s", errmsg, err)
-		return errors.Annotate(err, "%s", errmsg).Err()
+		return errors.Fmt("%s: %w", errmsg, err)
 	}
 	cmd.directBBScheduler.Setup(pool)
 	dmc, err := dm.NewClient(ctx, pool)
 	if err != nil {
-		return errors.Annotate(err, "error while connecting to Device Manager").Err()
+		return errors.Fmt("error while connecting to Device Manager: %w", err)
 	}
 	cmd.ObserveSchedulerSetupSuccess(ctx)
 
@@ -1028,7 +1028,7 @@ func (cmd *ScheduleTasksCmd) GenerateReqForRetry(ctx context.Context, buildReq *
 	req, err := GenerateTrv2Req(ctx, false, helper, common.IsLedRun(cmd.BuildState.Build().GetBuilder()), cmd.InternalTestPlan.GetSuiteInfo().GetSuiteRequest().GetTags())
 	if err != nil {
 		logging.Infof(ctx, "error while generating req: %s", err)
-		return nil, errors.Annotate(err, "error while generating req:").Err()
+		return nil, errors.Fmt("error while generating req:: %w", err)
 	}
 
 	return req, nil
@@ -1172,11 +1172,11 @@ func extractResult(from *buildbucketpb.Build, buildReq *data.BuildRequest) (*sky
 	}
 	pb, err := common.Decompress(cr)
 	if err != nil {
-		return nil, errors.Annotate(err, "extract results from build %d", from.Id).Err()
+		return nil, errors.Fmt("extract results from build %d: %w", from.Id, err)
 	}
 	var r skylab_test_runner.Result
 	if err := proto.Unmarshal(pb, &r); err != nil {
-		return nil, errors.Annotate(err, "extract results from build %d", from.Id).Err()
+		return nil, errors.Fmt("extract results from build %d: %w", from.Id, err)
 	}
 	return &r, nil
 }

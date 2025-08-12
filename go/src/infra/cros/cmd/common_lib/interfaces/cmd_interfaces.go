@@ -95,7 +95,7 @@ func NewSingleCmdByExecutor(
 func (cmd *SingleCmdByExecutor) Execute(ctx context.Context) error {
 	err := cmd.commandExecutor.ExecuteCommand(ctx, cmd.ConcreteCmd)
 	if err != nil {
-		return errors.Annotate(err, "error executing command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error executing command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -133,7 +133,7 @@ func (cmd *MultipleCmdsByExecutor) Execute(ctx context.Context) error {
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error executing command %s: ", currCmdType).Err()
+		return errors.Fmt("error executing command %s: : %w", currCmdType, err)
 	}
 
 	return nil

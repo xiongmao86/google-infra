@@ -64,7 +64,7 @@ func FetchContainerInfoFromFirestore(ctx context.Context, firestoreDatabaseName,
 	}
 	firestoreClient, err := EstablishFirestoreConnection(ctx, firestoreDatabaseName, clientOpts...)
 	if err != nil {
-		err = errors.Annotate(err, "failed to initialize firestore client").Err()
+		err = errors.Fmt("failed to initialize firestore client: %w", err)
 		return
 	}
 	defer func() {

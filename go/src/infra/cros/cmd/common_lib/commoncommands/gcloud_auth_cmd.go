@@ -43,7 +43,7 @@ func (cmd *GcloudAuthCmd) ExtractDependencies(ctx context.Context,
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil

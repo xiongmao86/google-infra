@@ -236,14 +236,14 @@ func FetchImageData(ctx context.Context, board string, gcsPath string) (map[stri
 	execLock.Unlock()
 	if err != nil {
 		logging.Infof(ctx, "error while downloading container metadata: %s", err)
-		return nil, errors.Annotate(err, "error while downloading container metadata: ").Err()
+		return nil, errors.Fmt("error while downloading container metadata: : %w", err)
 	}
 
 	metadata := &api.ContainerMetadata{}
 	err = protojson.Unmarshal(catOut, metadata)
 	if err != nil {
 		logging.Infof(ctx, "error while downloading metadata: %s", err)
-		return nil, errors.Annotate(err, "unable to unmarshal metadata: ").Err()
+		return nil, errors.Fmt("unable to unmarshal metadata: : %w", err)
 	}
 
 	var imagesMap *api.ContainerImageMap
@@ -294,7 +294,7 @@ func DownloadGcsFolderAsLocal(ctx context.Context, gcsPath string, localFolderPa
 		return err
 	}
 	if localFolderPath == "" {
-		return errors.Reason("localFilePath is not defined").Err()
+		return errors.New("localFilePath is not defined")
 	}
 	if err := os.MkdirAll(localFolderPath, os.ModePerm); err != nil {
 		logging.Infof(ctx, "error while making local dir: %s", err)
@@ -318,7 +318,7 @@ func DownloadGcsFileAsLocalFile(ctx context.Context, gcsPath string, localFilePa
 		return err
 	}
 	if localFilePath == "" {
-		return errors.Reason("localFilePath is not defined").Err()
+		return errors.New("localFilePath is not defined")
 	}
 	if err := os.MkdirAll(filepath.Dir(localFilePath), os.ModePerm); err != nil {
 		logging.Infof(ctx, "error while making local dir: %s", err)

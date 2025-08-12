@@ -29,7 +29,7 @@ func fetchMoblyArtifacts(ctx context.Context, dir string) error {
 	localPath := filepath.Join(dir, ArtifactDir)
 
 	if err := common.DownloadGcsFolderAsLocal(ctx, artifactPath, localPath); err != nil {
-		return errors.Annotate(err, "foil-test prepper: download %q", artifactPath).Err()
+		return errors.Fmt("foil-test prepper: download %q: %w", artifactPath, err)
 	}
 
 	return nil
@@ -45,7 +45,7 @@ func fetchTradefedBinary(ctx context.Context, dir string) error {
 	artifactPath := fmt.Sprintf("%s/%s", bucket, object)
 
 	if _, err := common.DownloadGcsFileToLocal(ctx, artifactPath, localPath); err != nil {
-		return errors.Annotate(err, "foil-test prepper: download %q", artifactPath).Err()
+		return errors.Fmt("foil-test prepper: download %q: %w", artifactPath, err)
 	}
 
 	return nil
