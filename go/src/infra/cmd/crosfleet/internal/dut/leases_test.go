@@ -40,11 +40,13 @@ var testLeaseInfoAsBashVariablesData = []struct {
 			Device: &common.DeviceInfo{
 				Name: "sample-hostname",
 			},
+			LeaseID: 0,
 		},
 		`LEASE_TASK=https://ci.chromium.org/ui/p/chromeos/builders/test_runner/dut_leaser/b12345
 STATUS=SCHEDULED
 MINS_REMAINING=10
-DUT_HOSTNAME=sample-hostname`,
+DUT_HOSTNAME=sample-hostname
+LEASE_ID=0`,
 	},
 	{ // Only lease build variables found
 		&common.LeaseInfo{
@@ -59,22 +61,25 @@ DUT_HOSTNAME=sample-hostname`,
 					},
 				},
 			},
+			LeaseID: 0,
 		},
 		`LEASE_TASK=https://ci.chromium.org/ui/p/chromeos/builders/test_runner/dut_leaser/b12345
 STATUS=SCHEDULED
-MINS_REMAINING=10`,
+MINS_REMAINING=10
+LEASE_ID=0`,
 	},
 	{ // Only DUT variables found
 		&common.LeaseInfo{
 			Device: &common.DeviceInfo{
 				Name: "sample-hostname",
 			},
+			LeaseID: 0,
 		},
-		"DUT_HOSTNAME=sample-hostname",
+		"DUT_HOSTNAME=sample-hostname\nLEASE_ID=0",
 	},
 	{ // No variables found
 		&common.LeaseInfo{},
-		"",
+		"LEASE_ID=0",
 	},
 }
 
