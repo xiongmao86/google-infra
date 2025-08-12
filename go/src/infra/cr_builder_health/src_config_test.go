@@ -303,15 +303,30 @@ func TestSrcConfig(t *testing.T) {
 		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		metricToScore := make(map[string]int)
+		metricToThreshold := make(map[string]float32)
+		for _, metric := range outputRows[0].Metrics {
+			metricToThreshold[metric.Type] = metric.Threshold
+		}
 		for _, metric := range outputRows[0].Metrics {
 			metricToScore[metric.Type] = metric.HealthScore
 		}
 		assert.Loosely(t, metricToScore["fail_rate"], should.Equal(HEALTHY_SCORE))
+		assert.Loosely(t, metricToThreshold["fail_rate"], should.Equal(float32(0.2)))
+
 		assert.Loosely(t, metricToScore["infra_fail_rate"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToThreshold["infra_fail_rate"], should.Equal(float32(0.99)))
+
 		assert.Loosely(t, metricToScore["pending_mins_p50"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToThreshold["pending_mins_p50"], should.Equal(199.0))
+
 		assert.Loosely(t, metricToScore["pending_mins_p95"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToThreshold["pending_mins_p95"], should.Equal(200.0))
+
 		assert.Loosely(t, metricToScore["build_mins_p50"], should.Equal(UNHEALTHY_SCORE))
+		assert.Loosely(t, metricToThreshold["build_mins_p50"], should.Equal(60.0))
+
 		assert.Loosely(t, metricToScore["build_mins_p95"], should.Equal(UNHEALTHY_SCORE))
+		assert.Loosely(t, metricToThreshold["build_mins_p95"], should.Equal(120.0))
 
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(LOW_VALUE_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
