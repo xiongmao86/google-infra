@@ -16,6 +16,24 @@
       "message": "uploaded by mistake?",
       "revId": "2fc1ce815faecee216e28a328e21b8aca226d369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af02f851_6aa020ec",
+        "filename": "go/src/infra/cros/cmd/labservice/labservice",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-12T20:21:00Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "e46b0106_ac421ca5",
+      "revId": "2fc1ce815faecee216e28a328e21b8aca226d369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
