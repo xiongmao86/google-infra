@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa5f3d8_c8ee4c6e",
+        "filename": "go/src/infra/cros/cmd/dt-converter/internal/converter/utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-08-12T20:55:03Z",
+      "side": 1,
+      "message": "addLSNexus returns ....",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 84
+      },
+      "revId": "3678941fab0fa17df2f8a4e4d14c319c8b539fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
