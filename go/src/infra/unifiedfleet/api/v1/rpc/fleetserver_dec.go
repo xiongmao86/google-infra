@@ -2356,3 +2356,20 @@ func (s *DecoratedFleet) ListDeviceLabels(ctx context.Context, req *ListDeviceLa
 	}
 	return
 }
+
+func (s *DecoratedFleet) SendHeartbeat(ctx context.Context, req *SendHeartbeatRequest) (rsp *models.Heartbeat, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "SendHeartbeat", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.SendHeartbeat(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "SendHeartbeat", rsp, err)
+	}
+	return
+}

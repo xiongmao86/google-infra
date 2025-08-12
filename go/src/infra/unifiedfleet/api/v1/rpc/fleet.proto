@@ -27,6 +27,7 @@ import "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/modeminfo.
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/servo.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/siminfo.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/device_labels.proto";
+import "go.chromium.org/infra/unifiedfleet/api/v1/models/heartbeat.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/lse_prototype.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/machine.proto";
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/machine_lse.proto";
@@ -454,7 +455,15 @@ service Fleet {
   // ListDeviceLabels gets the scheduling labels for devices by filters.
   // This should only be used by the Fleet Console prototype
   rpc ListDeviceLabels(ListDeviceLabelsRequest) returns (ListDeviceLabelsResponse);
+
+  // SendHeartbeat forces a heartbeat to be sent to pubsub.  This command is
+  // intended to be called from a local command on a dev machine to force the
+  // creation of a heartbeat event in a pubsub which will then be consumed by
+  // the fleet console.
+  rpc SendHeartbeat(SendHeartbeatRequest) returns (models.Heartbeat);
 }
+
+message SendHeartbeatRequest {}
 
 message GetDUTsForLabstationRequest {
   // hostname is the hostname of a labstation

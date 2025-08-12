@@ -2445,6 +2445,26 @@ func (mr *MockFleetClientMockRecorder) RenameSwitch(ctx, in interface{}, opts ..
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RenameSwitch", reflect.TypeOf((*MockFleetClient)(nil).RenameSwitch), varargs...)
 }
 
+// SendHeartbeat mocks base method.
+func (m *MockFleetClient) SendHeartbeat(ctx context.Context, in *ufspb1.SendHeartbeatRequest, opts ...grpc.CallOption) (*ufspb.Heartbeat, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SendHeartbeat", varargs...)
+	ret0, _ := ret[0].(*ufspb.Heartbeat)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SendHeartbeat indicates an expected call of SendHeartbeat.
+func (mr *MockFleetClientMockRecorder) SendHeartbeat(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendHeartbeat", reflect.TypeOf((*MockFleetClient)(nil).SendHeartbeat), varargs...)
+}
+
 // UpdateAsset mocks base method.
 func (m *MockFleetClient) UpdateAsset(ctx context.Context, in *ufspb1.UpdateAssetRequest, opts ...grpc.CallOption) (*ufspb.Asset, error) {
 	m.ctrl.T.Helper()
@@ -4641,6 +4661,21 @@ func (m *MockFleetServer) RenameSwitch(arg0 context.Context, arg1 *ufspb1.Rename
 func (mr *MockFleetServerMockRecorder) RenameSwitch(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RenameSwitch", reflect.TypeOf((*MockFleetServer)(nil).RenameSwitch), arg0, arg1)
+}
+
+// SendHeartbeat mocks base method.
+func (m *MockFleetServer) SendHeartbeat(arg0 context.Context, arg1 *ufspb1.SendHeartbeatRequest) (*ufspb.Heartbeat, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SendHeartbeat", arg0, arg1)
+	ret0, _ := ret[0].(*ufspb.Heartbeat)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SendHeartbeat indicates an expected call of SendHeartbeat.
+func (mr *MockFleetServerMockRecorder) SendHeartbeat(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SendHeartbeat", reflect.TypeOf((*MockFleetServer)(nil).SendHeartbeat), arg0, arg1)
 }
 
 // UpdateAsset mocks base method.
