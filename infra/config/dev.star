@@ -92,6 +92,13 @@ luci.bucket(
             groups = "mdb/chrome-troopers",
             users = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
         ),
+        luci.binding(
+            # Allow ci builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
+            ],
+        ),
     ],
 )
 
@@ -106,6 +113,13 @@ luci.bucket(
         luci.binding(
             roles = "role/buildbucket.creator",
             groups = "mdb/chrome-troopers",
+        ),
+        luci.binding(
+            # Allow ci builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
+            ],
         ),
     ],
     dynamic = True,
