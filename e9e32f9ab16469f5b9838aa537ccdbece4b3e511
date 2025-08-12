@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2deb00dd_8b01722f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267867
+      },
+      "writtenOn": "2025-08-12T19:47:51Z",
+      "side": 1,
+      "message": "Hi Tom,\n\nPTAL I am removing HWID string from eqcname as I feel it is creating too much noise in the results.\n\nRegards\nShijin",
+      "revId": "e9e32f9ab16469f5b9838aa537ccdbece4b3e511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
