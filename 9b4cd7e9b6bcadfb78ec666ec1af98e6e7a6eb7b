@@ -34,6 +34,24 @@
       "parentUuid": "22f317db_f2581191",
       "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24776f69_af40af88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-08-12T18:20:51Z",
+      "side": 1,
+      "message": "No, that doesn\u0027t work. The group doesn\u0027t give write access to infra:ci.",
+      "parentUuid": "cbc2cba5_98407e8b",
+      "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
