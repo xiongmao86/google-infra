@@ -547,6 +547,24 @@ var dutPlansCases = []struct {
 		nil,
 		false,
 	},
+	{
+		"cros clank labqual",
+		tlw.DUTSetupType_CLANK_ONLY,
+		buildbucket.Labqual,
+		[]string{
+			config.PlanServo,
+			config.PlanClosing},
+		true,
+	},
+	{
+		"cros android labqual",
+		tlw.DUTSetupType_CROS_ANDROID,
+		buildbucket.Labqual,
+		[]string{
+			config.PlanServo,
+			config.PlanClosing},
+		true,
+	},
 }
 
 func mockDut() *tlw.Dut {
