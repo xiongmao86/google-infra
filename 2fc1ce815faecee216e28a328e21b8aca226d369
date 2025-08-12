@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46b0106_ac421ca5",
+        "filename": "go/src/infra/cros/cmd/labservice/labservice",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-12T20:08:00Z",
+      "side": 1,
+      "message": "uploaded by mistake?",
+      "revId": "2fc1ce815faecee216e28a328e21b8aca226d369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
