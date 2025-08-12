@@ -38,6 +38,7 @@ type LeaseInfo struct {
 	Device             *DeviceInfo
 	Build              *buildbucketpb.Build
 	RemainingLeaseTime float64 // in minutes
+	LeaseID            int64
 }
 
 // Abandon sends a cancellation request to Scheduke for the given device names,
@@ -99,7 +100,7 @@ func Leases(ctx context.Context, authOpts auth.Options, dev bool) ([]*LeaseInfo,
 			continue
 		}
 
-		li := &LeaseInfo{Device: &DeviceInfo{Name: ls.DeviceName}, RemainingLeaseTime: calcRemainingLeaseTime(ls)}
+		li := &LeaseInfo{Device: &DeviceInfo{Name: ls.DeviceName}, RemainingLeaseTime: calcRemainingLeaseTime(ls), LeaseID: ls.GetTaskStateId()}
 		// Swallow any UFS errors since at least the device name has been retrieved
 		// at this point.
 		err = addDeviceInfo(ctx, li.Device, authOpts)
