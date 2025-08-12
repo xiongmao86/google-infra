@@ -1377,7 +1377,7 @@
                     }
                 ]
             },
-            "reportCategory": "wifiBtChipset:hwid"
+            "reportCategory": "wifiBtChipset:soc:kernelVersion"
         },
         "WiFi_Mediatek_Chipset": {
             "name": "Wireless:Vendor:Mediatek",
