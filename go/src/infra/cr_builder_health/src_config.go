@@ -144,8 +144,17 @@ func compareThresholdsHelper(row *Row, problemSpec *ProblemSpec, metric *Metric,
 	if metric.HealthScore == UNSET_SCORE {
 		metric.HealthScore = HEALTHY_SCORE
 	}
-	if metric.Value > threshold && metric.Threshold < threshold {
+
+	if metric.Threshold == UNSET_THRESHOLD {
 		metric.Threshold = threshold
-		metric.HealthScore = problemSpec.Score
+	}
+
+	if metric.Value > threshold {
+		if metric.HealthScore > problemSpec.Score {
+			metric.HealthScore = problemSpec.Score
+		}
+		if metric.Threshold < threshold {
+			metric.Threshold = threshold
+		}
 	}
 }
