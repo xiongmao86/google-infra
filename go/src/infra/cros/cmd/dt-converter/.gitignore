@@ -1,2 +1,5 @@
 dt-converter
+
+# created by tests.
+/internal/runner/log.txt
 /logs/
