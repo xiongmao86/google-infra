@@ -30,8 +30,8 @@ type schedukeAPI struct {
 	// scheduled. (Not a Swarming pool.)
 	pool string
 	// Whether this API is being used in a CLI (instead of other automation).
-	authPolicy string
-	authOpts   auth.Options
+	usedByCLI bool
+	authOpts  auth.Options
 }
 
 // NewSchedukeClientForCLI constructs a new Scheduke TaskSchedulingAPI for use
@@ -42,7 +42,7 @@ func NewSchedukeClientForCLI(ctx context.Context, pool string, authOpts auth.Opt
 		return nil, errors.Annotate(err, "creating Scheduke client for CLI: initializing Gerrit client").Err()
 	}
 	return &schedukeAPI{
-		authPolicy:     "cli",
+		usedByCLI:      true,
 		gerritClient:   gc,
 		pool:           pool,
 		authOpts:       authOpts,
@@ -58,22 +58,7 @@ func NewSchedukeClientForAutomation(ctx context.Context, pool string) (api.TaskS
 		return nil, errors.Annotate(err, "creating Scheduke client for automation: initializing Gerrit client").Err()
 	}
 	return &schedukeAPI{
-		authPolicy:     "self",
-		gerritClient:   gc,
-		pool:           pool,
-		schedukeClient: nil,
-	}, nil
-}
-
-// NewSchedukeClientAsCredentialsForwarder constructs a new Scheduke TaskSchedulingAPI for use from services using
-// the luciauth.AsCredentialsForwarder.
-func NewSchedukeClientAsCredentialsForwarder(ctx context.Context, pool string) (api.TaskSchedulingAPI, error) {
-	gc, err := common.GCPHTTPClient(ctx, luciauth.WithScopes(common.GerritAuthScopes...))
-	if err != nil {
-		return nil, errors.Annotate(err, "creating Scheduke client as credentials forwarder: initializing Gerrit client").Err()
-	}
-	return &schedukeAPI{
-		authPolicy:     "forwarder",
+		usedByCLI:      false,
 		gerritClient:   gc,
 		pool:           pool,
 		schedukeClient: nil,
@@ -148,26 +133,24 @@ func (s *schedukeAPI) setupSchedukeClient(ctx context.Context) error {
 		return nil
 	}
 
-	c, err := makeSchedukeClient(ctx, s.pool, s.authOpts, s.authPolicy)
-	if err != nil {
-		return errors.Annotate(err, "initializing Scheduke client for %q", s.authPolicy).Err()
+	var (
+		c   *common.SchedukeClient
+		err error
+	)
+
+	if s.usedByCLI {
+		dev := s.pool == common.SchedukeDevPool
+		c, err = common.NewSchedukeClientForCLI(ctx, dev, s.authOpts)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client for CLI").Err()
+		}
+	} else {
+		c, err = common.NewSchedukeClientForGCP(ctx, s.pool)
+		if err != nil {
+			return errors.Annotate(err, "initializing Scheduke client for automation").Err()
+		}
 	}
 
 	s.schedukeClient = c
 	return nil
-}
-
-// Function makeSchedukeClient makes a scheduke client according to the auth policy given.
-func makeSchedukeClient(ctx context.Context, pool string, authOpts auth.Options, policy string) (*common.SchedukeClient, error) {
-	switch policy {
-	case "cli":
-		dev := pool == common.SchedukeDevPool
-		return common.NewSchedukeClientForCLI(ctx, dev, authOpts)
-	case "self":
-		return common.NewSchedukeClientForGCP(ctx, pool)
-	case "forwarder":
-		return common.NewSchedukeClientForGCPAsCredentialsForwarder(ctx, pool)
-	default:
-		panic(fmt.Sprintf("bad scheduke auth policy: %q", policy))
-	}
 }

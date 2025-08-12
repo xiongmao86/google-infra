@@ -168,6 +168,7 @@ func leaseInfoAsBashVariables(info *common.LeaseInfo, leasesBBClient buildbucket
 		bashVars = append(bashVars, fmt.Sprintf("MINS_REMAINING=%0.2f", info.RemainingLeaseTime))
 
 	}
+	bashVars = append(bashVars, fmt.Sprintf("LEASE_ID=%d", info.LeaseID))
 
 	return strings.Join(bashVars, "\n")
 }

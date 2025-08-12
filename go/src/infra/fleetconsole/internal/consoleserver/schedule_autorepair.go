@@ -103,12 +103,13 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 			var schedukeErr error
 			pools, err := device.GetPools(callCtx, ufsClient, unitName)
 			if err != nil {
+
 				schedukeErr = fmt.Errorf("failed to get pools for device %s: %w", unitName, err)
 			} else if len(pools) == 0 {
 				schedukeErr = fmt.Errorf("no pools found for device %s", unitName)
 			} else {
 				pool := pools[0]
-				schedukeAPI, err := schedulers.NewSchedukeClientAsCredentialsForwarder(callCtx, pool)
+				schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
 				if err != nil {
 					schedukeErr = fmt.Errorf("failed to create Scheduke client for device %s: %w", unitName, err)
 				} else {
