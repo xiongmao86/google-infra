@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "103eece6_dbcc4b47",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T13:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8edf31df_5198b1c9",
+      "revId": "c2f099b09d568c850307670798a6bc2e4420d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2afd36a9_15d7441c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-12T13:03:05Z",
       "side": 1,
       "message": "same here",
+      "revId": "c2f099b09d568c850307670798a6bc2e4420d09b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d7b7b4_c074e398",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-12T13:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2afd36a9_15d7441c",
       "revId": "c2f099b09d568c850307670798a6bc2e4420d09b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
