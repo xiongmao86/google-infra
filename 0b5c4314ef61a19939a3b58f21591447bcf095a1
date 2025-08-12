@@ -39,6 +39,29 @@
       },
       "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262e94d3_b3561f0d",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-08-12T16:22:15Z",
+      "side": 1,
+      "message": "Is there a way to check that this is actually a compressed upload and only then accept `-1`? The current code would accept `-1` as a valid value even for uncompressed uploads, too, right? (Not sure if it matters in practice...)",
+      "range": {
+        "startLine": 203,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 9
+      },
+      "revId": "0b5c4314ef61a19939a3b58f21591447bcf095a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
