@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/consoleserver/testdata"
+	"go.chromium.org/infra/fleetconsole/internal/consoleserver/mockdata"
 	"go.chromium.org/infra/fleetconsole/internal/site"
 )
 
@@ -51,7 +51,7 @@ func (c *mockUpdateAndroidDevicesRun) innerRun(ctx context.Context, a subcommand
 	}
 
 	_, err = client.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
-		Host: testdata.MockLabResource,
+		Host: mockdata.MockLabResource,
 	})
 	if err != nil {
 		return err

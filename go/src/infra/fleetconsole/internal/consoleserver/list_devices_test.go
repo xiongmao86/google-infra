@@ -45,7 +45,7 @@ func TestListDevices(t *testing.T) {
 		}()
 		ctx = sqldb.UseDB(ctx, db)
 
-		csvFilePath := filepath.Join("testdata", "devices.csv")
+		csvFilePath := filepath.Join("mockdata", "devices.csv")
 		rows := testutils.MockSQLRowsFromCSV(t, csvFilePath, nil)
 
 		mock.ExpectQuery(regexp.QuoteMeta(`

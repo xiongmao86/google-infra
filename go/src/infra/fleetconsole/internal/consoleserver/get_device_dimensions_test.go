@@ -46,8 +46,8 @@ func TestGetDeviceDimensions(t *testing.T) {
 		}()
 		ctx = sqldb.UseDB(ctx, db)
 
-		csvFilePath := filepath.Join("testdata", "devices.csv")
-		labelsCsvFilePath := filepath.Join("testdata", "labels.csv")
+		csvFilePath := filepath.Join("mockdata", "devices.csv")
+		labelsCsvFilePath := filepath.Join("mockdata", "labels.csv")
 
 		mock.ExpectQuery(regexp.QuoteMeta(`
 	SELECT

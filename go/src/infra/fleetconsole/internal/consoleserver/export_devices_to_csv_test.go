@@ -102,13 +102,13 @@ func TestExportDevicesToCSV(t *testing.T) {
 			}()
 			ctx = sqldb.UseDB(ctx, db)
 
-			testDataDir := "testdata"
-			csvFilePath := filepath.Join(testDataDir, "devices.csv")
+			mockDataDir := "mockdata"
+			csvFilePath := filepath.Join(mockDataDir, "devices.csv")
 			rows := testutils.MockSQLRowsFromCSV(t, csvFilePath, tt.ids)
 
 			mock.ExpectQuery(tt.expectedQuery).WithArgs(tt.expectedArgs...).WillReturnRows(rows)
 
-			expectedCSVFile, err := os.Open(filepath.Join(testDataDir, tt.expectedCSVFileName))
+			expectedCSVFile, err := os.Open(filepath.Join(mockDataDir, tt.expectedCSVFileName))
 			if err != nil {
 				t.Fatalf("failed to open CSV file: %v", err)
 			}
