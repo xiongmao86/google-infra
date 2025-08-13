@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63795a6b_1cfbcf7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-13T10:00:31Z",
+      "side": 1,
+      "message": "Hey Pietro, I understand the problem that\u0027s happening here, but at the same time I have to say it\u0027s not really a good pattern to do 200 on each message. I believe probably we would get away with it here, but I\u0027d try to look in the future when the contract for the pubsub evolves or we just miss some scenario where we start losing the messages silently, which would be a mess to debug, especially as developers in a few months will already be out of context to know this behavior.\n\nWith that in mind, have you thought about dead lettering these messages instead?\n\nOtherwise I\u0027m fine with merging it, but I think it would be best to somehow mark it as a technical debt",
+      "revId": "4d4bdc1e0373eeb1d1751c76b831208da29c423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
