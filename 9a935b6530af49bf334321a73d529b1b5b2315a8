@@ -16,6 +16,24 @@
       "message": "Are the fastboot commands specific to Kernel or could we toss command.go and reboot.go into some generalized util module for fastboot?",
       "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf72c250_1fa1a898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T19:55:33Z",
+      "side": 1,
+      "message": "They\u0027re not specific to kernel, but I have no specific reason to believe that anyone else will need this in CFT. Would you prefer for me to move it into a generalized util module?",
+      "parentUuid": "4ec820a7_f0e5367f",
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
