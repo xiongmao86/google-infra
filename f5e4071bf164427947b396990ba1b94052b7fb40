@@ -52,6 +52,24 @@
       "parentUuid": "2aeac2cb_d29f1aed",
       "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a8bb87_4b72ad29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-13T02:40:27Z",
+      "side": 1,
+      "message": "wait I actually didn\u0027t realize we are requsting macos11. We should update that but also the flex pool we are using for tryjob don\u0027t have mac arm with 12 https://chrome-swarming.appspot.com/botlist?c\u003did\u0026c\u003dtask\u0026c\u003dos\u0026c\u003dstatus\u0026d\u003dasc\u0026f\u003dpool%3Aluci.flex-internal.try\u0026f\u003dcipd_platform%3Amac-arm64\u0026k\u003dcipd_platform\u0026s\u003did",
+      "parentUuid": "8869bec7_bbab6fe4",
+      "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
