@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e248d7a0_3060e05a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-13T04:46:44Z",
+      "side": 1,
+      "message": "Oh, are you going to use docker container for sandboxing build steps? I\u0027m interested in if you have experimented with it to see the overhead on the build performance.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a53c9c7e175f535a20ef46e783d1089510797056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7b73f6_5bef98be",
