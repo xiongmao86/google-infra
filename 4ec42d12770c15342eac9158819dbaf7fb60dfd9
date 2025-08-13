@@ -34,6 +34,24 @@
       "parentUuid": "c6c410d5_2515d7fb",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e76f7c1_3824186d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1257237
+      },
+      "writtenOn": "2025-08-13T05:29:17Z",
+      "side": 1,
+      "message": "(fyi: example of new way on betty[not capped by suite limitation]. http://go/bbid/8706683777049338145)",
+      "parentUuid": "3941a8e6_f87f40a9",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
