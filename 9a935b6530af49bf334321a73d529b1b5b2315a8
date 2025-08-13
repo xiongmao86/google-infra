@@ -24,6 +24,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f1a9cf_17892f12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f46fd4e_adbede7d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85cbf7c_a4996272",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/b/8706620240928338689/infra",
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec820a7_f0e5367f",
@@ -55,6 +96,24 @@
       "side": 1,
       "message": "They\u0027re not specific to kernel, but I have no specific reason to believe that anyone else will need this in CFT. Would you prefer for me to move it into a generalized util module?",
       "parentUuid": "4ec820a7_f0e5367f",
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd727ec_d01d6ddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf72c250_1fa1a898",
       "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8520e982_7c648724",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d2c871_f476b007",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72e5c19a_8af7f19e",
@@ -153,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c927bbf3_449c5251",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e5c19a_8af7f19e",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e011b11_dffe5fda",
@@ -166,6 +273,30 @@
       "writtenOn": "2025-08-13T19:57:18Z",
       "side": 1,
       "message": "Can now be joined with the `cmd.Run()` that cancel is deferred",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0ac389_f29608b9",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T20:29:30Z",
+      "side": 1,
+      "message": "i\u0027m guessing you just mean whitespace here? i\u0027m intentionally _not_ doing `if cmd.Run() \u003d\u003d nil { return nil }` because we use `err` in L51–56.\n\nif just whitespace: done",
+      "parentUuid": "3e011b11_dffe5fda",
       "range": {
         "startLine": 47,
         "startChar": 0,
