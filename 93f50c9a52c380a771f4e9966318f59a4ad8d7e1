@@ -34,6 +34,29 @@
       "parentUuid": "3dedd04b_1c2223e1",
       "revId": "93f50c9a52c380a771f4e9966318f59a4ad8d7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f51c53_6c62ef9d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-13T23:32:37Z",
+      "side": 1,
+      "message": "Should we do `PublishChangeMessage` then `SaveChangeEvents`? As in the corner case if `SaveChangeEvents` fails, not invoking `PublishChangeMessage` seems cause a bigger problem.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "93f50c9a52c380a771f4e9966318f59a4ad8d7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
