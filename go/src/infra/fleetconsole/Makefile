@@ -41,7 +41,15 @@ tools:
 
 .PHONY: dev-local-db
 dev-local-db:
+	make run-hot-local-db
+
+.PHONY: run-hot-local-db
+run-hot-local-db:
 	air -- -sqldb-connection-url=$(LOCAL_DB_CONNECTION_URL) -sqldb-password-secret=$(LOCAL_DB_PASSWORD_SECRET)
+
+.PHONY: run-hot-dev-db
+run-hot-dev-db:
+	air -- -sqldb-connection-url=$(DEV_DB_CONNECTION_URL) -sqldb-password-secret='$(DEV_DB_PASSWORD_SECRET)'
 
 .PHONY: build
 build: consoleadmin fleetconsoleserver
