@@ -16,6 +16,24 @@
       "message": "Right now, these will come from `app/util/input.go` (eg. `util.AssetCollection`).\n\nAnother option is to turn this into an enum. Thoughts?",
       "revId": "8f690bc17b2649323c6a3f6eb7353a15a965e628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb799175_0fc12dd1",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/entity_update.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-13T18:16:00Z",
+      "side": 1,
+      "message": "Let\u0027s keep it a string for now to avoid too much churn in the proto.\n\nWe can always change it later.",
+      "parentUuid": "06c2998f_36a28b56",
+      "revId": "8f690bc17b2649323c6a3f6eb7353a15a965e628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
