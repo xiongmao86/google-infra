@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f46fd4e_adbede7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T19:58:00Z",
+      "side": 1,
+      "message": "```suggestion\nkernel-provision: Enter \u0026 exit fastbootd mode\n```\n\n\\+ a body for why we need this",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ec820a7_f0e5367f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
