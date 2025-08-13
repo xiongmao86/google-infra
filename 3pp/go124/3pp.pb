@@ -25,7 +25,7 @@ create {
   }
   build {
     install: "install_source.sh"
-    tool: "tools/go122@3@1.22.12"  # depend on the prebuilt version in $PATH
+    tool: "tools/go123@3@1.23.12"  # depend on the prebuilt version in $PATH
   }
 }
 

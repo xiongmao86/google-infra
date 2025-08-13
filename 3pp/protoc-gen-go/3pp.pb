@@ -12,7 +12,7 @@ create {
     patch_version: "chromium.1"
   }
 
-  build { tool: "tools/go" }
+  build { tool: "tools/go124" }
 }
 
 upload { pkg_prefix: "go/github.com/protocolbuffers" }
