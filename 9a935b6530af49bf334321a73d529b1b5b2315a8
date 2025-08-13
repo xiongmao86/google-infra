@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0d2c871_f476b007",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T20:08:11Z",
+      "side": 1,
+      "message": "tl;dr\n\nwith `i :\u003d 1; i \u003c\u003d maxTries; i++`\n\n`log i` not `log i+1`\n\nwith `if i \u003e 1`, no need to do `i-1`",
+      "parentUuid": "abe77f34_d6c26ef2",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72e5c19a_8af7f19e",
         "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
         "patchSetId": 5
