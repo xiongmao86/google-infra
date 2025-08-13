@@ -34,6 +34,24 @@
       "parentUuid": "b655df62_03192e11",
       "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8869bec7_bbab6fe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-13T02:32:54Z",
+      "side": 1,
+      "message": "Ah, can we use macOS 12 for the bot instead in http://shortn/_xRC9kPSGQ2\nfor\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8706695538657193761/+/u/build_packages__pkgbuild_/u/step/161/log/1#:~:text\u003dReferenced%20from%3A%20/opt/s/w/ir/cache/pkgbuild/go%2D3laa0ev20ca3f74ho6m3jffgng/contents/bin/go%20(which%20was%20built%20for%20Mac%20OS%20X%2012.0)\n?",
+      "parentUuid": "2aeac2cb_d29f1aed",
+      "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
