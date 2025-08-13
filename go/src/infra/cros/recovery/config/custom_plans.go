@@ -8,11 +8,14 @@ import (
 	"fmt"
 
 	"google.golang.org/protobuf/types/known/durationpb"
+
+	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
 // DownloadImageToServoUSBDrive creates configuration to download image to USB-drive connected to the servo.
 func DownloadImageToServoUSBDrive(gsImagePath, imageName string) *Configuration {
-	rc := CrosRepairConfig()
+	// Let say it is Browser as it has small config.
+	rc := CrosRepairConfig(tlw.DUTSetupType_CROS_BROWSER)
 	rc.PlanNames = []string{
 		PlanServo,
 		PlanCrOS,
