@@ -22,6 +22,30 @@
       },
       "revId": "3f5709aaaa81f1cbb5566e47f30e4be35b475b90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bbaaa1_818189bd",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-13T09:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b3ff8e_57f32836",
+      "range": {
+        "startLine": 486,
+        "startChar": 8,
+        "endLine": 486,
+        "endChar": 28
+      },
+      "revId": "3f5709aaaa81f1cbb5566e47f30e4be35b475b90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
