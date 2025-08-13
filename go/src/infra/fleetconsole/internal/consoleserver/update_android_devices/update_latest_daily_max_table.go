@@ -96,7 +96,7 @@ func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameH
 				lab_name = $1 AND
 				host_group @> ARRAY[$2] AND
 				run_target = $3 AND
-				LOWER(state) = 'allocated'
+				LOWER(state) = 'busy'
 			`,
 		runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget,
 	).Scan(&currentAllocatedCount)
