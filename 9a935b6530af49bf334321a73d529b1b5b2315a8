@@ -34,6 +34,75 @@
       "parentUuid": "4ec820a7_f0e5367f",
       "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af8f57f_a02e7450",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T19:57:18Z",
+      "side": 1,
+      "message": "The +1 -1 against `i` is a bit \"scary\"\n\nIt can be avoided by using: `i :\u003d 1; i \u003c\u003d maxTries; i++`\n\nAnd doing the sleep at the start of loop like:\n```\nif i \u003e 1 {\n    time.Sleep(waitBetweenTries)\n}\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e5c19a_8af7f19e",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T19:57:18Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tcmd :\u003d CommandContext(cmdCtx, fastbootPath, []string{\"getvar\", \"all\"}, dutAddress)\n\t\tdefer cancel()\n\t\t\n\t\tlog.Printf(\"Running command: %+v\\n\", cmd.Args)\n\t\terr :\u003d cmd.Run()\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e011b11_dffe5fda",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/fastboot/reboot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T19:57:18Z",
+      "side": 1,
+      "message": "Can now be joined with the `cmd.Run()` that cancel is deferred",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "9a935b6530af49bf334321a73d529b1b5b2315a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
