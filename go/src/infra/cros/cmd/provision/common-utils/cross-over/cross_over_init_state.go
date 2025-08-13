@@ -41,6 +41,7 @@ type CrossOverParameters struct {
 	StopServo          bool
 	PartnerMetadata    *api.PartnerMetadata
 	KernelPrebuilts    *api.KernelPrebuilts
+	UseFastboot        bool
 }
 
 // CrossOverInitState starts the servod process.
@@ -91,6 +92,9 @@ func (s CrossOverInitState) Execute(ctx context.Context, log *log.Logger) (*anyp
 }
 
 func (s CrossOverInitState) Next() commonutils.ServiceState {
+	if s.params.UseFastboot {
+		return NewFastbootSetupState(s.params)
+	}
 	return NewSetupUSBState(s.params)
 }
 

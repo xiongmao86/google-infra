@@ -44,6 +44,7 @@ func (c *CrOSProvisionExecutor) GetFirstState(dut *labapi.Dut, dutClient api.Dut
 			return nil, err
 		}
 		servoNexusClient := api.NewServodServiceClient(conn)
+		metadata := api.CrOSProvisionMetadata{}
 		params := &cross_over.CrossOverParameters{
 			DutClient:          dutClient,
 			Dut:                dut,
@@ -51,6 +52,7 @@ func (c *CrOSProvisionExecutor) GetFirstState(dut *labapi.Dut, dutClient api.Dut
 			PostProvisionState: crosProvisionState,
 			ServoNexusClient:   servoNexusClient,
 			PartnerMetadata:    req.GetPartnerMetadata(),
+			UseFastboot:        metadata.GetUseFastboot(),
 		}
 		return cross_over.NewCrossOverInitState(params), nil
 	}
