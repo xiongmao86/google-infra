@@ -16,6 +16,24 @@
       "message": "https://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8706632201940791281/infra",
       "revId": "2ba5eb3886b4b4d78c6658eaaeca3acd6ad2fe6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a634e9c4_73a62e58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-08-13T18:10:38Z",
+      "side": 1,
+      "message": "It works!\n```\n2025/08/13 17:24:39 reboot.go:36: \u003cfoil-provision\u003eWaiting for DUT to be reachable via fastboot command...\n2025/08/13 17:24:39 reboot.go:43: \u003cfoil-provision\u003eRunning command: [/tmp/downloaded-1868826564-fastboot -s tcp:chromeos8-row3-rack7-host3:5554 getvar all]\n2025/08/13 17:25:39 reboot.go:51: \u003cfoil-provision\u003eAttempt 1/3 to connect via fastboot failed: signal: killed\n2025/08/13 17:25:39 reboot.go:53: \u003cfoil-provision\u003eFastboot command timed out.\n2025/08/13 17:25:41 reboot.go:43: \u003cfoil-provision\u003eRunning command: [/tmp/downloaded-1868826564-fastboot -s tcp:chromeos8-row3-rack7-host3:5554 getvar all]\n2025/08/13 17:26:41 reboot.go:51: \u003cfoil-provision\u003eAttempt 2/3 to connect via fastboot failed: signal: killed\n2025/08/13 17:26:41 reboot.go:53: \u003cfoil-provision\u003eFastboot command timed out.\n2025/08/13 17:26:43 reboot.go:43: \u003cfoil-provision\u003eRunning command: [/tmp/downloaded-1868826564-fastboot -s tcp:chromeos8-row3-rack7-host3:5554 getvar all]\n2025/08/13 17:26:43 reboot.go:30: \u003cfoil-provision\u003eDUT is now in fastbootd mode.\n2025/08/13 17:26:43 reboot.go:68: \u003cfoil-provision\u003eRebooting DUT from fastboot(d) mode into normal mode...\n```",
+      "parentUuid": "b978dec7_bee2c851",
+      "revId": "2ba5eb3886b4b4d78c6658eaaeca3acd6ad2fe6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
