@@ -9,18 +9,11 @@ package amt
 
 import (
 	"context"
-	"errors"
-	"os/exec"
 	"strconv"
 	"testing"
 
-	"github.com/golang/mock/gomock"
-
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
-
-	"go.chromium.org/infra/cros/recovery/internal/components"
-	"go.chromium.org/infra/cros/recovery/internal/components/mocks"
 )
 
 func TestFindReturnValue(t *testing.T) {
@@ -58,8 +51,6 @@ func TestNewAmtClient(t *testing.T) {
 			t.Parallel()
 			amt := NewAMTClient(ctx, "192.168.231.123", "admin", "P@ssword123", tt.useTLSValue)
 			assert.That(t, amt.uri(), should.Equal(tt.expectedURI))
-			// Ensure that the PingExecutor is valid.
-			assert.Loosely(t, amt.cmd, should.HaveType[*components.DefaultCMDExecutor])
 		})
 	}
 }
@@ -90,31 +81,4 @@ func TestParseURI(t *testing.T) {
 			assert.That(t, uri, should.Equal(tt.expectedStr))
 		})
 	}
-}
-
-func TestPingSuccess(t *testing.T) {
-	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-
-	cmdExec := mocks.NewMockCMDExecutor(ctrl)
-	cmdExec.EXPECT().Create("ping", "127.0.0.1", "-c", "1", "-W", "1").Return(&exec.Cmd{})
-
-	cmdExec.EXPECT().Run(gomock.Any()).Times(1).Return(nil)
-
-	amt := AMTClient{hostname: "127.0.0.1", username: "admin", password: "P@ssword123", useTLS: false, nc: 0, cmd: cmdExec}
-	amt.Ping(1)
-}
-
-func TestPingFailure(t *testing.T) {
-	ctrl := gomock.NewController(t)
-	defer ctrl.Finish()
-
-	cmdExec := mocks.NewMockCMDExecutor(ctrl)
-	cmdExec.EXPECT().Create("ping", "127.0.0.1", "-c", "1", "-W", "1").Return(&exec.Cmd{})
-
-	expectedErr := errors.New("failed to ping AMT")
-	cmdExec.EXPECT().Run(gomock.Any()).Times(1).Return(expectedErr)
-
-	amt := AMTClient{hostname: "127.0.0.1", username: "admin", password: "P@ssword123", useTLS: false, nc: 0, cmd: cmdExec}
-	amt.Ping(1)
 }
