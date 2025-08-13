@@ -84,8 +84,16 @@ func RetrySetupAdb(log *log.Logger, addr string, timeout time.Duration) error {
 		err := SetupAdb(log, addr)
 		if err == nil {
 			log.Println("Device online")
-
-			return nil
+			// Check if the device is fully booted.
+			booted, err := IsBootCompleted(addr, log)
+			if err != nil {
+				log.Printf("IsBootCompleted check failed: %s", err)
+			}
+			if booted {
+				log.Println("Device has booted")
+				return nil
+			}
+			log.Println("Device online, but not booted. Retrying...")
 		}
 		time.Sleep(retryInterval)
 	}
@@ -200,4 +208,13 @@ func GetBuildVersion(addr string, log *log.Logger) (string, error) {
 	s = strings.ReplaceAll(s, "\n", "")
 	return s, err
 
+}
+
+func IsBootCompleted(addr string, log *log.Logger) (bool, error) {
+	s, err := AdbShellCmd([]string{"getprop", "sys.boot_completed"}, addr, log, DefaultRetryAttempts, DefaultCommandSeconds)
+	if err != nil {
+		return false, err
+	}
+	s = strings.TrimSpace(s)
+	return s == "1", nil
 }
