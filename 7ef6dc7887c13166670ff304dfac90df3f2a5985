@@ -271,6 +271,30 @@
       },
       "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3834199_1145c20f",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-13T08:31:43Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "e9ba7253_2431fbf5",
+      "range": {
+        "startLine": 363,
+        "startChar": 17,
+        "endLine": 363,
+        "endChar": 30
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
