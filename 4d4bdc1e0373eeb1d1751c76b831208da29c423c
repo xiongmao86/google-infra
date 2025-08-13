@@ -34,6 +34,24 @@
       "parentUuid": "63795a6b_1cfbcf7a",
       "revId": "4d4bdc1e0373eeb1d1751c76b831208da29c423c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fce222d_71a5e126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-13T10:47:15Z",
+      "side": 1,
+      "message": "got it, it\u0027s actually weird that you cannot move to DLQ on the first attempt.\n\nIn terms of `logging.Errorf` we would be notified that there is some error, which is good, but would have no way of retrieving the content of the messages and no way to replay them.\n\nI think there are ways to do it correctly though. For example a circuit breaker on the DB level would completely resolve the underlying issue. Gemini also suggests that you can directly move to DLQ, by programatically pushing it and then doing ACK on the original message, which also sounds reasonable.\n\nLet\u0027s remember that the retries are the most basic form of resiliency, they cover us from all sorts of issues, transient errors included. Without them we shouldn\u0027t expect 100% success per any given batch, even during healthy time. This would also mean `loggin.Errorf` would be called on transient errors, which probably is not a great idea. DLQ is also useful for situations where we actually CANNOT process the message. E.g. part of the messages are corrupted, which happens really often. Then you can take a look at the DLQ and see the exact content of the messages, which will often show you that e.g. there is a space in some field.\n\nHaving that said - I don\u0027t want to push any specific idea here, but I think these types of problems are great opportunities to learn. There is a lot of good materials on topics like that and learning on one problem will help us make better decisions quicker for all the similar problems in the future. As long as we keep in mind to try to improve on these problems later on, we are most likely safe to merge this one. Maybe we should have some doc / figma board and add this problem there to discuss in the future?\n\nOkay, sorry for the essay, I think we are safe to merge this one, you can ACK this comment and merge it. We can probably react to the `logging.Errorf` if we see a lot of transient errors being logged",
+      "parentUuid": "3ee0cdbf_f5c2bbaf",
+      "revId": "4d4bdc1e0373eeb1d1751c76b831208da29c423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
