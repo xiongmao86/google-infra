@@ -39,10 +39,10 @@ var CustomProvision = &subcommands.Command{
 	This tool allows provide custom OS versions for a provisioning action.
 
 	ChromeOS: os or os-path
-		e.g.: provision -os eve-release/R86-13380.0.0 dut1
-		e.g.: provision -os-path gs://chromeos-image-archive/eve-release/R86-13380.0.0 dut1
+		e.g.: provision -latest -os eve-release/R86-13380.0.0 dut1
+		e.g.: provision -latest -os-path gs://chromeos-image-archive/eve-release/R86-13380.0.0 dut1
 	AndroiOS: os and os-path
-		e.g.: provision -os 13334867 -os-path android-build/build_explorer/artifacts_list/13334867/brya-trunk_staging-userdebug/brya-ota-13334867.zip dut1
+		e.g.: provision -android -latest -os 13334867 -os-path android-build/build_explorer/artifacts_list/13334867/brya-trunk_staging-userdebug/brya-ota-13334867.zip dut1
 	`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &customProvisionRun{}
@@ -83,7 +83,10 @@ func (c *customProvisionRun) validateInput(args []string) error {
 	if len(args) == 0 {
 		return errors.New("Validate input: No target unit(s) specified")
 	}
-	if c.osName != "" && c.osPath != "" {
+	if c.isAndroid && c.osName == "" && c.osPath == "" {
+		return errors.New("Validate input: For Android devices, you must specify os and os path.")
+	}
+	if !c.isAndroid && c.osName != "" && c.osPath != "" {
 		return errors.New("Validate input: Both os name and os path are specified, you must specify only one of them at a time.")
 	}
 	return nil
