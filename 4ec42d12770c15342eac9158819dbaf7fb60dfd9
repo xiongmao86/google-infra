@@ -52,6 +52,24 @@
       "parentUuid": "3941a8e6_f87f40a9",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed63cd5b_49c4d948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1257237
+      },
+      "writtenOn": "2025-08-13T07:24:16Z",
+      "side": 1,
+      "message": "or we can reuse chrome-uprev-hw as suite name if you prefer.\n(from our side we prefer to keep the same name format (SUITE VARIANT) as other browser side testing as it will also be eventually written into browser\u0027s rdb)",
+      "parentUuid": "7e76f7c1_3824186d",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
