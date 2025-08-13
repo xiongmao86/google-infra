@@ -10,7 +10,7 @@ option go_package = "go.chromium.org/infra/unifiedfleet/app/config";
 
 import "go.chromium.org/infra/unifiedfleet/api/v1/models/state.proto";
 
-// Next Tag: 32
+// Next Tag: 33
 // Config is the configuration data served by luci-config for this app.
 message Config {
   string luci_config_service = 1 [deprecated=true];
@@ -71,6 +71,8 @@ message Config {
 
   // The priority of state change requests from various users.
   StateChangeReqPriority state_change_req_priority = 31;
+  // Change PubSub topics by realm
+  ChangePubSub change_pub_sub = 32;
 }
 
 message OSNetworkConfig {
@@ -124,6 +126,16 @@ message MaintenanceConfigs {
 
   // LUCI UFS maintenance config file
   repeated ConfigFile maintenance_config = 5;
+}
+
+// Next Tag: 7
+message ChangePubSub {
+  string old_browser_lab_admin_realm_topic = 1;
+  string browser_lab_admin_realm_topic = 2;
+  string atl_lab_admin_realm_topic = 3;
+  string atl_lab_chromium_admin_realm_topic = 4;
+  string acs_lab_admin_realm_topic = 5;
+  string sat_lab_internal_user_realm_topic = 6;
 }
 
 message PubSub {
