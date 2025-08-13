@@ -39,10 +39,10 @@ var CustomProvision = &subcommands.Command{
 	This tool allows provide custom OS versions for a provisioning action.
 
 	ChromeOS: os or os-path
-		e.g.: provision -os eve-release/R86-13380.0.0 dut1
-		e.g.: provision -os-path gs://chromeos-image-archive/eve-release/R86-13380.0.0 dut1
+		e.g.: provision -latest -os eve-release/R86-13380.0.0 dut1
+		e.g.: provision -latest -os-path gs://chromeos-image-archive/eve-release/R86-13380.0.0 dut1
 	AndroiOS: os and os-path
-		e.g.: provision -os 13334867 -os-path android-build/build_explorer/artifacts_list/13334867/brya-trunk_staging-userdebug/brya-ota-13334867.zip dut1
+		e.g.: provision -android -latest -os 13334867 -os-path android-build/build_explorer/artifacts_list/13334867/brya-trunk_staging-userdebug/brya-ota-13334867.zip dut1
 	`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &customProvisionRun{}
