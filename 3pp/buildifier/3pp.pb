@@ -5,7 +5,7 @@ create {
     }
   }
 
-  build { tool: "tools/go" }
+  build { tool: "tools/go124" }
 
   package {
     version_file: ".versions/buildifer.version"

@@ -11,7 +11,7 @@ create {
     unpack_archive: true
   }
 
-  build { tool: "tools/go" }
+  build { tool: "tools/go124" }
 }
 
 upload { pkg_prefix: "tools" }

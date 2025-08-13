@@ -10,7 +10,7 @@ create {
     }
   }
   build {
-    tool: "tools/go"
+    tool: "tools/go124"
   }
 }
 
