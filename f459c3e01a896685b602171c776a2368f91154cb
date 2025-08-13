@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31b590f_551dbd27",
+        "filename": "go/src/infra/cros/karte/api/bigquery/failure_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-13T22:37:08Z",
+      "side": 1,
+      "message": "is it right package?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56479e95_1fc4a5f7",
+        "filename": "go/src/infra/cros/karte/api/bigquery/failure_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-13T22:37:08Z",
+      "side": 1,
+      "message": "that seems like `CreateRow` not a save as nothing is saved here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4da546_e2c5216e",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-13T22:37:08Z",
+      "side": 1,
+      "message": "nits: please always link a bug or person name who will address todo.",
+      "range": {
+        "startLine": 662,
+        "startChar": 5,
+        "endLine": 662,
+        "endChar": 9
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023d405f_c4b64352",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-13T22:37:08Z",
+      "side": 1,
+      "message": "is it need to be public?if not please make it private",
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
