@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd599278_dd3f2de5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4266672
+      },
+      "writtenOn": "2025-08-13T05:12:08Z",
+      "side": 1,
+      "message": "honestly I\u0027m not sure and open to discussion. Last time I played around with it docker container cold start time was ~100-200 milli-seconds which isn\u0027t *that* terrible. The nice thing is that it ends up being platform agnostic since macos and windows use a VM for container support. \n\nFor faster startup there is also AWS Firecracker: https://github.com/firecracker-microvm/firecracker. However it ends up being platform specific to linux currently afaik. \n\nFor macos there is techniquely no official native container support although the \"deprecated\" sandbox-exec is used successfully by bazel for now: https://github.com/bazelbuild/bazel/blob/master/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java#L61. More on macos sandbox-exec here: https://jmmv.dev/2019/11/macos-sandbox-exec.html. \n\nI\u0027m not too familar with the windows story currently but I think it\u0027s slightly better than macos. \n\nHappy to hear any ideas you have!",
+      "parentUuid": "e248d7a0_3060e05a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a53c9c7e175f535a20ef46e783d1089510797056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7b73f6_5bef98be",
