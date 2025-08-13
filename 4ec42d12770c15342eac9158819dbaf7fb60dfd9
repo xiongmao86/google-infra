@@ -16,6 +16,24 @@
       "message": "Can we get more information why this is needed and the suite can be reduced to fit within the 3 hr limit or go into a private pool? we are very strict with granting any exemption.",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3941a8e6_f87f40a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1257237
+      },
+      "writtenOn": "2025-08-13T05:21:54Z",
+      "side": 1,
+      "message": "Sure Julio.\n\nTLDR: We\u0027re not adding new tests, and there were no changes on what/when/where these tests will be run. It was just the year-long older way we run this test is not detected by this limitation.\n\nYou can treat these as a combination of bvt-tast-cq-hw equivalant on selected very small amount of Browser CQ CLs, Browser postsubmit waterfall, and Browser-\u003eCrOS pre-roll.\n\nMore details below.\n\n1. These tests contains all dep:chrome group:mainline not informational tast tests. It was used to verify a new Chrome is good on ChromeOS from Browser infra.\n2. Due to limitations on provisioning steps of CrOS test infra, we were using a highly customized autotest wrapper to run these tast test, leaving the only limited tast tests that still wrapped via autotest, and we send multiple items in  `repeated CTPRequest` within 1 cros_test_platform where each request contains only 1 shard (and test_args to be total shards and shard index so that shard count can be customized from browser side per builder. slower boards/cq vs ci/etc). This way slipped CTP\u0027s suite limit detection for years and was never discovered or aware of. (examples: browser builds: http://go/bbid/8706682538792997169, related CTP: http://go/bbid/8706682120173928641)\n3. Last quarter we improved provisioning steps of cros test infra (see http://go/tfc-chrome) so it can override the Chrome browser after deploying CrOS, so we now can deprecate the autotest wrapper and shift to tast-first-class(or cft tast direct run if you name it). this improves sharding and retries from CTP side and can save resources for the infra.\n4. If you concern is about no matter scheduling DUTs or bots running CTP, this change will be no negative impact (and potentially positive when retires are involved) since in the past multiple CTPRequest is within 1 cros_test_platform task and all shards will be requested to be scheduled together.\n5. It will eventually replace chrome-uprev-hw (see added TODO remove comments in above lines of code). chrome-uprev-hw is the same tests but run from cq-orchestrator. we want Chrome on ChromeOS testing to happen earlier so issues can be detected earlier and continously. (http://go/chrome-uprev-cq-test-dedup)\n6. We used to have private pool many years ago but Fleet and us decided to merge it back to shard pool (for internal builders) so some DUT resources can be freed for AL. (http://go/lacros-duts)",
+      "parentUuid": "c6c410d5_2515d7fb",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
