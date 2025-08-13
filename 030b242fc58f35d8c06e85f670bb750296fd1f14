@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05516e3b_79f8dc65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-13T18:55:21Z",
+      "side": 1,
+      "message": "I created a new chain here:\n* [CL 1](https://chromium-review.googlesource.com/c/infra/infra/+/6845097)\n* [CL 2](https://chromium-review.googlesource.com/c/infra/infra/+/6845098)",
+      "parentUuid": "2f650927_05868905",
+      "revId": "030b242fc58f35d8c06e85f670bb750296fd1f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f57ee06_785cd37a",
         "filename": "go/src/infra/cros/recovery/config/config_amt.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-11T21:57:02Z",
       "side": 1,
       "message": "qq can i ask to remove this plan from android and browser configurations. if not then i will try to do by myself.",
+      "revId": "030b242fc58f35d8c06e85f670bb750296fd1f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae3db00_b5ca8766",
+        "filename": "go/src/infra/cros/recovery/config/config_amt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-13T18:55:21Z",
+      "side": 1,
+      "message": "I am going to look into why this is and follow up with a bug. We are removing an action from a repair plan pertaining to a peripheral and am not really sure how we can specify that a peripheral only pertains Cros and not to Android or the Browser. Perhaps these lines will stay removed?",
+      "parentUuid": "8f57ee06_785cd37a",
       "revId": "030b242fc58f35d8c06e85f670bb750296fd1f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
