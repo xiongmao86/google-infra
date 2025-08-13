@@ -16,6 +16,24 @@
       "message": "Why mac CQ failed?",
       "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aeac2cb_d29f1aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-13T02:24:19Z",
+      "side": 1,
+      "message": "Probably due to go125 drops support for macos11. I will pin the go version on mac for now.",
+      "parentUuid": "b655df62_03192e11",
+      "revId": "f5e4071bf164427947b396990ba1b94052b7fb40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
