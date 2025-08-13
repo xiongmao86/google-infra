@@ -8,12 +8,14 @@ package statemachine
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
+	"go.chromium.org/infra/cros/cmd/cft/common/fastboot"
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
@@ -28,7 +30,10 @@ func NewExitFastbootdState(service *service.KernelProvisionService) commonutils.
 }
 
 func (s *ExitFastbootdState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	// TODO: b/396483984 - Exit fastbootd state.
+	if err := fastboot.RebootOutOfFastboot(ctx, log, s.service.FastbootPath, s.service.DUT.GetChromeos().GetSsh().GetAddress()); err != nil {
+		log.Println("Failed to reboot from fastbootd back into normal mode.")
+		return nil, api.InstallResponse_STATUS_POST_PROVISION_SETUP_FAILED, fmt.Errorf("rebooting from fastbootd into normal mode: %w", err)
+	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
