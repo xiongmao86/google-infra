@@ -75,7 +75,7 @@ make tools
 Then, run the server with:
 
 ```sh
-make dev-local-db
+make run-hot-local-db
 ```
 
 This will automatically rebuild and restart the server when you make changes to
