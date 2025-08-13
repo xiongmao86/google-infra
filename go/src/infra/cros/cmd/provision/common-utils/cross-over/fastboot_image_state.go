@@ -14,12 +14,11 @@ import (
 	"os"
 	"path/filepath"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/infra/cros/cmd/provision/common-utils/cache"
 	"google.golang.org/protobuf/types/known/anypb"
 
-	"go.chromium.org/chromiumos/config/go/test/api"
-
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
-	"go.chromium.org/infra/cros/cmd/provision/common-utils/cache"
 )
 
 const (
