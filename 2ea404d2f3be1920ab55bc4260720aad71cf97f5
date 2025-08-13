@@ -16,6 +16,24 @@
       "message": "This seems hard to maintain? As it\u0027s easy for a newly added peripheral plan miss here.\n\nShould we instead make this configurationWithPeripheralPlans, and call here when `ds !\u003d tlw.DUTSetupType_CROS_BROWSER`?",
       "revId": "2ea404d2f3be1920ab55bc4260720aad71cf97f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4de5f7d_755a4706",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_browser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-13T23:30:55Z",
+      "side": 1,
+      "message": "resolved offline: that is just optimization fro browser and not a peripheral specific.",
+      "parentUuid": "1cf5b0dd_8c40af79",
+      "revId": "2ea404d2f3be1920ab55bc4260720aad71cf97f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
