@@ -55,11 +55,23 @@ func (c *FoilProvisionExecutor) GetFirstState(dut *labapi.Dut, dutClient api.Dut
 	return state_machine.NewFoilPreInitState(cs), nil
 }
 
+func unpackMetadata(req *api.InstallRequest) (*api.CrOSProvisionMetadata, error) {
+	m := api.CrOSProvisionMetadata{}
+	if err := req.Metadata.UnmarshalTo(&m); err != nil {
+		return &m, fmt.Errorf("improperly formatted input proto metadata, %w", err)
+	}
+	return &m, nil
+}
+
 func crossOverProvisionState(dut *labapi.Dut, dutClient api.DutServiceClient, servoNexusAddr string, req *api.InstallRequest) (commonutils.ServiceState, error) {
 	if servoNexusAddr == "" {
 		return nil, fmt.Errorf("servoNexusAdd required for crossover provision")
 	}
 	conn, err := grpc.Dial(servoNexusAddr, grpc.WithInsecure())
+	if err != nil {
+		return nil, err
+	}
+	metadata, err := unpackMetadata(req)
 	if err != nil {
 		return nil, err
 	}
@@ -70,6 +82,7 @@ func crossOverProvisionState(dut *labapi.Dut, dutClient api.DutServiceClient, se
 		ServoNexusClient: servoNexusClient,
 		PartnerMetadata:  req.GetPartnerMetadata(),
 		KernelPrebuilts:  req.GetKernelPrebuilts(),
+		UseFastboot:      metadata.GetUseFastboot(),
 	}
 	return cross_over.NewCrossOverInitState(params), nil
 }
