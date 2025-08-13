@@ -70,6 +70,24 @@
       "parentUuid": "7e76f7c1_3824186d",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0179461_a86c4e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-13T19:29:58Z",
+      "side": 1,
+      "message": "Well the issue is that SuiteLimits imposes a 3hr AGGREGATED DUT time per request and we do this purposely so that requests do not individually take up too many resources and cause priority inversions in scheduling. Is there any way to split these testing suites into smaller chunks so that they don\u0027t violate the SuiteLimits rulings? In general we are not granting any more exemptions unless there is truly no alternative.",
+      "parentUuid": "ed63cd5b_49c4d948",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
