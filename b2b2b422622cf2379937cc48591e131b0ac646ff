@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64234891_eb8375db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-13T19:14:43Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8706625725162747761/+/u/cros_test_runner/u/step/15/log/3",
+      "revId": "b2b2b422622cf2379937cc48591e131b0ac646ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
