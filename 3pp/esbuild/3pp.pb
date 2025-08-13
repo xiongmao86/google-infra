@@ -11,7 +11,7 @@ create {
     patch_version: "chromium.2"
   }
   build {
-    tool: "tools/go"
+    tool: "tools/go124"
   }
 }
 
