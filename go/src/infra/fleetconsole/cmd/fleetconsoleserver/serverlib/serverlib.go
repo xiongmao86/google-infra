@@ -139,12 +139,15 @@ func ServerMain(srv *server.Server) error {
 	})
 
 	pubsub.RegisterJSONPBHandler("update-android-devices", func(ctx context.Context, msg pubsub.Message, tp *omnilab_pubsub.MonitoredRecord) error {
-		logging.Infof(ctx, "Pubsub message received: %v", tp)
-
 		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
 			Host: tp,
 		})
-		return errors.WrapIf(err, "PUBSUB update-android-devices")
+		if err != nil {
+			logging.Errorf(ctx, "PUBSUB update-android-devices: %v", err)
+		}
+
+		// Always reply with 200 to avoid pubsub message retries
+		return nil
 	})
 
 	logging.Infof(srv.Context, "End initialization of console server.")
