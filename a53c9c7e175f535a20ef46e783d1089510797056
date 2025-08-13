@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5359f087_20e4d969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-13T05:56:54Z",
+      "side": 1,
+      "message": "\u003e cold start time was ~100-200 milli-seconds which isn\u0027t that terrible.\n\nIt would probably be worth measuring the overhead on the entire build. There are many local steps that complete instantly. Adding 100ms on every single local step may/may not have a visible impact. But, if you can compromise the slow down for the correctness, it may still be valuable.\n\n\u003e The nice thing is that it ends up being platform agnostic since macos and windows use a VM for container support.\n\nAFAIK, there is only Linux container for macOS. So, platform specific local steps may not be able to run with Linux container. \n\nLocal steps on Windows also would need to run Windows container. (I\u0027m also not familiar, but I understand that it shares the host kernel. It doesn\u0027t seem to be the case with Hyper-V, though: https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container)\n\nIn any case, you would need to specify which container images to run for local sandboxing. We would need to discuss about how to configure it.\n\nI would probably choose another isolation without needing container images. But, I don\u0027t know, yet.\n\n\u003e I\u0027m not too familar with the windows story currently but I think it\u0027s slightly better than macos.\n\nWhen I researched before, BuildXL/Detours looked good in terms of the overhead.\n(Also discussed with you a bit on this thread:\nhttps://chromium.slack.com/archives/C08SJ9DH4BZ/p1749206562598689?thread_ts\u003d1749155975.836949\u0026cid\u003dC08SJ9DH4BZ)\n\nAgain, it really depends on what level of sandboxing you want. I think we need to discuss on a doc or a bug before starting the whole implementation. Does that make sense?",
+      "parentUuid": "dd599278_dd3f2de5",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a53c9c7e175f535a20ef46e783d1089510797056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7b73f6_5bef98be",
