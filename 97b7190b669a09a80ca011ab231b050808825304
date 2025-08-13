@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4366063_036bb7d6",
+        "filename": "go/src/infra/cros/cmd/cft/common/fastboot/reboot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-08-13T21:01:43Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n\t\tif !errors.Is(err, context.DeadlineExceeded) {\n\t\t\treturn fmt.Errorf(\"fastboot command failed with non-timeout error: %w\", err)\n\t\t}\n\t\tlog.Println(\"Fastboot command timed out.\")\n\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "97b7190b669a09a80ca011ab231b050808825304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
