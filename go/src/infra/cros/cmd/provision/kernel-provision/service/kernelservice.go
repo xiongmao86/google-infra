@@ -22,7 +22,7 @@ type KernelProvisionService struct {
 	DUT         *labapi.Dut
 	// LocalArtifactPaths contains the local paths to the downloaded kernel prebuilt artifacts that will be flashed.
 	// The keys are the full Android Build paths (i.e., partition_image.image_path.Path),
-	// and the values are absolute local paths to the downloaded files..
+	// and the values are absolute local paths to the downloaded files.
 	LocalArtifactPaths map[string]string
 	// FastbootPath contains the local path to the downloaded fastboot executable.
 	FastbootPath string
