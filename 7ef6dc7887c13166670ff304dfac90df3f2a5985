@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5889d78_d14ef304",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-13T02:42:21Z",
+      "side": 1,
+      "message": "Thank you. The latest patch looks good.",
+      "parentUuid": "2fdc9f57_63d07739",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc6506e5_cbf75f87",
