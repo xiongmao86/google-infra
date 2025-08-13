@@ -53,10 +53,38 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 		}
 	}
 
+	totalSize, err := queryDbCountPlatformRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
+	if err != nil {
+		if errors.Is(err, context.Canceled) {
+			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
+		}
+		logging.Errorf(ctx, "failed to count repair metrics: %s", err)
+		return nil, err
+	}
+
 	return &fleetconsolerpc.ListRepairMetricsResponse{
 		RepairMetrics: results,
 		NextPageToken: nextPageToken,
+		TotalSize:     totalSize,
 	}, nil
+}
+
+func queryDbCountPlatformRepairMetrics(ctx context.Context, db *sql.DB, filters string) (int32, error) {
+	query, err := buildQueryCountPlatformRepairMetrics(filters)
+	if err != nil {
+		return 0, err
+	}
+
+	var totalSize int32
+	err = db.QueryRowContext(ctx, query.Statement, query.Parameters...).Scan(&totalSize)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return 0, nil
+		}
+		return 0, errors.Fmt("failed to execute count query: %w", err)
+	}
+
+	return totalSize, nil
 }
 
 func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, orderby string, offset, pageSize int) ([]*fleetconsolerpc.RepairMetric, bool, error) {
@@ -127,6 +155,25 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 	qBuilder, err = qBuilder.WithOrderByClauseWithOverride(orderby, "minimum_repairs desc", override)
 	if err != nil {
 		return nil, utils.InvalidOrderByError(err)
+	}
+
+	query, err := qBuilder.Build(nil)
+	if err != nil {
+		return nil, errors.Fmt("failed to build query: %w", err)
+	}
+
+	return query, nil
+}
+
+func buildQueryCountPlatformRepairMetrics(filters string) (*queryutils.Query, error) {
+	if filters != "" {
+		filters += " AND "
+	}
+	filters += "host_group != \"\" AND run_target != \"\""
+
+	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).WithRawSelectClause("SELECT COUNT(*) AS totalRepairMetrics").WithWhereClause(filters, nil)
+	if err != nil {
+		return nil, utils.InvalidFilterError(err)
 	}
 
 	query, err := qBuilder.Build(nil)
