@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/infra/cros/recovery/config"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
 // Testing plans here as that required access to execs and we try to avoid extra linking.
@@ -49,25 +50,25 @@ func TestLabstationDeployConfig(t *testing.T) {
 // TestCrosRepairConfig verifies the cros repair configuration.
 func TestCrosRepairConfig(t *testing.T) {
 	t.Parallel()
-	verifyConfig("dut-repair", t, config.CrosRepairConfig())
+	verifyConfig("dut-repair", t, config.CrosRepairConfig(tlw.DUTSetupType_CROS))
 }
 
 // TestMHRepairConfig verifies the ATE repair configuration.
 func TestMHRepairConfig(t *testing.T) {
 	t.Parallel()
-	verifyConfig("mh-repair", t, config.MHRepairConfig())
+	verifyConfig("mh-repair", t, config.MHRepairConfig(tlw.DUTSetupType_CROS))
 }
 
 // TestCrosDeployConfig verifies the cros deploy configuration.
 func TestCrosDeployConfig(t *testing.T) {
 	t.Parallel()
-	verifyConfig("dut-deploy", t, config.CrosDeployConfig())
+	verifyConfig("dut-deploy", t, config.CrosDeployConfig(tlw.DUTSetupType_CROS))
 }
 
 // TestMHDeployConfig verifies the MH deploy configuration.
 func TestMHDeployConfig(t *testing.T) {
 	t.Parallel()
-	verifyConfig("mh-deploy", t, config.MHDeployConfig())
+	verifyConfig("mh-deploy", t, config.MHDeployConfig(tlw.DUTSetupType_CROS))
 }
 
 // TestAndroidRepairConfig verifies the android repair configuration.

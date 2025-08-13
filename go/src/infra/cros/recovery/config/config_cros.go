@@ -4,6 +4,8 @@
 
 package config
 
+import "go.chromium.org/infra/cros/recovery/tlw"
+
 // setAllowFail updates allowFail property and return plan.
 func setAllowFail(p *Plan, allowFail bool) *Plan {
 	p.AllowFail = allowFail
@@ -11,8 +13,8 @@ func setAllowFail(p *Plan, allowFail bool) *Plan {
 }
 
 // CrosRepairConfig provides config for repair cros setup in the lab task.
-func CrosRepairConfig() *Configuration {
-	return &Configuration{
+func CrosRepairConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanDolos,
@@ -39,28 +41,36 @@ func CrosRepairConfig() *Configuration {
 			PlanPASIT:         setAllowFail(pasitRepairPlan(), true),
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		}}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // CrosVerifyConfig provides config for verify testbed in the lab.
-func CrosVerifyConfig() *Configuration {
-	plans := CrosRepairConfig().GetPlans()
-	// remove closing plan as it will be added by default.
-	delete(plans, PlanClosing)
-	plans[PlanCrOSBase] = setAllowFail(crosBasePlan(basePlanTypeVerify), false)
+func CrosVerifyConfig(ds tlw.DUTSetupType) *Configuration {
+	c := CrosRepairConfig(ds)
 	conf := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanCrOS,
 		},
-		Plans: plans,
+		Plans: make(map[string]*Plan),
 	}
+	// remove all plans except required.
+	for _, pn := range conf.PlanNames {
+		conf.Plans[pn] = c.GetPlans()[pn]
+	}
+	// Override cros plan.
+	conf.Plans[PlanCrOSBase] = setAllowFail(crosBasePlan(basePlanTypeVerify), false)
 	removeRecoveries(conf)
 	return conf
 }
 
 // CrosRepairWithDeepRepairConfig provides config for combination of deep repair + normal repair.
-func CrosRepairWithDeepRepairConfig() *Configuration {
-	return &Configuration{
+func CrosRepairWithDeepRepairConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanDolos,
@@ -92,11 +102,16 @@ func CrosRepairWithDeepRepairConfig() *Configuration {
 			PlanPASIT:          setAllowFail(pasitRepairPlan(), true),
 			PlanClosing:        setAllowFail(crosClosePlan(), true),
 		}}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // MHRepairConfig provides config for repair AndroidOS setup.
-func MHRepairConfig() *Configuration {
-	return &Configuration{
+func MHRepairConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanDolos,
@@ -124,28 +139,36 @@ func MHRepairConfig() *Configuration {
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		},
 	}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // MHVerifyConfig provides config for verify AndroidOS setup.
-func MHVerifyConfig() *Configuration {
-	plans := MHRepairConfig().GetPlans()
-	// remove closing plan as it will be added by default.
-	delete(plans, PlanClosing)
-	plans[PlanCrOSBase] = setAllowFail(crosBasePlan(basePlanTypeVerify), false)
+func MHVerifyConfig(ds tlw.DUTSetupType) *Configuration {
+	c := MHRepairConfig(ds)
 	conf := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanCrOS,
 		},
-		Plans: plans,
+		Plans: make(map[string]*Plan),
 	}
+	// remove all plans except required.
+	for _, pn := range conf.PlanNames {
+		conf.Plans[pn] = c.GetPlans()[pn]
+	}
+	// Override cros plan.
+	conf.Plans[PlanCrOSBase] = setAllowFail(crosBasePlan(basePlanTypeVerify), false)
 	removeRecoveries(conf)
 	return conf
 }
 
 // MHRepairWithDeepRepairConfig provides config for combination of deep repair + normal repair.
-func MHRepairWithDeepRepairConfig() *Configuration {
-	return &Configuration{
+func MHRepairWithDeepRepairConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanDolos,
@@ -177,11 +200,16 @@ func MHRepairWithDeepRepairConfig() *Configuration {
 			PlanPASIT:          setAllowFail(pasitRepairPlan(), true),
 			PlanClosing:        setAllowFail(crosClosePlan(), true),
 		}}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // CrosDeployConfig provides config for deploy cros setup in the lab.
-func CrosDeployConfig() *Configuration {
-	return &Configuration{
+func CrosDeployConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanServoFwUpdate,
@@ -213,11 +241,16 @@ func CrosDeployConfig() *Configuration {
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		},
 	}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // MHDeployConfig provides config for deploy cros setup in the MH.
-func MHDeployConfig() *Configuration {
-	return &Configuration{
+func MHDeployConfig(ds tlw.DUTSetupType) *Configuration {
+	c := &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,
 			PlanServoFwUpdate,
@@ -249,6 +282,11 @@ func MHDeployConfig() *Configuration {
 			PlanClosing:       setAllowFail(crosClosePlan(), true),
 		},
 	}
+	// Browser does not need many plans.
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+		simplifyConfigurationForBrowser(c)
+	}
+	return c
 }
 
 // crosClosePlan provides plan to close cros repair/deploy tasks.
