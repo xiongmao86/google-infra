@@ -34,6 +34,23 @@
       "parentUuid": "8e8644d9_3a044dbb",
       "revId": "6771f8280e5b89002167e4894fbef3783e7f5cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b84c07_7bba07cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-08-13T13:22:07Z",
+      "side": 1,
+      "message": "Latest dockerized-tradefed image (7b2b1ca9c3f7fe6deb2dd038576b5dda5a5b74b4df0feb3f79161432e1f4f52f) contains the dependent change, this should be safe to land now.",
+      "revId": "6771f8280e5b89002167e4894fbef3783e7f5cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
