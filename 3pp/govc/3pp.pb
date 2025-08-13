@@ -10,7 +10,7 @@ create {
       tag_pattern: "v%s"
     }
   }
-  build { tool: "tools/go" }
+  build { tool: "tools/go124" }
 }
 
 upload { pkg_prefix: "tools" }
