@@ -1,0 +1,23 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package unifiedfleet.api.v1.models;
+
+option go_package = "go.chromium.org/infra/unifiedfleet/api/v1/models;ufspb";
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+
+message EntityUpdate {
+  // From app/util/input.go
+  string entity_type = 1; // eg. assets
+  string entity_id = 2; // eg. C123456
+  // From app/util/realm.go
+  string realm = 3; // eg. @internal:ufs/os-atl
+  google.protobuf.Timestamp update_time = 4 [
+      (google.api.field_behavior) = OUTPUT_ONLY];
+  bool deleted = 5;
+}
