@@ -16,6 +16,24 @@
       "message": "Hey Pietro, I understand the problem that\u0027s happening here, but at the same time I have to say it\u0027s not really a good pattern to do 200 on each message. I believe probably we would get away with it here, but I\u0027d try to look in the future when the contract for the pubsub evolves or we just miss some scenario where we start losing the messages silently, which would be a mess to debug, especially as developers in a few months will already be out of context to know this behavior.\n\nWith that in mind, have you thought about dead lettering these messages instead?\n\nOtherwise I\u0027m fine with merging it, but I think it would be best to somehow mark it as a technical debt",
       "revId": "4d4bdc1e0373eeb1d1751c76b831208da29c423c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee0cdbf_f5c2bbaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-13T10:08:37Z",
+      "side": 1,
+      "message": "Dead lettering was my first option as well but pubsub requires that the message gets retried at least 5 times before it gets sent to the dead letter, plus I can\u0027t really think of a situation where I would like to reply those failed messages so storing them feels unnecessary. \n\nFailed messages would still get logged (per `logging.Errorf`) so I don\u0027t really think we miss much in terms of debugging.\n\nMaybe this merits a more proper discussion I can bring it up in tomorrow\u0027s stand up, especially since it\u0027s not that urgent",
+      "parentUuid": "63795a6b_1cfbcf7a",
+      "revId": "4d4bdc1e0373eeb1d1751c76b831208da29c423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
