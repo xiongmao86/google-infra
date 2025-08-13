@@ -223,6 +223,30 @@
       },
       "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2219521a_f039f508",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-13T08:27:01Z",
+      "side": 1,
+      "message": "I\u0027ve chosen these messages and the style of writing the tests for consistency with the other 2 (existing) tests for `Writer`.\n\nI think there\u0027s a lot to improve for these tests in general. I\u0027ll follow-up.",
+      "parentUuid": "6d7cc86d_280faf67",
+      "range": {
+        "startLine": 363,
+        "startChar": 17,
+        "endLine": 363,
+        "endChar": 30
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
