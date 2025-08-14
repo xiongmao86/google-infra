@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4948d3fe_b031b281",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-14T17:01:02Z",
+      "side": 1,
+      "message": "why BUILD associated with BUILDING? maybe keep the name without changes?",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "9d141e0edb711275e1fedc3c1f6b9665c3ab48a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
