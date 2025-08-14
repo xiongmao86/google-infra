@@ -108,8 +108,8 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 			"--google-device-setup:set-global-setting", "verifier_verify_adb_installs=0",
 			"--reporter-template", "template/reporters/subprocess-reporter",
 			"--template:map", "reporters=template/reporters/xml-reporter.xml",
+			"--template:map", "extra-preparers=google/template/preparers/desktop-lab-xts",
 			"--metricsreporter:metrics-folder", logPath, "--max-run-time", maxRuntime,
-			"--google-device-setup:run-command", "am switch-user 10",
 		)
 
 		if testType != "csuite" {
