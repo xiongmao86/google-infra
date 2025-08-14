@@ -221,10 +221,11 @@ var Jobs = []*cron.CronTab{
 	},
 	{
 		// Sync Nlyte device information
-		Name:     "ufs.nlyte_devices.sync",
-		Time:     1 * time.Hour,
-		TrigType: cron.EVERY,
-		Job:      fetchNlyteBigQueryData,
+		Name:          "ufs.nlyte_devices.sync",
+		Time:          3 * time.Hour,
+		TrigType:      cron.DAILY,
+		DisableJitter: true, // Nlyte sync needs to run at 3AM precisely due to data race
+		Job:           fetchNlyteBigQueryData,
 	},
 	{
 		// This job is not meant to be run by the cron. This will
