@@ -204,9 +204,13 @@ type StepRule struct {
 	REProxyConfig *execute.REProxyConfig `json:"reproxy_config,omitempty"`
 
 	// Timeout specifies time duration for the remote execution call of the step.
-	// Timeout*2 will be set to remote action's timeout to
-	// expect cache hit for long command execution.
 	Timeout string `json:"timeout,omitempty"` // duration format
+
+	// ExecTimeout specifies time duration for the action's timeout fo the remote execution call
+	// of the step.
+	// If not specified, Timeout*2 will be set to expect cache hit for long command execution
+	// in the next build.
+	ExecTimeout string `json:"exec_timeout,omitempty"` // duration format
 
 	// Handler name.
 	Handler string `json:"handler,omitempty"`
