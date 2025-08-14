@@ -33,11 +33,12 @@ const (
 
 // CronTab describes the job to be run by cron
 type CronTab struct {
-	Name     string                          // Name of the job
-	Time     time.Duration                   // Min inteval between triggers
-	TrigType DurationType                    // Refer to the const above for available options
-	Job      func(ctx context.Context) error // Target routine to trigger
-	preempt  chan int                        // Int channel to preempt timer and trigger the job
+	Name          string                          // Name of the job
+	Time          time.Duration                   // Min interval between triggers
+	TrigType      DurationType                    // Refer to the const above for available options
+	Job           func(ctx context.Context) error // Target routine to trigger
+	DisableJitter bool                            // If true, disable 5% quanta jitter for this job
+	preempt       chan int                        // Int channel to preempt timer and trigger the job
 }
 
 var (
@@ -201,8 +202,10 @@ func Run(ctx context.Context, cronTab *CronTab) {
 
 		// Wait until trigTime.
 		if sleep := time.Until(trigTime); sleep > 0 {
-			// Add jitter: +5% of sleep time to desynchronize cron jobs.
-			sleep = sleep + time.Duration(mathrand.Intn(ctx, int(sleep/20)))
+			if !cronTab.DisableJitter {
+				// Add jitter: +5% of sleep time to desynchronize cron jobs.
+				sleep = sleep + time.Duration(mathrand.Intn(ctx, int(sleep/20)))
+			}
 			timer := time.NewTimer(sleep)
 			cronTab.preempt = make(chan int)
 			select {
