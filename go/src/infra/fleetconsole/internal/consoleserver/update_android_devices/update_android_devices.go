@@ -23,7 +23,8 @@ func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_
 	host, devices := parseHostAndDevice(ctx, labResource)
 	// devices can be nil if there are no devices
 	if host == nil {
-		return errors.Fmt("Invalid host, labResource: %v", labResource)
+		logging.Warningf(ctx, "Skipping host, labResource: %v", labResource)
+		return nil
 	}
 
 	err = updateAndroidDevicesTable(ctx, db, devices)
