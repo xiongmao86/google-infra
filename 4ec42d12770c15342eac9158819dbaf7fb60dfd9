@@ -106,6 +106,24 @@
       "parentUuid": "c0179461_a86c4e36",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d1d1e6_cef681e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-14T16:06:44Z",
+      "side": 1,
+      "message": "My worry is that anytime we add a new suite we are opening up the lab to new risks of uncontrolled pressure. If you are running the same suite that is already exempted then i\u0027ll need you to just run your testing under that suite. As is, the BVT suites having no owner is an anti-pattern and has caused many issues in the past. Combining BVT suites with others just deepens the nesting in this space making it more unmaintainable.\n\nRE: one more side note, isn\u0027t scheduke already resolving priority inversions from label-based swarming scheduling\n\nScheduke is just a scheduler that is more optimal than the last. Priority inversions happen in our space when a long running task, like the ones requested to be exempted in this CL, take hardware for so long that urgent high priority testing, thing cq or release, expires or quick cancels because it wasn\u0027t able to receive a device in time.",
+      "parentUuid": "76e85d6e_2afc6c17",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
