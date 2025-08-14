@@ -33,6 +33,59 @@ DEPS = [
 
 GO_VERSION_RE = re.compile(r'^go (\d+\.\d+(?:\.\d+)?)$', re.MULTILINE)
 
+CIPD_PACKAGES = {
+    'siso': {
+        'platforms': {
+            'linux-386': {
+                'GOOS': 'linux',
+                'GOARCH': '386',
+                'GO386': 'sse2',
+            },
+            'linux-amd64': {
+                'GOOS': 'linux',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'linux-arm64': {
+                'GOOS': 'linux',
+                'GOARCH': 'arm64'
+            },
+            'linux-armv6l': {
+                'GOOS': 'linux',
+                'GOARCH': 'arm64',
+                'GOARM': '6',
+            },
+            'linux-loong64': {
+                'GOOS': 'linux',
+                'GOARCH': 'loong64',
+            },
+            'mac-amd64': {
+                'GOOS': 'darwin',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'mac-arm64': {
+                'GOOS': 'darwin',
+                'GOARCH': 'arm64',
+            },
+            'windows-386': {
+                'GOOS': 'windows',
+                'GOARCH': '386',
+                'GO386': 'sse2',
+            },
+            'windows-amd64': {
+                'GOOS': 'windows',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'windows-arm64': {
+                'GOOS': 'windows',
+                'GOARCH': 'arm64',
+            },
+        },
+    }
+}
+
 
 def RunSteps(api):
   c = api.gclient.make_config()
@@ -92,7 +145,7 @@ def RunSteps(api):
           api.step.empty('skipping as no packages found on this platform')
           continue
 
-        # Build and test.
+        # Build and test for the current platform.
         api.step('go build', ['go', 'build', './...'])
         api.step(
             'go test',
@@ -107,6 +160,14 @@ def RunSteps(api):
                 include=True,
             ))
 
+        # If we'll package this module for CIPD, then try and cross-compile it
+        # for all supported platforms.
+        if dirname in CIPD_PACKAGES:
+          package_config = CIPD_PACKAGES[dirname]
+          for platform, env in package_config['platforms'].items():
+            with api.context(env=env):
+              api.step('go build (%s)' % platform, ['go', 'build', './...'])
+
 
 def GenTests(api):
 
@@ -117,7 +178,7 @@ def GenTests(api):
     check(step.cwd == api.path.cache_dir / 'builder' / 'build' / module_name)
 
   yield api.test(
-      'basic',
+      'basic_no_cipd',
       api.buildbucket.try_build(
           project='infra',
           builder='generic tester',
@@ -186,6 +247,50 @@ def GenTests(api):
           '-fullpath', '-json', './...'
       ]),
       api.post_process(CheckGoDir, 'bar'),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'with_cipd',
+      api.buildbucket.try_build(
+          project='infra',
+          builder='generic tester',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
+      api.step_data('find go.mod files', api.file.glob_paths(['siso/go.mod'])),
+      api.post_process(
+          StepCommandContains,
+          'install infra/tools/result_adapter.ensure_installed',
+          ['-ensure-file', 'infra/tools/result_adapter/${platform} prod']),
+      api.step_data(
+          'go module siso.read go.mod',
+          api.file.read_text(
+              textwrap.dedent('''
+              module go.chromium.org/build/siso
+              go 1.23.4'''))),
+      api.post_process(
+          StepCommandContains, 'go module siso.ensure_installed',
+          ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
+      api.override_step_data(
+          'go module siso.go list',
+          stdout=api.raw_io.output_text("""{
+                                        "Name": "main",
+                                        }
+                                        {
+                                        "Name": "subpkg",
+                                        }""")),
+      api.post_process(StepCommandContains, 'go module siso.go test', [
+          'rdb', 'stream', '-module-name', 'build > //siso:go_tests',
+          '-module-scheme', 'go', '-var', 'platform:linux', '-new', '-realm',
+          'infra:try', '-include', '--',
+          '[START_DIR]/cipd_tool/infra/tools/result_adapter/'
+          '6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77/'
+          'result_adapter', 'go', '--', 'go', 'test', '-shuffle=on',
+          '-fullpath', '-json', './...'
+      ]),
+      api.post_process(MustRun, 'go module siso.go build (linux-386)'),
+      api.post_process(CheckGoDir, 'siso'),
       api.post_process(StatusSuccess),
       api.post_process(DropExpectation),
   )
