@@ -182,9 +182,9 @@ func TestTranslateMoblyResults(t *testing.T) {
 	startTimeProto2 := timestamppb.New(startTime2)
 	duration2 := endTime2.Sub(startTime2)
 	resultsRootDir := "resultsRootDir"
-	expected := []*api.TestCaseResult{
+	expectedAllTestCases := []*api.TestCaseResult{
 		{
-			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
+			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest:.test_hello"},
 			ResultDirPath: &_go.StoragePath{
 				HostType: _go.StoragePath_LOCAL,
 				Path:     resultsRootDir,
@@ -197,9 +197,22 @@ func TestTranslateMoblyResults(t *testing.T) {
 			},
 			StartTime: startTimeProto1,
 			Duration:  durationpb.New(duration1),
+			TestCaseMetadata: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Id:   &api.TestCase_Id{Value: "MultiDeviceTest:.test_hello"},
+					Name: "MultiDeviceTest:.test_hello",
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
 		},
 		{
-			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
+			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest:.test_multidevice"},
 			ResultDirPath: &_go.StoragePath{
 				HostType: _go.StoragePath_LOCAL,
 				Path:     resultsRootDir,
@@ -212,16 +225,89 @@ func TestTranslateMoblyResults(t *testing.T) {
 			},
 			StartTime: startTimeProto2,
 			Duration:  durationpb.New(duration2),
+			TestCaseMetadata: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Id:   &api.TestCase_Id{Value: "MultiDeviceTest:.test_multidevice"},
+					Name: "MultiDeviceTest:.test_multidevice",
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
+		},
+	}
+	expectedGivenTestCases := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "MultiDeviceTest",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "test_hello"},
+					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+					StartTime: startTimeProto1,
+					Duration:  durationpb.New(duration1),
+					TestCaseMetadata: &api.TestCaseMetadata{
+						TestCase: &api.TestCase{
+							Id:   &api.TestCase_Id{Value: "test_hello"},
+							Name: "test_hello",
+						},
+						TestCaseExec: &api.TestCaseExec{
+							TestHarness: &api.TestHarness{
+								TestHarnessType: &api.TestHarness_Mobly_{
+									Mobly: &api.TestHarness_Mobly{},
+								},
+							},
+						},
+					},
+				},
+				{
+					TestCaseId: &api.TestCase_Id{Value: "test_multidevice"},
+					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+					StartTime: startTimeProto2,
+					Duration:  durationpb.New(duration2),
+					TestCaseMetadata: &api.TestCaseMetadata{
+						TestCase: &api.TestCase{
+							Id:   &api.TestCase_Id{Value: "test_multidevice"},
+							Name: "test_multidevice",
+						},
+						TestCaseExec: &api.TestCaseExec{
+							TestHarness: &api.TestHarness{
+								TestHarnessType: &api.TestHarness_Mobly_{
+									Mobly: &api.TestHarness_Mobly{},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 
-	got, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir)
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
 
-	if diff := cmp.Diff(got, expected,
+	if diff := cmp.Diff(gotAllTestCases, expectedAllTestCases,
 		cmp.Comparer(proto.Equal)); diff != "" {
-		t.Errorf("Got unexpected mobly result (-got +want):\n%s", diff)
+		t.Errorf("Got unexpected mobly result for allTestCases (-got +want):\n%s", diff)
+	}
+
+	if diff := cmp.Diff(gotGivenTestCases, expectedGivenTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
 	}
 }

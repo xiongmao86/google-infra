@@ -148,10 +148,10 @@ func BuildIDFomSuites(suites []*api.TestSuite) (string, error) {
 
 // TranslateMoblyResults translate a mobly test result yaml output
 // to test results.
-func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.TestCaseResult, error) {
+func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {
 	reader := bytes.NewReader(moblyYaml)
 	decoder := yaml.NewDecoder(reader)
-	var results []*api.TestCaseResult
+	var allTestCases []*api.TestCaseResult
 	for {
 		var node yaml.Node
 		err := decoder.Decode(&node)
@@ -159,16 +159,70 @@ func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.Test
 			break
 		}
 		if err != nil {
-			return nil, errors.New("failed to parse yaml file")
+			return nil, nil, errors.New("failed to parse yaml file")
 		}
 		result, err := parseResult(&node, resultsRootDir)
 		if err != nil {
 			// Current document does not contain results.
 			continue
 		}
-		results = append(results, result)
+		allTestCases = append(allTestCases, result)
 	}
-	return results, nil
+
+	givenTestCases := parseParentChildResults(allTestCases)
+
+	return allTestCases, givenTestCases, nil
+}
+
+func parseTestCaseId(testCaseId string) (string, string) {
+	if strings.Contains(testCaseId, ":.") {
+		parts := strings.Split(testCaseId, ":.")
+
+		module := parts[0]
+		testCase := parts[1]
+		return module, testCase
+	}
+
+	return "", testCaseId
+}
+
+func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestResponse_GivenTestResult {
+	var givenTestCases []*api.CrosTestResponse_GivenTestResult
+	givenTestCasesMap := make(map[string]*api.CrosTestResponse_GivenTestResult)
+
+	for _, result := range results {
+		testCaseId := result.TestCaseId.GetValue()
+		module, testCaseName := parseTestCaseId(testCaseId)
+
+		childTestCase := &api.TestCaseResult{
+			TestCaseId:  &api.TestCase_Id{Value: testCaseName},
+			StartTime:   result.StartTime,
+			Duration:    result.Duration,
+			Verdict:     result.Verdict,
+			Reason:      result.Reason,
+			TestHarness: result.TestHarness,
+		}
+
+		childTestCase.TestCaseMetadata = &api.TestCaseMetadata{
+			TestCase: &api.TestCase{
+				Id:   childTestCase.TestCaseId,
+				Name: testCaseName,
+			},
+			TestCaseExec: &api.TestCaseExec{TestHarness: result.TestHarness},
+		}
+
+		if givenTestCase, ok := givenTestCasesMap[module]; ok {
+			givenTestCase.ChildTestCaseResults = append(givenTestCase.ChildTestCaseResults, childTestCase)
+		} else {
+			testCase := &api.CrosTestResponse_GivenTestResult{
+				ParentTest:           module,
+				ChildTestCaseResults: []*api.TestCaseResult{childTestCase},
+			}
+			givenTestCasesMap[module] = testCase
+			givenTestCases = append(givenTestCases, testCase)
+		}
+	}
+	return givenTestCases
 }
 
 func parseResult(node *yaml.Node, resultsRootDir string) (*api.TestCaseResult, error) {
@@ -245,7 +299,7 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 	}
 	var testID string
 	if class != "" {
-		testID = fmt.Sprintf("%s.%s", class, name)
+		testID = fmt.Sprintf("%s:.%s", class, name)
 	} else {
 		testID = name
 	}
@@ -268,6 +322,14 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 				Mobly: &api.TestHarness_Mobly{},
 			},
 		},
+	}
+
+	r.TestCaseMetadata = &api.TestCaseMetadata{
+		TestCase: &api.TestCase{
+			Id:   r.TestCaseId,
+			Name: testID,
+		},
+		TestCaseExec: &api.TestCaseExec{TestHarness: r.TestHarness},
 	}
 
 	moblyVerdict := strings.ToUpper(result)
