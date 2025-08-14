@@ -1085,6 +1085,9 @@ var StrToUFSDevboardType = map[string]string{
 	"andreiboard": "unifiedfleet.api.v1.models.Andreiboard",
 	"icetower":    "unifiedfleet.api.v1.models.Icetower",
 	"dragonclaw":  "unifiedfleet.api.v1.models.Dragonclaw",
+	"dt":          "unifiedfleet.api.v1.models.Dt",
+	"nt":          "unifiedfleet.api.v1.models.Nt",
+	"h1":          "unifiedfleet.api.v1.models.H1",
 }
 
 // ValidDevboardTypeStr returns a valid str list for attached device type strings.

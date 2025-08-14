@@ -123,6 +123,8 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.dolosRpmHost, "dolos-rpm-host", "", "RPM host for the Dolos A/C power.")
 		c.Flags.StringVar(&c.dolosRpmOutlet, "dolos-rpm-outlet", "", "RPM outlet for the Dolos A/C power.")
 		c.Flags.StringVar(&c.dolosFirmwareVersion, "dolos-firmware-version", "", "Firmware version Dolos devices is expected to have.")
+		c.Flags.StringVar(&c.devboardDebugger, "devboard-debugger", "", "Devboard debugger serial.")
+		c.Flags.StringVar(&c.devboardGsc, "devboard-gsc", "", "Devboard GSC serial.")
 
 		// Machine fields
 		// crbug.com/1188488 showed us that it might be wise to add model/board during deployment if required.
@@ -215,6 +217,10 @@ type addDUT struct {
 	dolosRpmHost         string
 	dolosRpmOutlet       string
 	dolosFirmwareVersion string
+
+	// Devboard
+	devboardDebugger string
+	devboardGsc      string
 }
 
 var mcsvFields = []string{
@@ -477,6 +483,11 @@ func (c addDUT) validateArgs() error {
 		if c.dolosFirmwareVersion != "" && c.dolosHost == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nDolos firmware version is provided but dolos host is empty, need both information.")
 		}
+		if c.devboardDebugger != "" || c.devboardGsc != "" {
+			if err := validateDevboard(c.board, c.model, c.devboardDebugger, c.devboardGsc); err != nil {
+				return cmdlib.NewQuietUsageError(c.Flags, "%v", err.Error())
+			}
+		}
 	}
 	if c.newSpecsFile == "" && c.hostname == "" {
 		return cmdlib.NewQuietUsageError(c.Flags, "Need hostname to create a DUT")
@@ -505,7 +516,15 @@ func (c *addDUT) parseArgs() ([]*dutDeployUFSParams, error) {
 		}}, nil
 	}
 	// command line parameters
-	dutParams, err := c.initializeLSEAndAsset(nil)
+
+	var dutParams *dutDeployUFSParams
+	var err error
+
+	if c.devboardGsc != "" {
+		dutParams, err = c.initializeDevboardLSEAndAsset(nil)
+	} else {
+		dutParams, err = c.initializeLSEAndAsset(nil)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -833,6 +852,71 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	}, nil
 }
 
+func (c *addDUT) initializeDevboardLSEAndAsset(recMap map[string]string) (*dutDeployUFSParams, error) {
+	lse := &ufspb.MachineLSE{
+		Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+			ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+				ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+					DeviceLse: &ufspb.ChromeOSDeviceLSE{
+						Device: &ufspb.ChromeOSDeviceLSE_Devboard{
+							Devboard: &chromeosLab.Devboard{},
+						},
+					},
+				},
+			},
+		},
+	}
+	var name, board, model, debugger, gsc string
+	var pools, machines []string
+	if recMap != nil {
+		// CSV map
+		name = recMap["name"]
+		machines = []string{recMap["asset"]}
+		pools = strings.Fields(recMap["pools"])
+		model = recMap["model"]
+		board = recMap["board"]
+		debugger = recMap["debugger"]
+		gsc = recMap["gsc"]
+	} else {
+		// command line parameters
+		name = c.hostname
+		machines = []string{c.asset}
+		pools = c.pools
+		model = c.model
+		board = c.board
+		debugger = c.devboardDebugger
+		gsc = c.devboardGsc
+	}
+
+	if model == "" {
+		model = board
+	}
+
+	lse.Name = name
+	lse.Hostname = name
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Debugger = debugger
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Gsc = gsc
+	lse.Machines = machines
+
+	// Use the input params if available for all the options.
+	lse.Description = c.description
+	lse.DeploymentTicket = c.deploymentTicket
+	lse.Tags = c.tags
+	lse.ResourceState = ufsUtil.ToUFSState(c.state)
+	lse.LogicalZone = ufsUtil.ToLogicalZone(c.logicalZone)
+
+	if len(pools) > 0 && pools[0] != "" {
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = pools
+	}
+	// Get the updated asset and update paths
+	asset, paths := utils.GenerateAssetUpdate(machines[0], model, board, c.zone, c.rack)
+	return &dutDeployUFSParams{
+		DUT:   lse,
+		Asset: asset,
+		Paths: paths,
+	}, nil
+}
+
 func parseServoHostnamePort(servo string) (string, int32, error) {
 	var servoHostname string
 	var servoPort int32
@@ -899,6 +983,16 @@ func validateRPM(host, outlet, rpmType string) error {
 		if ufsUtil.ToRPMType(rpmType) == chromeosLab.OSRPM_TYPE_UNKNOWN {
 			return fmt.Errorf("Must provide RPM type. %s is invalid", rpmType)
 		}
+	}
+	return nil
+}
+
+func validateDevboard(board string, model string, debugger string, gsc string) error {
+	if debugger == "" || gsc == "" {
+		return fmt.Errorf("both --devboard-debugger and --devboard-gsc must be specified")
+	}
+	if !ufsUtil.IsDevboardType(board) {
+		return fmt.Errorf("--board for devboard DUT must belong to DevboardType")
 	}
 	return nil
 }
