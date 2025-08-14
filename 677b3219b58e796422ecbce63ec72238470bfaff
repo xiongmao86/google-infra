@@ -22,6 +22,30 @@
       },
       "revId": "677b3219b58e796422ecbce63ec72238470bfaff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b112872_eb6efe21",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-14T08:08:27Z",
+      "side": 1,
+      "message": "I added the links to this struct.",
+      "parentUuid": "430d4116_97699ab5",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 18
+      },
+      "revId": "677b3219b58e796422ecbce63ec72238470bfaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
