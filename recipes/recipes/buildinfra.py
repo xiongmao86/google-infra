@@ -14,8 +14,7 @@ import textwrap
 
 from recipe_engine.post_process import (DoesNotRun, MustRun, StatusSuccess,
                                         StatusFailure, StepCommandContains,
-                                        StepCommandRE, SummaryMarkdownRE,
-                                        DropExpectation)
+                                        StepCommandRE, DropExpectation)
 
 DEPS = [
     'depot_tools/bot_update',
@@ -80,7 +79,7 @@ def RunSteps(api):
       # https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/buildenv/api.py;l=45;drc=30da3ade8ba5ac29f692188148c2b684ceef1c02
       go_path = api.path.cache_dir / ('go%s' % go_version.replace('.', '_'))
 
-      # Use detected Go version to build and test this module.
+      # Use detected Go version to work with this module.
       with api.golang(
           version=go_version, path=go_path), api.context(
               cwd=source_dir / module_dir,
@@ -90,24 +89,26 @@ def RunSteps(api):
         list_output = api.step(
             'go list', ['go', 'list', '-json', './...'],
             stdout=api.raw_io.output_text())
+
         # Only proceed if packages are found on this platform.
-        # This module might only build on other platform(s).
-        if list_output.stdout.strip():
-          api.step('go build', ['go', 'build', './...'])
-          api.step(
-              'go test',
-              api.resultdb.wrap(
-                  [
-                      adapter, 'go', '--', 'go', 'test', '-shuffle=on',
-                      '-fullpath', '-json', './...'
-                  ],
-                  module_name='build > //%s:go_tests' % dirname,
-                  module_scheme='go',
-                  base_variant={'platform': api.platform.name},
-                  include=True,
-              ))
-        else:
+        if not list_output.stdout.strip():
           api.step.empty('skipping as no packages found on this platform')
+          continue
+
+        # Build and test.
+        api.step('go build', ['go', 'build', './...'])
+        api.step(
+            'go test',
+            api.resultdb.wrap(
+                [
+                    adapter, 'go', '--', 'go', 'test', '-shuffle=on',
+                    '-fullpath', '-json', './...'
+                ],
+                module_name='build > //%s:go_tests' % dirname,
+                module_scheme='go',
+                base_variant={'platform': api.platform.name},
+                include=True,
+            ))
 
 
 def GenTests(api):
