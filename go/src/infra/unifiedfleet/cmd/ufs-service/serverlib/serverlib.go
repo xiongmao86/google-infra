@@ -99,7 +99,7 @@ func ServerMain(cfgLoader *config.Loader) func(*server.Server) error {
 		}
 
 		srv.RegisterUnaryServerInterceptors(versionInterceptor, namespaceInterceptor, frontend.PartnerInterceptor)
-		frontend.InstallServices(srv)
+		frontend.InstallServices(srv, srv.Options.CloudProject)
 
 		// Add authenticator for handling JWT tokens. This is required to
 		// authenticate PubSub push responses sent as HTTP POST requests. See
