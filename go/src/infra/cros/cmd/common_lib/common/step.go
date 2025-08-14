@@ -23,7 +23,7 @@ func AddLinksToStepSummaryMarkdown(
 	links := []string{}
 	if testhausURL != "" {
 		if isALRun && strings.HasPrefix(testhausURL, TesthausChromeOSURLPrefix) {
-			ALTesthausURL := TesthausALURLPrefix + strings.TrimPrefix(testhausURL, TesthausChromeOSURLPrefix)
+			ALTesthausURL := TesthausALURLPrefix + "invocations/" + antsInvocationID
 			links = append(links, fmt.Sprintf("* [Testhaus Link](%s)", ALTesthausURL))
 		} else {
 			links = append(links, fmt.Sprintf("* [Testhaus Link](%s)", testhausURL))
