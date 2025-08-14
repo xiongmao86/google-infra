@@ -262,14 +262,14 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 	case buildbucket.Verify:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
-			return config.CrosVerifyConfig(), nil
+			return config.CrosVerifyConfig(ds), nil
 		case tlw.DUTSetupType_CROS_ANDROID, tlw.DUTSetupType_CLANK_ONLY:
-			return config.MHVerifyConfig(), nil
+			return config.MHVerifyConfig(ds), nil
 		}
 	case buildbucket.Recovery:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
-			return config.CrosRepairConfig(), nil
+			return config.CrosRepairConfig(ds), nil
 		case tlw.DUTSetupType_LABSTATION:
 			return config.LabstationRepairConfig(), nil
 		case tlw.DUTSetupType_ANDROID:
@@ -279,15 +279,15 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		case tlw.DUTSetupType_DEV_BOARD:
 			return config.CrosDevBoardConfig(), nil
 		case tlw.DUTSetupType_CROS_ANDROID, tlw.DUTSetupType_CLANK_ONLY:
-			return config.MHRepairConfig(), nil
+			return config.MHRepairConfig(ds), nil
 		}
 	case buildbucket.MHRecovery:
-		return config.MHRepairConfig(), nil
+		return config.MHRepairConfig(ds), nil
 	case buildbucket.DeepRecovery:
 		// No need to keep the configurations for deep recovery as the same as normal recovery.
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
-			return config.CrosRepairWithDeepRepairConfig(), nil
+			return config.CrosRepairWithDeepRepairConfig(ds), nil
 		case tlw.DUTSetupType_LABSTATION:
 			return config.LabstationRepairConfig(), nil
 		case tlw.DUTSetupType_ANDROID:
@@ -297,14 +297,14 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		case tlw.DUTSetupType_DEV_BOARD:
 			return config.CrosDevBoardConfig(), nil
 		case tlw.DUTSetupType_CLANK_ONLY, tlw.DUTSetupType_CROS_ANDROID:
-			return config.MHRepairWithDeepRepairConfig(), nil
+			return config.MHRepairWithDeepRepairConfig(ds), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
 	case buildbucket.Deploy:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
-			return config.CrosDeployConfig(), nil
+			return config.CrosDeployConfig(ds), nil
 		case tlw.DUTSetupType_LABSTATION:
 			return config.LabstationDeployConfig(), nil
 		case tlw.DUTSetupType_ANDROID:
@@ -312,12 +312,12 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		case tlw.DUTSetupType_DEV_BOARD:
 			return config.CrosDevBoardConfig(), nil
 		case tlw.DUTSetupType_CLANK_ONLY, tlw.DUTSetupType_CROS_ANDROID:
-			return config.MHDeployConfig(), nil
+			return config.MHDeployConfig(ds), nil
 		default:
 			return nil, errors.Reason("Setup type: %q is not supported for task: %q!", ds, tn).Err()
 		}
 	case buildbucket.MHDeploy:
-		return config.MHDeployConfig(), nil
+		return config.MHDeployConfig(ds), nil
 	case buildbucket.AuditRPM:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
@@ -352,7 +352,7 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 	case buildbucket.PostTest:
 		switch ds {
 		case tlw.DUTSetupType_CROS:
-			return config.CrosRepairConfig(), nil
+			return config.CrosRepairConfig(ds), nil
 		}
 		return nil, errors.Reason("post test is not yet supported on desetup type %q", ds).Err()
 	default:
