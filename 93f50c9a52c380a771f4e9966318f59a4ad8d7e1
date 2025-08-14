@@ -57,6 +57,30 @@
       },
       "revId": "93f50c9a52c380a771f4e9966318f59a4ad8d7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d829b9f_2f36f4af",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-14T11:57:37Z",
+      "side": 1,
+      "message": "I can swap it, but I thought transactions ensure that order doesn\u0027t matter? (ie. all or nothing)",
+      "parentUuid": "88f51c53_6c62ef9d",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "93f50c9a52c380a771f4e9966318f59a4ad8d7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
