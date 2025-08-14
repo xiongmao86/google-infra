@@ -139,8 +139,6 @@ func ServerMain(srv *server.Server) error {
 	})
 
 	pubsub.RegisterJSONPBHandler("update-android-devices", func(ctx context.Context, msg pubsub.Message, tp *omnilab_pubsub.MonitoredRecord) error {
-		logging.Infof(ctx, "Pubsub message received: %v", tp)
-
 		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
 			Host: tp,
 		})
