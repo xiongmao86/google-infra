@@ -27,7 +27,6 @@ import (
 )
 
 const (
-	dmExperiment = "dm"
 	// SchedukeDevPool is the pool that the Scheduke dev instance schedules on.
 	SchedukeDevPool = "schedukeTest"
 )
@@ -347,8 +346,6 @@ func (s *SchedukeClient) AdminTaskReqToSchedukeReq(bbReq *buildbucketpb.Schedule
 		Asap:                     true,
 		ScheduleBuildRequestJson: compressedReqJSON,
 		DeviceName:               deviceName,
-		// If running through Scheduke, admin flow tasks always use DM.
-		Experiments: []string{dmExperiment},
 	}
 
 	return &schedukeapi.KeyedTaskRequestEvents{
