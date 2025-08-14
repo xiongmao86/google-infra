@@ -24,8 +24,8 @@ import (
 )
 
 const (
-	provisionOSImagePath    = "gs://chromeos-throw-away-bucket/kimjae"
-	provisionOSImageVersion = "v8.0.2"
+	provisionOSImagePath    = "gs://chromeos-throw-away-bucket/provision-images"
+	provisionOSImageVersion = "v8.0.2-a"
 )
 
 // provisionExec performs provisioning of the device.
@@ -148,7 +148,7 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 		provisionPath = fmt.Sprintf("%s/provision_images", gsCrOSImageBucket)
 	}
 
-	// Example: `gs://chromeos-throw-away-bucket/kimjae/brya-provision-v4.bin`
+	// Example: `gs://chromeos-throw-away-bucket/provision-images/<BOAD>-provision-v<X.X.X-Y>.bin`
 	imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, board, imageVersion)
 	log.Debugf(ctx, "Used image path: %s", imagePath)
 
