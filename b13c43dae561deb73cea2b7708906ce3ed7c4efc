@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344ffdcb_01bcd91b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-14T07:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed7733e_3405937b",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 8
+      },
+      "revId": "b13c43dae561deb73cea2b7708906ce3ed7c4efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9b919e_08238cd1",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-14T07:45:38Z",
       "side": 1,
       "message": "for?",
+      "range": {
+        "startLine": 209,
+        "startChar": 65,
+        "endLine": 209,
+        "endChar": 67
+      },
+      "revId": "b13c43dae561deb73cea2b7708906ce3ed7c4efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67259da_f023ebba",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-14T07:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf9b919e_08238cd1",
       "range": {
         "startLine": 209,
         "startChar": 65,
