@@ -36,17 +36,21 @@ const (
 	NeedsReset State = "needs_reset"
 	// Device did not recovered after running repair task on it.
 	RepairFailed State = "repair_failed"
+	// Device is registered in the system and waiting for deployment.
+	Registered State = "registered"
 	// Device prepared to be deployed to the lab.
 	NeedsDeploy State = "needs_deploy"
 	// Device is under deployment
 	Deploying State = "deploying"
+	// Device is under build process.
+	Build State = "build"
 	// Device reserved for analysis or hold by lab
 	Reserved State = "reserved"
 	// Device under manual repair interaction by lab
 	ManualRepair State = "manual_repair"
 	// Device required manual attention to be fixed
 	NeedsManualRepair State = "needs_manual_repair"
-	// Device is not fixable due issues with hardware and has to be replaced
+	// Device is not fixable due to issues with hardware and has to be replaced
 	NeedsReplacement State = "needs_replacement"
 	// Device is not detected.
 	Missing State = "missing"
@@ -174,8 +178,10 @@ var stateToUFS = map[State]ufsProto.State{
 	NeedsReset:        ufsProto.State_STATE_NEEDS_RESET,
 	NeedsRepair:       ufsProto.State_STATE_NEEDS_REPAIR,
 	RepairFailed:      ufsProto.State_STATE_REPAIR_FAILED,
+	Registered:        ufsProto.State_STATE_REGISTERED,
 	NeedsDeploy:       ufsProto.State_STATE_DEPLOYED_PRE_SERVING,
 	Deploying:         ufsProto.State_STATE_DEPLOYING,
+	Build:             ufsProto.State_STATE_BUILD,
 	Reserved:          ufsProto.State_STATE_RESERVED,
 	ManualRepair:      ufsProto.State_STATE_DEPLOYED_TESTING,
 	NeedsManualRepair: ufsProto.State_STATE_DISABLED,
@@ -188,8 +194,10 @@ var stateFromUFS = map[ufsProto.State]State{
 	ufsProto.State_STATE_NEEDS_RESET:          NeedsReset,
 	ufsProto.State_STATE_NEEDS_REPAIR:         NeedsRepair,
 	ufsProto.State_STATE_REPAIR_FAILED:        RepairFailed,
+	ufsProto.State_STATE_REGISTERED:           Registered,
 	ufsProto.State_STATE_DEPLOYED_PRE_SERVING: NeedsDeploy,
 	ufsProto.State_STATE_DEPLOYING:            Deploying,
+	ufsProto.State_STATE_BUILD:                Build,
 	ufsProto.State_STATE_RESERVED:             Reserved,
 	ufsProto.State_STATE_DEPLOYED_TESTING:     ManualRepair,
 	ufsProto.State_STATE_DISABLED:             NeedsManualRepair,
@@ -202,8 +210,10 @@ var ValidDUTStateStrings = []string{
 	string(NeedsReset),
 	string(NeedsRepair),
 	string(RepairFailed),
+	string(Registered),
 	string(NeedsDeploy),
 	string(Deploying),
+	string(Build),
 	string(Reserved),
 	string(ManualRepair),
 	string(NeedsManualRepair),
