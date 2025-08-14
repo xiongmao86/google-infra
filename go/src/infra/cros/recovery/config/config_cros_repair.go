@@ -5444,7 +5444,10 @@ func crosRepairActions() map[string]*Action {
 				"command:fw_wp_state",
 				"expected_string_value:force_off",
 			},
-			RunControl:             RunControl_ALWAYS_RUN,
+			RunControl: RunControl_ALWAYS_RUN,
+			RecoveryActions: []string{
+				"Set fw_wp_state to force_off",
+			},
 			AllowFailAfterRecovery: true,
 		},
 		"Boot DUT in recovery and reset firmware config in CBI": {
