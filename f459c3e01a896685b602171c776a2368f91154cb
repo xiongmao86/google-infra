@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80df6cd3_aef225d0",
+        "filename": "go/src/infra/cros/karte/api/bigquery/failure_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-14T23:14:26Z",
+      "side": 1,
+      "message": "should we keep this as it is well-documented in the karte/api/bigquery/doc.go file?",
+      "parentUuid": "f31b590f_551dbd27",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56479e95_1fc4a5f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-13T22:37:08Z",
       "side": 1,
       "message": "that seems like `CreateRow` not a save as nothing is saved here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fbe11d_6000970b",
+        "filename": "go/src/infra/cros/karte/api/bigquery/failure_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-14T23:14:26Z",
+      "side": 1,
+      "message": "This is needed because we use the implementation of ValueSaver in the bigquery package and the method Save() is defined in the bigquery.ValueSaver interface.",
+      "parentUuid": "56479e95_1fc4a5f7",
       "range": {
         "startLine": 17,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd355a4d_12b9bd0c",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-14T23:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c4da546_e2c5216e",
+      "range": {
+        "startLine": 662,
+        "startChar": 5,
+        "endLine": 662,
+        "endChar": 9
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "023d405f_c4b64352",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-08-13T22:37:08Z",
       "side": 1,
       "message": "is it need to be public?if not please make it private",
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88873810_16529774",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-14T23:14:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "023d405f_c4b64352",
       "revId": "f459c3e01a896685b602171c776a2368f91154cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
