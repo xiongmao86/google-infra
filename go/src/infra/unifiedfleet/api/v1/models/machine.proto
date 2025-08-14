@@ -181,9 +181,9 @@ message AttachedDevice {
 
   // The following fields are for Android lab use
   // Eventually, they will be used for other devices and use cases
-  // Phase (eg. PVT, EVT)
-  string phase = 5;
-  // Revision (eg. 1.0, 1.1)
+  // Phase - Deprecated by revision
+  string phase = 5 [deprecated = true];
+  // Revision (eg. PVT1.0)
   string revision = 6;
   string chip_id = 7;
   // Device IMEI
