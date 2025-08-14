@@ -88,6 +88,24 @@
       "parentUuid": "ed63cd5b_49c4d948",
       "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e85d6e_2afc6c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1257237
+      },
+      "writtenOn": "2025-08-14T12:31:56Z",
+      "side": 1,
+      "message": "i understand it limits the aggregated dut hours (aka total resources consumed by the suite).\n\nwe\u0027re running many tast tests (similar to bvt-tast-cq but excluding tests that don\u0027t require chrome dependency. or the exact the same suite to chrome-uprev-hw but just different name which is already in the exception list). As you know, CrOS have hundreds of tast tests and the caller provides test requests by tags and CTP enumerates tests by tags (e.g. dep:chrome, group:mainline, etc). The caller (browser builder) don\u0027t know the list of tast tests, and thus there is no simple way to split it.\n\nin simple word, we\u0027re running almost the same suite already in the exception list (but assigning a different suite name to be consistet with other browser side testing suite name conventions. and also try not to pollute any cros side analysis relying on suite name like bvt-tast-cq). Also, we may add more like cq-medium browser side equivalent in the future.\n\nadditionally, unlike suite_scheduler in cros which just schedule tests, we\u0027re running CQ-like/snapshot-like tasks that will consume test results in ASAP-manner. Even we\u0027re able to split it, scheduling multiple requests at the same don\u0027t don\u0027t save resources. and non-optimal (e.g. by name:a*, name:b*) split can consume even more resources than CTP\u0027s own sharding. one more side note, isn\u0027t scheduke already resolving priority inversions from label-based swarming scheduling?\n\nif you need more background, i can schedule a VC with you. please let me know if you need a VC.",
+      "parentUuid": "c0179461_a86c4e36",
+      "revId": "4ec42d12770c15342eac9158819dbaf7fb60dfd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
