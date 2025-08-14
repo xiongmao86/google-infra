@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c225e3a0_3d4253bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4266672
+      },
+      "writtenOn": "2025-08-14T05:26:10Z",
+      "side": 1,
+      "message": "that makes sense - I think I\u0027m going to reconsider implementing for now due to the scope. still appreciate the reply as always.",
+      "parentUuid": "5359f087_20e4d969",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "a53c9c7e175f535a20ef46e783d1089510797056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7b73f6_5bef98be",
