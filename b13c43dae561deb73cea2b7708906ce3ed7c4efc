@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed7733e_3405937b",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-14T07:45:38Z",
+      "side": 1,
+      "message": "Is it possible to clarify the difference between Timeout and ExecTimeout more?",
+      "range": {
+        "startLine": 207,
+        "startChar": 1,
+        "endLine": 207,
+        "endChar": 8
+      },
+      "revId": "b13c43dae561deb73cea2b7708906ce3ed7c4efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9b919e_08238cd1",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-14T07:45:38Z",
+      "side": 1,
+      "message": "for?",
+      "range": {
+        "startLine": 209,
+        "startChar": 65,
+        "endLine": 209,
+        "endChar": 67
+      },
+      "revId": "b13c43dae561deb73cea2b7708906ce3ed7c4efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
