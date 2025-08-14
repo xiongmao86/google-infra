@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db454e92_392a6921",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-14T06:09:03Z",
+      "side": 1,
+      "message": "I remember hearing about caching strategies in bazel at bazelcon where they would have:\n* A local cache\n* Remote execution on a machine near you (eg. an APAC / country-specific remote execution cluster for low latency) with a cache attached to it\n* A seperate global remote cache.",
+      "parentUuid": "58b8fb19_738d2075",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b82451_ebb36f68",
