@@ -22,6 +22,54 @@
       },
       "revId": "97b7190b669a09a80ca011ab231b050808825304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1544c9_f4c1ff84",
+        "filename": "go/src/infra/cros/cmd/cft/common/fastboot/reboot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-14T16:19:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a4366063_036bb7d6",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "97b7190b669a09a80ca011ab231b050808825304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ac6a35_48f17633",
+        "filename": "go/src/infra/cros/cmd/cft/common/fastboot/reboot.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-14T16:19:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a4366063_036bb7d6",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "97b7190b669a09a80ca011ab231b050808825304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
