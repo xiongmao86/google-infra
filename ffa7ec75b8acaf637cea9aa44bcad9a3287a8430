@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1e2c2a63_efca12df",
+        "filename": "go/src/infra/unifiedfleet/internal/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-14T19:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c82cedb_e83ce488",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "ffa7ec75b8acaf637cea9aa44bcad9a3287a8430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f73227e5_a76e177f",
         "filename": "go/src/infra/unifiedfleet/internal/cron/cron.go",
         "patchSetId": 5
