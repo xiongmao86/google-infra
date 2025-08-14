@@ -1529,7 +1529,11 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		} else {
 			fmt.Fprintf(tw, "Servo: None\n")
 		}
-		subrailConfig := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig
+
+		var subrailConfig string
+		if dut.GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
+			subrailConfig = dut.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig
+		}
 		if subrailConfig != "" {
 			fmt.Fprintf(tw, "Subrail Config: %+q\n", subrailConfig)
 		} else {
