@@ -22,6 +22,30 @@
       },
       "revId": "9d141e0edb711275e1fedc3c1f6b9665c3ab48a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8c4bd5_ba9bb121",
+        "filename": "go/src/infra/cros/dutstate/dutstate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-08-14T17:58:01Z",
+      "side": 1,
+      "message": "Gemini thinks \u0027building\u0027 is better because \u0027build\u0027, as a noun, means, e.g. a build of image, etc.\n\nBut I think it doesn\u0027t matter that much, so change it to \u0027build\u0027 .",
+      "parentUuid": "4948d3fe_b031b281",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "9d141e0edb711275e1fedc3c1f6b9665c3ab48a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
