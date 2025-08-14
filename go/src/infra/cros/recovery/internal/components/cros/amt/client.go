@@ -5,7 +5,6 @@
 package amt
 
 import (
-	"bytes"
 	"context"
 	"crypto/tls"
 	"fmt"
@@ -19,7 +18,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 )
 
@@ -61,8 +59,7 @@ type AMTClient struct {
 	// The "nonce count" tracks the number of requests sent in
 	// response to a given nonce value. Required when using "auth"
 	// or "auth-int" modes.
-	nc  int
-	cmd components.CMDExecutor
+	nc int
 }
 
 // NewAMTClient returns a new AMTClient instance.
@@ -74,8 +71,7 @@ func NewAMTClient(ctx context.Context, hostname string, username string, passwor
 			TLSClientConfig: &tlsConfig,
 		}
 	}
-	cmd := components.DefaultCMDExecutor{}
-	return &AMTClient{hostname, username, password, useTLS, &t, 0, &cmd}
+	return &AMTClient{hostname, username, password, useTLS, &t, 0}
 }
 
 // uri returns the WS-Management endpoint URI.
@@ -205,18 +201,4 @@ func (c AMTClient) SetPowerState(ctx context.Context, state string) error {
 	} else {
 		return errors.Reason("power state is missing from powerStateMap").Err()
 	}
-}
-
-// Ping the AMT interface count times or until it responds.
-func (c AMTClient) Ping(count int) error {
-	// Ping once with a timeout of one second.
-	cmd := c.cmd.Create("ping", c.hostname, "-c", "1", "-W", "1")
-	var stderr bytes.Buffer
-	cmd.Stderr = &stderr
-	for range count {
-		if err := c.cmd.Run(cmd); err == nil {
-			return nil
-		}
-	}
-	return errors.Reason("failed to ping AMT").Err()
 }

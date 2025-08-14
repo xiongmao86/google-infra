@@ -86,19 +86,8 @@ func retrieveAMTHostname(ctx context.Context, dut *tlw.Dut) (string, error) {
 	return hostname, nil
 }
 
-// amtManagerAMTRespondsToPingExec pings the AMT interface until is responds.
-func amtManagerAMTRespondsToPingExec(ctx context.Context, info *execs.ExecInfo) error {
-	client, err := getFlexAMTClient(ctx, info)
-	if err != nil {
-		return errors.Reason("flex AMT responds to ping: failed to create client").Err()
-	}
-	// Make up to 90 one-second pings.
-	return errors.WrapIf(client.Ping(90), "flex AMT responds to ping")
-}
-
 func init() {
 	execs.Register("amt_manager_is_healthy", healthCheckExec)
 	execs.Register("amt_manager_set_state", setAMTStateExec)
 	execs.Register("amt_manager_not_present", amtManagerNotPresentExec)
-	execs.Register("amt_manager_amt_available", amtManagerAMTRespondsToPingExec)
 }
