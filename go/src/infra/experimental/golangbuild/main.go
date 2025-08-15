@@ -6,6 +6,8 @@
 // Go project. It supports building and testing go.googlesource.com/go as well as
 // Go project subrepositories (e.g. go.googlesource.com/net) and on different branches.
 //
+// golangbuild requires bb, rdb, and cas binaries to be available in PATH.
+//
 // To build and run this locally end-to-end, follow these steps:
 //
 //	luci-auth login -scopes "https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/gerritcodereview https://www.googleapis.com/auth/cloud-platform"
