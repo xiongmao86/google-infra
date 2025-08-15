@@ -62,6 +62,9 @@ func StartServer(name, defaultLogDir string) error {
 	flagSet := flag.NewFlagSet(name, flag.ContinueOnError)
 	flagSet.IntVar(&port, "port", 0, "Specify the port for the server. Default value: 0")
 	flagSet.StringVar(&logDir, "logs", defaultLogDir, "Directory used for logs. Default value: "+defaultLogDir)
+	// The tool is expecting to be extended, so we skip the second parameter which is the tool name.
+	// Example usage:
+	// lsnexus server --port=12345 --logs=/tmp/logs
 	flagSet.Parse(os.Args[2:])
 
 	logFile, err := common.CreateLogFile(logDir)
@@ -72,6 +75,7 @@ func StartServer(name, defaultLogDir string) error {
 
 	logger := common.NewLogger(logFile)
 	log.SetOutput(logger.Writer())
+	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", port, logDir)
 
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", port))
 	if err != nil {
