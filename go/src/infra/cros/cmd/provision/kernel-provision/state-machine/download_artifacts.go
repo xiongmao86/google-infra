@@ -164,7 +164,7 @@ func extractFileFromZip(zipPath, fileToExtract string) (string, error) {
 }
 
 func (s *DownloadArtifactsState) Next() commonutils.ServiceState {
-	return NewDisableVerityState(s.service)
+	return NewEnableDevSwitchState(s.service)
 }
 
 func (s *DownloadArtifactsState) Name() string {
