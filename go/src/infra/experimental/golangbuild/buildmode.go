@@ -127,7 +127,9 @@ func getGo(ctx context.Context, spec *buildSpec, goName, goroot string, goSrc *s
 	if goName != "" {
 		testID += " (" + goName + ")"
 	}
-	if err := cmdStepTest(ctx, spec, "make"+ext, testID, goScriptCmd(ctx, goroot, "make"+ext)); err != nil {
+	makeCmd := command(ctx, filepath.FromSlash("./make"+ext), "-force")
+	makeCmd.Dir = filepath.Join(goroot, "src")
+	if err := cmdStepTest(ctx, spec, "make"+ext, testID, makeCmd); err != nil {
 		return err
 	}
 

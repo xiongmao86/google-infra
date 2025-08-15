@@ -528,13 +528,6 @@ func (b *buildSpec) rdbStreamArgs(ctx context.Context) []string {
 	return rdbArgs
 }
 
-func goScriptCmd(ctx context.Context, goroot, script string) *exec.Cmd {
-	dir := filepath.Join(goroot, "src")
-	cmd := command(ctx, filepath.FromSlash("./"+script))
-	cmd.Dir = dir
-	return cmd
-}
-
 // goCmd creates a command for running 'go {args}' in dir.
 func (b *buildSpec) goCmd(ctx context.Context, dir string, args ...string) *exec.Cmd {
 	return goCmd(ctx, b.goroot, dir, args...)
