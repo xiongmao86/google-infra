@@ -13,12 +13,12 @@ import (
 )
 
 const (
-	Name        = "lsnexus"
-	ArtifactDir = "/tmp/lsnexus"
+	name          = "lsnexus"
+	defaultLogDir = "/tmp/lsnexus"
 )
 
 func main() {
-	err := server.StartServer(Name, ArtifactDir)
+	err := server.StartServer(name, defaultLogDir)
 	if err != nil {
 		log.Println(err.Error())
 		os.Exit(1)
