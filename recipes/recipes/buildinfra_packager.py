@@ -6,9 +6,10 @@
 import re
 import textwrap
 
-from recipe_engine.post_process import (StatusSuccess, StatusFailure,
-                                        StepEnvContains, StepCommandContains,
-                                        StepCommandRE, DropExpectation)
+from recipe_engine.post_process import (DoesNotRun, MustRun, StatusSuccess,
+                                        StatusFailure, StepEnvContains,
+                                        StepCommandContains, StepCommandRE,
+                                        DropExpectation)
 
 DEPS = [
     'depot_tools/bot_update',
@@ -23,6 +24,7 @@ DEPS = [
     'recipe_engine/platform',
     'recipe_engine/raw_io',
     'recipe_engine/resultdb',
+    'recipe_engine/runtime',
     'recipe_engine/step',
 ]
 
@@ -93,10 +95,28 @@ def RunSteps(api):
 
   checkout_dir = api.path.cache_dir / 'builder'
   with api.context(cwd=checkout_dir):
-    api.bot_update.ensure_checkout()
+    bot_update_step = api.bot_update.ensure_checkout()
 
   source_dir = checkout_dir / repo_name
 
+  # CIPD package tags.
+  if api.buildbucket.build.number <= 0:
+    raise ValueError('buildnumbers must be enabled')
+  tags = {
+      # Follow infra/infra CIPD tagging conventions.
+      'luci_build':
+          '%s/%s/%s' %
+          (api.buildbucket.build.builder.bucket,
+           api.buildbucket.build.builder.builder, api.buildbucket.build.number),
+      'git_repository':
+          soln.url,
+      # Like infra/infra use this instead of api.buildbucket.gitiles_commit.id
+      # because it will be blank when the build was triggered manually.
+      'git_revision':
+          bot_update_step.properties['got_revision'],
+  }
+
+  # Run for each package.
   for module_name, package_config in CIPD_PACKAGES.items():
     module_dir = source_dir / module_name
 
@@ -124,8 +144,13 @@ def RunSteps(api):
               '%s.exe' %
               module_name) if env['GOOS'] == 'windows' else module_name
           build_dir = api.path.mkdtemp()
-          package_out_path = api.path.mkstemp()
           with api.step.nest('platform %s' % platform), api.context(env=env):
+            # Ensure we have permissions to upload before continuing.
+            package_name = 'build/%s/%s' % (module_name, platform)
+            api.cipd.acl_check(
+                package_name, reader=True, writer=True, owner=False)
+
+            # Build the binary to be packaged.
             api.step(
                 'go build',
                 [
@@ -140,23 +165,47 @@ def RunSteps(api):
                     # https://crrev.com/c/3964679
                     '-buildvcs=false',
                 ])
-            pkg = api.cipd.PackageDefinition('build/siso/%s' % platform,
-                                             build_dir)
+
+            # CIPD build.
+            package_out = api.path.mkstemp()
+            pkg = api.cipd.PackageDefinition(package_name, build_dir)
             pkg.add_file(build_dir / binary_name)
             pkg.add_version_file('.versions/%s.cipd_version' % binary_name)
-            api.cipd.build_from_pkg(pkg, package_out_path)
+            api.cipd.build_from_pkg(pkg, package_out)
 
-            # TODO(b/431894614): Implement the actual upload.
+            # CIPD upload. Skip if experimental.
+            if (api.runtime.is_experimental or
+                api.buildbucket.builder_name.endswith('-exp')):
+              api.step.empty(
+                  'no CIPD package upload in experimental mode',
+                  log_text=api.json.dumps({
+                      'package_name': package_name,
+                      'package_out': package_out,
+                      'refs': ['latest'],
+                      'tags': tags,
+                  }))
+            else:
+              api.cipd.register(
+                  package_name, package_out, refs=['latest'], tags=tags)
 
 
 def GenTests(api):
   yield api.test(
       'basic_linux',
       api.buildbucket.ci_build(
-          project='infra',
-          builder='siso-packager',
-          git_repo='https://chromium.googlesource.com/build'),
+          project='infra-internal',
+          bucket='prod',
+          builder='buildinfra-packager',
+          git_repo='https://chromium.googlesource.com/build',
+          build_id=8707963641443097697,
+          build_number=123),
       api.platform('linux', 64),
+      api.step_data(
+          'bot_update',
+          api.bot_update.output_json(
+              first_sln='build',
+              revision_mapping={'got_revision': 'build'},
+              fixed_revisions={'build': 'a' * 40})),
       api.step_data(
           'package siso.read go.mod',
           api.file.read_text(
@@ -169,6 +218,9 @@ def GenTests(api):
           ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
 
       # Check linux-amd64.
+      api.post_process(
+          MustRun,
+          'package siso.platform linux-amd64.acl-check build/siso/linux-amd64'),
       api.post_process(
           StepCommandRE,
           'package siso.platform linux-amd64.go build',
@@ -198,8 +250,20 @@ def GenTests(api):
                   'root': '[CLEANUP]/tmp_tmp_3'
               })
           ]),
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform linux-amd64.register build/siso/linux-amd64', [
+              'cipd', 'pkg-register', '.*', '-ref', 'latest', '-tag',
+              'git_repository:https://chromium.googlesource.com/build.git',
+              '-tag', 'git_revision:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+              '-tag', 'luci_build:prod/buildinfra-packager/123', '-metadata',
+              'build_id:8707963641443097697', '-json-output',
+              '/path/to/tmp/json'
+          ]),
 
       # Check windows-amd64.
+      api.post_process(MustRun, ('package siso.platform windows-amd64.'
+                                 'acl-check build/siso/windows-amd64')),
       api.post_process(
           StepCommandRE,
           'package siso.platform windows-amd64.go build',
@@ -230,8 +294,22 @@ def GenTests(api):
                   'root': '[CLEANUP]/tmp_tmp_17'
               })
           ]),
+      api.post_process(
+          StepCommandRE, ('package siso.platform windows-amd64.'
+                          'register build/siso/windows-amd64'),
+          [
+              'cipd', 'pkg-register', '.*', '-ref', 'latest', '-tag',
+              'git_repository:https://chromium.googlesource.com/build.git',
+              '-tag', 'git_revision:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+              '-tag', 'luci_build:prod/buildinfra-packager/123', '-metadata',
+              'build_id:8707963641443097697', '-json-output',
+              '/path/to/tmp/json'
+          ]),
 
       # Check mac-arm64.
+      api.post_process(
+          MustRun,
+          'package siso.platform mac-arm64.acl-check build/siso/mac-arm64'),
       api.post_process(
           StepCommandRE,
           'package siso.platform mac-arm64.go build',
@@ -260,8 +338,22 @@ def GenTests(api):
                   'root': '[CLEANUP]/tmp_tmp_13'
               })
           ]),
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform mac-arm64.register build/siso/mac-arm64', [
+              'cipd', 'pkg-register', '.*', '-ref', 'latest', '-tag',
+              'git_repository:https://chromium.googlesource.com/build.git',
+              '-tag', 'git_revision:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+              '-tag', 'luci_build:prod/buildinfra-packager/123', '-metadata',
+              'build_id:8707963641443097697', '-json-output',
+              '/path/to/tmp/json'
+          ]),
 
       # Check linux-armv6l.
+      api.post_process(
+          MustRun,
+          'package siso.platform linux-armv6l.acl-check build/siso/linux-armv6l'
+      ),
       api.post_process(
           StepCommandRE,
           'package siso.platform linux-armv6l.go build',
@@ -291,16 +383,83 @@ def GenTests(api):
                   'root': '[CLEANUP]/tmp_tmp_7'
               })
           ]),
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform linux-armv6l.register build/siso/linux-armv6l',
+          [
+              'cipd', 'pkg-register', '.*', '-ref', 'latest', '-tag',
+              'git_repository:https://chromium.googlesource.com/build.git',
+              '-tag', 'git_revision:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+              '-tag', 'luci_build:prod/buildinfra-packager/123', '-metadata',
+              'build_id:8707963641443097697', '-json-output',
+              '/path/to/tmp/json'
+          ]),
       api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'experimental',
+      api.buildbucket.ci_build(
+          project='infra-internal',
+          bucket='prod',
+          builder='buildinfra-packager-exp',
+          git_repo='https://chromium.googlesource.com/build',
+          build_number=123),
+      api.platform('linux', 64),
+      api.step_data(
+          'bot_update',
+          api.bot_update.output_json(
+              first_sln='build',
+              revision_mapping={'got_revision': 'build'},
+              fixed_revisions={'build': 'a' * 40})),
+      api.step_data(
+          'package siso.read go.mod',
+          api.file.read_text(
+              textwrap.dedent('''
+              module go.chromium.org/build/siso
+              go 1.23.4
+              '''))),
+      api.post_process(
+          StepCommandContains, 'package siso.ensure_installed',
+          ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
+
+      # Check linux-amd64.
+      api.post_process(
+          StepCommandContains,
+          'package siso.platform linux-amd64.build build/siso/linux-amd64',
+          ['cipd', 'pkg-build', '-pkg-def']),
+      api.post_process(
+          DoesNotRun,
+          'package siso.platform linux-amd64.register build/siso/windows-amd64'
+      ),
+      api.post_process(MustRun,
+                       ('package siso.platform linux-amd64.'
+                        'no CIPD package upload in experimental mode')),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'missing_buildnumber',
+      api.buildbucket.ci_build(
+          project='infra-internal',
+          bucket='prod',
+          builder='buildinfra-packager',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
+      api.expect_exception('ValueError'),
       api.post_process(DropExpectation),
   )
 
   yield api.test(
       'bad_module',
       api.buildbucket.ci_build(
-          project='infra',
-          builder='siso-packager',
-          git_repo='https://chromium.googlesource.com/build'),
+          project='infra-internal',
+          bucket='prod',
+          builder='buildinfra-packager',
+          git_repo='https://chromium.googlesource.com/build',
+          build_number=123),
       api.platform('linux', 64),
       api.step_data(
           'package siso.read go.mod',
