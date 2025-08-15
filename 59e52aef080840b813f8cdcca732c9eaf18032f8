@@ -16,6 +16,24 @@
       "message": "As discussed with @mknyszek@google.com offline: in addition to the major downside to stability, there was a small beneficial property in the previous behavior. Namely, owning the process of fetching these dependencies in golangbuild itself made it potentially more convenient in non-production contexts.\n\nFor now, I\u0027ll have golangbuild fail early with a clear message if the require dependencies aren\u0027t in PATH, and later we can consider doing a best-effort fetching of their latest version (likely good enough for non-prod uses).",
       "revId": "59e52aef080840b813f8cdcca732c9eaf18032f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89663140_9cd327d4",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-15T20:41:57Z",
+      "side": 0,
+      "message": "Done in PS 2. Will also mail a followup CL that prepares to make the fallback fetching easier. (Decided to keep it separate to keep this CL closer to what I already tested.)",
+      "parentUuid": "465682e6_7ebdc0b1",
+      "revId": "59e52aef080840b813f8cdcca732c9eaf18032f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
