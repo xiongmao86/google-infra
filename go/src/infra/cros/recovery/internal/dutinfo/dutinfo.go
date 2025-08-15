@@ -369,6 +369,7 @@ func createRPMOutlet(rpm *ufslab.OSRPM, ds *ufslab.DutState) *tlw.RPMOutlet {
 		Hostname: rpm.GetPowerunitName(),
 		Outlet:   rpm.GetPowerunitOutlet(),
 		State:    convertRPMState(ds.GetRpmState()),
+		Type:     convertRPMType(rpm.GetPowerunitType()),
 	}
 }
 
