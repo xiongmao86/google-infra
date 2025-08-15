@@ -56,13 +56,15 @@ func NewServer(logger *log.Logger, artifactDir string) *grpc.Server {
 	return server
 }
 
-func StartServer(name, artifactDir string) error {
+func StartServer(name, defaultLogDir string) error {
 	var port int
+	var logDir string
 	flagSet := flag.NewFlagSet(name, flag.ContinueOnError)
 	flagSet.IntVar(&port, "port", 0, "Specify the port for the server. Default value: 0")
+	flagSet.StringVar(&logDir, "logs", defaultLogDir, "Directory used for logs. Default value: "+defaultLogDir)
 	flagSet.Parse(os.Args[2:])
 
-	logFile, err := common.CreateLogFile(artifactDir)
+	logFile, err := common.CreateLogFile(logDir)
 	if err != nil {
 		return fmt.Errorf("failed to create log file: %w", err)
 	}
@@ -79,7 +81,7 @@ func StartServer(name, artifactDir string) error {
 	if err != nil {
 		return fmt.Errorf("failed to write metadata port: %w", err)
 	}
-	server := NewServer(logger, artifactDir)
+	server := NewServer(logger, logDir)
 
 	err = server.Serve(l)
 	if err != nil {
