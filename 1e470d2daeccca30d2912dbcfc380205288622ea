@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d315b323_99a7f3ee",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-15T21:12:22Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "3f6d520a_63aafb5b",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "1e470d2daeccca30d2912dbcfc380205288622ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7c6b4b4_dd5de787",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-15T20:57:36Z",
       "side": 1,
       "message": "would it be worthwhile to maybe log something like \"install depot_tools\" if we somehow *know* we\u0027re running locally? unfortunately I don\u0027t quite remember how we\u0027d identify that. lucictx maybe? maybe fakebuild information?",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "1e470d2daeccca30d2912dbcfc380205288622ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea832556_efa8c0e9",
+        "filename": "go/src/infra/experimental/golangbuild/tools.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-15T21:12:22Z",
+      "side": 1,
+      "message": "Since this error should never happen in prod, it\u0027s probably fine to just assume local environment is the most likely reason for the error. (And having it mentioned in prod\u0027s error text is harmless too.) I\u0027ll do that simple thing for now and of course we can improve later if needed.",
+      "parentUuid": "c7c6b4b4_dd5de787",
       "range": {
         "startLine": 79,
         "startChar": 26,
