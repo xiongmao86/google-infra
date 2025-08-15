@@ -22,6 +22,30 @@
       },
       "revId": "82e442efd9ba4fcb30464383bec7044583318af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bf33bb_97425aa1",
+        "filename": "recipes/recipes/buildinfra_packager.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-15T05:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36ecd18_efbb239c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "82e442efd9ba4fcb30464383bec7044583318af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
