@@ -12,8 +12,10 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
+	"strconv"
 	"time"
 
 	xmlrpc_value "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
@@ -55,6 +57,12 @@ var sentryStateMap = map[PowerState]string{
 	PowerStateOn:    "on",
 	PowerStateOff:   "off",
 	PowerStateCycle: "reboot",
+}
+
+var cpiStateMap = map[PowerState]string{
+	PowerStateOn:    "on",
+	PowerStateOff:   "off",
+	PowerStateCycle: "reset",
 }
 
 // RPMType is the RPM model/protocol for the device
@@ -225,8 +233,167 @@ func setPowerStateIP9850(ctx context.Context, req *RPMPowerRequest) error {
 }
 
 // setPowerStateCPI sets power state for CPI RPM over HTTP based on RPMPowerRequest.
+// https://www.chatsworth.com/en-us/documents/installation-instructions/econnect_pdu_api_user_manaul
+// https://www.chatsworth.com/en-us/documents/installation-instructions/ztp_user_manual
 func setPowerStateCPI(ctx context.Context, req *RPMPowerRequest) error {
-	return errors.New("Not implemented")
+	// TODO(echoyang): Reenable cert checks once RPM devices have proper certs
+	httpTransport := http.DefaultTransport.(*http.Transport).Clone()
+	httpTransport.TLSClientConfig = &tls.Config{
+		InsecureSkipVerify: true,
+		CipherSuites: []uint16{
+			tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,
+		},
+	}
+	httpClient := &http.Client{
+		Transport: httpTransport,
+		Timeout:   setPowerTimeout,
+	}
+	// Login
+	sessionId, err := cpiRPMLogin(ctx, httpClient, req)
+	if err != nil {
+		return errors.Annotate(err, "setPowerStateCPI: Failed to login").Err()
+	}
+	// Perform the RPM action
+	if err = cpiRPMAction(ctx, httpClient, sessionId, req); err != nil {
+		return errors.Annotate(err, "setPowerStateCPI: Failed to set CPI RPM state").Err()
+	}
+	return nil
+}
+
+// cpiRPMLogin performs a login and returns a sessionId
+func cpiRPMLogin(ctx context.Context, httpClient *http.Client, r *RPMPowerRequest) (string, error) {
+	serverURL := fmt.Sprintf("https://%s/bulk/login", r.PowerUnitHostname)
+	jsonBody, err := getCPIRPMLoginBody()
+	if err != nil {
+		return "", errors.Annotate(err, "cpiRPMLogin: Error constructing login body").Err()
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, serverURL, bytes.NewBuffer(jsonBody))
+	if err != nil {
+		return "", errors.Annotate(err, "cpiRPMLogin: Error creating HTTP request").Err()
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return "", errors.Annotate(err, "cpiRPMLogin: Error sending HTTP request").Err()
+	}
+	defer func() {
+		if err := resp.Body.Close(); err != nil {
+			log.Debugf(ctx, "cpiRPMLogin: error %s while closing response body", err)
+		}
+	}()
+	if resp.StatusCode != http.StatusOK {
+		return "", errors.Reason("cpiRPMLogin: Failed login. Got HTTP response %d", resp.StatusCode).Err()
+	}
+
+	type responseBody struct {
+		ResultCode int
+		Message    string
+		SessionId  string
+	}
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", errors.Annotate(err, "cpiRPMLogin: Error while reading login response body").Err()
+	}
+	var loginRespBody responseBody
+	if err = json.Unmarshal(body, &loginRespBody); err != nil {
+		return "", errors.Annotate(err, "cpiRPMLogin: Error while parsing login response body").Err()
+	}
+	if loginRespBody.ResultCode != 0 {
+		return "", errors.Reason("cpiRPMLogin: Login failed with message %s", loginRespBody.Message).Err()
+	}
+	return loginRespBody.SessionId, nil
+}
+
+// cpiRPMAction sets the actual RPM action
+func cpiRPMAction(ctx context.Context, httpClient *http.Client, sessionId string, r *RPMPowerRequest) error {
+	serverURL := fmt.Sprintf("https://%s/bulk/outlet", r.PowerUnitHostname)
+	outletId, err := strconv.Atoi(r.PowerunitOutlet)
+	if err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error parsing CPI RPM outlet id").Err()
+	}
+	reqBody := map[string]any{
+		"id":    outletId,
+		"state": cpiStateMap[r.State],
+	}
+	jsonBody, err := json.Marshal(reqBody)
+	if err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error constructing request JSON body").Err()
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, serverURL, bytes.NewBuffer(jsonBody))
+	if err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error creating HTTP request").Err()
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("SessionID", sessionId)
+
+	resp, err := httpClient.Do(req)
+	if err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error sending HTTP request").Err()
+	}
+	defer func() {
+		if err := resp.Body.Close(); err != nil {
+			log.Debugf(ctx, "cpiRPMAction: error %s while closing response body", err)
+		}
+	}()
+	if resp.StatusCode != http.StatusOK {
+		return errors.Reason("cpiRPMAction: Failed login. Got HTTP response %d", resp.StatusCode).Err()
+	}
+
+	type responseBody struct {
+		Id         int
+		Name       string
+		State      string
+		ResultCode int
+		Message    string
+	}
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error while reading response body").Err()
+	}
+	var respBody []responseBody
+	if err = json.Unmarshal(body, &respBody); err != nil {
+		return errors.Annotate(err, "cpiRPMAction: Error while parsing response body").Err()
+	}
+	if respBody[0].ResultCode != 200 {
+		return errors.Reason("cpiRPMAction: RPM action failed %s", respBody[0].Message).Err()
+	}
+	return nil
+}
+
+// getCPIRPMAuthBody fetches the RPM credentials based on the file in the
+// environment variable and constructs the appropriate request body in the
+// request.
+func getCPIRPMLoginBody() ([]byte, error) {
+	passwordFile := os.Getenv("DOCKER_RPM_PASSWORD")
+	if passwordFile == "" {
+		return nil, errors.Reason("getCPIRPMLoginBody: Could not get CPI RPM password file path").Err()
+	}
+	passwordJSON, err := os.ReadFile(passwordFile)
+	if err != nil {
+		return nil, errors.Annotate(err, "getCPIRPMLoginBody: Could not read CPI RPM password file").Err()
+	}
+	var fileContents map[string]string
+	if err = json.Unmarshal(passwordJSON, &fileContents); err != nil {
+		return nil, errors.Annotate(err, "getCPIRPMLoginBody: Error while parsing file contents from %s", passwordFile).Err()
+	}
+	user, ok := fileContents["CPI_USER"]
+	if !ok {
+		return nil, errors.Reason("getCPIRPMLoginBody: Could not find CPI RPM user within %s", passwordFile).Err()
+	}
+	password, ok := fileContents["CPI_PASSWORD"]
+	if !ok {
+		return nil, errors.Reason("getCPIRPMLoginBody: Could not find CPI RPM password within %s", passwordFile).Err()
+	}
+	body := map[string]string{
+		"user":     user,
+		"password": password,
+	}
+	jsonBody, err := json.Marshal(body)
+	if err != nil {
+		return nil, errors.Annotate(err, "Error constructing request JSON body").Err()
+	}
+	return jsonBody, nil
 }
 
 // validateRequest validates args in a RPMPowerRequest.
