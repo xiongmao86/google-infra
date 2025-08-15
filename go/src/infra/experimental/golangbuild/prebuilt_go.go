@@ -173,7 +173,7 @@ func fetchGoFromCAS(ctx context.Context, digest, goroot string) (ok bool, err er
 	defer jsonDump.Close()
 
 	// Run 'cas download'.
-	cmd := command(ctx,
+	cmd := toolCmd(ctx,
 		"cas", "download",
 		"-cas-instance", casInstance(ctx),
 		"-dir", goroot,
@@ -231,7 +231,7 @@ func uploadGoToCAS(ctx context.Context, src *sourceSpec, inputs *golangbuildpb.I
 		"-cas-instance", casInstance(ctx),
 		"-dump-digest", digestFile.Name(),
 	}
-	cmd := command(ctx, "cas", append(args, pathArgs...)...)
+	cmd := toolCmd(ctx, "cas", append(args, pathArgs...)...)
 	if err := cmdStepRun(ctx, "cas archive", cmd, true); err != nil {
 		return err
 	}
