@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79474a6_ad7079a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-15T15:39:50Z",
+      "side": 1,
+      "message": "I",
+      "revId": "28cd3597cc7367e619f8730151370b6d48b6bec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b20b5e_8910c5a2",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-15T15:39:50Z",
+      "side": 1,
+      "message": "I think 2 is correct. It has been using for more than a month. I think (1) is the subcommand \"server\"",
+      "revId": "28cd3597cc7367e619f8730151370b6d48b6bec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
