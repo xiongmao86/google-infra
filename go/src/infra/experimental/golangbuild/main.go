@@ -282,14 +282,14 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	}
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	tools, err := installTools(ctx, inputs, experiments)
 	if err != nil {
 		return nil, err
 	}
 	log.Printf("installed tools")
 
 	// Install tools in context.
-	ctx = withToolsRoot(ctx, toolsRoot)
+	ctx = withTools(ctx, tools)
 
 	// Get the CAS instance.
 	ctx, err = casInstanceFromEnv(ctx)

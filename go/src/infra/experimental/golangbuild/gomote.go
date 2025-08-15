@@ -54,13 +54,13 @@ func gomoteSetup(ctx context.Context, builderName string, args []string) error {
 	log.Printf("installing tools...")
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	tools, err := installTools(ctx, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}
 
 	// Install tools in context.
-	ctx = withToolsRoot(ctx, toolsRoot)
+	ctx = withTools(ctx, tools)
 
 	// Get the CAS instance and set it in the environment.
 	ctx, err = casInstanceFromEnv(ctx)
@@ -158,13 +158,13 @@ func gomoteRepro(ctx context.Context, buildID string, args []string) error {
 	log.Printf("installing tools...")
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	tools, err := installTools(ctx, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}
 
 	// Install tools in context.
-	ctx = withToolsRoot(ctx, toolsRoot)
+	ctx = withTools(ctx, tools)
 
 	// Get the CAS instance and set it in the environment.
 	ctx, err = casInstanceFromEnv(ctx)
