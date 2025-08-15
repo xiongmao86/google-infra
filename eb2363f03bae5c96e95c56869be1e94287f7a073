@@ -16,6 +16,24 @@
       "message": "nice cleanup! it\u0027s good to have our tool dependencies more explicitly managed like this.",
       "revId": "eb2363f03bae5c96e95c56869be1e94287f7a073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eba8954_5cfc7512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-15T22:21:19Z",
+      "side": 1,
+      "message": "Thanks. I cleaned it up a bit more in PS 2 (dropped superfluous \u0027Value\u0027 suffix, added a [step log](https://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8706433190644342769/+/u/step/0/log/1) and improved docs).",
+      "parentUuid": "8634defc_9d0b7705",
+      "revId": "eb2363f03bae5c96e95c56869be1e94287f7a073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
