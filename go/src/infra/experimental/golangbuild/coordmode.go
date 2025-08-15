@@ -88,7 +88,7 @@ func triggerDownstreamBuilds(ctx context.Context, spec *buildSpec, builders ...s
 
 	// Note: The hide-in-gerrit tag should never be added to these builders, since this triggers
 	// top-level builds.
-	return cmdStepRun(ctx, "bb add", command(ctx, "bb", bbArgs...), true)
+	return cmdStepRun(ctx, "bb add", toolCmd(ctx, "bb", bbArgs...), true)
 }
 
 // ensurePrebuiltGoExists checks if a prebuilt Go exists for the invoked source, and if
@@ -257,7 +257,7 @@ func triggerBuild(ctx context.Context, spec *buildSpec, shard testShard, builder
 
 	// Execute `bb batch` for this shard and collect the output.
 	stepName := fmt.Sprintf("bb batch (%d of %d)", shard.shardID+1, shard.nShards)
-	bbBatch := command(ctx, "bb", "batch")
+	bbBatch := toolCmd(ctx, "bb", "batch")
 	bbBatch.Stdin = bytes.NewReader(reqBytes)
 	out, err := cmdStepOutput(ctx, stepName, bbBatch, true)
 	if err != nil {
@@ -313,7 +313,7 @@ func includeResultDBInvocations(ctx context.Context, spec *buildSpec, ids ...str
 	// to luci-go. The latter is preferable and should be considered as
 	// part of a more general unit testing story for golangbuild.
 	// For now, just shell out.
-	cmd := command(ctx, "rdb", "rpc", "-include-update-token", "luci.resultdb.v1.Recorder", "UpdateIncludedInvocations")
+	cmd := toolCmd(ctx, "rdb", "rpc", "-include-update-token", "luci.resultdb.v1.Recorder", "UpdateIncludedInvocations")
 	cmd.Stdin = bytes.NewReader(out)
 	return cmdStepRun(ctx, "rdb rpc", cmd, true)
 }
@@ -337,7 +337,7 @@ func waitOnBuilds(ctx context.Context, spec *buildSpec, stepName string, buildID
 	for _, id := range buildIDs {
 		collectArgs = append(collectArgs, strconv.FormatInt(id, 10))
 	}
-	collectCmd := command(ctx, "bb", collectArgs...)
+	collectCmd := toolCmd(ctx, "bb", collectArgs...)
 	out, err := cmdStepOutput(ctx, "bb collect", collectCmd, true)
 	if err != nil {
 		return err

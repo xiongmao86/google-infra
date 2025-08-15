@@ -456,8 +456,7 @@ func (b *buildSpec) wrapTestCmd(ctx context.Context, cmd *exec.Cmd, dumpJSONFile
 	// much easier to read for humans and maintains compatibility with watchflakes rules that
 	// match on the entire log. Full structured test output still gets sent to ResultDB, even
 	// with this flag set.
-	rdbPath, _ := exec.LookPath("rdb")
-	cmd.Path = rdbPath
+	cmd.Path = toolPath(ctx, "rdb")
 	args := []string{cmd.Path, "stream"}
 	args = append(args, rdbArgs...)
 	args = append(args, "--", toolPath(ctx, "result_adapter"), "go", "-v=false")

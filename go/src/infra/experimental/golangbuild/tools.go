@@ -49,17 +49,19 @@ infra/tools/mac_toolchain/${platform} latest
 `
 
 // installTools installs tools.
-func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
+func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (_ toolsValue, err error) {
 	step, ctx := build.StartStep(ctx, "install tools")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
 
-	// Return a helpful error if the system requirements are unmet.
+	var resolved = make(map[string]string) // Map key is tool name, like "bb", and map value is its absolute path, including ".exe" suffix on Windows.
+
+	// Resolve well-known LUCI tool dependencies.
 	for _, tool := range [...]string{
 		"bb",
 		"rdb",
 		"cas",
 	} {
-		_, err := exec.LookPath(tool)
+		path, err := exec.LookPath(tool)
 		if err != nil {
 			// During LUCI builds, these tools should already be provided
 			// in the environment by the parent process. Their exact versions
@@ -76,8 +78,9 @@ func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments
 			//	infra/tools/bb/${platform} latest
 			//	infra/tools/rdb/${platform} latest
 			//	infra/tools/luci/cas/${platform} latest
-			return "", fmt.Errorf("golangbuild needs %s in $PATH (during local development, this is typically provided by installing depot tools; see https://go.googlesource.com/build/+/refs/heads/luci-config/README for install instructions): %w", tool, err)
+			return toolsValue{}, fmt.Errorf("golangbuild needs %s in $PATH (during local development, this is typically provided by installing depot tools; see https://go.googlesource.com/build/+/refs/heads/luci-config/README for install instructions): %w", tool, err)
 		}
+		resolved[tool] = path
 	}
 
 	// Construct the CIPD ensure file.
@@ -145,7 +148,7 @@ golang/benchstat/${platform} latest
 	}
 
 	if _, err := io.WriteString(step.Log("ensure file"), cipdDeps); err != nil {
-		return "", err
+		return toolsValue{}, err
 	}
 
 	// Store in the named cache specified in Inputs. This is shared across
@@ -153,21 +156,21 @@ golang/benchstat/${platform} latest
 	// versions are the same.
 	luciExe := lucictx.GetLUCIExe(ctx)
 	if luciExe == nil {
-		return "", fmt.Errorf("missing LUCI_CONTEXT")
+		return toolsValue{}, fmt.Errorf("missing LUCI_CONTEXT")
 	}
 
 	cache := inputs.ToolsCache
 	if cache == "" {
-		return "", fmt.Errorf("inputs missing ToolsCache: %+v", inputs)
+		return toolsValue{}, fmt.Errorf("inputs missing ToolsCache: %+v", inputs)
 	}
 	if !filepath.IsLocal(cache) {
-		return "", fmt.Errorf("ToolsCache %q must be relative", cache)
+		return toolsValue{}, fmt.Errorf("ToolsCache %q must be relative", cache)
 	}
 
-	toolsRoot = filepath.Join(luciExe.GetCacheDir(), cache)
+	toolsRoot := filepath.Join(luciExe.GetCacheDir(), cache)
 
 	if _, err := io.WriteString(step.Log("tools root"), toolsRoot); err != nil {
-		return "", err
+		return toolsValue{}, err
 	}
 
 	// Install packages.
@@ -175,7 +178,7 @@ golang/benchstat/${platform} latest
 		"-root", toolsRoot, "-ensure-file", "-", "-log-level=debug")
 	cmd.Stdin = strings.NewReader(cipdDeps)
 	if err := cmdStepRun(ctx, "cipd ensure", cmd, true); err != nil {
-		return "", err
+		return toolsValue{}, err
 	}
 
 	// Set up Xcode.
@@ -184,31 +187,50 @@ golang/benchstat/${platform} latest
 	if gotXcode {
 		xcodeInstall := exec.CommandContext(ctx, filepath.Join(toolsRoot, "mac_toolchain"), "install", "-xcode-version", inputs.XcodeVersion, "-output-dir", filepath.Join(toolsRoot, inputs.XcodeVersion, "Xcode.app"))
 		if err := cmdStepRun(ctx, "install Xcode "+inputs.XcodeVersion, xcodeInstall, true); err != nil {
-			return "", err
+			return toolsValue{}, err
 		}
 		xcodeSelect := exec.CommandContext(ctx, "sudo", "xcode-select", "--switch", filepath.Join(toolsRoot, inputs.XcodeVersion, "Xcode.app"))
 		if err := cmdStepRun(ctx, "select Xcode "+inputs.XcodeVersion, xcodeSelect, true); err != nil {
-			return "", err
+			return toolsValue{}, err
 		}
 	}
-	return toolsRoot, nil
+
+	return toolsValue{
+		Root:     toolsRoot,
+		Resolved: resolved,
+	}, nil
 }
 
-func withToolsRoot(ctx context.Context, toolsRoot string) context.Context {
-	return context.WithValue(ctx, toolsRootKey{}, toolsRoot)
+func withTools(ctx context.Context, tools toolsValue) context.Context {
+	return context.WithValue(ctx, toolsKey{}, tools)
 }
 
-type toolsRootKey struct{}
+type toolsKey struct{}
+type toolsValue struct {
+	// Root is the root directory for tools installed by golangbuild itself.
+	Root string
+
+	// Resolved is a map of tool names resolved to their corresponding absolute paths.
+	// The path includes ".exe" suffix on Windows.
+	//
+	// This is used for well-known LUCI dependencies like "bb", "rdb", "cas".
+	Resolved map[string]string
+}
 
 func toolsRoot(ctx context.Context) string {
-	return ctx.Value(toolsRootKey{}).(string)
+	return ctx.Value(toolsKey{}).(toolsValue).Root
 }
 
 func toolPath(ctx context.Context, tool string) string {
-	if runtime.GOOS == "windows" {
-		tool += ".exe"
+	tools := ctx.Value(toolsKey{}).(toolsValue)
+	if path, ok := tools.Resolved[tool]; ok {
+		return path
 	}
-	return filepath.Join(toolsRoot(ctx), "bin", tool)
+	var ext string
+	if runtime.GOOS == "windows" {
+		ext = ".exe"
+	}
+	return filepath.Join(tools.Root, "bin", tool+ext)
 }
 
 func toolCmd(ctx context.Context, tool string, args ...string) *exec.Cmd {
