@@ -34,6 +34,24 @@
       "parentUuid": "b096fd31_0bab3b38",
       "revId": "23844da1f449976e41ac70a69cbf207cb6e1d238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59962af_27a9567b",
+        "filename": "recipes/recipes/buildinfra_packager.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-15T07:50:01Z",
+      "side": 1,
+      "message": "Ah, I misunderstood the experimental tag. Removed.",
+      "parentUuid": "e4d486f7_8999295d",
+      "revId": "23844da1f449976e41ac70a69cbf207cb6e1d238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
