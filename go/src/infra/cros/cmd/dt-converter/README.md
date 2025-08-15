@@ -34,7 +34,16 @@ dt-converter convert -unit <unit1> -labservice <labservice_address> [-mh -tf -ls
 dt-converter convert -unit chromeos8-row28-rack17-host6 -labservice localhost:1485 -tf -mh -lsnexus localhost:9100 2>/dev/null
 ```
 
-**Start local labservice**
+## Push to prod
+```bash
+$ cipd set-ref chromiumos/infra/dt-converter/linux-amd64 -ref prod -version latest
+```
+
+## Test environment
+
+The cli only depends to the labservice.
+
+### Start local labservice
 
 ```bash
 $ cd ~/cr/infra/go/src/infra/cros/cmd/labservice
