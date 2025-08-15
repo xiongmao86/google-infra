@@ -16,6 +16,24 @@
       "message": "When do we use this?",
       "revId": "23844da1f449976e41ac70a69cbf207cb6e1d238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d486f7_8999295d",
+        "filename": "recipes/recipes/buildinfra_packager.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-15T07:29:02Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/infra_continuous.py;l\u003d302-303;drc\u003d9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b\n\nI would like a safe means of running the builder except for the CIPD upload step.",
+      "parentUuid": "b096fd31_0bab3b38",
+      "revId": "23844da1f449976e41ac70a69cbf207cb6e1d238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
