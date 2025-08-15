@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/fleet/device/schedulingunit"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
@@ -367,6 +368,11 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 			if err != nil {
 				return errors.Fmt("creating Scheduling client: %w", err)
 			}
+			di, err := device.GetDeviceInfo(ctx, ic, unitName)
+			if err != nil {
+				fmt.Fprintf(a.GetErr(), "%s: failed to get device info %s\n", unitName, err)
+				continue
+			}
 
 			_, _, err = buildbucket.CreateTask(
 				ctx,
@@ -375,6 +381,7 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 				buildbucket.CipdVersion(c.latestVersion),
 				&buildbucket.Params{
 					UnitName:       unitName,
+					UnitID:         di.ID,
 					TaskName:       string(buildbucket.Deploy),
 					BuilderName:    realBuilderName,
 					BuilderProject: c.deployBBProject,
