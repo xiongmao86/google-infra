@@ -92,7 +92,7 @@ def RunSteps(api):
           api.step.empty('skipping as no packages found on this platform')
           continue
 
-        # Build and test.
+        # Build and test for the current platform.
         api.step('go build', ['go', 'build', './...'])
         api.step(
             'go test',

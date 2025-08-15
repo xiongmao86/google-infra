@@ -1,0 +1,315 @@
+# Copyright 2025 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+"""Recipe to perform packaging for build repo."""
+
+import re
+import textwrap
+
+from recipe_engine.post_process import (StatusSuccess, StatusFailure,
+                                        StepEnvContains, StepCommandContains,
+                                        StepCommandRE, DropExpectation)
+
+DEPS = [
+    'depot_tools/bot_update',
+    'depot_tools/gclient',
+    'recipe_engine/buildbucket',
+    'recipe_engine/cipd',
+    'recipe_engine/context',
+    'recipe_engine/file',
+    'recipe_engine/golang',
+    'recipe_engine/json',
+    'recipe_engine/path',
+    'recipe_engine/platform',
+    'recipe_engine/raw_io',
+    'recipe_engine/resultdb',
+    'recipe_engine/step',
+]
+
+GO_VERSION_RE = re.compile(r'^go (\d+\.\d+(?:\.\d+)?)$', re.MULTILINE)
+
+CIPD_PACKAGES = {
+    'siso': {
+        'platforms': {
+            'linux-386': {
+                'GOOS': 'linux',
+                'GOARCH': '386',
+                'GO386': 'sse2',
+            },
+            'linux-amd64': {
+                'GOOS': 'linux',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'linux-arm64': {
+                'GOOS': 'linux',
+                'GOARCH': 'arm64'
+            },
+            'linux-armv6l': {
+                'GOOS': 'linux',
+                'GOARCH': 'arm64',
+                'GOARM': '6',
+            },
+            'linux-loong64': {
+                'GOOS': 'linux',
+                'GOARCH': 'loong64',
+            },
+            'mac-amd64': {
+                'GOOS': 'darwin',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'mac-arm64': {
+                'GOOS': 'darwin',
+                'GOARCH': 'arm64',
+            },
+            'windows-386': {
+                'GOOS': 'windows',
+                'GOARCH': '386',
+                'GO386': 'sse2',
+            },
+            'windows-amd64': {
+                'GOOS': 'windows',
+                'GOARCH': 'amd64',
+                'GOAMD64': 'v1',
+            },
+            'windows-arm64': {
+                'GOOS': 'windows',
+                'GOARCH': 'arm64',
+            },
+        },
+    }
+}
+
+
+def RunSteps(api):
+  c = api.gclient.make_config()
+  soln = c.solutions.add()
+  repo_name = 'build'
+  soln.name = repo_name
+  soln.url = 'https://chromium.googlesource.com/build.git'
+  soln.revision = 'HEAD'
+  api.gclient.c = c
+
+  checkout_dir = api.path.cache_dir / 'builder'
+  with api.context(cwd=checkout_dir):
+    api.bot_update.ensure_checkout()
+
+  source_dir = checkout_dir / repo_name
+
+  for module_name, package_config in CIPD_PACKAGES.items():
+    module_dir = source_dir / module_name
+
+    with api.step.nest('package %s' % module_name):
+      # Detect Go version for this module.
+      mod_text = api.file.read_text('read go.mod', module_dir / 'go.mod')
+      match = GO_VERSION_RE.search(mod_text)
+      if not match:
+        raise api.step.StepFailure('Did not detect Go version for %s' %
+                                   module_name)
+      go_version = match.group(1)
+
+      # Use api.buildenv convention for go install path.
+      # https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/buildenv/api.py;l=45;drc=30da3ade8ba5ac29f692188148c2b684ceef1c02
+      go_path = api.path.cache_dir / ('go%s' % go_version.replace('.', '_'))
+
+      # Use detected Go version to work with this module.
+      with api.golang(
+          version=go_version, path=go_path), api.context(
+              cwd=source_dir / module_dir,
+              # We do not use cgo in the build repo.
+              env={'CGO_ENABLED': '0'}):
+        for platform, env in package_config['platforms'].items():
+          binary_name = (
+              '%s.exe' %
+              module_name) if env['GOOS'] == 'windows' else module_name
+          build_dir = api.path.mkdtemp()
+          package_out_path = api.path.mkstemp()
+          with api.step.nest('platform %s' % platform), api.context(env=env):
+            api.step(
+                'go build',
+                [
+                    'go',
+                    'build',
+                    '-v',
+                    '-o',
+                    build_dir / binary_name,
+                    # https://crrev.com/c/2780212
+                    '-trimpath',
+                    '-ldflags=-buildid=',
+                    # https://crrev.com/c/3964679
+                    '-buildvcs=false',
+                ])
+            pkg = api.cipd.PackageDefinition('build/siso/%s' % platform,
+                                             build_dir)
+            pkg.add_file(build_dir / binary_name)
+            pkg.add_version_file('.versions/%s.cipd_version' % binary_name)
+            api.cipd.build_from_pkg(pkg, package_out_path)
+
+            # TODO(b/431894614): Implement the actual upload.
+
+
+def GenTests(api):
+  yield api.test(
+      'basic_linux',
+      api.buildbucket.ci_build(
+          project='infra',
+          builder='siso-packager',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
+      api.step_data(
+          'package siso.read go.mod',
+          api.file.read_text(
+              textwrap.dedent('''
+              module go.chromium.org/build/siso
+              go 1.23.4
+              '''))),
+      api.post_process(
+          StepCommandContains, 'package siso.ensure_installed',
+          ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
+
+      # Check linux-amd64.
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform linux-amd64.go build',
+          [
+              'go', 'build', '-v', '-o', '.*/siso', '-trimpath',
+              '-ldflags=-buildid=', '-buildvcs=false'
+          ],
+      ),
+      api.post_process(StepEnvContains,
+                       'package siso.platform linux-amd64.go build', {
+                           'GOOS': 'linux',
+                           'GOARCH': 'amd64',
+                           'GOAMD64': 'v1'
+                       }),
+      api.post_process(
+          StepCommandContains,
+          'package siso.platform linux-amd64.build build/siso/linux-amd64', [
+              'cipd', 'pkg-build', '-pkg-def',
+              api.json.dumps({
+                  'data': [{
+                      'file': 'siso'
+                  }, {
+                      'version_file': '.versions/siso.cipd_version'
+                  }],
+                  'install_mode': '',
+                  'package': 'build/siso/linux-amd64',
+                  'root': '[CLEANUP]/tmp_tmp_3'
+              })
+          ]),
+
+      # Check windows-amd64.
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform windows-amd64.go build',
+          [
+              'go', 'build', '-v', '-o', '.*/siso\.exe', '-trimpath',
+              '-ldflags=-buildid=', '-buildvcs=false'
+          ],
+      ),
+      api.post_process(StepEnvContains,
+                       'package siso.platform windows-amd64.go build', {
+                           'GOOS': 'windows',
+                           'GOARCH': 'amd64',
+                           'GOAMD64': 'v1'
+                       }),
+      api.post_process(
+          StepCommandContains,
+          'package siso.platform windows-amd64.build build/siso/windows-amd64',
+          [
+              'cipd', 'pkg-build', '-pkg-def',
+              api.json.dumps({
+                  'data': [{
+                      'file': 'siso.exe'
+                  }, {
+                      'version_file': '.versions/siso.exe.cipd_version'
+                  }],
+                  'install_mode': '',
+                  'package': 'build/siso/windows-amd64',
+                  'root': '[CLEANUP]/tmp_tmp_17'
+              })
+          ]),
+
+      # Check mac-arm64.
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform mac-arm64.go build',
+          [
+              'go', 'build', '-v', '-o', '.*/siso', '-trimpath',
+              '-ldflags=-buildid=', '-buildvcs=false'
+          ],
+      ),
+      api.post_process(StepEnvContains,
+                       'package siso.platform mac-arm64.go build', {
+                           'GOOS': 'darwin',
+                           'GOARCH': 'arm64'
+                       }),
+      api.post_process(
+          StepCommandContains,
+          'package siso.platform mac-arm64.build build/siso/mac-arm64', [
+              'cipd', 'pkg-build', '-pkg-def',
+              api.json.dumps({
+                  'data': [{
+                      'file': 'siso'
+                  }, {
+                      'version_file': '.versions/siso.cipd_version'
+                  }],
+                  'install_mode': '',
+                  'package': 'build/siso/mac-arm64',
+                  'root': '[CLEANUP]/tmp_tmp_13'
+              })
+          ]),
+
+      # Check linux-armv6l.
+      api.post_process(
+          StepCommandRE,
+          'package siso.platform linux-armv6l.go build',
+          [
+              'go', 'build', '-v', '-o', '.*/siso', '-trimpath',
+              '-ldflags=-buildid=', '-buildvcs=false'
+          ],
+      ),
+      api.post_process(StepEnvContains,
+                       'package siso.platform linux-armv6l.go build', {
+                           'GOOS': 'linux',
+                           'GOARCH': 'arm64',
+                           'GOARM': '6'
+                       }),
+      api.post_process(
+          StepCommandContains,
+          'package siso.platform linux-armv6l.build build/siso/linux-armv6l', [
+              'cipd', 'pkg-build', '-pkg-def',
+              api.json.dumps({
+                  'data': [{
+                      'file': 'siso'
+                  }, {
+                      'version_file': '.versions/siso.cipd_version'
+                  }],
+                  'install_mode': '',
+                  'package': 'build/siso/linux-armv6l',
+                  'root': '[CLEANUP]/tmp_tmp_7'
+              })
+          ]),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'bad_module',
+      api.buildbucket.ci_build(
+          project='infra',
+          builder='siso-packager',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
+      api.step_data(
+          'package siso.read go.mod',
+          api.file.read_text(
+              textwrap.dedent('''
+              module go.chromium.org/build/siso
+              go 1.2badversion
+              '''))),
+      api.post_process(StatusFailure),
+      api.post_process(DropExpectation),
+      api.expect_status('FAILURE'),
+  )
