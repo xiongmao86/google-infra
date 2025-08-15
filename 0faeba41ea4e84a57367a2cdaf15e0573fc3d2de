@@ -16,6 +16,23 @@
       "message": "Thanks.",
       "revId": "0faeba41ea4e84a57367a2cdaf15e0573fc3d2de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48a7335_6fce8cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-15T21:59:26Z",
+      "side": 1,
+      "message": "Looks like I couldn\u0027t CQ+2 this until the parent CL finished submitting. It has now.",
+      "revId": "0faeba41ea4e84a57367a2cdaf15e0573fc3d2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
