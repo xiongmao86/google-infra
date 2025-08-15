@@ -35,7 +35,7 @@ golang/third_party/llvm-mingw-msvcrt/${platform} latest
 const cipdToolDeps = `
 @Subdir bin
 infra/tools/bb/${platform} latest
-infra/tools/rdb/${platform} git_revision:b42c4f73ce495c5d205ccd44a1c61960bbd6fa0d` /* TODO(go.dev/issue/74893): Pinned to 1 day old version prior to crrev.com/c/6818081. */ + `
+infra/tools/rdb/${platform} latest
 infra/tools/luci/cas/${platform} latest
 infra/tools/result_adapter/${platform} latest
 `
