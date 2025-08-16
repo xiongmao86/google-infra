@@ -89,7 +89,7 @@ type RPMPowerRequest struct {
 func SetPowerState(ctx context.Context, req *RPMPowerRequest) error {
 	var err error
 	if err := validateRequest(req); err != nil {
-		return errors.Annotate(err, "set power state").Err()
+		return errors.Fmt("set power state: %w", err)
 	}
 	c := xmlrpc.New(rpmServiceHost, rpmServicePort)
 	// We need to convert PowerState type back to string here as xmlrpc.NewValue cannot recognize the customized type during unpack.
@@ -101,11 +101,11 @@ func SetPowerState(ctx context.Context, req *RPMPowerRequest) error {
 		err = c.Run(ctx, call, result)
 	}
 	if err != nil {
-		return errors.Annotate(err, "set power state").Err()
+		return errors.Fmt("set power state: %w", err)
 	}
 	// We only expect a boolean response from rpm server to determine if the operation success or not.
 	if !result.GetBoolean() {
-		return errors.Reason("set power state: failed to change outlet status for host: %s to state: %s.", req.Hostname, req.State).Err()
+		return errors.Fmt("set power state: failed to change outlet status for host: %s to state: %s.", req.Hostname, req.State)
 	}
 	return nil
 }
@@ -113,7 +113,7 @@ func SetPowerState(ctx context.Context, req *RPMPowerRequest) error {
 // SetPowerStateHTTP talks to RPM directly over HTTPS to set power state based on RPMPowerRequest.
 func SetPowerStateHTTP(ctx context.Context, req *RPMPowerRequest) error {
 	if err := validateRequest(req); err != nil {
-		return errors.Annotate(err, "set power state").Err()
+		return errors.Fmt("set power state: %w", err)
 	}
 	switch req.Type {
 	case RPMTypeSentry:
@@ -123,9 +123,9 @@ func SetPowerStateHTTP(ctx context.Context, req *RPMPowerRequest) error {
 	case RPMTypeCPI:
 		return setPowerStateCPI(ctx, req)
 	case "":
-		return errors.Reason("SetPowerStateHTTP: RPMType cannot be empty.").Err()
+		return errors.New("SetPowerStateHTTP: RPMType cannot be empty.")
 	default:
-		return errors.Reason("SetPowerStateHTTP: unknown RPMType %s.", req.Type).Err()
+		return errors.Fmt("SetPowerStateHTTP: unknown RPMType %s.", req.Type)
 	}
 }
 
@@ -149,23 +149,22 @@ func setPowerStateSentry(ctx context.Context, r *RPMPowerRequest) error {
 	body := map[string]string{
 		"control_action": sentryStateMap[r.State],
 	}
-	var jsonBody []byte
-	var err error
-	if jsonBody, err = json.Marshal(body); err != nil {
-		return errors.Annotate(err, "Error constructing request JSON body").Err()
+	jsonBody, err := json.Marshal(body)
+	if err != nil {
+		return errors.Fmt("Error constructing request JSON body: %w", err)
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPatch, serverURL, bytes.NewBuffer(jsonBody))
 	if err != nil {
-		return errors.Annotate(err, "setPowerStateSentry: Error creating HTTP request").Err()
+		return errors.Fmt("setPowerStateSentry: Error creating HTTP request: %w", err)
 	}
 	req.Header.Set("Content-Type", "application/json")
 	if err := setSentryRPMAuthHeader(req); err != nil {
-		return errors.Annotate(err, "setPowerStateSentry: Error setting Authorization header").Err()
+		return errors.Fmt("setPowerStateSentry: Error setting Authorization header: %w", err)
 	}
 
 	resp, err := httpClient.Do(req)
 	if err != nil {
-		return errors.Annotate(err, "setPowerStateSentry: Error sending HTTP request").Err()
+		return errors.Fmt("setPowerStateSentry: Error sending HTTP request: %w", err)
 	}
 	defer func() {
 		if err := resp.Body.Close(); err != nil {
@@ -176,18 +175,18 @@ func setPowerStateSentry(ctx context.Context, r *RPMPowerRequest) error {
 	case http.StatusNoContent:
 		// Success
 	case http.StatusBadRequest:
-		return errors.Reason("setPowerStateSentry: Malformed patch request body").Err()
+		return errors.New("setPowerStateSentry: Malformed patch request body")
 	case http.StatusNotFound:
-		return errors.Reason("setPowerStateSentry: Requested outlet %s not found for RPM %s", r.PowerunitOutlet, r.PowerUnitHostname).Err()
+		return errors.Fmt("setPowerStateSentry: Requested outlet %s not found for RPM %s", r.PowerunitOutlet, r.PowerUnitHostname)
 	case http.StatusServiceUnavailable:
-		return errors.Reason("setPowerStateSentry: Server is too busy").Err()
+		return errors.New("setPowerStateSentry: Server is too busy")
 	// The following cases should never be reached during normal operation
 	case http.StatusMethodNotAllowed:
-		return errors.Reason("setPowerStateSentry: PATCH not allowed on %s", req.URL.Path).Err()
+		return errors.Fmt("setPowerStateSentry: PATCH not allowed on %s", req.URL.Path)
 	case http.StatusConflict:
-		return errors.Reason("setPowerStateSentry: Malformed patch request body. Field does not exist.").Err()
+		return errors.New("setPowerStateSentry: Malformed patch request body. Field does not exist.")
 	default:
-		return errors.Reason("setPowerStateSentry: Got HTTP response %d", resp.StatusCode).Err()
+		return errors.Fmt("setPowerStateSentry: Got HTTP response %d", resp.StatusCode)
 	}
 	return nil
 }
@@ -198,20 +197,20 @@ func setPowerStateSentry(ctx context.Context, r *RPMPowerRequest) error {
 func setSentryRPMAuthHeader(req *http.Request) error {
 	passwordFile := os.Getenv("DOCKER_RPM_PASSWORD")
 	if passwordFile == "" {
-		return errors.Reason("setSentryRPMAuthHeader: Could not get Sentry RPM password file path").Err()
+		return errors.New("setSentryRPMAuthHeader: Could not get Sentry RPM password file path")
 	}
 	passwordJSON, err := os.ReadFile(passwordFile)
 	if err != nil {
-		return errors.Annotate(err, "setSentryRPMAuthHeader: Could not read Sentry RPM password file").Err()
+		return errors.Fmt("setSentryRPMAuthHeader: Could not read Sentry RPM password file: %w", err)
 	}
 	var fileContents map[string]string
 	err = json.Unmarshal(passwordJSON, &fileContents)
 	if err != nil {
-		return errors.Annotate(err, "setSentryRPMAuthHeader: Error while parsing file contents from %s", passwordFile).Err()
+		return errors.Fmt("setSentryRPMAuthHeader: Error while parsing file contents from %s: %w", passwordFile, err)
 	}
 	password, ok := fileContents["SENTRY"]
 	if !ok {
-		return errors.Reason("setSentryRPMAuthHeader: Could not find Sentry RPM password within %s", passwordFile).Err()
+		return errors.Fmt("setSentryRPMAuthHeader: Could not find Sentry RPM password within %s", passwordFile)
 	}
 	auth := sentryUsername + ":" + password
 	val := base64.StdEncoding.EncodeToString([]byte(auth))
@@ -222,31 +221,31 @@ func setSentryRPMAuthHeader(req *http.Request) error {
 // setPowerStateIP9850 sets power state for IPPower 9850 RPM over HTTP based on RPMPowerRequest.
 // https://www.aviosys.com/products/9850.php
 func setPowerStateIP9850(ctx context.Context, req *RPMPowerRequest) error {
-	return errors.Reason("Not implemented").Err()
+	return errors.New("Not implemented")
 }
 
 // setPowerStateCPI sets power state for CPI RPM over HTTP based on RPMPowerRequest.
 func setPowerStateCPI(ctx context.Context, req *RPMPowerRequest) error {
-	return errors.Reason("Not implemented").Err()
+	return errors.New("Not implemented")
 }
 
 // validateRequest validates args in a RPMPowerRequest.
 func validateRequest(req *RPMPowerRequest) error {
 	if req.Hostname == "" {
-		return errors.Reason("validate request: Hostname cannot be empty.").Err()
+		return errors.New("validate request: Hostname cannot be empty.")
 	}
 	if req.PowerUnitHostname == "" {
-		return errors.Reason("validate request: PowerUnitHostname cannot be empty.").Err()
+		return errors.New("validate request: PowerUnitHostname cannot be empty.")
 	}
 	if req.PowerunitOutlet == "" {
-		return errors.Reason("validate request: PowerUnitOutlet cannot be empty.").Err()
+		return errors.New("validate request: PowerUnitOutlet cannot be empty.")
 	}
 	switch req.State {
 	case PowerStateOn, PowerStateOff, PowerStateCycle:
 		return nil
 	case "":
-		return errors.Reason("validate request: State cannot be empty.").Err()
+		return errors.New("validate request: State cannot be empty.")
 	default:
-		return errors.Reason("validate request: unknown State %s.", req.State).Err()
+		return errors.Fmt("validate request: unknown State %s.", req.State)
 	}
 }
