@@ -35,6 +35,14 @@ infra/3pp/tools/git/${platform} version:2@2.39.2.chromium.11
 golang/third_party/llvm-mingw-msvcrt/${platform} latest
 `
 
+// cipdBuildDepsOnBestEffortPlatforms is like cipdBuildDeps, but its
+// git and some other dependencies are left out so that they
+// can be provided by the external OS as needed (instead of via CIPD).
+const cipdBuildDepsOnBestEffortPlatforms = `
+@Subdir bin
+infra/tools/result_adapter/${platform} latest
+`
+
 // CIPD tool dependencies only. Used for coordinator builds.
 //
 // Note: This list is short because most of the CIPD tool dependencies
@@ -96,9 +104,10 @@ func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments
 	case golangbuildpb.Mode_MODE_COORDINATOR:
 		cipdDeps = cipdToolDeps
 	case golangbuildpb.Mode_MODE_ALL, golangbuildpb.Mode_MODE_BUILD, golangbuildpb.Mode_MODE_TEST, golangbuildpb.Mode_MODE_PERF:
+		cipdDeps = cipdBuildDeps
 		// Don't install git from CIPD on less-common platforms. We'll get it from the external OS as needed.
-		if _, bestEffortPlatform := experiments["luci.best_effort_platform"]; !bestEffortPlatform {
-			cipdDeps = cipdBuildDeps
+		if _, bestEffortPlatform := experiments["luci.best_effort_platform"]; bestEffortPlatform {
+			cipdDeps = cipdBuildDepsOnBestEffortPlatforms
 		}
 
 		cipdDeps += cipdToolDeps + fmt.Sprintf(`
