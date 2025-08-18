@@ -22,6 +22,30 @@
       },
       "revId": "d8557a2155072e1a7c48313545f7f5f622840d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6ab7ea_7645bdf6",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-18T06:12:58Z",
+      "side": 1,
+      "message": "yeah, 2s would be too short\nhttps://ci.chromium.org/p/chromium/g/chromium.build/console#\nhttps://screenshot.googleplex.com/6W4c7jEGt3trTsG\n\nhttps://luci-change-verifier.appspot.com/ui/run/chromium/8867474586854-1-5820640af1114a7c",
+      "parentUuid": "69d60c59_706ddd4b",
+      "range": {
+        "startLine": 95,
+        "startChar": 73,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "d8557a2155072e1a7c48313545f7f5f622840d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
