@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421e3922_c000d885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002237
+      },
+      "writtenOn": "2025-08-18T21:40:23Z",
+      "side": 1,
+      "message": "PTAL. Previous protobuf roll you reviewed: https://chromium-review.git.corp.google.com/c/infra/infra/+/6556564",
+      "revId": "9bfc0e18c9240eb75d90217f8c612da3199cc355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
