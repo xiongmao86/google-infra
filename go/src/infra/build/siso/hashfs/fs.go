@@ -2028,7 +2028,7 @@ func (e *entry) flush(ctx context.Context, fname string, osfs *osfs.OSFS) (retEr
 				ctx, cancel := context.WithTimeout(ctx, e.d.FetchTimeout())
 				defer cancel()
 				err := osfs.WriteDigestData(ctx, tmpname, e.src, e.mode)
-				if errors.Is(err, context.DeadlineExceeded) {
+				if status.Code(err) == codes.DeadlineExceeded || errors.Is(err, context.DeadlineExceeded) {
 					// make it retriable error
 					return status.Errorf(codes.Aborted, "timed out in WriteDigestData %s: %v", e.d, err)
 				}
