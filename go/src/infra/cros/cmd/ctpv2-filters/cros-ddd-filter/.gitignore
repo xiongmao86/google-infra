@@ -4,3 +4,4 @@
 /ddd-venv/*
 cros-ddd-filter
 protos_doc_gen_bin
+/scripts/bbids
