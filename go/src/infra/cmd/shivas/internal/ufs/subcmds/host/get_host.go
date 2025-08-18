@@ -159,9 +159,12 @@ func ListHosts(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageT
 	if err != nil {
 		return nil, "", err
 	}
-	protos := make([]proto.Message, len(res.GetMachineLSEs()))
-	for i, kvm := range res.GetMachineLSEs() {
-		protos[i] = kvm
+	// Correctly filter for LSE types that do not have their own dedicated "get" subcommand.
+	protos := make([]proto.Message, 0)
+	for _, lse := range res.GetMachineLSEs() {
+		if lse.GetChromeBrowserMachineLse() != nil || lse.GetAndroidHostLse() != nil {
+			protos = append(protos, lse)
+		}
 	}
 	return protos, res.GetNextPageToken(), nil
 }
