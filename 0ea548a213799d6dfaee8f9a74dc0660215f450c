@@ -46,6 +46,30 @@
       },
       "revId": "0ea548a213799d6dfaee8f9a74dc0660215f450c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188981d3_617f4068",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-18T05:38:39Z",
+      "side": 1,
+      "message": "Ah, sorry. I confused this with normal trybot.",
+      "parentUuid": "aa81b3f1_46ae2f7c",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "0ea548a213799d6dfaee8f9a74dc0660215f450c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
