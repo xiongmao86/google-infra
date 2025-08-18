@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84728e06_a29bba77",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2025-08-18T12:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b85ca69_97db5394",
+      "range": {
+        "startLine": 149,
+        "startChar": 59,
+        "endLine": 149,
+        "endChar": 77
+      },
+      "revId": "41de5246d690709e9ec06b89f3347066a7bd029f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbc7911a_e7e3bfb5",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-12T15:45:10Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 164,
+        "startChar": 71,
+        "endLine": 164,
+        "endChar": 81
+      },
+      "revId": "41de5246d690709e9ec06b89f3347066a7bd029f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e06316_21376fcc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/ctr/passport_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2025-08-18T12:50:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc7911a_e7e3bfb5",
       "range": {
         "startLine": 164,
         "startChar": 71,
