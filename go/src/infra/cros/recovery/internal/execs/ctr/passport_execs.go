@@ -144,11 +144,26 @@ func passportResetAllUSBTestersExec(ctx context.Context, info *execs.ExecInfo) e
 		return errors.Annotate(err, "reset passport usb testers: get switch client").Err()
 	}
 
+	remoteUSBTesters, err := client.GetTesters(ctx, &passport.GetTestersRequest{})
+	if err != nil {
+		return errors.Annotate(err, "reset passport usb testers: get remote testers from passport").Err()
+	}
+
+	remoteTestersMap := make(map[string]bool)
+	for _, tester := range remoteUSBTesters.GetTesters() {
+		remoteTestersMap[strings.ToUpper(tester.GetId())] = true
+	}
+
 	for _, tester := range info.GetChromeos().GetPasit().GetDevices() {
 		if tester.GetType() != tlw.Pasit_Device_USB_TESTER {
 			continue
 		}
 		id := strings.ToUpper(tester.GetId())
+
+		if !remoteTestersMap[id] {
+			log.Infof(ctx, "reset passport usb testers: tester %q not found in passport, skipping.", id)
+			continue
+		}
 
 		if _, err := client.OpenTester(ctx, &passport.OpenTesterRequest{Id: id}); err != nil {
 			return errors.Annotate(err, "reset passport usb testers: open tester %q", id).Err()
