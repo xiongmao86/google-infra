@@ -263,6 +263,62 @@ func TestCrosTestResultConversions(t *testing.T) {
 			}
 		})
 
+		t.Run(`Maps TestDidNotRunErr and FailedToRunTastPrefix to unexpectedly skipped`, func(t *ftt.Test) {
+			results := &CrosTestResult{
+				TestResult: &artifactpb.TestResult{
+					TestRuns: []*artifactpb.TestRun{
+						{
+							TestCaseInfo: &artifactpb.TestCaseInfo{
+								TestCaseResult: &apipb.TestCaseResult{
+									TestCaseId: &apipb.TestCase_Id{Value: "test1"},
+									Verdict:    &apipb.TestCaseResult_Fail_{},
+									Errors: []*apipb.TestCaseResult_Error{
+										{Message: fmt.Sprintf("some error with %s inside", TestDidNotRunErr)},
+									},
+								},
+							},
+						},
+						{
+							TestCaseInfo: &artifactpb.TestCaseInfo{
+								TestCaseResult: &apipb.TestCaseResult{
+									TestCaseId: &apipb.TestCase_Id{Value: "test2"},
+									Verdict:    &apipb.TestCaseResult_Fail_{},
+									Errors: []*apipb.TestCaseResult_Error{
+										{Message: fmt.Sprintf("%s at the beginning", FailedToRunTastPrefix)},
+									},
+								},
+							},
+						},
+					},
+				},
+			}
+
+			testResults, err := results.ToProtos(ctx)
+			assert.NoErr(t, err)
+
+			expected := []*sinkpb.TestResult{
+				{
+					TestId:       "test1",
+					Expected:     false,
+					Status:       pb.TestStatus_SKIP,
+					TestMetadata: &pb.TestMetadata{Name: "test1"},
+				},
+				{
+					TestId:       "test2",
+					Expected:     false,
+					Status:       pb.TestStatus_SKIP,
+					TestMetadata: &pb.TestMetadata{Name: "test2"},
+				},
+			}
+
+			for i, tr := range expected {
+				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
+				assert.NoErr(t, err)
+			}
+
+			assert.Loosely(t, testResults, should.Match(expected))
+		})
+
 		t.Run("Uploads test artifacts when result dir is provided", func(t *ftt.Test) {
 			artBaseDir := filepath.Join("test_data", "cros_test_result", "artifacts")
 			artName1 := "test_artifact_1.txt"
