@@ -142,16 +142,10 @@ func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) d
 	if len(lc.caches) == 0 {
 		return nil
 	}
-	if len(lc.caches) > 1 && d.SizeBytes < getContentThreshold {
-		return layeredSource{lc: lc, d: d, f: f}
+	if len(lc.caches) == 1 {
+		return lc.caches[0].Source(ctx, d, f)
 	}
-	// TODO(crbug.com/437733082): Implement write-through for larger content
-	for _, cache := range lc.caches[:len(lc.caches)-1] {
-		if cache.HasContent(ctx, d) {
-			return cache.Source(ctx, d, f)
-		}
-	}
-	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
+	return layeredSource{lc: lc, d: d, f: f}
 }
 
 // layeredSource is a Source that performs write-through caching on a LayeredCache upon Open().
@@ -161,12 +155,55 @@ type layeredSource struct {
 	f  string
 }
 
-func (s layeredSource) Open(ctx context.Context) (io.ReadCloser, error) {
-	content, err := s.lc.GetContent(ctx, s.d, s.f)
-	if err != nil {
-		return nil, err
+type teeCloser struct {
+	r  io.Reader
+	rc io.Closer
+	wc io.Closer
+}
+
+func (r *teeCloser) Read(p []byte) (n int, err error) {
+	return r.r.Read(p)
+}
+
+func (r *teeCloser) Close() error {
+	err := r.rc.Close()
+	if werr := r.wc.Close(); werr != nil {
+		return werr
 	}
-	return io.NopCloser(bytes.NewReader(content)), nil
+	return err
+}
+
+func (s layeredSource) Open(ctx context.Context) (io.ReadCloser, error) {
+	if s.d.SizeBytes < getContentThreshold {
+		content, err := s.lc.GetContent(ctx, s.d, s.f)
+		if err != nil {
+			return nil, err
+		}
+		return io.NopCloser(bytes.NewReader(content)), nil
+	}
+	end := len(s.lc.caches)-1
+	var source digest.Source
+	var localCache *LocalCache
+	for i, cache := range s.lc.caches {
+		if i == end || cache.HasContent(ctx, s.d) {
+			source = cache.Source(ctx, s.d, s.f)
+			break
+		}
+		if p, ok := s.lc.caches[i].(*LocalCache); ok && localCache == nil {
+			localCache = p
+		}
+	}
+	r, err := source.Open(ctx)
+	if err != nil || localCache == nil {
+		return r, err
+	}
+	w, err := localCache.ContentSink(ctx, s.d, s.f)
+	if err != nil {
+		clog.Warningf(ctx, "failed to write digest %s to cache: %v", s.d.String(), err)
+		return r, nil
+	}
+	tr := io.TeeReader(r, w)
+	return &teeCloser{r: tr, rc: r, wc: w}, nil
 }
 
 func (s layeredSource) String() string {
