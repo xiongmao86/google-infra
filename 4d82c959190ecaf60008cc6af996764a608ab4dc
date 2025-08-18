@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7288827_d029e120",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-18T04:12:21Z",
+      "side": 1,
+      "message": "TODO comment to write-though for larger content ?",
+      "revId": "4d82c959190ecaf60008cc6af996764a608ab4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad1f6fa8_531c7e49",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-18T04:12:21Z",
+      "side": 1,
+      "message": "comment why we need this?",
+      "revId": "4d82c959190ecaf60008cc6af996764a608ab4dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
