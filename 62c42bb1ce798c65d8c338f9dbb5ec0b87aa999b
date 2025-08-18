@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f984d69e_0fcc0545",
+        "filename": "go/src/infra/build/siso/reapi/digest/digest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-18T04:51:02Z",
+      "side": 1,
+      "message": "Timeout for which operation?",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 23
+      },
+      "revId": "62c42bb1ce798c65d8c338f9dbb5ec0b87aa999b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
