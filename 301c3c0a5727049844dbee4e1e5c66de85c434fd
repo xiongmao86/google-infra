@@ -229,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "134a94e8_98c23af6",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-08-18T05:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e54fd8_7afab8e2",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125b08d4_efc79eef",
@@ -368,6 +386,24 @@
       "side": 1,
       "message": "\u003e I don\u0027t want to skip write-through for large content\nFor my motivating use, the largest output is ~150MB. I would also like to cache this.",
       "parentUuid": "315fdf0a_54c85310",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1bcbd1_b88d099d",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-08-18T05:38:57Z",
+      "side": 1,
+      "message": "Write-through for large content to be implemented in a following change.",
+      "parentUuid": "30553abd_3b8dce17",
       "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
