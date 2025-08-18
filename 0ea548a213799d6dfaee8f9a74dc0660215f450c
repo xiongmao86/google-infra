@@ -22,6 +22,30 @@
       },
       "revId": "0ea548a213799d6dfaee8f9a74dc0660215f450c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa81b3f1_46ae2f7c",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-18T05:34:28Z",
+      "side": 1,
+      "message": "This naming is consistent with infra/infra and luci-go?\n\nIs mac/windows presubmit really necessary?\n\nOnly depot_tools and recipes.py has extra presubmit for windows: https://ci.chromium.org/ui/builder-search?q\u003dpresubmit#:~:text\u003dPresubmit-,infra/try,-Build%20Presubmit",
+      "parentUuid": "85e824d6_1b54ee32",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "0ea548a213799d6dfaee8f9a74dc0660215f450c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
