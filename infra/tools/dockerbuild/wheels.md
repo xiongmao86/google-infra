@@ -8007,6 +8007,18 @@ wheel: <
 
 * *universal*
 
+### 6.32.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/protobuf-py3"
+  version: "version:6.32.0"
+>
+```
+
+
+* *universal*
+
 ## **protobuf-to-dict**
 
 ### 0.1.0
