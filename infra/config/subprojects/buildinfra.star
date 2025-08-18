@@ -4,6 +4,7 @@
 
 """Definitions of https://chromium.googlesource.com/build.git CI resources."""
 
+load("//lib/build.star", "build")
 load("//lib/infra.star", "infra")
 
 REPO_URL = "https://chromium.googlesource.com/build"
@@ -68,4 +69,9 @@ try_builder(name = "buildinfra-try-linux", os = "Ubuntu-22.04")
 try_builder(name = "buildinfra-try-mac", os = "Mac-11")
 try_builder(name = "buildinfra-try-win", os = "Windows-10")
 
-# TODO(b/430465992): build.presubmit?
+# Presubmit trybot.
+build.presubmit(
+    name = "buildinfra-try-presubmit",
+    cq_group = "buildinfra",
+    os = "Ubuntu-22.04",
+)
