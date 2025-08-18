@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e824d6_1b54ee32",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-18T05:13:41Z",
+      "side": 1,
+      "message": "I think having both \u0027try\u0027 and \u0027presubmit\u0027 are redundant.\ntry is sufficient?\n\nAlso better to have mac/windows for try?",
+      "range": {
+        "startLine": 74,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "0ea548a213799d6dfaee8f9a74dc0660215f450c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
