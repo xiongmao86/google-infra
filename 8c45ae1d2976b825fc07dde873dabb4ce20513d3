@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9149f6f6_66d8dbb9",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-19T04:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2033b84f_b002b122",
+      "revId": "8c45ae1d2976b825fc07dde873dabb4ce20513d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1182db_d0fdef97",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-19T04:32:29Z",
       "side": 1,
       "message": "Explain why relative comment is considered error?",
+      "revId": "8c45ae1d2976b825fc07dde873dabb4ce20513d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f255e7_9ece2348",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-19T04:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1182db_d0fdef97",
       "revId": "8c45ae1d2976b825fc07dde873dabb4ce20513d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
