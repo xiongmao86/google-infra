@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ea85d0_5363dec9",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-19T21:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1eb56a_9f302426",
+      "revId": "db7a7c952f0fffd16004e97558c0c5567a470fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317acf1e_b37997b2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-19T21:46:57Z",
       "side": 1,
       "message": "these are sufficiently unique enough not to trigger false positives?",
+      "revId": "db7a7c952f0fffd16004e97558c0c5567a470fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fee7fb_3f9ae587",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-19T21:53:35Z",
+      "side": 1,
+      "message": "I think so, at least for tast, they are also hard-coded: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/site_tests/tast/tast.py;l\u003d194, and https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/autotest/files/server/site_tests/tast/tast.py;l\u003d866",
+      "parentUuid": "317acf1e_b37997b2",
       "revId": "db7a7c952f0fffd16004e97558c0c5567a470fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
