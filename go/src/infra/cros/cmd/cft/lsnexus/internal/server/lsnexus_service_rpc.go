@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strings"
 
 	"google.golang.org/grpc/codes"
@@ -27,6 +28,7 @@ func (s *LsNexus) StartServod(ctx context.Context, req *lsnexus.StartServodReque
 	if s.cl == nil {
 		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
 	}
+	defer s.setCurrentLogFileNameIfEmpty(ctx)
 	config := ""
 	if pools := s.pools; len(pools) > 0 {
 		for _, p := range pools {
@@ -533,17 +535,111 @@ func (s *LsNexus) saveServodLogs(ctx context.Context) error {
 	servodLogDir := fmt.Sprintf("/var/log/servod_%d", s.servodPort)
 	destDir := filepath.Join(s.artifactDir, "log",
 		fmt.Sprintf("/servod_%d", s.servodPort))
-	fn := "latest.DEBUG"
-	src := filepath.Join(servodLogDir, fn)
-	dst := filepath.Join(destDir, fn)
-	if err := s.getFile(ctx, src, dst); err != nil {
-		return fmt.Errorf("failed to get %s: %w", src, err)
+	if err := s.saveServodDebugLogs(ctx, servodLogDir, destDir); err != nil {
+		return err
 	}
 	if err := s.getFile(ctx, "/var/log/messages", filepath.Join(destDir, "system.log")); err != nil {
 		s.log("Warning: failed to download /var/log/messages: ", err)
 	}
 	s.extractServodMCULogs(destDir)
 	s.downloadServodDMesgLogs(ctx, destDir)
+	return nil
+}
+
+func (s *LsNexus) saveServodDebugLogs(ctx context.Context, servodLogDir, destDir string) error {
+	logPattern := regexp.MustCompile(`^log\.\d{4}-\d{2}-\d{2}--\d{2}-\d{2}-\d{2}\.\d{3}\.DEBUG$`)
+
+	// Local function for the fallback logic.
+	getLatestDebug := func() error {
+		fn := "latest.DEBUG"
+		src := filepath.Join(servodLogDir, fn)
+		dst := filepath.Join(destDir, fn)
+		if err := s.getFile(ctx, src, dst); err != nil {
+			return fmt.Errorf("failed to get %s: %w", src, err)
+		}
+		return nil
+	}
+
+	// If currentLogFileName is empty or doesn't match the expected pattern, fall back to the simple method.
+	if s.currentLogFileName == "" || !logPattern.MatchString(s.currentLogFileName) {
+		return getLatestDebug()
+	}
+
+	// New logic to aggregate logs
+	bolsDirReq := &bols.GetDirInfoRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Path: servodLogDir,
+	}
+	bolsDirRsp, err := s.cl.GetDirInfo(ctx, bolsDirReq)
+	if err != nil {
+		return fmt.Errorf("failed to get dir info for %s from BOLS: %w", servodLogDir, err)
+	}
+
+	var relevantLogs []string
+	if bolsDirRsp.GetInfo() != nil {
+		for _, fileStat := range bolsDirRsp.GetInfo().GetFileStats() {
+			fileName := fileStat.GetName()
+			if logPattern.MatchString(fileName) && fileName >= s.currentLogFileName {
+				relevantLogs = append(relevantLogs, fileName)
+			}
+		}
+	}
+
+	if len(relevantLogs) == 0 {
+		s.log(fmt.Sprintf("no new servod logs found since %s, falling back to latest.DEBUG", s.currentLogFileName))
+		return getLatestDebug()
+	}
+
+	sort.Strings(relevantLogs)
+	s.log(fmt.Sprintf("Found relevant logs to append: %v", relevantLogs))
+
+	destPath := filepath.Join(destDir, "latest.DEBUG")
+	if err := os.MkdirAll(filepath.Dir(destPath), 0755); err != nil {
+		return fmt.Errorf("failed to create destination directory %s: %w", destDir, err)
+	}
+	destFile, err := os.OpenFile(destPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
+		return fmt.Errorf("failed to open destination log file %s: %w", destPath, err)
+	}
+	defer destFile.Close()
+
+	for _, logName := range relevantLogs {
+		srcPath := filepath.Join(servodLogDir, logName)
+		s.log(fmt.Sprintf("Appending log file %s to %s", srcPath, destPath))
+
+		bolsFileReq := &bols.GetFileRequest{
+			StationId: &bols.StationIdentifier{
+				ServodPort:    s.servodPort,
+				ServoSerial:   s.servodSerial,
+				ContainerName: s.servodContainer,
+			},
+			Filename: srcPath,
+		}
+		stream, err := s.cl.GetFile(ctx, bolsFileReq)
+		if err != nil {
+			s.log(fmt.Sprintf("Warning: failed to start stream for log file %s: %v", srcPath, err))
+			continue
+		}
+
+		for {
+			data, err := stream.Recv()
+			if err == io.EOF {
+				break
+			}
+			if err != nil {
+				s.log(fmt.Sprintf("Warning: failed to receive content for log file %s: %v", srcPath, err))
+				break // Stop processing this file.
+			}
+			if _, err := destFile.Write(data.GetData()); err != nil {
+				return fmt.Errorf("failed to write to combined log %s: %w", destPath, err)
+			}
+		}
+	}
+
 	return nil
 }
 
