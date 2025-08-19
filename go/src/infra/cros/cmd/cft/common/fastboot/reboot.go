@@ -47,17 +47,19 @@ func waitReachDUTViaFastboot(ctx context.Context, log *log.Logger, fastbootPath,
 		defer cancel()
 
 		log.Printf("Running command: %+v\n", cmd.Args)
-		err := cmd.Run()
+		out, err := cmd.CombinedOutput()
 		if err == nil {
 			return nil
 		}
 
 		log.Printf("Attempt %d/%d to connect via fastboot failed: %v", i, maxTries, err)
-		if !errors.Is(err, context.DeadlineExceeded) {
-			return fmt.Errorf("fastboot command failed with non-timeout error: %w", err)
+		if errors.Is(err, context.DeadlineExceeded) {
+			log.Println("Fastboot command timed out.")
+		} else {
+			log.Println("Non-timeout error running fastboot command.")
+			log.Printf("Error: %+v\n", err)
+			log.Printf("Combined output:%s\n", out)
 		}
-		log.Println("Fastboot command timed out.")
-
 	}
 	return fmt.Errorf("failed to reach DUT via `fastboot`")
 }
