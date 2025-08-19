@@ -61,6 +61,28 @@ func TestReadObservationEntityFromEmptyDatastore(t *testing.T) {
 	}
 }
 
+// TestReadFailureEntityFromEmptyDatastore check that a read from a consistent datastore with
+// nothing in it consistently produces no failure entities.
+func TestReadFailureEntityFromEmptyDatastore(t *testing.T) {
+	t.Parallel()
+	ctx := testsupport.NewTestingContext(context.Background())
+	q, err := newFailureEntitiesQuery("", "")
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	es, err := q.Next(ctx, 100)
+	token := q.Token
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	if len(es) != 0 {
+		t.Errorf("unexpected entities: %v", es)
+	}
+	if token != "" {
+		t.Errorf("expected tok to be empty not %s", token)
+	}
+}
+
 // TestReadSingleActionEntityFromDatastore tests putting a single action entity into datastore
 // and then reading it back out.
 func TestReadSingleActionEntityFromDatastore(t *testing.T) {
@@ -143,6 +165,29 @@ func TestReadSingleObservationEntityFromDatastore(t *testing.T) {
 		t.Errorf("unexpected error: %s", err)
 	}
 	q, err := newObservationEntitiesQuery("", "")
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	es, err := q.Next(ctx, 100)
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	if len(es) != 1 {
+		t.Errorf("unexpected entities: %v", es)
+	}
+}
+
+// TestReadSingleFailureEntityFromDatastore tests putting a single failure entity into datastore
+// and then reading it back out.
+func TestReadSingleFailureEntityFromDatastore(t *testing.T) {
+	t.Parallel()
+	ctx := testsupport.NewTestingContext(context.Background())
+	if err := PutFailureEntities(ctx, &FailureEntity{
+		ID: "hi",
+	}); err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	q, err := newFailureEntitiesQuery("", "")
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
 	}
