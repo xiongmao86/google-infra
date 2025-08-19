@@ -175,8 +175,8 @@ func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.Test
 }
 
 func parseTestCaseId(testCaseId string) (string, string) {
-	if strings.Contains(testCaseId, ":.") {
-		parts := strings.Split(testCaseId, ":.")
+	if strings.Contains(testCaseId, ".") {
+		parts := strings.Split(testCaseId, ".")
 
 		module := parts[0]
 		testCase := parts[1]
@@ -299,7 +299,7 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 	}
 	var testID string
 	if class != "" {
-		testID = fmt.Sprintf("%s:.%s", class, name)
+		testID = fmt.Sprintf("%s.%s", class, name)
 	} else {
 		testID = name
 	}

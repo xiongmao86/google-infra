@@ -184,7 +184,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 	resultsRootDir := "resultsRootDir"
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
-			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest:.test_hello"},
+			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
 			ResultDirPath: &_go.StoragePath{
 				HostType: _go.StoragePath_LOCAL,
 				Path:     resultsRootDir,
@@ -199,8 +199,8 @@ func TestTranslateMoblyResults(t *testing.T) {
 			Duration:  durationpb.New(duration1),
 			TestCaseMetadata: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
-					Id:   &api.TestCase_Id{Value: "MultiDeviceTest:.test_hello"},
-					Name: "MultiDeviceTest:.test_hello",
+					Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
+					Name: "MultiDeviceTest.test_hello",
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -212,7 +212,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 			},
 		},
 		{
-			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest:.test_multidevice"},
+			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
 			ResultDirPath: &_go.StoragePath{
 				HostType: _go.StoragePath_LOCAL,
 				Path:     resultsRootDir,
@@ -227,8 +227,8 @@ func TestTranslateMoblyResults(t *testing.T) {
 			Duration:  durationpb.New(duration2),
 			TestCaseMetadata: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
-					Id:   &api.TestCase_Id{Value: "MultiDeviceTest:.test_multidevice"},
-					Name: "MultiDeviceTest:.test_multidevice",
+					Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
+					Name: "MultiDeviceTest.test_multidevice",
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
