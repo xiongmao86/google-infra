@@ -90,6 +90,24 @@
       "message": "q: how long it takes? can we cache it for some time?",
       "revId": "127268c16c79287a5928230b59f011708a94920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723ad142_01ab1737",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-19T20:53:18Z",
+      "side": 1,
+      "message": "The sessionId times out after 10 minutes of inactivity.",
+      "parentUuid": "2aea4ffc_eeb5b33c",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
