@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ff09b3_6896b41c",
+        "filename": "go/src/infra/cros/cmd/dt-converter/internal/converter/converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T22:14:50Z",
+      "side": 1,
+      "message": "that is directory for logs and result.",
+      "parentUuid": "84b386da_e4cb83a4",
+      "range": {
+        "startLine": 117,
+        "startChar": 37,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "92ce45627691e6902ae17ee675a4d8d7034341ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0edd9fa8_6d2dcdde",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-19T21:09:26Z",
       "side": 1,
       "message": "CamelCase? MoblyConfigFullPath",
+      "range": {
+        "startLine": 232,
+        "startChar": 6,
+        "endLine": 232,
+        "endChar": 28
+      },
+      "revId": "92ce45627691e6902ae17ee675a4d8d7034341ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9252cf_8ecf5f80",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T22:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edd9fa8_6d2dcdde",
       "range": {
         "startLine": 232,
         "startChar": 6,
