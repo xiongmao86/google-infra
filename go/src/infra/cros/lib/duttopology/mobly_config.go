@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"path/filepath"
 	"strings"
 
 	"gopkg.in/yaml.v2"
@@ -230,23 +229,24 @@ func NewMoblyConfig(
 	}
 }
 
-func (c *MoblyTestConfig) Write(logger *log.Logger, dir string) (err error) {
+const MoblyConfigFullPath = "/usr/local/mobly/test_config.yml"
+
+func (c *MoblyTestConfig) Write(logger *log.Logger, fullFilePath string) (err error) {
 	yamlData, err := yaml.Marshal(c)
 	if err != nil {
 		err = errors.Fmt("failed to marshal yaml config: %w", err)
 		return
 	}
-
 	logger.Println(string(yamlData))
 
-	fileName := "test_config.yml"
-	yamlPath := filepath.Join(dir, fileName)
+	yamlPath := fullFilePath
+	if yamlPath == "" {
+		yamlPath = MoblyConfigFullPath
+	}
 	err = os.WriteFile(yamlPath, yamlData, 0644)
 	if err != nil {
 		err = errors.Fmt("failed to write yaml config: %w", err)
-		return
 	}
-
 	return
 }
 

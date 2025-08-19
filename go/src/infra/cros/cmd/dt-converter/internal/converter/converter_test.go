@@ -20,7 +20,7 @@ func TestConvert_Run(t *testing.T) {
 		unitNames      []string
 		lSNexusesAddrs []string
 		labserviceAddr string
-		logDir         string
+		resultDir      string
 		tfMode         bool
 		mhMode         bool
 		wantRet        int
@@ -34,7 +34,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        0,
@@ -46,7 +46,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "logs",
+			resultDir:      "logs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        0,
@@ -58,7 +58,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        1, // Expect error due to missing unit
@@ -70,7 +70,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        0,
@@ -82,7 +82,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        1, // Expect error due to missing labservice
@@ -94,7 +94,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         false,
 			wantRet:        0,
@@ -106,7 +106,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         false,
 			mhMode:         true,
 			wantRet:        0,
@@ -118,7 +118,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         false,
 			mhMode:         false,
 			wantRet:        0,
@@ -130,7 +130,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "",
-			logDir:         "testlogs",
+			resultDir:      "testlogs",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        1, // Expect error due to missing unit and labservice
@@ -142,7 +142,7 @@ func TestConvert_Run(t *testing.T) {
 			unitNames:      []string{"unit1", "unit2"},
 			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
 			labserviceAddr: "testlab",
-			logDir:         "",
+			resultDir:      "",
 			tfMode:         true,
 			mhMode:         true,
 			wantRet:        0, // Should still run, logdir is optional
@@ -181,8 +181,8 @@ func TestConvert_Run(t *testing.T) {
 			if cmd.mhMode != tc.mhMode {
 				t.Errorf("mhMode = %v, want %v", cmd.mhMode, tc.mhMode)
 			}
-			if cmd.logDir != tc.logDir {
-				t.Errorf("LogDir = %v, want %v", cmd.logDir, tc.logDir)
+			if cmd.resultDir != tc.resultDir {
+				t.Errorf("LogDir = %v, want %v", cmd.resultDir, tc.resultDir)
 			}
 		})
 	}
