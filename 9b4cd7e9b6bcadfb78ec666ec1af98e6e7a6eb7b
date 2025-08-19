@@ -70,6 +70,24 @@
       "parentUuid": "24776f69_af40af88",
       "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42cc5a9_d57cf98e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-08-19T00:20:37Z",
+      "side": 1,
+      "message": "It was resolved by https://crrev.com/c/6842108",
+      "parentUuid": "970982a7_8f39765c",
+      "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
