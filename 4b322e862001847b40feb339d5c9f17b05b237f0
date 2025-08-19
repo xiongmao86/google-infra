@@ -34,6 +34,24 @@
       "parentUuid": "1d1a7836_9d9e2e4d",
       "revId": "4b322e862001847b40feb339d5c9f17b05b237f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffed5da3_917d3f11",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_repair_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-19T10:02:37Z",
+      "side": 1,
+      "message": "The query is only used for the `ORDER BY` so it never really makes it to the caller",
+      "parentUuid": "27596726_32d683fa",
+      "revId": "4b322e862001847b40feb339d5c9f17b05b237f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
