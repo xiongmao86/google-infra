@@ -37,12 +37,12 @@ service Karte {
   }
 
   // CreateFailure creates a failure and returns the failure just created.
-  //rpc CreateFailure(CreateFailureRequest) returns (Failure) {
-  //  option (google.api.http) = {
-  //    post: "/v1/failures"
-  //    body: "failure"
-  //  };
-  //}
+  rpc CreateFailure(CreateFailureRequest) returns (Failure) {
+      option (google.api.http) = {
+      post: "/v1/failures"
+      body: "failure"
+    };
+  }
 
   // PersistAction persists a single action to bigquery directly.
   rpc PersistAction(PersistActionRequest) returns (PersistActionResponse) {

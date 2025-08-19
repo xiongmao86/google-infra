@@ -659,7 +659,6 @@ func PutObservationEntities(ctx context.Context, entities ...*ObservationEntity)
 	return datastore.Put(ctx, entities)
 }
 
-/*// TODO: b/433569030 - Implement api/service.service/ rpc CreateFailure
 // convertFailureToFailureEntity takes a failure and converts it to a failure entity.
 func convertFailureToFailureEntity(failure *kartepb.Failure) (*FailureEntity, error) {
 	if failure == nil {
@@ -681,7 +680,7 @@ func convertFailureToFailureEntity(failure *kartepb.Failure) (*FailureEntity, er
 		CreatedTime:    scalars.ConvertTimestampPtrToTime(failure.GetCreatedTime()),
 	}, nil
 }
-*/
+
 // PutFailures writes failure entities to datastore.
 func PutFailureEntities(ctx context.Context, entities ...*FailureEntity) error {
 	for _, entity := range entities {

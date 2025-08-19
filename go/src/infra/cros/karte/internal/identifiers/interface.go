@@ -53,6 +53,9 @@ type Strategy interface {
 
 	// IDForObservation takes an observation and returns an ID.
 	IDForObservation(ctx context.Context, observation *kartepb.Observation) (string, error)
+
+	// IDForFailure takes a failure and returns an ID.
+	IDForFailure(ctx context.Context, failure *kartepb.Failure) (string, error)
 }
 
 // prodStrategy generates an ID that takes into account the time that an entity was created and appends a UUID for disambiguation.
@@ -77,6 +80,12 @@ func (s *prodStrategy) IDForAction(ctx context.Context, action *kartepb.Action) 
 // This allows us to avoid running back to datastore to look up information about the action just to insert an observation.
 func (s *prodStrategy) IDForObservation(ctx context.Context, _ *kartepb.Observation) (string, error) {
 	msg, err := MakeRawID(clock.Now(ctx).UTC(), mathrand.Uint32(ctx))
+	return msg, err
+}
+
+// IDForFailure takes a failure and generates an ID.
+func (s *prodStrategy) IDForFailure(ctx context.Context, failure *kartepb.Failure) (string, error) {
+	msg, err := MakeRawID(scalars.ConvertTimestampPtrToTime(failure.GetCreatedTime()), mathrand.Uint32(ctx))
 	return msg, err
 }
 
@@ -110,6 +119,18 @@ func (s *naiveStrategy) IDForObservation(ctx context.Context, _ *kartepb.Observa
 	out, err := MakeRawID(clock.Now(ctx).UTC(), s.counter)
 	if err != nil {
 		return "", errors.Fmt("id for observation: %w", err)
+	}
+	s.counter -= 1
+	return out, nil
+}
+
+// IDForFailure returns a fake ID.
+func (s *naiveStrategy) IDForFailure(ctx context.Context, _ *kartepb.Failure) (string, error) {
+	s.Lock()
+	defer s.Unlock()
+	out, err := MakeRawID(clock.Now(ctx).UTC(), s.counter)
+	if err != nil {
+		return "", errors.Fmt("id for failure: %w", err)
 	}
 	s.counter -= 1
 	return out, nil
