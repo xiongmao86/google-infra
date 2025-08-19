@@ -16,6 +16,24 @@
       "message": "I feel it is a bit strange that version bump for migrated siso is still done in infra repo?",
       "revId": "36ff8b9bfcdb65f1bd04fd7396a6a2a16ff180b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0a8b61_24ae11cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-19T07:34:28Z",
+      "side": 1,
+      "message": "so?\nit\u0027s candidate for 1.4 and we are ready to use build repo.",
+      "parentUuid": "c09f75e3_854ff7e1",
+      "revId": "36ff8b9bfcdb65f1bd04fd7396a6a2a16ff180b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
