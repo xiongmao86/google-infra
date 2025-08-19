@@ -78,7 +78,7 @@ func buildMoblyCommand(ctx context.Context, logger *log.Logger, test *api.TestCa
 func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMetadata,
 	serials []string, metadata []*api.Arg, devices []*labapi.Dut, lsnexues map[string]string) error {
 	config := duttopology.NewMoblyConfig(logger, serials, metadata, devices, lsnexues)
-	if err := config.Write(logger, "/usr/local/mobly"); err != nil {
+	if err := config.Write(logger, duttopology.MoblyConfigFullPath); err != nil {
 		return fmt.Errorf("generating Mobly config: %w", err)
 	}
 
