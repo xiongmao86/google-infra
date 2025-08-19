@@ -3,16 +3,29 @@
 # found in the LICENSE file.
 
 build:
+	@echo "Build dt-converter"
 	@$(RM) -rf ./dt-converter
 	go test ./...
 	env CGO_ENABLED=0 go build -o ./dt-converter -- .
 
 test:
+	@echo "Test dt-converter"
 	go test ./...
+	go test ../../lib/duttopology/...
+	go test ../../cmd/cft/execution/cros-test/...
 
 clean:
+	@echo "Clean dt-converter"
 	$(RM) dt-converter
 
 fmt:
+	@echo "Format code"
 	go fmt ./...
 	golangci-lint run --fix ./...
+
+mhcp:
+	@echo "Copy to local mobileharness directory"
+	@mkdir -p /usr/local/google/mobileharness/ate/cipd_packages/
+	@cp dt-converter /usr/local/google/mobileharness/ate/cipd_packages/
+
+mh: build mhcp
