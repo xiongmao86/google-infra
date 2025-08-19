@@ -52,6 +52,24 @@
       "parentUuid": "cbc2cba5_98407e8b",
       "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970982a7_8f39765c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-19T00:18:13Z",
+      "side": 1,
+      "message": "Sorry, I was out on leave. I believe this is resolved now?\nAt the time I landed this CL I landed:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6810669\nbut it seems this builder was using a different account -\u003e adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
+      "parentUuid": "24776f69_af40af88",
+      "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
