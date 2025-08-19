@@ -48,12 +48,22 @@ func (s *service) GetFileStat(ctx context.Context, req *bols.GetFileStatRequest)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to stat path %q in container %q: %w", filePath, containerName, err)
 	}
+	resolvedPath := filePath
+	if (stat.Mode & os.ModeSymlink) != 0 {
+		// Resolve the symbolic link target if it is a symlink.
+		// Note that this is relative to the container's filesystem.
+		realpath, _, err := containerExecCmd(ctx, c, containerName, []string{"realpath", filePath}, timeRemaining(ctx))
+		if err != nil {
+			return nil, s.logAndReturnErrorf("failed to get realpath for %q in container %q: %w", filePath, containerName, err)
+		}
+		resolvedPath = realpath
+	}
 
 	s.logger.Println("Served GetFileStat Request Successfully")
 	return &bols.GetFileStatResponse{
 		FileStats: &bols.FileStat{
 			Name:      stat.Name,
-			Path:      filePath,
+			Path:      resolvedPath,
 			Size:      stat.Size,
 			IsDir:     stat.Mode.IsDir(),
 			IsSymlink: (stat.Mode & os.ModeSymlink) != 0,
