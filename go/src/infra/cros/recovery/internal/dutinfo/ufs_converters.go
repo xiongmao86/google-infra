@@ -300,6 +300,19 @@ func convertRPMState(s ufslab.PeripheralState) tlw.RPMOutlet_State {
 	return tlw.RPMOutlet_UNSPECIFIED
 }
 
+var rpmTypes = map[ufslab.OSRPM_Type]tlw.RPMType{
+	ufslab.OSRPM_TYPE_SENTRY: tlw.RPMType_SENTRY,
+	ufslab.OSRPM_TYPE_IP9850: tlw.RPMType_IP9850,
+	ufslab.OSRPM_TYPE_CPI:    tlw.RPMType_CPI,
+}
+
+func convertRPMType(t ufslab.OSRPM_Type) tlw.RPMType {
+	if ns, ok := rpmTypes[t]; ok {
+		return ns
+	}
+	return tlw.RPMType_UNKNOWN
+}
+
 var cr50Phases = map[ufslab.DutState_CR50Phase]tlw.ChromeOS_Cr50Phase{
 	ufslab.DutState_CR50_PHASE_PREPVT: tlw.ChromeOS_CR50_PHASE_PREPVT,
 	ufslab.DutState_CR50_PHASE_PVT:    tlw.ChromeOS_CR50_PHASE_PVT,
