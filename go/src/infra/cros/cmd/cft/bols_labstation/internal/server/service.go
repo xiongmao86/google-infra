@@ -8,6 +8,7 @@ package server
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -664,8 +665,31 @@ func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (
 }
 
 // FindDolosUART finds the UART of the Dolos.
-func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
+func (s *service) FindDolosUART(ctx context.Context, req *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
+	s.logger.Println("Receive FindDolosUART Request")
+	args := []string{"find-uartname"}
+	if req.GetDolosCableSerial() != "" {
+		args = append(args, "--serial", req.GetDolosCableSerial())
+	}
+	cmd := exec.CommandContext(ctx, "doloscmd", args...)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("failed to run doloscmd: %s: %w", stderr.String(), err))
+	}
+	var decoded struct {
+		Uartname string `json:"uartname"`
+	}
+	if err := json.Unmarshal(stdout.Bytes(), &decoded); err != nil {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("failed to unmarshal doloscmd output: %w", err))
+	}
+	s.logger.Println("Served FindDolosUART Request Successfully")
+	return &bols.FindDolosUARTResponse{
+		DolosUartName: decoded.Uartname,
+	}, nil
 }
 
 // FindDolosUART finds the UART of the Dolos.

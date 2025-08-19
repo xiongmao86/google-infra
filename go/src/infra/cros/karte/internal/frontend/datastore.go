@@ -33,6 +33,9 @@ const ActionKind = "ActionKind"
 // ObservationKind is the kind of an observation.
 const ObservationKind = "ObservationKind"
 
+// FailureKind is the kind of a failure.
+const FailureKind = "FailureKind"
+
 // ActionEntity is the datastore entity for actions.
 //
 // Remember to check the setActionEntityFields function.
@@ -151,6 +154,94 @@ func (e *ActionEntity) ConvertToValueSaver() cloudBQ.ValueSaver {
 		PlanName:    e.PlanName,
 		AllowFail:   kartepb.Action_AllowFail_name[e.AllowFail],
 		ActionType:  kartepb.Action_ActionType_name[e.ActionType],
+	}
+}
+
+// FailureEntity is the datastore entity for failures.
+type FailureEntity struct {
+	_kind          string    `gae:"$kind,FailureKind"`
+	ID             string    `gae:"$id"`
+	SwarmingTaskID string    `gae:"swarming_task_id"`
+	BuildbucketID  string    `gae:"buildbucket_id"`
+	DeviceID       string    `gae:"device_id"`
+	DeviceName     string    `gae:"device_name"`
+	DeviceState    string    `gae:"device_state"`
+	DeviceModel    string    `gae:"device_model"`
+	DeviceBoard    string    `gae:"device_board"`
+	DeviceOSBuild  string    `gae:"device_os_build"`
+	DeviceOSType   string    `gae:"device_os_type"`
+	FailureType    int32     `gae:"failure_type"`
+	FailureReason  string    `gae:"failure_reason,noindex"`
+	CreatedTime    time.Time `gae:"created_time"`
+}
+
+// Normalize normalizes an failure entity for writing.
+func (e *FailureEntity) Normalize() {
+	e.FailureReason = heuristics.TruncateErrorString(e.FailureReason)
+}
+
+// Validate validates an failure entity for writing.
+func (e FailureEntity) Validate() error {
+	var errs []error
+	if e.ID == "" {
+		errs = append(errs, errors.New("ID cannot be empty"))
+	}
+	return errors.Join(errs...)
+}
+
+// CreateFailureKey creates a datastore.Key for an action.
+func CreateFailureKey(ctx context.Context, t time.Time, disambiguation uint32) (*datastore.Key, error) {
+	if ok := t.Location() == time.UTC; !ok {
+		return nil, errors.Fmt("create failure key: location %q must be UTC", t.Location())
+	}
+	id, err := identifiers.MakeRawID(t, disambiguation)
+	if err != nil {
+		return nil, errors.Fmt("create failure key: %w", err)
+	}
+	return datastore.KeyForObjErr(ctx, &FailureEntity{ID: id})
+}
+
+// ConvertToFailure converts a datastore failure entity to an failure proto.
+func (e *FailureEntity) ConvertToFailure() *kartepb.Failure {
+	if e == nil {
+		return nil
+	}
+	return &kartepb.Failure{
+		Name:           e.ID,
+		SwarmingTaskId: e.SwarmingTaskID,
+		BuildbucketId:  e.BuildbucketID,
+		DeviceId:       e.DeviceID,
+		DeviceName:     e.DeviceName,
+		DeviceState:    e.DeviceState,
+		DeviceModel:    e.DeviceModel,
+		DeviceBoard:    e.DeviceBoard,
+		DeviceOsBuild:  e.DeviceOSBuild,
+		DeviceOsType:   e.DeviceOSType,
+		FailureType:    kartepb.Failure_FailureType(e.FailureType),
+		FailureReason:  e.FailureReason,
+		CreatedTime:    scalars.ConvertTimeToTimestampPtr(e.CreatedTime),
+	}
+}
+
+// ConvertToValueSaver converts a datastore failure entity to a ValueSaver.
+func (e *FailureEntity) ConvertToValueSaver() cloudBQ.ValueSaver {
+	if e == nil {
+		return nil
+	}
+	return &kbqpb.Failure{
+		Name:           e.ID,
+		SwarmingTaskId: e.SwarmingTaskID,
+		BuildbucketId:  e.BuildbucketID,
+		DeviceId:       e.DeviceID,
+		DeviceName:     e.DeviceName,
+		DeviceState:    e.DeviceState,
+		DeviceModel:    e.DeviceModel,
+		DeviceBoard:    e.DeviceBoard,
+		DeviceOsBuild:  e.DeviceOSBuild,
+		DeviceOsType:   e.DeviceOSType,
+		FailureType:    kartepb.Failure_FailureType_name[e.FailureType],
+		FailureReason:  e.FailureReason,
+		CreatedTime:    scalars.ConvertTimeToTimestampPtr(e.CreatedTime),
 	}
 }
 
@@ -566,4 +657,115 @@ func PutObservationEntities(ctx context.Context, entities ...*ObservationEntity)
 		}
 	}
 	return datastore.Put(ctx, entities)
+}
+
+/*// TODO - Implement api/service.service/ rpc CreateFailure
+// convertFailureToFailureEntity takes a failure and converts it to a failure entity.
+func convertFailureToFailureEntity(failure *kartepb.Failure) (*FailureEntity, error) {
+	if failure == nil {
+		return nil, status.Error(codes.Internal, "convert failure to failure entity: failure is nil")
+	}
+	return &FailureEntity{
+		ID:             failure.GetName(),
+		SwarmingTaskID: failure.GetSwarmingTaskId(),
+		BuildbucketID:  failure.GetBuildbucketId(),
+		DeviceID:       failure.GetDeviceId(),
+		DeviceName:     failure.GetDeviceName(),
+		DeviceState:    failure.GetDeviceState(),
+		DeviceModel:    failure.GetDeviceModel(),
+		DeviceBoard:    failure.GetDeviceBoard(),
+		DeviceOSBuild:  failure.GetDeviceOsBuild(),
+		DeviceOSType:   failure.GetDeviceOsType(),
+		FailureType:    int32(failure.GetFailureType()),
+		FailureReason:  failure.GetFailureReason(),
+		CreatedTime:    scalars.ConvertTimestampPtrToTime(failure.GetCreatedTime()),
+	}, nil
+}
+*/
+// PutFailures writes failure entities to datastore.
+func PutFailureEntities(ctx context.Context, entities ...*FailureEntity) error {
+	for _, entity := range entities {
+		entity.Normalize()
+		if err := entity.Validate(); err != nil {
+			return err
+		}
+	}
+	return datastore.Put(ctx, entities)
+}
+
+// FailureEntitiesQuery is a wrapped query of action entities bearing a page token.
+type FailureEntitiesQuery struct {
+	// Token is the pagination token used by datastore.
+	Token string
+	// Query is a wrapped datastore query.
+	Query *datastore.Query
+}
+
+// Next takes a batch size and returns the next batch of failure entities from a query.
+func (q *FailureEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*FailureEntity, error) {
+	if batchSize == 0 {
+		batchSize = defaultBatchSize
+		logging.Debugf(ctx, "applied default batch size %d\n", defaultBatchSize)
+	}
+	var nextToken string
+	// A rootedQuery is rooted at the position implied by the pagination token.
+	rootedQuery := q.Query
+	if q.Token != "" {
+		cursor, err := datastore.DecodeCursor(ctx, q.Token)
+		if err != nil {
+			return nil, errors.Fmt("next failure entity: %w", err)
+		}
+		rootedQuery = q.Query.Start(cursor)
+	}
+	rootedQuery = rootedQuery.Limit(batchSize)
+	var entities []*FailureEntity
+	err := datastore.Run(ctx, rootedQuery, func(ent *FailureEntity, cb datastore.CursorCB) error {
+		entities = append(entities, ent)
+		// This inequality is weak because this block must run on the last iteration
+		// when the query is successful.
+		// If the query stops early, we can assume that we have reached the end of the result set
+		// and therefore the response token should be empty.
+		if len(entities) >= int(batchSize) {
+			tok, err := cb()
+			if err != nil {
+				return errors.Fmt("next failure entity: %w", err)
+			}
+			nextToken = tok.String()
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, errors.Fmt("next failure entity: %w", err)
+	}
+	q.Token = nextToken
+	return entities, nil
+}
+
+// newFailureEntitiesQuery makes an action entities query that starts at the position
+// implied by the page token and lists all action entities.
+func newFailureEntitiesQuery(token string, filter string) (*FailureEntitiesQuery, error) {
+	expr, err := filterexp.Parse(filter)
+	if err != nil {
+		return nil, errors.Fmt("make failure entities query: %w", err)
+	}
+	q, err := filterexp.ApplyConditions(
+		datastore.NewQuery(FailureKind),
+		expr,
+	)
+	if err != nil {
+		return nil, errors.Fmt("make failure entities query: %w", err)
+	}
+	return &FailureEntitiesQuery{
+		Token: token,
+		Query: q,
+	}, nil
+}
+
+// GetFailureEntityByID gets a failure entity by its ID. If we confirm the absence of an entity successfully, no error is returned.
+func GetFailureEntityByID(ctx context.Context, id string) (*FailureEntity, error) {
+	failureEntity := &FailureEntity{ID: id}
+	if err := datastore.Get(ctx, failureEntity); err != nil {
+		return nil, errors.Fmt("get failure entity by id: %w", err)
+	}
+	return failureEntity, nil
 }
