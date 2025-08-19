@@ -2395,14 +2395,6 @@ plans:
                   dependencies:
                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                  dependencies:
-                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                      dependencies:
-                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                   conditions:
                     - name: Device has Intel AMT ('sample_pass')
@@ -2411,6 +2403,14 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                  dependencies:
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3198,14 +3198,6 @@ plans:
                   dependencies:
                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                  dependencies:
-                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                      dependencies:
-                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                   conditions:
                     - name: Device has Intel AMT ('sample_pass')
@@ -3214,6 +3206,14 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                  dependencies:
+                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3697,14 +3697,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -3713,6 +3705,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -4153,14 +4153,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -4169,6 +4161,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -4609,14 +4609,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -4625,6 +4617,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -5065,14 +5065,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -5081,6 +5073,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -5539,14 +5539,6 @@ plans:
                       dependencies:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                      dependencies:
-                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
@@ -5555,6 +5547,14 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -6008,14 +6008,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -6024,6 +6016,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -6663,14 +6663,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -6679,6 +6671,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -7894,14 +7894,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -7910,6 +7902,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -8546,14 +8546,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -8562,6 +8554,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -9355,14 +9355,6 @@ plans:
                       dependencies:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                      dependencies:
-                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
@@ -9371,6 +9363,14 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -9825,14 +9825,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -9841,6 +9833,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10387,14 +10387,6 @@ plans:
                       dependencies:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                      dependencies:
-                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
@@ -10403,6 +10395,14 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -11068,14 +11068,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -11084,6 +11076,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -11859,14 +11859,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -11875,6 +11867,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -13155,14 +13155,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -13171,6 +13163,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -13997,14 +13997,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -14013,6 +14005,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15013,14 +15013,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -15029,6 +15021,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15488,14 +15488,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -15504,6 +15496,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15963,14 +15963,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -15979,6 +15971,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16448,14 +16448,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -16464,6 +16456,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16933,14 +16933,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -16949,6 +16941,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17421,14 +17421,6 @@ plans:
                                       dependencies:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                      dependencies:
-                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                              dependencies:
-                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
@@ -17437,6 +17429,14 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17907,14 +17907,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -17923,6 +17915,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18391,14 +18391,6 @@ plans:
                                       dependencies:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                      dependencies:
-                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                              dependencies:
-                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
@@ -18407,6 +18399,14 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18874,14 +18874,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -18890,6 +18882,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19334,14 +19334,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -19350,6 +19342,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19812,14 +19812,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -19828,6 +19820,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -20272,14 +20272,6 @@ plans:
                                       dependencies:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                      dependencies:
-                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                              dependencies:
-                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
@@ -20288,6 +20280,14 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                      dependencies:
+                                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                              dependencies:
+                                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -20753,14 +20753,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -20769,6 +20761,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -21217,14 +21217,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -21233,6 +21225,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -21673,14 +21673,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -21689,6 +21681,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -22133,14 +22133,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -22149,6 +22141,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -22610,14 +22610,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -22626,6 +22618,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -23364,14 +23364,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -23380,6 +23372,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -24181,14 +24181,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -24197,6 +24189,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -24676,14 +24676,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -24692,6 +24684,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -25686,14 +25686,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -25702,6 +25694,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -26152,14 +26152,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -26168,6 +26160,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -27082,14 +27082,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -27098,6 +27090,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -27594,14 +27594,6 @@ plans:
                           dependencies:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                          dependencies:
-                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
@@ -27610,6 +27602,14 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                          dependencies:
+                            - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28152,14 +28152,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -28168,6 +28160,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28616,14 +28616,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -28632,6 +28624,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29072,14 +29072,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -29088,6 +29080,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29528,14 +29528,6 @@ plans:
                               dependencies:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                              dependencies:
-                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                  dependencies:
-                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
@@ -29544,6 +29536,14 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                              dependencies:
+                                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                  dependencies:
+                                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29984,14 +29984,6 @@ plans:
                                   dependencies:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                                  dependencies:
-                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                                      dependencies:
-                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                                          dependencies:
-                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
@@ -30000,6 +29992,14 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                                  dependencies:
+                                    - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                                      dependencies:
+                                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                                        - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                                          dependencies:
+                                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -31339,14 +31339,6 @@ plans:
                       dependencies:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 10 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'11s')
-                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
-                      dependencies:
-                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
-                          dependencies:
-                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                              dependencies:
-                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
@@ -31355,6 +31347,14 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Direct USB-drive to servo host ('servo_set') (ALWAYS_RUN) (time:'20s')
+                      dependencies:
+                        - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                          dependencies:
+                            - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                            - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                              dependencies:
+                                - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)

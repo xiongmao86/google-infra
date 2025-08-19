@@ -9248,28 +9248,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -9302,6 +9280,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -11221,28 +11221,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -11275,6 +11253,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -15512,28 +15512,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -15566,6 +15544,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -17117,28 +17117,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -17171,6 +17149,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -18773,28 +18773,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -18827,6 +18805,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -20256,28 +20256,6 @@ plans:
                   exec_name: sample_sleep
                   exec_args:
                     - sleep:10
-                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                  exec_name: servo_set
-                  exec_args:
-                    - command:image_usbkey_direction
-                    - string_value:servo_sees_usbkey
-                  docs:
-                    - Switch servo's USB-drive to point to servo-host.
-                  dependencies:
-                    - name: Is servod running (ALWAYS_RUN)
-                      exec_name: sample_pass
-                      docs:
-                        - Verify that servo host specified in setup and servod is running.
-                      dependencies:
-                        - name: Setup has servo info (RUN_ONCE)
-                          exec_name: dut_servo_host_present
-                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                          exec_name: servod_echo
-                          exec_args:
-                            - ssh_check:false
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                   exec_name: cros_flex_set_amt_power_state
                   exec_args:
@@ -20310,6 +20288,28 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                  exec_name: servo_set
+                  exec_args:
+                    - command:image_usbkey_direction
+                    - string_value:servo_sees_usbkey
+                  docs:
+                    - Switch servo's USB-drive to point to servo-host.
+                  dependencies:
+                    - name: Is servod running (ALWAYS_RUN)
+                      exec_name: sample_pass
+                      docs:
+                        - Verify that servo host specified in setup and servod is running.
+                      dependencies:
+                        - name: Setup has servo info (RUN_ONCE)
+                          exec_name: dut_servo_host_present
+                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                          exec_name: servod_echo
+                          exec_args:
+                            - ssh_check:false
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                   exec_name: sample_sleep
                   exec_args:
@@ -22939,28 +22939,6 @@ plans:
                   exec_name: sample_sleep
                   exec_args:
                     - sleep:10
-                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                  exec_name: servo_set
-                  exec_args:
-                    - command:image_usbkey_direction
-                    - string_value:servo_sees_usbkey
-                  docs:
-                    - Switch servo's USB-drive to point to servo-host.
-                  dependencies:
-                    - name: Is servod running (ALWAYS_RUN)
-                      exec_name: sample_pass
-                      docs:
-                        - Verify that servo host specified in setup and servod is running.
-                      dependencies:
-                        - name: Setup has servo info (RUN_ONCE)
-                          exec_name: dut_servo_host_present
-                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                          exec_name: servod_echo
-                          exec_args:
-                            - ssh_check:false
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                   exec_name: cros_flex_set_amt_power_state
                   exec_args:
@@ -22993,6 +22971,28 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                  exec_name: servo_set
+                  exec_args:
+                    - command:image_usbkey_direction
+                    - string_value:servo_sees_usbkey
+                  docs:
+                    - Switch servo's USB-drive to point to servo-host.
+                  dependencies:
+                    - name: Is servod running (ALWAYS_RUN)
+                      exec_name: sample_pass
+                      docs:
+                        - Verify that servo host specified in setup and servod is running.
+                      dependencies:
+                        - name: Setup has servo info (RUN_ONCE)
+                          exec_name: dut_servo_host_present
+                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                          exec_name: servod_echo
+                          exec_args:
+                            - ssh_check:false
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                   exec_name: sample_sleep
                   exec_args:
@@ -24661,28 +24661,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -24715,6 +24693,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -26228,28 +26228,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -26282,6 +26260,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -27795,28 +27795,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -27849,6 +27827,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -29362,28 +29362,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -29416,6 +29394,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -31026,28 +31026,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -31080,6 +31058,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -32646,28 +32646,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -32700,6 +32678,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -34900,28 +34900,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -34954,6 +34932,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -39184,28 +39184,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -39238,6 +39216,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -41419,28 +41419,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -41473,6 +41451,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -44181,28 +44181,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -44235,6 +44213,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -45788,28 +45788,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -45842,6 +45820,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -47727,28 +47727,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -47781,6 +47759,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -50059,28 +50059,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -50113,6 +50091,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -52779,28 +52779,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -52833,6 +52811,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -57264,28 +57264,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -57318,6 +57296,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -60185,28 +60185,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -60239,6 +60217,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -63717,28 +63717,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -63771,6 +63749,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -65332,28 +65332,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -65386,6 +65364,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -66948,28 +66948,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -67002,6 +66980,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -68593,28 +68593,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -68647,6 +68625,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -70236,28 +70236,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -70290,6 +70268,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -71892,28 +71892,6 @@ plans:
                                       exec_name: sample_sleep
                                       exec_args:
                                         - sleep:10
-                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                      exec_name: servo_set
-                                      exec_args:
-                                        - command:image_usbkey_direction
-                                        - string_value:servo_sees_usbkey
-                                      docs:
-                                        - Switch servo's USB-drive to point to servo-host.
-                                      dependencies:
-                                        - name: Is servod running (ALWAYS_RUN)
-                                          exec_name: sample_pass
-                                          docs:
-                                            - Verify that servo host specified in setup and servod is running.
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
-                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                              exec_name: servod_echo
-                                              exec_args:
-                                                - ssh_check:false
-                                              dependencies:
-                                                - name: Setup has servo info (RUN_ONCE)
-                                                  exec_name: dut_servo_host_present
                                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                       exec_name: cros_flex_set_amt_power_state
                                       exec_args:
@@ -71946,6 +71924,28 @@ plans:
                                                     - invert_result:false
                                                   docs:
                                                     - Check that DUT is a Flex board
+                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                      exec_name: servo_set
+                                      exec_args:
+                                        - command:image_usbkey_direction
+                                        - string_value:servo_sees_usbkey
+                                      docs:
+                                        - Switch servo's USB-drive to point to servo-host.
+                                      dependencies:
+                                        - name: Is servod running (ALWAYS_RUN)
+                                          exec_name: sample_pass
+                                          docs:
+                                            - Verify that servo host specified in setup and servod is running.
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
+                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                              exec_name: servod_echo
+                                              exec_args:
+                                                - ssh_check:false
+                                              dependencies:
+                                                - name: Setup has servo info (RUN_ONCE)
+                                                  exec_name: dut_servo_host_present
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -73537,28 +73537,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -73591,6 +73569,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -75178,28 +75178,6 @@ plans:
                                       exec_name: sample_sleep
                                       exec_args:
                                         - sleep:10
-                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                      exec_name: servo_set
-                                      exec_args:
-                                        - command:image_usbkey_direction
-                                        - string_value:servo_sees_usbkey
-                                      docs:
-                                        - Switch servo's USB-drive to point to servo-host.
-                                      dependencies:
-                                        - name: Is servod running (ALWAYS_RUN)
-                                          exec_name: sample_pass
-                                          docs:
-                                            - Verify that servo host specified in setup and servod is running.
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
-                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                              exec_name: servod_echo
-                                              exec_args:
-                                                - ssh_check:false
-                                              dependencies:
-                                                - name: Setup has servo info (RUN_ONCE)
-                                                  exec_name: dut_servo_host_present
                                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                       exec_name: cros_flex_set_amt_power_state
                                       exec_args:
@@ -75232,6 +75210,28 @@ plans:
                                                     - invert_result:false
                                                   docs:
                                                     - Check that DUT is a Flex board
+                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                      exec_name: servo_set
+                                      exec_args:
+                                        - command:image_usbkey_direction
+                                        - string_value:servo_sees_usbkey
+                                      docs:
+                                        - Switch servo's USB-drive to point to servo-host.
+                                      dependencies:
+                                        - name: Is servod running (ALWAYS_RUN)
+                                          exec_name: sample_pass
+                                          docs:
+                                            - Verify that servo host specified in setup and servod is running.
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
+                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                              exec_name: servod_echo
+                                              exec_args:
+                                                - ssh_check:false
+                                              dependencies:
+                                                - name: Setup has servo info (RUN_ONCE)
+                                                  exec_name: dut_servo_host_present
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -76820,28 +76820,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -76874,6 +76852,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -78399,28 +78399,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -78453,6 +78431,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -80027,28 +80027,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -80081,6 +80059,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -81606,28 +81606,6 @@ plans:
                                       exec_name: sample_sleep
                                       exec_args:
                                         - sleep:10
-                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                      exec_name: servo_set
-                                      exec_args:
-                                        - command:image_usbkey_direction
-                                        - string_value:servo_sees_usbkey
-                                      docs:
-                                        - Switch servo's USB-drive to point to servo-host.
-                                      dependencies:
-                                        - name: Is servod running (ALWAYS_RUN)
-                                          exec_name: sample_pass
-                                          docs:
-                                            - Verify that servo host specified in setup and servod is running.
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
-                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                              exec_name: servod_echo
-                                              exec_args:
-                                                - ssh_check:false
-                                              dependencies:
-                                                - name: Setup has servo info (RUN_ONCE)
-                                                  exec_name: dut_servo_host_present
                                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                       exec_name: cros_flex_set_amt_power_state
                                       exec_args:
@@ -81660,6 +81638,28 @@ plans:
                                                     - invert_result:false
                                                   docs:
                                                     - Check that DUT is a Flex board
+                                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                      exec_name: servo_set
+                                      exec_args:
+                                        - command:image_usbkey_direction
+                                        - string_value:servo_sees_usbkey
+                                      docs:
+                                        - Switch servo's USB-drive to point to servo-host.
+                                      dependencies:
+                                        - name: Is servod running (ALWAYS_RUN)
+                                          exec_name: sample_pass
+                                          docs:
+                                            - Verify that servo host specified in setup and servod is running.
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
+                                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                              exec_name: servod_echo
+                                              exec_args:
+                                                - ssh_check:false
+                                              dependencies:
+                                                - name: Setup has servo info (RUN_ONCE)
+                                                  exec_name: dut_servo_host_present
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -83241,28 +83241,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -83295,6 +83273,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -84843,28 +84843,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -84897,6 +84875,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -86415,28 +86415,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -86469,6 +86447,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -87997,28 +87997,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -88051,6 +88029,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -89667,28 +89667,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -89721,6 +89699,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -92263,28 +92263,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -92317,6 +92295,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -95081,28 +95081,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -95135,6 +95113,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -96767,28 +96767,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -96821,6 +96799,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -100286,28 +100286,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -100340,6 +100318,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -101885,28 +101885,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -101939,6 +101917,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -105172,28 +105172,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -105226,6 +105204,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -106947,28 +106947,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                          exec_name: servo_set
-                          exec_args:
-                            - command:image_usbkey_direction
-                            - string_value:servo_sees_usbkey
-                          docs:
-                            - Switch servo's USB-drive to point to servo-host.
-                          dependencies:
-                            - name: Is servod running (ALWAYS_RUN)
-                              exec_name: sample_pass
-                              docs:
-                                - Verify that servo host specified in setup and servod is running.
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
-                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                  exec_name: servod_echo
-                                  exec_args:
-                                    - ssh_check:false
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
                         - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
@@ -107001,6 +106979,28 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                        - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                          exec_name: servo_set
+                          exec_args:
+                            - command:image_usbkey_direction
+                            - string_value:servo_sees_usbkey
+                          docs:
+                            - Switch servo's USB-drive to point to servo-host.
+                          dependencies:
+                            - name: Is servod running (ALWAYS_RUN)
+                              exec_name: sample_pass
+                              docs:
+                                - Verify that servo host specified in setup and servod is running.
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
+                                - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                  exec_name: servod_echo
+                                  exec_args:
+                                    - ssh_check:false
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -108878,28 +108878,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -108932,6 +108910,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -110475,28 +110475,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -110529,6 +110507,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -112042,28 +112042,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -112096,6 +112074,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -113609,28 +113609,6 @@ plans:
                               exec_name: sample_sleep
                               exec_args:
                                 - sleep:10
-                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                              exec_name: servo_set
-                              exec_args:
-                                - command:image_usbkey_direction
-                                - string_value:servo_sees_usbkey
-                              docs:
-                                - Switch servo's USB-drive to point to servo-host.
-                              dependencies:
-                                - name: Is servod running (ALWAYS_RUN)
-                                  exec_name: sample_pass
-                                  docs:
-                                    - Verify that servo host specified in setup and servod is running.
-                                  dependencies:
-                                    - name: Setup has servo info (RUN_ONCE)
-                                      exec_name: dut_servo_host_present
-                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                      exec_name: servod_echo
-                                      exec_args:
-                                        - ssh_check:false
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
                             - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                               exec_name: cros_flex_set_amt_power_state
                               exec_args:
@@ -113663,6 +113641,28 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                            - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                              exec_name: servo_set
+                              exec_args:
+                                - command:image_usbkey_direction
+                                - string_value:servo_sees_usbkey
+                              docs:
+                                - Switch servo's USB-drive to point to servo-host.
+                              dependencies:
+                                - name: Is servod running (ALWAYS_RUN)
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Verify that servo host specified in setup and servod is running.
+                                  dependencies:
+                                    - name: Setup has servo info (RUN_ONCE)
+                                      exec_name: dut_servo_host_present
+                                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                      exec_name: servod_echo
+                                      exec_args:
+                                        - ssh_check:false
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -115176,28 +115176,6 @@ plans:
                                   exec_name: sample_sleep
                                   exec_args:
                                     - sleep:10
-                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                                  exec_name: servo_set
-                                  exec_args:
-                                    - command:image_usbkey_direction
-                                    - string_value:servo_sees_usbkey
-                                  docs:
-                                    - Switch servo's USB-drive to point to servo-host.
-                                  dependencies:
-                                    - name: Is servod running (ALWAYS_RUN)
-                                      exec_name: sample_pass
-                                      docs:
-                                        - Verify that servo host specified in setup and servod is running.
-                                      dependencies:
-                                        - name: Setup has servo info (RUN_ONCE)
-                                          exec_name: dut_servo_host_present
-                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                                          exec_name: servod_echo
-                                          exec_args:
-                                            - ssh_check:false
-                                          dependencies:
-                                            - name: Setup has servo info (RUN_ONCE)
-                                              exec_name: dut_servo_host_present
                                 - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                                   exec_name: cros_flex_set_amt_power_state
                                   exec_args:
@@ -115230,6 +115208,28 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                                  exec_name: servo_set
+                                  exec_args:
+                                    - command:image_usbkey_direction
+                                    - string_value:servo_sees_usbkey
+                                  docs:
+                                    - Switch servo's USB-drive to point to servo-host.
+                                  dependencies:
+                                    - name: Is servod running (ALWAYS_RUN)
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Verify that servo host specified in setup and servod is running.
+                                      dependencies:
+                                        - name: Setup has servo info (RUN_ONCE)
+                                          exec_name: dut_servo_host_present
+                                        - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                                          exec_name: servod_echo
+                                          exec_args:
+                                            - ssh_check:false
+                                          dependencies:
+                                            - name: Setup has servo info (RUN_ONCE)
+                                              exec_name: dut_servo_host_present
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -119799,28 +119799,6 @@ plans:
                       exec_name: sample_sleep
                       exec_args:
                         - sleep:10
-                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
-                      exec_name: servo_set
-                      exec_args:
-                        - command:image_usbkey_direction
-                        - string_value:servo_sees_usbkey
-                      docs:
-                        - Switch servo's USB-drive to point to servo-host.
-                      dependencies:
-                        - name: Is servod running (ALWAYS_RUN)
-                          exec_name: sample_pass
-                          docs:
-                            - Verify that servo host specified in setup and servod is running.
-                          dependencies:
-                            - name: Setup has servo info (RUN_ONCE)
-                              exec_name: dut_servo_host_present
-                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                              exec_name: servod_echo
-                              exec_args:
-                                - ssh_check:false
-                              dependencies:
-                                - name: Setup has servo info (RUN_ONCE)
-                                  exec_name: dut_servo_host_present
                     - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                       exec_name: cros_flex_set_amt_power_state
                       exec_args:
@@ -119853,6 +119831,28 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                    - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
+                      exec_name: servo_set
+                      exec_args:
+                        - command:image_usbkey_direction
+                        - string_value:servo_sees_usbkey
+                      docs:
+                        - Switch servo's USB-drive to point to servo-host.
+                      dependencies:
+                        - name: Is servod running (ALWAYS_RUN)
+                          exec_name: sample_pass
+                          docs:
+                            - Verify that servo host specified in setup and servod is running.
+                          dependencies:
+                            - name: Setup has servo info (RUN_ONCE)
+                              exec_name: dut_servo_host_present
+                            - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                              exec_name: servod_echo
+                              exec_args:
+                                - ssh_check:false
+                              dependencies:
+                                - name: Setup has servo info (RUN_ONCE)
+                                  exec_name: dut_servo_host_present
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
