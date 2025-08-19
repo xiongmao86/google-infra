@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df500838_e873dbe3",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T16:22:52Z",
+      "side": 1,
+      "message": "seem redundant. maybe just keep a single if for RPMType_IP9850 and rest in else option?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e96d3d_ec9ecb70",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T16:22:52Z",
+      "side": 1,
+      "message": "pleaase move it to separate file rpm_cpi.go and add test for that code.",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fae15b0_fc248c30",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T16:22:52Z",
+      "side": 1,
+      "message": "Wondering if we could create a local struct for CPI to store active elements. We could then attach all related functions to this struct, allowing each function to access and utilize it. This approach should improve function clarity and explainability.",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aea4ffc_eeb5b33c",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T16:22:52Z",
+      "side": 1,
+      "message": "q: how long it takes? can we cache it for some time?",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
