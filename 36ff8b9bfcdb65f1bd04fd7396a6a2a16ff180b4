@@ -34,6 +34,24 @@
       "parentUuid": "c09f75e3_854ff7e1",
       "revId": "36ff8b9bfcdb65f1bd04fd7396a6a2a16ff180b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e53b63_d024425b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-08-19T07:47:31Z",
+      "side": 1,
+      "message": "I think it\u0027s fine either way with some arguments for both ways - but the important part is to actually do it, so congrats Siso and LGTM to this :)",
+      "parentUuid": "7b0a8b61_24ae11cb",
+      "revId": "36ff8b9bfcdb65f1bd04fd7396a6a2a16ff180b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
