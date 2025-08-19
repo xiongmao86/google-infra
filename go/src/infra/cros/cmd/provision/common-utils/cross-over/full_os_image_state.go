@@ -34,6 +34,7 @@ const (
 	networkErrMsg      = "Network is unreachable"
 	cpuUartCapture     = "cpu_uart_capture"
 	engImg             = "-eng"
+	userImg            = "-user"
 	androidBuild       = "android-build"
 	checkSSHRetryCount = 3
 )
@@ -169,7 +170,17 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 			// Uart logs are only enabled in -eng img.
 			callServodSET(ctx, log, cpuUartCapture, on, s.params)
 		}
+
 		installCommand = fmt.Sprintf("al-install android-build/builds/%s/%s/attempts/latest/artifacts/android-desktop_image.bin.gz %s", buildId, launchTarget, cacheServer.GetAddress())
+
+		log.Printf("LaunchTarget: %s\n", launchTarget)
+		if strings.HasSuffix(launchTarget, userImg) {
+			// User images require the debug vendor boot to be flashed in the
+			// provision script.
+			// Need the "" for 3rd argument to be backwards compatible with partners.
+			installCommand = fmt.Sprintf("%s \"\" swap-vendor-boot", installCommand)
+		}
+
 	} else {
 		installCommand = fmt.Sprintf("cros-install %s %s", targetImgPath[5:], cacheServer.GetAddress())
 	}
