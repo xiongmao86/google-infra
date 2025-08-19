@@ -108,6 +108,24 @@
       "parentUuid": "2aea4ffc_eeb5b33c",
       "revId": "127268c16c79287a5928230b59f011708a94920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706ed34a_f8e68e3f",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-19T21:05:42Z",
+      "side": 1,
+      "message": "Acknowledged, then we need get it always. how long it takes. please add details to the description.",
+      "parentUuid": "723ad142_01ab1737",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
