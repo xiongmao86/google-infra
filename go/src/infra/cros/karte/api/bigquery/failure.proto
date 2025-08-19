@@ -1,0 +1,56 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package chromeos.karte.bigquery;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "go.chromium.org/infra/cros/karte/api/bigquery;kbqpb";
+
+// Failure is the type of a chromeos.karte.failure that has been exported to BigQuery.
+message Failure {
+  // The resource name of the failure. Names are generated
+  // automatically when a new failure is created.
+  string name = 1;
+
+  // swarming_task_id is the ID of the swarming task
+  // that invoked the failure.
+  string swarming_task_id = 3;
+
+  // The buildbucket ID is the ID of the buildbucket build associated with the
+  // event in question.
+  string buildbucket_id = 4;
+
+  // device_id is the unique identifier of the device in inventory.
+  string device_id = 5;
+
+  // device_name is the resource name for the device.
+  string device_name = 6;
+
+  // device_state is the state of the DUT at the time of the failure.
+  string device_state = 7;
+
+  // device_model is the model of the device this event applies to.
+  string device_model = 8;
+
+  // device_board is the board of the device this event applies to.
+  string device_board = 9;
+
+  // device_os_build is the build version in the device at the time of the failure;
+  string device_os_build = 10;
+
+  // device_os_type is the type of the os at the time of the failure;
+  string device_os_type = 11;
+
+  // FailureType is the type of the failure: ProvisioningFailure or RepairFailure.
+  string failure_type = 12;
+
+  // failure_reason represents the reason why the DUT state was set => DutStateReason.
+  string failure_reason = 13;
+
+  // created_time is the time that an failure was created.
+  google.protobuf.Timestamp created_time = 14;
+}
