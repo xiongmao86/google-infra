@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2033b84f_b002b122",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-19T04:32:29Z",
+      "side": 1,
+      "message": "Explain why we check ctx.Err here?",
+      "revId": "8c45ae1d2976b825fc07dde873dabb4ce20513d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1182db_d0fdef97",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2021,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-19T04:32:29Z",
+      "side": 1,
+      "message": "Explain why relative comment is considered error?",
+      "revId": "8c45ae1d2976b825fc07dde873dabb4ce20513d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
