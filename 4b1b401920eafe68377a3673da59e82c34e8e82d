@@ -16,6 +16,24 @@
       "message": "nit: `*container\u0027s*` is this markdown bold text format in comment? I am ok if you would like to keep it.",
       "revId": "4b1b401920eafe68377a3673da59e82c34e8e82d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01064bfc_966a6b9d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-19T22:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef8a36c_f59154ea",
+      "revId": "4b1b401920eafe68377a3673da59e82c34e8e82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
