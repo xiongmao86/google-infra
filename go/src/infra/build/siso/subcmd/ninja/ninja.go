@@ -2015,6 +2015,12 @@ func (s source) Open(ctx context.Context) (io.ReadCloser, error) {
 		}
 		// fallback
 	}
+	if ctx.Err() != nil {
+		return nil, context.Cause(ctx)
+	}
+	if !filepath.IsAbs(s.fname) {
+		return nil, fmt.Errorf("failed to fetch source %v for %q", s.d, s.fname)
+	}
 	// no reapi configured. use local file?
 	f, err := os.Open(s.fname)
 	return f, err
