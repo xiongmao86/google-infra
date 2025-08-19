@@ -57,6 +57,12 @@ var sentryStateMap = map[PowerState]string{
 	PowerStateCycle: "reboot",
 }
 
+var cpiStateMap = map[PowerState]string{
+	PowerStateOn:    "on",
+	PowerStateOff:   "off",
+	PowerStateCycle: "reset",
+}
+
 // RPMType is the RPM model/protocol for the device
 type RPMType string
 
@@ -221,11 +227,6 @@ func setSentryRPMAuthHeader(req *http.Request) error {
 // setPowerStateIP9850 sets power state for IPPower 9850 RPM over HTTP based on RPMPowerRequest.
 // https://www.aviosys.com/products/9850.php
 func setPowerStateIP9850(ctx context.Context, req *RPMPowerRequest) error {
-	return errors.New("Not implemented")
-}
-
-// setPowerStateCPI sets power state for CPI RPM over HTTP based on RPMPowerRequest.
-func setPowerStateCPI(ctx context.Context, req *RPMPowerRequest) error {
 	return errors.New("Not implemented")
 }
 
