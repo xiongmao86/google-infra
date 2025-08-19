@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb6fcec_dbe137ab",
+        "filename": "go/src/infra/cros/karte/api/bigquery/failure_valuesaver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-19T16:38:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "19128843_7381aabb",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c4da546_e2c5216e",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "please follow go/todo-style",
       "parentUuid": "bd355a4d_12b9bd0c",
+      "range": {
+        "startLine": 662,
+        "startChar": 5,
+        "endLine": 662,
+        "endChar": 9
+      },
+      "revId": "f459c3e01a896685b602171c776a2368f91154cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a269c1d0_524ae7ae",
+        "filename": "go/src/infra/cros/karte/internal/frontend/datastore.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-19T16:38:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b7c5872f_ccbf8eec",
       "range": {
         "startLine": 662,
         "startChar": 5,
