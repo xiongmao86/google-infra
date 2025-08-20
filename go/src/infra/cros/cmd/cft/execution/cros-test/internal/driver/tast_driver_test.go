@@ -1,6 +1,9 @@
 // Copyright 2021 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
+//go:build !windows
+
 package driver
 
 import (
@@ -16,7 +19,6 @@ import (
 	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-	"go.chromium.org/luci/common/testing/citest"
 
 	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/device"
 )
@@ -442,7 +444,6 @@ func TestGenArgListWithDevboard(t *testing.T) {
 
 // TestgenHostInfoYAML tests memes.
 func TestGenHostInfoYAML(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/397939428")
 	primary := &device.DutInfo{
 		Addr:  "foo",
 		Phase: "aphase",
