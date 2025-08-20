@@ -43,7 +43,7 @@ func (frontend *FleetConsoleFrontend) GetRepairMetricsDimensions(ctx context.Con
 }
 
 func repairMetricsSelectDistinct(ctx context.Context, db *sql.DB, column string) (*fleetconsolerpc.GetRepairMetricsDimensionsResponse_Values, error) {
-	rows, err := db.QueryContext(ctx, fmt.Sprintf("SELECT DISTINCT %s FROM android_repair_metrics;", column))
+	rows, err := db.QueryContext(ctx, fmt.Sprintf("SELECT DISTINCT %[1]s FROM android_repair_metrics WHERE TRIM(%[1]s) != '' AND %[1]s IS NOT NULL;", column))
 	if err != nil {
 		return nil, err
 	}
