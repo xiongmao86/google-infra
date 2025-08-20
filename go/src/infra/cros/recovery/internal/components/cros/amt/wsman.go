@@ -60,6 +60,21 @@ const setPowerStateFmtString = `<?xml version="1.0" encoding="UTF-8"?>
        </n1:RequestPowerStateChange_INPUT>
       </s:Body></s:Envelope>`
 
+// Sprintf format string used by createReadBIOSVersionRequest.
+const getBIOSVersionFmtString = `<?xml version="1.0" encoding="UTF-8"?>
+   <s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsman="http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd">
+   <s:Header>
+     <wsa:Action s:mustUnderstand="true">http://schemas.xmlsoap.org/ws/2004/09/transfer/Get</wsa:Action>
+     <wsa:To s:mustUnderstand="true">%s</wsa:To>
+     <wsman:ResourceURI s:mustUnderstand="true">%s/CIM_BIOSElement</wsman:ResourceURI>
+     <wsa:MessageID s:mustUnderstand="true">uuid:%s</wsa:MessageID>
+     <wsa:ReplyTo>
+       <wsa:Address>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</wsa:Address>
+     </wsa:ReplyTo>
+   </s:Header>
+   <s:Body/>
+</s:Envelope>`
+
 // Returns the request body needed to get the power state via the CIM_AssociatedPowerManagementService.
 func createReadAMTPowerStateRequest(uri string) string {
 	return fmt.Sprintf(getPowerStateFmtString, uri, schemaBase, uuid.NewString())
@@ -68,4 +83,10 @@ func createReadAMTPowerStateRequest(uri string) string {
 // Returns the request body needed to set the power state via the CIM_PowerManagementService.
 func createUpdateAMTPowerStateRequest(uri string, powerState int) string {
 	return fmt.Sprintf(setPowerStateFmtString, uri, schemaBase, uuid.NewString(), powerState)
+}
+
+// Returns the request body needed to get the BIOS version via the CIM_BIOSElement.
+// TODO(josephsussman): merge with createReadAMTPowerStateRequest if this works
+func createReadBIOSVersionRequest(uri string) string {
+	return fmt.Sprintf(getBIOSVersionFmtString, uri, schemaBase, uuid.NewString())
 }
