@@ -19,8 +19,6 @@ import (
 	"github.com/google/go-cmp/cmp"
 	cssh "golang.org/x/crypto/ssh"
 
-	"go.chromium.org/luci/common/testing/citest"
-
 	"go.chromium.org/infra/cros/satlab/common/enumeration"
 	"go.chromium.org/infra/cros/satlab/common/paths"
 	"go.chromium.org/infra/cros/satlab/common/utils/executor"
@@ -34,6 +32,7 @@ func setupDUTServiceTest(t *testing.T, sshResp string, password string, executor
 	config := createSSHConfig(password)
 	return createDUTService(config, server.GetAddr(), executor)
 }
+
 func createSSHConfig(password string) cssh.ClientConfig {
 	return cssh.ClientConfig{
 		User: "fake_user",
@@ -44,6 +43,7 @@ func createSSHConfig(password string) cssh.ClientConfig {
 		Timeout:         time.Second * 20,
 	}
 }
+
 func createDUTService(config cssh.ClientConfig, address string, executor executor.IExecCommander) DUTServicesImpl {
 	return DUTServicesImpl{
 		config: config,
@@ -56,6 +56,7 @@ func createDUTService(config cssh.ClientConfig, address string, executor executo
 		subnetSearchRe:  regexp.MustCompile(`(?P<IP>192\.168\.231\.[0-9][0-9]*[0-9]*).*`),
 	}
 }
+
 func createFakeSSHServer(t *testing.T, cmdResult string) *fake.SSHServer {
 	server, err := fake.NewFakeServer(func(session ssh.Session) {
 		_, err := io.WriteString(session, cmdResult)
@@ -86,8 +87,8 @@ func createFakeSSHServer(t *testing.T, cmdResult string) *fake.SSHServer {
 	})
 	return server
 }
+
 func TestRunCommandOnIpShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := "connect success"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -101,8 +102,8 @@ func TestRunCommandOnIpShouldWork(t *testing.T) {
 		t.Errorf("Got diff response, Expected %v, Got %v", expected, res)
 	}
 }
+
 func TestRunCommandOnIpsShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := "connect success"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -113,8 +114,8 @@ func TestRunCommandOnIpsShouldWork(t *testing.T) {
 		t.Errorf("Got diff response, Expected %v, Got %v", expected, res)
 	}
 }
+
 func TestPingDUTsShouldSuccess(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	// We Set this test run in parallel
 	t.Parallel()
 	ctx := context.Background()
@@ -135,8 +136,8 @@ func TestPingDUTsShouldSuccess(t *testing.T) {
 		t.Errorf("Expected %v, got %v\n", expectedActiveIPs, res)
 	}
 }
+
 func TestFetchLeasesShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	// We Set this test run in parallel
 	t.Parallel()
 	// We fake the command executor
@@ -163,6 +164,7 @@ func TestFetchLeasesShouldWork(t *testing.T) {
 		t.Errorf("Expected %v, got %v\n", expectedActiveIPs, res)
 	}
 }
+
 func getConnectIPsHelper() executor.IExecCommander {
 	return &executor.FakeCommander{
 		FakeFn: func(c *exec.Cmd) ([]byte, error) {
@@ -178,8 +180,8 @@ func getConnectIPsHelper() executor.IExecCommander {
 		},
 	}
 }
+
 func Test_GetConnectedIPsAreNotPingableAndWithoutTestImageShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := "connect success"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -200,8 +202,8 @@ func Test_GetConnectedIPsAreNotPingableAndWithoutTestImageShouldWork(t *testing.
 		t.Errorf("diff: %v\n", diff)
 	}
 }
+
 func Test_GetConnectedIPsArePingableButWithoutTestImageShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := "connect success"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -225,8 +227,8 @@ func Test_GetConnectedIPsArePingableButWithoutTestImageShouldWork(t *testing.T) 
 		t.Errorf("diff: %v\n", diff)
 	}
 }
+
 func Test_GetConnectedIPsArePingableAndHasTestImageShouldWork(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := `CHROMEOS_RELEASE_TRACK=testimage-channel
 CHROMEOS_RELEASE_BUILDER_PATH=atlas-release/R122-15709.0.0
 CHROMEOS_RELEASE_BUILD_NUMBER=15709
@@ -257,8 +259,8 @@ CHROMEOS_RELEASE_UNIBUILD=1
 		t.Errorf("diff: %v\n", diff)
 	}
 }
+
 func TestGetConnectedIPsShouldFail(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	expectedResponse := "connect success"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -271,8 +273,8 @@ func TestGetConnectedIPsShouldFail(t *testing.T) {
 		t.Errorf("Expected empty result, but got: %v", res)
 	}
 }
+
 func Test_GetBoard(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "CHROMEOS_RELEASE_BOARD=brya\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -286,8 +288,8 @@ func Test_GetBoard(t *testing.T) {
 		t.Errorf("expected: %v, got: %v\n", expected, res)
 	}
 }
+
 func Test_GetModel(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "model\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -301,8 +303,8 @@ func Test_GetModel(t *testing.T) {
 		t.Errorf("expected: %v, got: %v\n", expected, res)
 	}
 }
+
 func Test_GetGSCSerialAndServoUSBCountSuccess(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "{\n  \"gsc_serial\": \"0880402c-4c1b4b03\",\n  \"servo_usb_count\": 1\n}\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -320,8 +322,8 @@ func Test_GetGSCSerialAndServoUSBCountSuccess(t *testing.T) {
 		t.Errorf("expected: %v, got: %v\n", expectedServoCnt, res.ServoUSBCount)
 	}
 }
+
 func Test_GetGSCSerialAndServoUSBCountCmdError(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 	// We fake the command executor
@@ -339,8 +341,8 @@ func Test_GetGSCSerialAndServoUSBCountCmdError(t *testing.T) {
 		t.Errorf("expected: nil, got: %#v\n", res)
 	}
 }
+
 func Test_GetServoSerialErrorOnGscSerialAndServoCtn(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
 	// We fake the command executor
@@ -361,8 +363,8 @@ func Test_GetServoSerialErrorOnGscSerialAndServoCtn(t *testing.T) {
 		t.Errorf("expected: ServoSerial empty, got: %#v\n", res)
 	}
 }
+
 func Test_GetServoSerialGscSerialNotFound(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "{\n  \"gsc_serial\": \"\",\n  \"servo_usb_count\": 1\n}\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -378,8 +380,8 @@ func Test_GetServoSerialGscSerialNotFound(t *testing.T) {
 		t.Errorf("expected: ServoSerial empty, got: %#v\n", res)
 	}
 }
+
 func Test_GetServoSerialNoServoConnected(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 0\n}\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -404,8 +406,8 @@ func Test_GetServoSerialNoServoConnected(t *testing.T) {
 		t.Errorf("expected: ServoSerial %s, got: %s\n", expectedServo, res)
 	}
 }
+
 func Test_GetServoSerialServoConnectedButNotDetected(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 1\n}\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
@@ -436,8 +438,8 @@ func Test_GetServoSerialServoConnectedButNotDetected(t *testing.T) {
 		t.Errorf("expected: ServoSerial %s, got: %s\n", expectedServo, res)
 	}
 }
+
 func Test_GetServoSerialServoConnectedAndDetected(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/394325271")
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 1\n}\n"
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
 	defer cancel()
