@@ -14,7 +14,6 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	luci_cipd "go.chromium.org/luci/cipd/client/cipd"
 	luci_cipd_common "go.chromium.org/luci/cipd/common"
-	"go.chromium.org/luci/common/testing/citest"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -26,7 +25,6 @@ import (
 )
 
 func TestResolveCIPDPackageCommand(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/402551644")
 	t.Parallel()
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
