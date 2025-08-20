@@ -427,6 +427,16 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 			} else if arg.Key == "karbon_filter_binary_args" || arg.Key == "karbon_filter_binary_names" {
 				// Ignore karbon_filter args, they will be parsed separately.
 				continue
+			} else if arg.Key == "timeout_minutes" {
+				// timeout_minutes should have exactly one value.
+				if len(arg.Values) != 1 {
+					return nil, fmt.Errorf("exactly one value is expected for timeout_minutes, found %d", len(arg.Values))
+				}
+				timeoutMinutes, err := strconv.Atoi(arg.Values[0])
+				if err != nil {
+					return nil, fmt.Errorf("invalid value for timeout_minutes: %w", err)
+				}
+				maxDuration = &durationpb.Duration{Seconds: int64(timeoutMinutes) * 60}
 			} else {
 				for _, value := range arg.Values {
 					// add each value separately since we don't wanna enforce any parsing rule for downstream
