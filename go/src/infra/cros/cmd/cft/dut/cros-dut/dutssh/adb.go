@@ -17,16 +17,23 @@ import (
 	"time"
 )
 
-func runCommand(args ...string) error {
+func runCommand(args ...string) ([]byte, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	log.Printf("Running %+v", cmd.Args)
-	if err := cmd.Run(); err != nil {
-		return fmt.Errorf("Failed to run %+v: %w", cmd.Args, err)
+	stdout, err := cmd.Output()
+	if err != nil {
+		var stderr []byte
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			stderr = exitErr.Stderr
+		}
+
+		return nil, fmt.Errorf("Failed to run %+v: %w\nstdout: %s\nstderr: %s", cmd.Args, err, string(stdout), string(stderr))
 	}
-	return nil
+	return stdout, nil
 }
 
 type ADBClient struct {
@@ -54,7 +61,7 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 		adbPath = path
 	}
 
-	if err := runCommand(adbPath, "connect", target); err != nil {
+	if _, err := runCommand(adbPath, "connect", target); err != nil {
 		return nil, err
 	}
 
@@ -69,7 +76,7 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 			errs = append(errs, err)
 		}
 
-		if err := runCommand(adbPath, "disconnect", target); err != nil {
+		if _, err := runCommand(adbPath, "disconnect", target); err != nil {
 			errs = append(errs, err)
 		}
 
@@ -84,7 +91,7 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 		return nil, c.Close()
 	}
 
-	if err := runCommand(adbPath, "-s", target, "root"); err != nil {
+	if _, err := runCommand(adbPath, "-s", target, "root"); err != nil {
 		log.Printf("adb: Failed to switch to root, running user build?")
 	}
 
@@ -110,19 +117,13 @@ func (c *ADBClient) Close() error {
 }
 
 func (c *ADBClient) Wait() error {
-	return runCommand(c.adbPath, "-s", c.target, "wait-for-disconnect")
+	_, err := runCommand(c.adbPath, "-s", c.target, "wait-for-disconnect")
+	return err
 }
 
 func (c *ADBClient) IsAlive() bool {
-	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-	defer cancel()
-
-	cmd := exec.CommandContext(ctx, c.adbPath, "-s", c.target, "get-state")
-	log.Printf("Running %+v", cmd.Args)
-
-	out, err := cmd.Output()
+	out, err := runCommand(c.adbPath, "-s", c.target, "get-state")
 	if err != nil {
-		log.Printf("Failed to run %+v: %s", cmd.Args, err.Error())
 		return false
 	}
 	state := string(out)
