@@ -3300,6 +3300,7 @@ func crosRepairActions() map[string]*Action {
 				"Is servod running",
 				"Is servo USB key detected",
 				"Device has Intel AMT",
+				"Flex: Is BIOS version supported",
 			},
 			Dependencies: []string{
 				"Mark as ChromeOS based",
@@ -5395,6 +5396,14 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName:      "sample_fail",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Flex: Is BIOS version supported": {
+			Docs: []string{
+				"Make sure that AMT auto-repair has been tested with this BIOS.",
+			},
+			ExecName:      "cros_flex_check_bios_version",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:    RunControl_ALWAYS_RUN,
 		},
 		"FPMCU is working": {
 			Docs: []string{

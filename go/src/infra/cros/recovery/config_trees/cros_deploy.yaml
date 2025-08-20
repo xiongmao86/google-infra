@@ -9013,6 +9013,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -10962,6 +10966,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -15236,6 +15244,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -16817,6 +16829,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -18449,6 +18465,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -19908,6 +19928,10 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                  exec_name: cros_flex_check_bios_version
+                  docs:
+                    - Make sure that AMT auto-repair has been tested with this BIOS.
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -22567,6 +22591,10 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                  exec_name: cros_flex_check_bios_version
+                  docs:
+                    - Make sure that AMT auto-repair has been tested with this BIOS.
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -24265,6 +24293,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -25808,6 +25840,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -27351,6 +27387,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -28894,6 +28934,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -30534,6 +30578,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -32130,6 +32178,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -34360,6 +34412,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -38620,6 +38676,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -40831,6 +40891,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -43569,6 +43633,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -45152,6 +45220,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -47067,6 +47139,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -49375,6 +49451,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -52071,6 +52151,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -56532,6 +56616,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -59429,6 +59517,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -62937,6 +63029,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -64528,6 +64624,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -66120,6 +66220,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -67741,6 +67845,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -69360,6 +69468,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -70992,6 +71104,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Make sure that AMT auto-repair has been tested with this BIOS.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -72613,6 +72729,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -74230,6 +74350,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Make sure that AMT auto-repair has been tested with this BIOS.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -75848,6 +75972,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -77403,6 +77531,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -79007,6 +79139,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -80562,6 +80698,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Make sure that AMT auto-repair has been tested with this BIOS.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -82173,6 +82313,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -83751,6 +83895,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -85299,6 +85447,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -86857,6 +87009,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -88503,6 +88659,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -91075,6 +91235,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -93869,6 +94033,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -95491,6 +95659,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -98986,6 +99158,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -100561,6 +100737,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -103824,6 +104004,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -105575,6 +105759,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -107536,6 +107724,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -109109,6 +109301,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -110652,6 +110848,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -112195,6 +112395,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Make sure that AMT auto-repair has been tested with this BIOS.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -113738,6 +113942,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Make sure that AMT auto-repair has been tested with this BIOS.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -118337,6 +118545,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Make sure that AMT auto-repair has been tested with this BIOS.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
