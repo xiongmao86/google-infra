@@ -26,7 +26,7 @@ const reserveFirst = 11
 const reserveLast = 1
 
 // maxPreallocatedVlanSize is the maximum number of preallocated vlan addresses.
-const maxPreallocatedVlanSize = 2000
+const maxPreallocatedVlanSize = 17000
 
 // StringifyIP stringifies an IP. The standard library makes the interesting
 // choice of mapping an empty IP address object to "<nil>" rather than "".

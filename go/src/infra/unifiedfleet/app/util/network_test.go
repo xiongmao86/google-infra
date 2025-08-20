@@ -60,6 +60,16 @@ func TestParseVlan(t *testing.T) {
 			}
 		}
 	})
+
+	ftt.Run("ParseVlan - /18 happy path", t, func(t *ftt.Test) {
+		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "10.2.192.0/18", "", "")
+		assert.NoErr(t, err)
+		assert.Loosely(t, l, should.Equal(16384))
+		assert.Loosely(t, ips, should.HaveLength(16384))
+		assert.Loosely(t, freeStartIP, should.Equal("10.2.192.11"))
+		assert.Loosely(t, freeEndIP, should.Equal("10.2.255.254"))
+		assert.Loosely(t, reservedNum, should.Equal(12))
+	})
 }
 
 type parseVlanOutput = struct {
