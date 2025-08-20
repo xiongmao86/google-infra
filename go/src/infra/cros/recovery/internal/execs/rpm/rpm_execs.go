@@ -32,11 +32,7 @@ func rpmActionEnabled(ctx context.Context, info *execs.ExecInfo) error {
 	if r := info.GetChromeos().GetRpmOutlet(); r != nil {
 		switch r.GetType() {
 		case tlw.RPMType_IP9850:
-			fallthrough
-		case tlw.RPMType_CPI:
 			return errors.Reason("rpm action enabled: rpm actions disabled for rpm type").Err()
-		case tlw.RPMType_SENTRY:
-			fallthrough
 		default:
 			return nil
 		}

@@ -224,11 +224,6 @@ func setPowerStateIP9850(ctx context.Context, req *RPMPowerRequest) error {
 	return errors.New("Not implemented")
 }
 
-// setPowerStateCPI sets power state for CPI RPM over HTTP based on RPMPowerRequest.
-func setPowerStateCPI(ctx context.Context, req *RPMPowerRequest) error {
-	return errors.New("Not implemented")
-}
-
 // validateRequest validates args in a RPMPowerRequest.
 func validateRequest(req *RPMPowerRequest) error {
 	if req.Hostname == "" {
