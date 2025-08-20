@@ -38,7 +38,7 @@ func AllowOriginAllAndCustomHeaders(ctx context.Context, origin string) prpc.Acc
 }
 
 // InstallServices installs ...
-func InstallServices(apiServer *server.Server) {
+func InstallServices(apiServer *server.Server, cloudProject string) {
 	apiServer.ConfigurePRPC(func(p *prpc.Server) {
 		p.AccessControl = AllowOriginAllAndCustomHeaders
 		// Some clients send field masks as JSON dict, not as strings. This requires
@@ -46,7 +46,9 @@ func InstallServices(apiServer *server.Server) {
 		p.EnableNonStandardFieldMasks = true
 	})
 	api.RegisterFleetServer(apiServer, &api.DecoratedFleet{
-		Service: &FleetServerImpl{},
+		Service: &FleetServerImpl{
+			CloudProject: cloudProject,
+		},
 		Prelude: checkAccess,
 	})
 }
