@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fc8c1b5_ac2910a4",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2025-08-20T19:55:51Z",
+      "side": 1,
+      "message": "this variable is now being defined in the funciton\u0027s scope. so in `updateFromFile` line 154, there is no `cpuTemp` variable to access.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b52056_0b60a2ae",
         "filename": "go/src/infra/monitoring/sysmon/android/android_test.go",
         "patchSetId": 4
@@ -14,6 +37,24 @@
       "writtenOn": "2025-08-20T19:54:17Z",
       "side": 1,
       "message": "Should there be a call to `Register()` here? Asking for @randymaldonado@google.com",
+      "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e76a057_ab504d49",
+        "filename": "go/src/infra/monitoring/sysmon/android/android_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2025-08-20T19:55:51Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "60b52056_0b60a2ae",
       "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
