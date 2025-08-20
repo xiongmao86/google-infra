@@ -59,6 +59,7 @@ type MachineEntity struct {
 	GPN              string   `gae:"gpn"`
 	Realm            string   `gae:"realm"`
 	Manufacturer     string   `gae:"manufacturer"`
+	Type             string   `gae:"type"`
 	// ufspb.Machine cannot be directly used as it contains pointer.
 	Machine []byte `gae:",noindex"`
 }
@@ -81,6 +82,27 @@ func (e *MachineEntity) Validate() error {
 
 func (e *MachineEntity) GetRealm() string {
 	return e.Realm
+}
+
+// getLSEType returns the type of the MachineLSE.
+// this is purely added for ds indexing and filtering.
+func getMachineType(p *ufspb.Machine) string {
+	if p.GetChromeBrowserMachine() != nil {
+		return ufspb.MachineType_MACHINE_TYPE_CHROME_BROWSER.String()
+	}
+	if p.GetChromeosMachine() != nil {
+		return ufspb.MachineType_MACHINE_TYPE_CHROME_OS.String()
+	}
+	if p.GetDevboard() != nil {
+		return ufspb.MachineType_MACHINE_TYPE_DEVBOARD.String()
+	}
+	if p.GetAttachedDevice() != nil {
+		return ufspb.MachineType_MACHINE_TYPE_ATTACHED_DEVICE.String()
+	}
+	if p.GetServerMachine() != nil {
+		return ufspb.MachineType_MACHINE_TYPE_SERVER_MACHINE.String()
+	}
+	return ufspb.MachineLSEType_MACHINE_LSE_TYPE_UNSPECIFIED.String()
 }
 
 func newMachineEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
@@ -152,6 +174,7 @@ func newMachineEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEn
 		GPN:              p.GetChromeosMachine().GetGpn(),
 		Realm:            realm,
 		Manufacturer:     p.GetAttachedDevice().GetManufacturer(),
+		Type:             getMachineType(p),
 	}, nil
 }
 
@@ -551,6 +574,8 @@ func GetMachineIndexedFieldName(input string) (string, error) {
 		field = "gpn"
 	case util.ManufacturerFilterName:
 		field = "manufacturer"
+	case util.TypeFilterName:
+		field = "type"
 	default:
 		return "", status.Errorf(codes.InvalidArgument, "invalid field name %s - field name for machine are serialnumber/kvm/kvmport/rpm/zone/rack/platform/tag/state/model/buildtarget(target)/devicetype/phase/gpn/man", input)
 	}
