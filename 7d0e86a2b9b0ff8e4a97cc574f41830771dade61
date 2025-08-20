@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a68edb_76eb3c82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T20:20:08Z",
+      "side": 1,
+      "message": "please add\n- description: why we need it?\n- bug: associated with change\n- test: how is it tested",
+      "revId": "7d0e86a2b9b0ff8e4a97cc574f41830771dade61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
