@@ -20,7 +20,9 @@ import (
 
 // verifyServodAPIs verifies servod related APIs of lsnexus.
 func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl lsnexus.LSNexusServiceClient) error {
-	req := &lsnexus.StartServodRequest{}
+	req := &lsnexus.StartServodRequest{
+		ReuseExisting: true,
+	}
 	if _, err := cl.StartServod(ctx, req); err != nil {
 		return fmt.Errorf("failed to start servod: %w", err)
 	}

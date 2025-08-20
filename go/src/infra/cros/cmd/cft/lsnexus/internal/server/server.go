@@ -5,6 +5,7 @@
 package server
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log"
@@ -35,12 +36,13 @@ type LsNexus struct {
 	cl       bols.BolsServiceClient
 	bolsConn *grpc.ClientConn
 	// dutTopology     *api.Dut
-	board           string
-	model           string
-	pools           []string
-	servodSerial    string
-	servodContainer string
-	servodPort      int32
+	board              string
+	model              string
+	pools              []string
+	servodSerial       string
+	servodContainer    string
+	servodPort         int32
+	currentLogFileName string
 }
 
 func NewServer(logger *log.Logger, artifactDir string) *grpc.Server {
@@ -94,6 +96,46 @@ func StartServer(name, defaultLogDir string) error {
 	logger.Printf("Started %s on %s", name, l.Addr().String())
 
 	return nil
+}
+
+func (service *LsNexus) setCurrentLogFileNameIfEmpty(ctx context.Context) {
+	// 1. If service.currentLogFileName is not empty, return
+	if service.currentLogFileName != "" {
+		return
+	}
+	if service.cl == nil {
+		service.logger.Println("Cannot set current log file name: BOLS client is not available.")
+		return
+	}
+	// 2. Use GetFileStat of BOLS service to get the file information of fmt.Sprintf("/var/log/servod_%d/latest.DEBUG", port)
+	filePath := fmt.Sprintf("/var/log/servod_%d/latest.DEBUG", service.servodPort)
+	bolsReq := &bols.GetFileStatRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    service.servodPort,
+			ServoSerial:   service.servodSerial,
+			ContainerName: service.servodContainer,
+		},
+		Filepath: filePath,
+	}
+
+	bolsRsp, err := service.cl.GetFileStat(ctx, bolsReq)
+	// 4. Do not return an error if error occurs. Just log it.
+	if err != nil {
+		service.logger.Printf("Failed to get file stat for %s from BOLS: %v", filePath, err)
+		return
+	}
+	if bolsRsp.GetFileStats() == nil {
+		service.logger.Printf("BOLS GetFileStat response for %s did not contain file stats.", filePath)
+		return
+	}
+	resolvedPath := bolsRsp.GetFileStats().GetPath()
+	if resolvedPath == "" {
+		service.logger.Printf("BOLS GetFileStat response for %s contained an empty resolved path.", filePath)
+		return
+	}
+	// 3. Then use the base name of FileStats.Path to set service.currentLogFileName.
+	service.currentLogFileName = filepath.Base(resolvedPath)
+	service.logger.Printf("Set currentLogFileName to: %s", service.currentLogFileName)
 }
 
 // StartServerForTesting initializes and starts an LSNexus gRPC server specifically for testing.
