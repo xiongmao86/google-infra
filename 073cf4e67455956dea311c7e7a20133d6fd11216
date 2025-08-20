@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4aaa9a_1dc515aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-20T21:04:43Z",
+      "side": 1,
+      "message": "I have a good feeling about this change. And plus it only affects a mock. If there\u0027\u0027s a problem with it the blast radius is just tests.",
+      "revId": "073cf4e67455956dea311c7e7a20133d6fd11216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
