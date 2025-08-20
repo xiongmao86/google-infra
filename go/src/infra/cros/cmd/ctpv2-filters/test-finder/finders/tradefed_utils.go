@@ -39,17 +39,62 @@ func TranslateTFSrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		var testInfoListLocal TFTestInfo
 		err := json.Unmarshal(srcInfo, &testInfoListLocal)
 		if err != nil {
-			fmt.Println("issue", err)
+			fmt.Println("issue unmarshalling JSON: ", err)
 			return nil
 		}
+		fmt.Println("~~~~~~this is message for cq testing, remove it~~~~~~")
+		for _, testModule := range testInfoListLocal.Modules {
+			if len(testModule.Parameters) > 0 {
+				fmt.Println("The module has parameters, create a separate test case for each one.")
+				for _, param := range testModule.Parameters {
+					// Append the parameter to the module name, e.g., "CtsOsTestCases[instant]".
+					moduleNameWithParam := fmt.Sprintf("%s[%s]", testModule.Name, param)
+					metaData = append(metaData, createTestCase(moduleNameWithParam, testModule, testInfoListLocal))
+				}
+			}
 
-		for _, testInfo := range testInfoListLocal.Modules {
-			metaData = append(metaData, createTestCaseFromTFTestInfo(testInfo, testInfoListLocal.Suite, testInfoListLocal.Branch, testInfoListLocal.Targets, testInfoListLocal.BuildID, testInfoListLocal.TargetBuild, testInfoListLocal.Version))
+			// Always create a test case for the base module.
+			metaData = append(metaData, createTestCase(testModule.Name, testModule, testInfoListLocal))
 		}
 	}
 
 	return metaData
+}
 
+// createTestCase is a helper function to build a TestCaseMetadata object.
+// It uses the provided moduleName, which will now include parameters when applicable.
+func createTestCase(moduleName string, testModule Module, testInfoListLocal TFTestInfo) *api.TestCaseMetadata {
+
+	return &api.TestCaseMetadata{
+		TestCase: &api.TestCase{
+			Name: formatName(moduleName, testInfoListLocal.Suite),
+			Tags: formatTFTags(
+				testInfoListLocal.Suite,
+				testInfoListLocal.Branch,
+				testInfoListLocal.BuildID,
+				testModule.Parameters,
+				testInfoListLocal.TargetBuild,
+				testModule.Abis,
+				testInfoListLocal.Version,
+				testInfoListLocal.Targets,
+			),
+			Id: &api.TestCase_Id{
+				// Use the full parameterized name for the ID.
+				Value: fmt.Sprintf("tradefed.%s.%s", testInfoListLocal.Suite, moduleName),
+			},
+		},
+		TestCaseInfo: &api.TestCaseInfo{
+			Owners:       []*api.Contact{},
+			BugComponent: bugComponent(testModule.BugComponent),
+		},
+		TestCaseExec: &api.TestCaseExec{
+			TestHarness: &api.TestHarness{
+				TestHarnessType: &api.TestHarness_Tradefed_{
+					Tradefed: &api.TestHarness_Tradefed{},
+				},
+			},
+		},
+	}
 }
 
 func createTestCaseFromTFTestInfo(testInfo Module, suiteName string, branch string, targets []string, buildID string, targetBuilds []TargetBuild, version string) *api.TestCaseMetadata {
