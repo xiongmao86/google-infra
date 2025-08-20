@@ -26,39 +26,16 @@ import (
 )
 
 var (
-	configVersion = metric.NewInt("puppet/version/config",
-		"The version of the puppet configuration.  By default this is the time that the configuration was parsed",
-		nil)
-	exitStatus = metric.NewInt("puppet/exit_status",
-		"Exit status of the previous puppet agent run.",
-		nil)
-	puppetVersion = metric.NewString("puppet/version/puppet",
-		"Version of puppet client installed.",
-		nil)
-	resources = metric.NewInt("puppet/resources",
-		"Number of resources known by the puppet client in its last run",
-		nil,
-		field.String("action"))
-	times = metric.NewFloat("puppet/times",
-		"Time taken to perform various parts of the last puppet run",
-		nil,
-		field.String("step"))
-	events = metric.NewInt("puppet/events",
-		"Number of changes the puppet client made to the system in its last run, by success or failure",
-		nil,
-		field.String("result"))
-	failure = metric.NewBool("puppet/failure",
-		"Puppet client's last run, by success or failure",
-		nil)
-	age = metric.NewFloat("puppet/age",
-		"Time since last run",
-		nil)
-	isCanary = metric.NewBool("puppet/is_canary",
-		"Whether Puppet installs canary versions of CIPD packages on this machine",
-		nil)
-	certExpiry = metric.NewInt("puppet/cert_expiry",
-		"Time until the agent cert expires",
-		&types.MetricMetadata{Units: types.Seconds})
+	configVersion metric.Int
+	exitStatus    metric.Int
+	puppetVersion metric.String
+	resources     metric.Int
+	times         metric.Float
+	events        metric.Int
+	failure       metric.Bool
+	age           metric.Float
+	isCanary      metric.Bool
+	certExpiry    metric.Int
 )
 
 type lastRunData struct {
@@ -73,7 +50,40 @@ type lastRunData struct {
 }
 
 // Register adds tsmon callbacks to set puppet metrics.
-func Register() {
+func Register(prefix string) {
+	configVersion = metric.NewInt(prefix+"/puppet/version/config",
+		"The version of the puppet configuration.  By default this is the time that the configuration was parsed",
+		nil)
+	exitStatus = metric.NewInt(prefix+"/puppet/exit_status",
+		"Exit status of the previous puppet agent run.",
+		nil)
+	puppetVersion = metric.NewString(prefix+"/puppet/version/puppet",
+		"Version of puppet client installed.",
+		nil)
+	resources = metric.NewInt(prefix+"/puppet/resources",
+		"Number of resources known by the puppet client in its last run",
+		nil,
+		field.String("action"))
+	times = metric.NewFloat(prefix+"/puppet/times",
+		"Time taken to perform various parts of the last puppet run",
+		nil,
+		field.String("step"))
+	events = metric.NewInt(prefix+"/puppet/events",
+		"Number of changes the puppet client made to the system in its last run, by success or failure",
+		nil,
+		field.String("result"))
+	failure = metric.NewBool(prefix+"/puppet/failure",
+		"Puppet client's last run, by success or failure",
+		nil)
+	age = metric.NewFloat(prefix+"/puppet/age",
+		"Time since last run",
+		nil)
+	isCanary = metric.NewBool(prefix+"/puppet/is_canary",
+		"Whether Puppet installs canary versions of CIPD packages on this machine",
+		nil)
+	certExpiry = metric.NewInt(prefix+"/puppet/cert_expiry",
+		"Time until the agent cert expires",
+		&types.MetricMetadata{Units: types.Seconds})
 	tsmon.RegisterCallback(func(c context.Context) {
 		if path, err := lastRunFile(); err != nil {
 			logging.Warningf(c, "Failed to get puppet last_run_summary.yaml path: %v", err)

@@ -35,6 +35,7 @@ func TestMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = testclock.UseTime(c, now)
 	c, _ = tsmon.WithDummyInMemory(c)
+	Register("/unit/test")
 
 	container := dockerTypes.Container{
 		Names: []string{"/container_name"},

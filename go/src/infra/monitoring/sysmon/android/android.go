@@ -18,62 +18,78 @@ import (
 )
 
 var (
-	cpuTemp = metric.NewFloat("dev/mobile/cpu/temperature",
+	cpuTemp            metric.Float
+	battTemp           metric.Float
+	battCharge         metric.Float
+	devStatus          metric.String
+	devType            metric.String
+	devOS              metric.String
+	devUptime          metric.Float
+	memFree            metric.Int
+	memTotal           metric.Int
+	procCount          metric.Int
+	metricReadStatus   metric.String
+	metricSecondsStale metric.Float
+
+	portPathRE = regexp.MustCompile(`\d+/\d+`)
+)
+
+// Register adds tsmon callbacks to set android metrics.
+func Register(prefix string) {
+	cpuTemp = metric.NewFloat(prefix+"/dev/mobile/cpu/temperature",
 		"device CPU temperature in deg C",
 		&types.MetricMetadata{Units: types.DegreeCelsiusUnit},
 		field.String("device_id"))
-	battTemp = metric.NewFloat("dev/mobile/battery/temperature",
+	battTemp = metric.NewFloat(prefix+"/dev/mobile/battery/temperature",
 		"battery temperature in deg C",
 		&types.MetricMetadata{Units: types.DegreeCelsiusUnit},
 		field.String("device_id"))
-	battCharge = metric.NewFloat("dev/mobile/battery/charge",
+	battCharge = metric.NewFloat(prefix+"/dev/mobile/battery/charge",
 		"percentage charge of battery",
 		nil,
 		field.String("device_id"))
-	devStatus = metric.NewString("dev/mobile/status",
+	devStatus = metric.NewString(prefix+"/dev/mobile/status",
 		"operational state of device",
 		nil,
 		field.String("device_id"),
 		field.String("imei"))
-	devType = metric.NewString("dev/mobile/type",
+	devType = metric.NewString(prefix+"/dev/mobile/type",
 		"device hardware or type",
 		nil,
 		field.String("device_id"))
-	devOS = metric.NewString("dev/mobile/os",
+	devOS = metric.NewString(prefix+"/dev/mobile/os",
 		"operating system of the device",
 		nil,
 		field.String("device_id"))
-	devUptime = metric.NewFloat("dev/mobile/uptime",
+	devUptime = metric.NewFloat(prefix+"/dev/mobile/uptime",
 		"device uptime in seconds",
 		&types.MetricMetadata{Units: types.Seconds},
 		field.String("device_id"))
 
-	memFree = metric.NewInt("dev/mobile/mem/free",
+	memFree = metric.NewInt(prefix+"/dev/mobile/mem/free",
 		"available memory (free + cached + buffers) in kb",
 		&types.MetricMetadata{Units: types.Kibibytes},
 		field.String("device_id"))
-	memTotal = metric.NewInt("dev/mobile/mem/total",
+	memTotal = metric.NewInt(prefix+"/dev/mobile/mem/total",
 		"total memory (device ram - kernel leaks) in kb",
 		&types.MetricMetadata{Units: types.Kibibytes},
 		field.String("device_id"))
 
-	procCount = metric.NewInt("dev/mobile/proc/count",
+	procCount = metric.NewInt(prefix+"/dev/mobile/proc/count",
 		"process count",
 		nil,
 		field.String("device_id"))
 
-	metricReadStatus = metric.NewString("dev/android_device_metric_read/status",
+	metricReadStatus = metric.NewString(prefix+"/dev/android_device_metric_read/status",
 		"status of the last metric read",
 		nil,
 		field.String("file_name"))
-	metricSecondsStale = metric.NewFloat("dev/android_device_metric_read/seconds_stale",
+	metricSecondsStale = metric.NewFloat(prefix+"/dev/android_device_metric_read/seconds_stale",
 		"seconds since the status file was written",
 		nil,
 		field.String("file_name"))
 
-	portPathRE = regexp.MustCompile(`\d+/\d+`)
-
-	allMetrics = []types.Metric{
+	allMetrics := []types.Metric{
 		cpuTemp,
 		battTemp,
 		battCharge,
@@ -87,10 +103,6 @@ var (
 		metricReadStatus,
 		metricSecondsStale,
 	}
-)
-
-// Register adds tsmon callbacks to set android metrics.
-func Register() {
 	tsmon.RegisterGlobalCallback(func(c context.Context) {
 		usr, err := user.Current()
 		if err != nil {

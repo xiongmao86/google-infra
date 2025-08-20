@@ -33,6 +33,10 @@ func main() {
 	loggingConfig := logging.Config{Level: logging.Info}
 	loggingConfig.AddFlags(fs)
 
+	var prefix string
+
+	fs.StringVar(&prefix, "metric-prefix", "/chrome/infra", "prefix to add to all the metrics")
+
 	// This flag is mainly useful in tests.
 	exitAfter := fs.Duration("sysmon-exit-after", 0, "If set, makes sysmon run for the given duration only")
 
@@ -42,10 +46,10 @@ func main() {
 	ctx = gologger.StdConfig.Use(ctx)
 	ctx = loggingConfig.Set(ctx)
 
-	os.Exit(run(ctx, &tsmonFlags, *exitAfter))
+	os.Exit(run(ctx, &tsmonFlags, *exitAfter, prefix))
 }
 
-func run(ctx context.Context, flags *tsmon.Flags, exitAfter time.Duration) int {
+func run(ctx context.Context, flags *tsmon.Flags, exitAfter time.Duration, prefix string) int {
 	if err := tsmon.InitializeFromFlags(ctx, flags); err != nil {
 		logging.Errorf(ctx, "Failed to initialize tsmon: %s", err)
 		return 1
@@ -56,12 +60,12 @@ func run(ctx context.Context, flags *tsmon.Flags, exitAfter time.Duration) int {
 	}
 
 	// Register metric callbacks.
-	android.Register()
-	cipd.Register()
-	cros.Register()
-	docker.Register()
-	puppet.Register()
-	system.Register()
+	android.Register(prefix)
+	cipd.Register(prefix)
+	cros.Register(prefix)
+	docker.Register(prefix)
+	puppet.Register(prefix)
+	system.Register(prefix)
 
 	// Flush initial values of all metrics (in particular 0s for all counters).
 	_ = tsmon.Flush(ctx)

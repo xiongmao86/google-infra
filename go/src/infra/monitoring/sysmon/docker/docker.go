@@ -25,47 +25,13 @@ import (
 )
 
 var (
-	statusMetric = metric.NewString("dev/container/status",
-		"Status (running, stopped, etc.) of a container.",
-		nil,
-		field.String("name"),
-		field.String("hostname"))
-
-	uptimeMetric = metric.NewFloat("dev/container/uptime",
-		"Uptime (in seconds) of a container.",
-		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Seconds},
-		field.String("name"))
-
-	memUsedMetric = metric.NewInt("dev/container/mem/used",
-		"Memory in used by a container.",
-		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
-		field.String("name"))
-	memTotalMetric = metric.NewInt("dev/container/mem/total",
-		"Total memory avaialable to a container.",
-		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
-		field.String("name"))
-
-	netDownMetric = metric.NewInt("dev/container/net/down",
-		"Total bytes of network ingress for the container.",
-		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
-		field.String("name"))
-	netUpMetric = metric.NewInt("dev/container/net/up",
-		"Total bytes of network egress for the container.",
-		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
-		field.String("name"))
-	engVerMetric = metric.NewString("dev/container/engine/version",
-		"Docker engine version",
-		nil)
-
-	allMetrics = []tsmonTypes.Metric{
-		statusMetric,
-		uptimeMetric,
-		memUsedMetric,
-		memTotalMetric,
-		netDownMetric,
-		netUpMetric,
-		engVerMetric,
-	}
+	statusMetric   metric.String
+	uptimeMetric   metric.Float
+	memUsedMetric  metric.Int
+	memTotalMetric metric.Int
+	netDownMetric  metric.Int
+	netUpMetric    metric.Int
+	engVerMetric   metric.String
 )
 
 // The following is a subset of the fields contained in the json blob returned
@@ -178,7 +144,49 @@ func update(ctx context.Context) error {
 }
 
 // Register adds tsmon callbacks to set docker metrics.
-func Register() {
+func Register(prefix string) {
+	statusMetric = metric.NewString(prefix+"/dev/container/status",
+		"Status (running, stopped, etc.) of a container.",
+		nil,
+		field.String("name"),
+		field.String("hostname"))
+
+	uptimeMetric = metric.NewFloat(prefix+"/dev/container/uptime",
+		"Uptime (in seconds) of a container.",
+		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Seconds},
+		field.String("name"))
+
+	memUsedMetric = metric.NewInt(prefix+"/dev/container/mem/used",
+		"Memory in used by a container.",
+		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
+		field.String("name"))
+	memTotalMetric = metric.NewInt(prefix+"/dev/container/mem/total",
+		"Total memory avaialable to a container.",
+		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
+		field.String("name"))
+
+	netDownMetric = metric.NewInt(prefix+"/dev/container/net/down",
+		"Total bytes of network ingress for the container.",
+		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
+		field.String("name"))
+	netUpMetric = metric.NewInt(prefix+"/dev/container/net/up",
+		"Total bytes of network egress for the container.",
+		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
+		field.String("name"))
+	engVerMetric = metric.NewString(prefix+"/dev/container/engine/version",
+		"Docker engine version",
+		nil)
+
+	allMetrics := []tsmonTypes.Metric{
+		statusMetric,
+		uptimeMetric,
+		memUsedMetric,
+		memTotalMetric,
+		netDownMetric,
+		netUpMetric,
+		engVerMetric,
+	}
+
 	tsmon.RegisterGlobalCallback(func(ctx context.Context) {
 		if err := update(ctx); err != nil {
 			logging.Errorf(ctx, "Failed to update Docker metrics: %s", err)

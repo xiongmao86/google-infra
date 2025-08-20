@@ -38,6 +38,7 @@ func TestMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
 	c, _ = testclock.UseTime(c, time.Unix(1440132466, 0).Add(123450*time.Millisecond))
+	Register("/unit/test")
 
 	ftt.Run("Puppet last_run_summary.yaml metrics", t, func(t *ftt.Test) {
 		file, err := os.CreateTemp("", "sysmon-puppet-test")

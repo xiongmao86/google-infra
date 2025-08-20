@@ -1,3 +1,6 @@
+// Copyright (c) 2016 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 package cros
 
 import (
@@ -51,6 +54,8 @@ func TestUpdateMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
 	c, _ = testclock.UseTime(c, now)
+	c, _ = tsmon.WithDummyInMemory(c)
+	Register("/unit/test")
 	statusFile := deviceStatusFile{
 		ContainerHostname: "b1_b2",
 		Timestamp:         946782246,

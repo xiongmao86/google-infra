@@ -23,6 +23,8 @@ func TestFileGlobbing(t *testing.T) {
 	now := time.Date(2000, 1, 2, 3, 4, 5, 0, time.UTC) // Unix timestamp 946782245
 	c := context.Background()
 	c, _ = testclock.UseTime(c, now)
+	c, _ = tsmon.WithDummyInMemory(c)
+	Register("/unit/test")
 
 	ftt.Run("In a temporary directory", t, func(t *ftt.Test) {
 		tmpPath, err := os.MkdirTemp("", "android-devicefile-test")
