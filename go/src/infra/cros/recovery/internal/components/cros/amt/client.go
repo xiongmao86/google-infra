@@ -43,12 +43,27 @@ func findIntInResponse(response string, tagname string) (int, error) {
 	return value, nil
 }
 
+// TODO(josephsussman): Check the namespace URI.
+func findStringInResponse(response string, tagname string) (string, error) {
+	doc := etree.NewDocument()
+	err := doc.ReadFromString(response)
+	if err != nil {
+		return "", errors.Reason("failed to parse response").Err()
+	}
+	elem := doc.FindElement(fmt.Sprintf("//%s", tagname))
+	return elem.Text(), nil
+}
+
 func findReturnValue(response string) (int, error) {
 	return findIntInResponse(response, "ReturnValue")
 }
 
 func findPowerState(response string) (int, error) {
 	return findIntInResponse(response, "PowerState")
+}
+
+func findBIOSVersion(response string) (string, error) {
+	return findStringInResponse(response, "Version")
 }
 
 // AMTClient holds WS-Management connection data.
@@ -173,6 +188,20 @@ func (c AMTClient) GetPowerState(ctx context.Context) (int, error) {
 	}
 	log.Debugf(ctx, "Got power state: %d", state)
 	return state, nil
+}
+
+// GetBIOSVersion returns the BIOS version as an string.
+func (c AMTClient) GetBIOSVersion(ctx context.Context) (string, error) {
+	resp, err := c.post(ctx, createReadBIOSVersionRequest(c.uri()))
+	if err != nil {
+		return "", err
+	}
+	version, err := findBIOSVersion(resp)
+	if err != nil {
+		return "", err
+	}
+	log.Debugf(ctx, "Got BIOS version: %s", version)
+	return version, nil
 }
 
 // SetPowerState attempts to set the specified power state: possible values are "on" or "off".

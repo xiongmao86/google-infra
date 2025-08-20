@@ -15,6 +15,14 @@ import (
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
+// biosVersionMap maps the model name to the required BIOS version.
+var biosVersionMap = map[string]string{
+	// The nuc13 has a different vendor (SimplyNUC).
+	"nuc13": "1.07",
+	"nuc11": "TNTGLV57.0064.2022.0217.1533",
+	"nuc14": "RVMTLV57.0049.2025.0429.1756",
+}
+
 // flexSetAMTPowerStateExec sets the specified power state.
 func flexSetAMTPowerStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	args := info.GetActionArgs(ctx)
@@ -61,7 +69,29 @@ func flexAMTKnownExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// flexCheckBIOSVersionExec checks if the BIOS version is correct.
+func flexCheckBIOSVersionExec(ctx context.Context, info *execs.ExecInfo) error {
+	client, err := getFlexAMTClient(ctx, info)
+	if err != nil {
+		return errors.Reason("flex check BIOS version: failed to create client").Err()
+	}
+	version, err := client.GetBIOSVersion(ctx)
+	if err != nil {
+		return errors.Reason("flex check BIOS version: failed to get BIOS version").Err()
+	}
+	modelName := info.GetDut().GetModel()
+	expectedVersion, ok := biosVersionMap[modelName]
+	if !ok {
+		return errors.Reason("flex check BIOS version: unknown model: %s", modelName).Err()
+	}
+	if version != expectedVersion {
+		return errors.Reason("flex check BIOS version: BIOS version is not: %s", expectedVersion).Err()
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("cros_flex_amt_known", flexAMTKnownExec)
 	execs.Register("cros_flex_set_amt_power_state", flexSetAMTPowerStateExec)
+	execs.Register("cros_flex_check_bios_version", flexCheckBIOSVersionExec)
 }
