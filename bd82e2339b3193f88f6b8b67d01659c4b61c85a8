@@ -16,6 +16,24 @@
       "message": "I\u0027ve used infra setup to get protoc-gen. there is an enter-env script that prepare env to work with infra. I\u0027m not sure why protoc is getting older version. Also is there a way to not copy that enum, but instead use original one instead? \ni saw that it is a proto2 and original one is proto3, but maybe it\u0027s possible to move to proto3 here also atleast as a backlog task? \n\ni\u0027ve also add a comment in original place to not forget to update skylab copy.",
       "revId": "bd82e2339b3193f88f6b8b67d01659c4b61c85a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed61ff4_e3db68bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-20T18:32:05Z",
+      "side": 1,
+      "message": "There\u0027s a chance you need to gclient sync to get the right version of protoc, it\u0027s supplied as a cipd binary.\n\nI have regenerated the CL.",
+      "parentUuid": "6452e3e6_265032d8",
+      "revId": "bd82e2339b3193f88f6b8b67d01659c4b61c85a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

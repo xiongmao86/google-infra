@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3059a1df_35c08abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-20T18:32:05Z",
+      "side": 1,
+      "message": "LGTM but also I changed it (trivially). Adding another reviewer.",
+      "revId": "f798f067ad5fac286982f7df18c17f9dc90f8348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
