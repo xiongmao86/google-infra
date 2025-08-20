@@ -123,6 +123,10 @@ func (c *ADBClient) IsAlive() bool {
 	out, err := cmd.Output()
 	if err != nil {
 		log.Printf("Failed to run %+v: %s", cmd.Args, err.Error())
+		if exitErr, ok := err.(*exec.ExitError); ok {
+			log.Printf("adb get-state stdout:\n%s", string(out))
+			log.Printf("adb get-state stderr:\n%s", string(exitErr.Stderr))
+		}
 		return false
 	}
 	state := string(out)
