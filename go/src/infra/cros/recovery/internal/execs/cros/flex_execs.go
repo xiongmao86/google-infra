@@ -16,7 +16,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
-//TODO(b/439858344): Store this in recovery_versions_main.star.
+// TODO(b/439858344): Store this in recovery_versions_main.star.
 // biosVersionMap maps the model name to the required BIOS version.
 var biosVersionMap = map[string]string{
 	// The nuc13 has a different vendor (SimplyNUC).
