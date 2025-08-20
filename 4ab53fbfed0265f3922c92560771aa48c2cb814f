@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cac6412_29d377c7",
+        "filename": "go/src/infra/monitoring/sysmon/android/android.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-08-20T20:07:49Z",
+      "side": 1,
+      "message": "This variable is in package scope?",
+      "parentUuid": "7fc8c1b5_ac2910a4",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b52056_0b60a2ae",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "No.",
       "parentUuid": "60b52056_0b60a2ae",
+      "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c99921d_dd5e4bc2",
+        "filename": "go/src/infra/monitoring/sysmon/android/android_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-08-20T20:07:49Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/6866768",
+      "parentUuid": "0e76a057_ab504d49",
       "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
