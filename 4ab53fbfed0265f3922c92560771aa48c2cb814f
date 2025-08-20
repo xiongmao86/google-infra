@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b52056_0b60a2ae",
+        "filename": "go/src/infra/monitoring/sysmon/android/android_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T19:54:17Z",
+      "side": 1,
+      "message": "Should there be a call to `Register()` here? Asking for @randymaldonado@google.com",
+      "revId": "4ab53fbfed0265f3922c92560771aa48c2cb814f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
