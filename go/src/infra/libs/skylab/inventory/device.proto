@@ -649,6 +649,11 @@ message Peripherals {
 
     // SAE-EXT-KEY support for AKM-24/25.
     WIFI_ROUTER_FEATURE_SAE_EXT_KEY = 12;
+
+    // temp feature for ignoring the U6+ router in tests
+    // TODO(astrouski): Remove this feature once the U6+ router is fixed.
+    // (b/389945993)
+    WIFI_ROUTER_FEATURE_NOT_U6PLUS_ROUTER = 13;
   }
 
   // WifiRouterFeatures that are supported by all wifi routers in the testbed.
