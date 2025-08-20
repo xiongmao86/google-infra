@@ -3311,7 +3311,7 @@ func crosRepairActions() map[string]*Action {
 				"Is Flex booted from USB-drive",
 				"Run chromeos-install for Flex",
 				"Sleep 10 seconds",
-				"Power-cycle the DUT using AMT",
+				"Simple reboot",
 				"Direct USB-drive to servo host",
 				"Sleep 30 seconds",
 				"Wait to be accessible",
