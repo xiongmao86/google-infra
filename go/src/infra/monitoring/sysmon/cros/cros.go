@@ -17,40 +17,52 @@ import (
 )
 
 var (
-	availMem = metric.NewInt("dev/cros/mem/available",
+	availMem    metric.Int
+	battCharge  metric.Float
+	crosVersion metric.String
+	dutStatus   metric.String
+	procCount   metric.Int
+	temperature metric.Float
+	totalMem    metric.Int
+	uptime      metric.Float
+)
+
+// Register adds tsmon callbacks to set metrics
+func Register(prefix string) {
+	availMem = metric.NewInt(prefix+"/dev/cros/mem/available",
 		"Available memory of DUT.",
 		&types.MetricMetadata{Units: types.Kibibytes},
 		field.String("container_hostname"))
-	battCharge = metric.NewFloat("dev/cros/battery/charge",
+	battCharge = metric.NewFloat(prefix+"/dev/cros/battery/charge",
 		"Percentage charge of battery.",
 		nil,
 		field.String("container_hostname"))
-	crosVersion = metric.NewString("dev/cros/version",
+	crosVersion = metric.NewString(prefix+"/dev/cros/version",
 		"CrOS version.",
 		nil,
 		field.String("container_hostname"))
-	dutStatus = metric.NewString("dev/cros/status",
+	dutStatus = metric.NewString(prefix+"/dev/cros/status",
 		"DUT status (Online|Offline).",
 		nil,
 		field.String("container_hostname"))
-	procCount = metric.NewInt("dev/cros/proc_count",
+	procCount = metric.NewInt(prefix+"/dev/cros/proc_count",
 		"Number of running processes.",
 		nil,
 		field.String("container_hostname"))
-	temperature = metric.NewFloat("dev/cros/temperature",
+	temperature = metric.NewFloat(prefix+"/dev/cros/temperature",
 		"Temperature in °C",
 		&types.MetricMetadata{Units: types.DegreeCelsiusUnit},
 		field.String("container_hostname"), field.String("zone"))
-	totalMem = metric.NewInt("dev/cros/mem/total",
+	totalMem = metric.NewInt(prefix+"/dev/cros/mem/total",
 		"Total memory of DUT.",
 		&types.MetricMetadata{Units: types.Kibibytes},
 		field.String("container_hostname"))
-	uptime = metric.NewFloat("dev/cros/uptime",
+	uptime = metric.NewFloat(prefix+"/dev/cros/uptime",
 		"Uptime of DUT in seconds",
 		&types.MetricMetadata{Units: types.Seconds},
 		field.String("container_hostname"))
 
-	allMetrics = []types.Metric{
+	allMetrics := []types.Metric{
 		availMem,
 		battCharge,
 		crosVersion,
@@ -60,10 +72,6 @@ var (
 		totalMem,
 		uptime,
 	}
-)
-
-// Register adds tsmon callbacks to set metrics
-func Register() {
 	tsmon.RegisterGlobalCallback(func(c context.Context) {
 		usr, err := user.Current()
 		if err != nil {

@@ -21,6 +21,10 @@ import (
 	"go.chromium.org/luci/common/tsmon"
 )
 
+func init() {
+	Register("/unit/test")
+}
+
 type noOpCloser struct {
 	io.Reader
 }

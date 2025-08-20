@@ -34,6 +34,10 @@ NHxMXl29/1NC0bGuiQl3C/8foLAMBUT6Bg0tgBVFN9t8ADNVWb/Mr+o7SS4f8Fr0
 QmR8MA==
 -----END CERTIFICATE-----`
 
+func init() {
+	Register("/unit/test")
+}
+
 func TestMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
