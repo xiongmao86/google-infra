@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc0f6b26_c6be4732",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-08-20T20:26:29Z",
+      "side": 1,
+      "message": "So the reason I did this is because the existing Kron configs all use timeout_min (see: https://source.corp.google.com/search?q\u003dtimeout_mins\u0026sq\u003d\u0026ss\u003dh%2Fchrome-internal%2Fchromeos%2Fsuperproject%2F%2B%2Frefs%2Fheads%2Fmain:src%2Fconfig-internal%2Ftest%2Fsuite_scheduler%2Fconfigs%2F), and I thought it would reduce the likelihood of mis-translated configs as we migrate. I\u0027m happy to switch to `timeout_seconds` though if you think that avoiding the conversion is more important.",
+      "parentUuid": "0f2f3467_4989ca97",
+      "range": {
+        "startLine": 430,
+        "startChar": 25,
+        "endLine": 430,
+        "endChar": 40
+      },
+      "revId": "d3c0731ad0aaa9c3e445e6d62e174775193f9fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc2755d4_f8b171f5",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
         "patchSetId": 2
