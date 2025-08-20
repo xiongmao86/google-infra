@@ -11,7 +11,7 @@ CREATE TEMP FUNCTION DutHostNumber(
   AssetFace STRING, ShelfIndex INT64, ChassisColumn INT64, TotalShelves INT64)
 RETURNS INT64
 AS (
-  IF(AssetFace = 'Back', TotalShelves * 2 + 1, 0)
+  IF(AssetFace = 'Back', TotalShelves * 2, 0)
   + ShelfIndex * 2
   - IF(ChassisColumn < 4, 1, 0)
 );
