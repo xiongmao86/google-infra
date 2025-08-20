@@ -133,6 +133,16 @@ func override(orderBy *aip132.OrderBy) (string, bool) {
 		// need to cast as float otherwise we get integer division
 		return "CAST(devices_offline AS FLOAT) / NULLIF(total_devices, 0)", true
 	}
+	if column == "priority" {
+		return `
+		    CASE priority
+				WHEN 'BREACHED' THEN 1
+				WHEN 'WATCH' THEN 2
+				WHEN 'NICE' THEN 3
+				ELSE 4
+			END
+		`, true
+	}
 
 	return "", false
 }
@@ -152,7 +162,7 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 		qBuilder = qBuilder.WithOffsetPagination(offset, pageSize)
 	}
 
-	qBuilder, err = qBuilder.WithOrderByClauseWithOverride(orderby, "minimum_repairs desc", override)
+	qBuilder, err = qBuilder.WithOrderByClauseWithOverride(orderby, "priority", override)
 	if err != nil {
 		return nil, utils.InvalidOrderByError(err)
 	}
