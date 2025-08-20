@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b7a911_b99577bf",
+        "filename": "go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-20T20:00:48Z",
+      "side": 1,
+      "message": "This is a great idea! Let\u0027s use errors.Is or As() instead since that\u0027s what we\u0027ve used in other infra code.\n\nIs() will do a shallow compare which is probably fine in this case or we could go very safe and use errors.As() which will unwrap the errors looking for the matching error type in the tree.",
+      "range": {
+        "startLine": 126,
+        "startChar": 5,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "c9b2aa6e5258172045d55a57495ac347a5fc67c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
