@@ -6,6 +6,7 @@ package ufs
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"google.golang.org/grpc"
@@ -23,6 +24,11 @@ import (
 	models "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+)
+
+const (
+	// pageSize is the default page size for UFS queries.
+	pageSize = 100
 )
 
 // NewHTTPClient creates a new client specifically configured to talk to UFS correctly when run from
@@ -50,6 +56,7 @@ func ContextWithNamespace(ctx context.Context, namespace string) context.Context
 // Client exposes a deliberately chosen subset of the UFS functionality.
 type Client interface {
 	GetMachineLSE(context.Context, *ufsAPI.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error)
+	ListMachineLSEs(context.Context, *ufsAPI.ListMachineLSEsRequest, ...grpc.CallOption) (*ufsAPI.ListMachineLSEsResponse, error)
 	GetDeviceData(context.Context, *ufsAPI.GetDeviceDataRequest, ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error)
 	GetDUTsForLabstation(context.Context, *ufsAPI.GetDUTsForLabstationRequest, ...grpc.CallOption) (*ufsAPI.GetDUTsForLabstationResponse, error)
 }
@@ -97,4 +104,41 @@ func GetDutV1(ctx context.Context, hostname string) (*inventory.DeviceUnderTest,
 		return nil, err
 	}
 	return res.GetChromeOsDeviceData().GetDutV1(), nil
+}
+
+// GetDutsByHive retrieves all DUTs belonging to a specific hive from UFS.
+func GetDutsByHive(ctx context.Context, ufsClient Client, hive string) ([]*models.MachineLSE, error) {
+	if ufsClient == nil {
+		return nil, errors.New("GetDutsByHive: ufsClient cannot be nil")
+	}
+	if hive == "" {
+		return nil, errors.New("GetDutsByHive: hive cannot be empty")
+	}
+
+	var duts []*models.MachineLSE
+	pageToken := ""
+	filter := fmt.Sprintf("%s=%s", ufsUtil.HiveFilterName, hive)
+
+	for {
+		req := &ufsAPI.ListMachineLSEsRequest{
+			PageSize:  pageSize,
+			PageToken: pageToken,
+			Filter:    filter,
+		}
+
+		res, err := ufsClient.ListMachineLSEs(ctx, req)
+		if err != nil {
+			return nil, errors.Annotate(err, "GetDutsByHive").Err()
+		}
+
+		duts = append(duts, res.GetMachineLSEs()...)
+
+		pageToken = res.GetNextPageToken()
+		if pageToken == "" {
+			break
+		}
+	}
+
+	logging.Infof(ctx, "Found %d DUTs in hive %q", len(duts), hive)
+	return duts, nil
 }
