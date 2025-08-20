@@ -18,7 +18,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-	"go.chromium.org/luci/common/testing/citest"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -53,8 +52,6 @@ func createFileWithModTime(t *testing.T, filePath string, mod time.Time) {
 }
 
 func TestSelectFileByPattern(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/397939428")
-
 	baseTime := time.Now()
 
 	ftt.Run("Select file by pattern", t, func(t *ftt.Test) {
