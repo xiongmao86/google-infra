@@ -5,18 +5,15 @@
 package ashchromeservice
 
 import (
-	"bytes"
 	"context"
 	"fmt"
 	"io/ioutil"
 	"log"
 	"net/url"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
-	"time"
 
 	"github.com/pkg/errors"
 
@@ -109,34 +106,6 @@ func (service *AshChromeService) RestartDut(ctx context.Context) error {
 		return service.connection.ForceReconnectWithBackoff(ctx)
 	}
 	return errors.New("failed to restart: no SSH connection to the DUT")
-}
-
-func (service *AshChromeService) runWithTimeout(ctx context.Context, timeoutSecs int, printLog bool, command ...string) (stdout string, stderr string, err error) {
-	log.Printf("Run command: %v", command)
-	ctx, cancel := context.WithTimeout(ctx, 1200*time.Second)
-	var se, so bytes.Buffer
-	cmd := exec.CommandContext(ctx, command[0], command[1:]...)
-	cmd.Stdout = &so
-	cmd.Stderr = &se
-	defer func() {
-		cancel()
-		stdout = so.String()
-		stderr = se.String()
-		if printLog {
-			if stdout != "" {
-				log.Printf("stdout: %s", stdout)
-			}
-			if stderr != "" {
-				log.Printf("stderr: %s", stderr)
-			}
-		}
-	}()
-
-	err = cmd.Run()
-	if err != nil {
-		log.Printf("error found with cmd: %s", err)
-	}
-	return
 }
 
 // Download Chrome Artifacts
