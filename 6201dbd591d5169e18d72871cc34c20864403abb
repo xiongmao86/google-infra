@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83710f4_b91adf25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T19:07:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "6201dbd591d5169e18d72871cc34c20864403abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdc35c8_9605a29f",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T19:07:25Z",
+      "side": 1,
+      "message": "nits i will give a 1 second sleep to start reboot before proceed with change of dirrection of USB-drive. the `Simple reboot` is unblocking call.",
+      "range": {
+        "startLine": 3314,
+        "startChar": 4,
+        "endLine": 3314,
+        "endChar": 20
+      },
+      "revId": "6201dbd591d5169e18d72871cc34c20864403abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
