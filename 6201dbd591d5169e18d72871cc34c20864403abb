@@ -39,6 +39,30 @@
       },
       "revId": "6201dbd591d5169e18d72871cc34c20864403abb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9a4a0d_da2b034b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-20T19:18:14Z",
+      "side": 1,
+      "message": "Thanks, good catch. We have the [same sleep](https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/main/src/go.chromium.org/tast-tests/cros/remote/bundles/cros/osinstall/os_install.go#123) in the Tast test we use to test OS installation.",
+      "parentUuid": "efdc35c8_9605a29f",
+      "range": {
+        "startLine": 3314,
+        "startChar": 4,
+        "endLine": 3314,
+        "endChar": 20
+      },
+      "revId": "6201dbd591d5169e18d72871cc34c20864403abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
