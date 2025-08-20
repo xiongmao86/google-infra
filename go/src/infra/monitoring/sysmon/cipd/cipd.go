@@ -18,15 +18,17 @@ import (
 )
 
 var (
-	packageInstanceID = metric.NewString("cipd/packages/deployed/instance_id",
+	packageInstanceID metric.String
+)
+
+// Register adds tsmon callbacks to set cipd metrics.
+func Register(prefix string) {
+	packageInstanceID = metric.NewString(prefix+"/cipd/packages/deployed/instance_id",
 		"instance ids of deployed packages.",
 		nil,
 		field.String("package_name"),
 		field.String("path"))
-)
 
-// Register adds tsmon callbacks to set cipd metrics.
-func Register() {
 	tsmon.RegisterCallback(func(c context.Context) {
 		if err := update(c); err != nil {
 			logging.Errorf(c, "Failed to update CIPD metrics: %s", err)

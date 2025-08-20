@@ -1,3 +1,6 @@
+// Copyright (c) 2016 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 package cros
 
 import (
@@ -14,6 +17,10 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/common/tsmon"
 )
+
+func init() {
+	Register("/unit/test")
+}
 
 func TestUpdate(t *testing.T) {
 	now := time.Date(2000, 1, 2, 3, 4, 5, 0, time.UTC)
@@ -51,6 +58,7 @@ func TestUpdateMetrics(t *testing.T) {
 	c := context.Background()
 	c, _ = tsmon.WithDummyInMemory(c)
 	c, _ = testclock.UseTime(c, now)
+	c, _ = tsmon.WithDummyInMemory(c)
 	statusFile := deviceStatusFile{
 		ContainerHostname: "b1_b2",
 		Timestamp:         946782246,
