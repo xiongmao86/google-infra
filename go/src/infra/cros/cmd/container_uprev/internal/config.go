@@ -480,9 +480,6 @@ func GetConfigs() []*UprevConfig {
 		{
 			Name:       "cros-ddd-filter",
 			Entrypoint: "cros-ddd-filter",
-			Resources: []string{
-				"cros-ddd",
-			},
 			CIPDPackages: []*CIPDPackage{
 				NewCIPDPackage("chromiumos/infra/ctpv2-filters/cros-ddd-filter/${platform}"),
 			},

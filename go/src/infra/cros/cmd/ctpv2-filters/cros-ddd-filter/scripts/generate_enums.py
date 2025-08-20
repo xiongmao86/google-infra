@@ -25,7 +25,7 @@ def get_static_categories() -> typing.List[str]:
     """
   all_categories = []
   ddd_dir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-  ds_static_dir = os.path.join(ddd_dir, "datasets/static")
+  ds_static_dir = os.path.join(ddd_dir, "local/cros-ddd/datasets/static")
 
   static_filenames = [
       filename for filename in os.listdir(ds_static_dir)
