@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95695e45_9529a92c",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_repair_metrics_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-08-20T11:46:33Z",
+      "side": 1,
+      "message": "could be trimmed to also handle whitespace",
+      "range": {
+        "startLine": 46,
+        "startChar": 104,
+        "endLine": 46,
+        "endChar": 115
+      },
+      "revId": "ba6bd003f3970c03f202b35cd7f0fd70f69e91d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
