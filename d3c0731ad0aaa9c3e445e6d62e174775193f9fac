@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2f3467_4989ca97",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-20T19:42:14Z",
+      "side": 1,
+      "message": "nit. Also unsure about the origin of this work but generally we have used seconds rather than minutes or hours for timeout granularity. If the bug or feature isn\u0027t too far along I think it\u0027d be better to use one granularity rather than having to convert later on.",
+      "range": {
+        "startLine": 430,
+        "startChar": 25,
+        "endLine": 430,
+        "endChar": 40
+      },
+      "revId": "d3c0731ad0aaa9c3e445e6d62e174775193f9fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2755d4_f8b171f5",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/translate_v1_to_v2_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-20T19:42:14Z",
+      "side": 1,
+      "message": "if you use strconv.ParseInt, you won\u0027t have to cast to int64 later.\n```suggestion\n\t\t\t\ttimeoutMinutes, err :\u003d strconv.Parseint(arg.Values[0], 10, 64)\n```",
+      "range": {
+        "startLine": 435,
+        "startChar": 35,
+        "endLine": 435,
+        "endChar": 39
+      },
+      "revId": "d3c0731ad0aaa9c3e445e6d62e174775193f9fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
