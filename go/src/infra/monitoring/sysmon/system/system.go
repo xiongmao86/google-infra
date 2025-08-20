@@ -30,136 +30,44 @@ import (
 )
 
 var (
-	cpuCount = metric.NewInt("dev/cpu/count",
-		"Number of CPU cores.",
-		nil)
-	cpuTime = metric.NewFloat("dev/cpu/time",
-		"percentage of time spent by the CPU in different states.",
-		nil,
-		field.String("mode"))
-
-	diskFree = metric.NewInt("dev/disk/free",
-		"Available bytes on disk partition.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("path"))
-	diskTotal = metric.NewInt("dev/disk/total",
-		"Total bytes on disk partition.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("path"))
-
-	inodesFree = metric.NewInt("dev/inodes/free",
-		"Number of available inodes on disk partition (unix only).",
-		nil,
-		field.String("path"))
-	inodesTotal = metric.NewInt("dev/inodes/total",
-		"Number of possible inodes on disk partition (unix only).",
-		nil,
-		field.String("path"))
-
-	diskRead = metric.NewCounter("dev/disk/read",
-		"Number of Bytes read on disk.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("disk"))
-	diskWrite = metric.NewCounter("dev/disk/write",
-		"Number of Bytes written on disk.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("disk"))
-	diskReadCount = metric.NewCounter("dev/disk/io/read_count",
-		"The total number of read operations.",
-		nil,
-		field.String("disk"))
-	diskReadTimeSpent = metric.NewCounter("dev/disk/io/read_time_spent",
-		"The total number of milliseconds spent by all reads.",
-		&types.MetricMetadata{Units: types.Milliseconds},
-		field.String("disk"))
-	diskWriteCount = metric.NewCounter("dev/disk/io/write_count",
-		"The total number of write operations.",
-		nil,
-		field.String("disk"))
-	diskWriteTimeSpent = metric.NewCounter("dev/disk/io/write_time_spent",
-		"The total number of milliseconds spent by all writes.",
-		&types.MetricMetadata{Units: types.Milliseconds},
-		field.String("disk"))
-
-	memFree = metric.NewInt("dev/mem/free",
-		"Amount of memory available to a process (in Bytes). Buffers are considered free memory.",
-		&types.MetricMetadata{Units: types.Bytes})
-	memTotal = metric.NewInt("dev/mem/total",
-		"Total physical memory in Bytes.",
-		&types.MetricMetadata{Units: types.Bytes})
-
-	netUp = metric.NewCounter("dev/net/bytes/up",
-		"Number of bytes sent on interface.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("interface"))
-	netDown = metric.NewCounter("dev/net/bytes/down",
-		"Number of Bytes received on interface.",
-		&types.MetricMetadata{Units: types.Bytes},
-		field.String("interface"))
-	netErrUp = metric.NewCounter("dev/net/err/up",
-		"Total number of errors when sending (per interface).",
-		nil,
-		field.String("interface"))
-	netErrDown = metric.NewCounter("dev/net/err/down",
-		"Total number of errors when receiving (per interface).",
-		nil,
-		field.String("interface"))
-	netDropUp = metric.NewCounter("dev/net/drop/up",
-		"Total number of outgoing packets that have been dropped.",
-		nil,
-		field.String("interface"))
-	netDropDown = metric.NewCounter("dev/net/drop/down",
-		"Total number of incoming packets that have been dropped.",
-		nil,
-		field.String("interface"))
-
-	uptime = metric.NewInt("dev/uptime",
-		"Machine uptime, in seconds.",
-		&types.MetricMetadata{Units: types.Seconds})
-	procCount = metric.NewInt("dev/proc/count",
-		"Number of processes currently running.",
-		nil)
-	loadAverage = metric.NewFloat("dev/proc/load_average",
-		"Number of processes currently in the system run queue.",
-		nil,
-		field.Int("minutes"))
-
-	tempAmbient = metric.NewFloat("dev/temperature/ambient",
-		"Ambient temperature as reported by the machine.",
-		&types.MetricMetadata{Units: types.DegreeCelsiusUnit})
-	tempBattery = metric.NewFloat("dev/temperature/battery",
-		"Temperature of the machine's battery (if it has one).",
-		&types.MetricMetadata{Units: types.DegreeCelsiusUnit})
-	tempCPU = metric.NewFloat("dev/temperature/cpu",
-		"Temperature of each CPU core.",
-		&types.MetricMetadata{Units: types.DegreeCelsiusUnit},
-		field.String("core"))
-
+	cpuCount           metric.Int
+	cpuTime            metric.Float
+	diskFree           metric.Int
+	diskTotal          metric.Int
+	inodesFree         metric.Int
+	inodesTotal        metric.Int
+	diskRead           metric.Counter
+	diskWrite          metric.Counter
+	diskReadCount      metric.Counter
+	diskReadTimeSpent  metric.Counter
+	diskWriteCount     metric.Counter
+	diskWriteTimeSpent metric.Counter
+	memFree            metric.Int
+	memTotal           metric.Int
+	netUp              metric.Counter
+	netDown            metric.Counter
+	netErrUp           metric.Counter
+	netErrDown         metric.Counter
+	netDropUp          metric.Counter
+	netDropDown        metric.Counter
+	uptime             metric.Int
+	procCount          metric.Int
+	loadAverage        metric.Float
+	tempAmbient        metric.Float
+	tempBattery        metric.Float
+	tempCPU            metric.Float
 	// tsmon pipeline uses backend clocks when assigning timestamps to metric
-	// points. By comparing point timestamp to the point value (i.e. time by
-	// machine's local clock), we can potentially detect some anomalies (clock
+	// points. By comparing point timestamp to the point value
+	// machine's local clock), we can potentially detect some anomalies
 	// drift, unusually high metrics pipeline delay, completely wrong clocks,
 	// etc).
 	//
 	// It is important to gather this metric right before the flush.
-	unixTime = metric.NewInt("dev/unix_time",
-		"Number of milliseconds since epoch based on local machine clock.",
-		&types.MetricMetadata{Units: types.Milliseconds})
-
-	osName = metric.NewString("proc/os/name",
-		"OS name on the machine",
-		nil,
-		field.String("hostname")) // Legacy hostname field, still required.
-	osVersion = metric.NewString("proc/os/version",
-		"OS version on the machine",
-		nil,
-		field.String("hostname")) // Legacy hostname field, still required.
-	osArch = metric.NewString("proc/os/arch",
-		"OS architecture on this machine",
-		nil)
-	osKernelVersion = metric.NewString("proc/os/kernel_version",
-		"Kernel version on the machine",
-		nil)
+	unixTime        metric.Int
+	osName          metric.String
+	osVersion       metric.String
+	osArch          metric.String
+	osKernelVersion metric.String
 
 	lastCPUTimes *cpu.TimesStat
 
@@ -174,7 +82,138 @@ type sysCounterKey struct {
 }
 
 // Register adds tsmon callbacks to set system metrics.
-func Register() {
+func Register(prefix string) {
+	cpuCount = metric.NewInt(prefix+"/dev/cpu/count",
+		"Number of CPU cores.",
+		nil)
+	cpuTime = metric.NewFloat(prefix+"/dev/cpu/time",
+		"percentage of time spent by the CPU in different states.",
+		nil,
+		field.String("mode"))
+
+	diskFree = metric.NewInt(prefix+"/dev/disk/free",
+		"Available bytes on disk partition.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("path"))
+	diskTotal = metric.NewInt(prefix+"/dev/disk/total",
+		"Total bytes on disk partition.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("path"))
+
+	inodesFree = metric.NewInt(prefix+"/dev/inodes/free",
+		"Number of available inodes on disk partition (unix only).",
+		nil,
+		field.String("path"))
+	inodesTotal = metric.NewInt(prefix+"/dev/inodes/total",
+		"Number of possible inodes on disk partition (unix only).",
+		nil,
+		field.String("path"))
+
+	diskRead = metric.NewCounter(prefix+"/dev/disk/read",
+		"Number of Bytes read on disk.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("disk"))
+	diskWrite = metric.NewCounter(prefix+"/dev/disk/write",
+		"Number of Bytes written on disk.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("disk"))
+	diskReadCount = metric.NewCounter(prefix+"/dev/disk/io/read_count",
+		"The total number of read operations.",
+		nil,
+		field.String("disk"))
+	diskReadTimeSpent = metric.NewCounter(prefix+"/dev/disk/io/read_time_spent",
+		"The total number of milliseconds spent by all reads.",
+		&types.MetricMetadata{Units: types.Milliseconds},
+		field.String("disk"))
+	diskWriteCount = metric.NewCounter(prefix+"/dev/disk/io/write_count",
+		"The total number of write operations.",
+		nil,
+		field.String("disk"))
+	diskWriteTimeSpent = metric.NewCounter(prefix+"/dev/disk/io/write_time_spent",
+		"The total number of milliseconds spent by all writes.",
+		&types.MetricMetadata{Units: types.Milliseconds},
+		field.String("disk"))
+
+	memFree = metric.NewInt(prefix+"/dev/mem/free",
+		"Amount of memory available to a process (in Bytes). Buffers are considered free memory.",
+		&types.MetricMetadata{Units: types.Bytes})
+	memTotal = metric.NewInt(prefix+"/dev/mem/total",
+		"Total physical memory in Bytes.",
+		&types.MetricMetadata{Units: types.Bytes})
+
+	netUp = metric.NewCounter(prefix+"/dev/net/bytes/up",
+		"Number of bytes sent on interface.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("interface"))
+	netDown = metric.NewCounter(prefix+"/dev/net/bytes/down",
+		"Number of Bytes received on interface.",
+		&types.MetricMetadata{Units: types.Bytes},
+		field.String("interface"))
+	netErrUp = metric.NewCounter(prefix+"/dev/net/err/up",
+		"Total number of errors when sending (per interface).",
+		nil,
+		field.String("interface"))
+	netErrDown = metric.NewCounter(prefix+"/dev/net/err/down",
+		"Total number of errors when receiving (per interface).",
+		nil,
+		field.String("interface"))
+	netDropUp = metric.NewCounter(prefix+"/dev/net/drop/up",
+		"Total number of outgoing packets that have been dropped.",
+		nil,
+		field.String("interface"))
+	netDropDown = metric.NewCounter(prefix+"/dev/net/drop/down",
+		"Total number of incoming packets that have been dropped.",
+		nil,
+		field.String("interface"))
+
+	uptime = metric.NewInt(prefix+"/dev/uptime",
+		"Machine uptime, in seconds.",
+		&types.MetricMetadata{Units: types.Seconds})
+	procCount = metric.NewInt(prefix+"/dev/proc/count",
+		"Number of processes currently running.",
+		nil)
+	loadAverage = metric.NewFloat(prefix+"/dev/proc/load_average",
+		"Number of processes currently in the system run queue.",
+		nil,
+		field.Int("minutes"))
+
+	tempAmbient = metric.NewFloat(prefix+"/dev/temperature/ambient",
+		"Ambient temperature as reported by the machine.",
+		&types.MetricMetadata{Units: types.DegreeCelsiusUnit})
+	tempBattery = metric.NewFloat(prefix+"/dev/temperature/battery",
+		"Temperature of the machine's battery (if it has one).",
+		&types.MetricMetadata{Units: types.DegreeCelsiusUnit})
+	tempCPU = metric.NewFloat(prefix+"/dev/temperature/cpu",
+		"Temperature of each CPU core.",
+		&types.MetricMetadata{Units: types.DegreeCelsiusUnit},
+		field.String("core"))
+
+	// tsmon pipeline uses backend clocks when assigning timestamps to metric
+	// points. By comparing point timestamp to the point value (i.e. time by
+	// machine's local clock), we can potentially detect some anomalies (clock
+	// drift, unusually high metrics pipeline delay, completely wrong clocks,
+	// etc).
+	//
+	// It is important to gather this metric right before the flush.
+	unixTime = metric.NewInt(prefix+"/dev/unix_time",
+		"Number of milliseconds since epoch based on local machine clock.",
+		&types.MetricMetadata{Units: types.Milliseconds})
+
+	osName = metric.NewString(prefix+"/proc/os/name",
+		"OS name on the machine",
+		nil,
+		field.String("hostname")) // Legacy hostname field, still required.
+	osVersion = metric.NewString(prefix+"/proc/os/version",
+		"OS version on the machine",
+		nil,
+		field.String("hostname")) // Legacy hostname field, still required.
+	osArch = metric.NewString(prefix+"/proc/os/arch",
+		"OS architecture on this machine",
+		nil)
+	osKernelVersion = metric.NewString(prefix+"/proc/os/kernel_version",
+		"Kernel version on the machine",
+		nil)
+
 	tsmon.RegisterCallback(func(c context.Context) {
 		if err := updateCPUMetrics(c); err != nil {
 			logging.Warningf(c, "Failed to update system cpu metrics: %v", err)
