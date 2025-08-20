@@ -1,4 +1,7 @@
+/datasets/
 /scripts/ddd_cli/data/
+/scripts/enums/categories.py
+/scripts/enums/pools.py
 /scripts/chromiumos_root.py
 /local/
 /docs/protos/*

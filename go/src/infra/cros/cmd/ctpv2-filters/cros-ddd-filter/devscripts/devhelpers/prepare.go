@@ -31,6 +31,8 @@ const (
 	ChromeosHwidPath            = "https://chrome-internal.googlesource.com/chromeos/chromeos-hwid/+archive/refs/heads/main.tar.gz"
 	ClassesAndCategoriesPath    = "named_ttcp_classes_and_categories_dataset.zip"
 	ClassesAndCategoriesDocPath = "named_ttcp_classes_and_categories_docs.zip"
+	CrosDDDGenerated            = "https://chrome-internal.googlesource.com/infra/infra_internal/+archive/refs/heads/main/go/src/infra_internal/cros/cmd/3d/scripts/generated.tar.gz"
+	CrosDDDDatasets             = "https://chrome-internal.googlesource.com/infra/infra_internal/+archive/refs/heads/main/go/src/infra_internal/cros/cmd/3d/datasets/static.tar.gz"
 	BuildMetadataPath           = "cros-ddd/generated/build_metadata.jsonproto"
 	DlmDevicesPath              = "cros-ddd/generated/dlm_devices.json"
 )
@@ -38,7 +40,15 @@ const (
 func PrepareCrosDDD(ctx context.Context, dir string, loginMode auth.LoginMode) error {
 	authOpts := authorize()
 
-	if err := fetchChromeosHwid(ctx, dir, authOpts, loginMode); err != nil {
+	if err := fetchDirectoryFromUrl(ctx, ChromeosHwidPath, dir, "chromeos-hwid", authOpts, loginMode); err != nil {
+		return err
+	}
+
+	if err := fetchDirectoryFromUrl(ctx, CrosDDDGenerated, dir, "cros-ddd/generated", authOpts, loginMode); err != nil {
+		return err
+	}
+
+	if err := fetchDirectoryFromUrl(ctx, CrosDDDDatasets, dir, "cros-ddd/datasets/static", authOpts, loginMode); err != nil {
 		return err
 	}
 
@@ -65,13 +75,13 @@ func authorize() *auth.Options {
 	return &opts
 }
 
-func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, loginMode auth.LoginMode) error {
-	tarBytes, err := common.FetchTarFromInternalURL(ChromeosHwidPath, authOpts, loginMode)
+func fetchDirectoryFromUrl(ctx context.Context, url, baseDir, name string, authOpts *auth.Options, loginMode auth.LoginMode) error {
+	tarBytes, err := common.FetchTarFromInternalURL(url, authOpts, loginMode)
 	if err != nil {
-		return fmt.Errorf("failed to fetch chromeos-hwid, %s", err)
+		return fmt.Errorf("failed to fetch %s, %s", name, err)
 	}
 
-	dir = path.Join(dir, "chromeos-hwid")
+	dir := path.Join(baseDir, name)
 	if err = os.MkdirAll(dir, common.DirPermission); err != nil {
 		return err
 	}
@@ -89,20 +99,20 @@ func fetchChromeosHwid(ctx context.Context, dir string, authOpts *auth.Options, 
 			break
 		}
 		if err != nil {
-			return fmt.Errorf("failed to extract chromeos-hwid, %s", err)
+			return fmt.Errorf("failed to extract %s, %s", name, err)
 		}
 		switch header.Typeflag {
 		case tar.TypeDir:
 			if err := os.Mkdir(path.Join(dir, header.Name), common.DirPermission); err != nil {
-				return fmt.Errorf("failed to make directory while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to make directory while extracting %s, %s", name, err)
 			}
 		case tar.TypeReg:
 			file, err := os.Create(path.Join(dir, header.Name))
 			if err != nil {
-				return fmt.Errorf("failed to make file while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to make file while extracting %s, %s", name, err)
 			}
 			if _, err := io.Copy(file, tr); err != nil {
-				return fmt.Errorf("failed to write to file while extracting chromeos-hwid, %s", err)
+				return fmt.Errorf("failed to write to file while extracting %s, %s", name, err)
 			}
 			file.Close()
 		default:

@@ -29,6 +29,4 @@ CHROMIUMOS_ROOT = \"$chromiumos_path\"
     echo "Wrote $chromiumos_path to scripts/chromiumos_root.py"
 fi
 
-python3 scripts/gen_dlm_devices.py
-python3 scripts/gen_build_metadata.py
 python3 scripts/generate_enums.py
