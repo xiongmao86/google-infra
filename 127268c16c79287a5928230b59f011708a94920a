@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee4b5bd_3e49dbf5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/rpm/rpm_execs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T01:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df500838_e873dbe3",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70e96d3d_ec9ecb70",
@@ -58,6 +82,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d2d49f_8bd15029",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T01:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bbcd2e_85051120",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01f5d20_0b41b666",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T01:56:11Z",
+      "side": 1,
+      "message": "Done. I wrote the tests with Gemini CLI.",
+      "parentUuid": "70e96d3d_ec9ecb70",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fae15b0_fc248c30",
@@ -71,6 +131,24 @@
       "writtenOn": "2025-08-19T16:22:52Z",
       "side": 1,
       "message": "Wondering if we could create a local struct for CPI to store active elements. We could then attach all related functions to this struct, allowing each function to access and utilize it. This approach should improve function clarity and explainability.",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8345846f_9c891399",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T01:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fae15b0_fc248c30",
       "revId": "127268c16c79287a5928230b59f011708a94920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +202,24 @@
       "side": 1,
       "message": "Acknowledged, then we need get it always. how long it takes. please add details to the description.",
       "parentUuid": "723ad142_01ab1737",
+      "revId": "127268c16c79287a5928230b59f011708a94920a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e4c127_94a45852",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-20T01:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706ed34a_f8e68e3f",
       "revId": "127268c16c79287a5928230b59f011708a94920a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
