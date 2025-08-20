@@ -11,12 +11,10 @@ set -ex
 if ! [ -d local ]; then
     mkdir local
 fi
-if ! [ -d local/cros-ddd ]; then
-    ln -s ../../../container_uprev/internal/resources/cros-ddd/ local/cros-ddd
+if [ -d local/cros-ddd ]; then
+    rm -rf local/cros-ddd
 fi
-
-# Prepare the local python environment
-./setup_python
+mkdir local/cros-ddd
 
 # Run local env preparer script
 go build -o preparelocal devscripts/main.go
@@ -26,10 +24,13 @@ fi
 ./preparelocal
 rm -f preparelocal
 
+# Prepare the local python environment
+./setup_python
+
 # Unzip artifacts of preparer script into local environments
 rm -f datasets/generated/*
 rm -f docs/datasets/*
-unzip local/named_ttcp_classes_and_categories_dataset.zip -d datasets/generated
+unzip local/named_ttcp_classes_and_categories_dataset.zip -d local/cros-ddd/datasets/generated
 unzip local/named_ttcp_classes_and_categories_docs.zip -d docs/datasets
 
 # Load descriptor protobuf from archive
