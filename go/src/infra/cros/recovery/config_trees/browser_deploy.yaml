@@ -8924,6 +8924,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -10897,6 +10909,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -15188,6 +15212,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -16793,6 +16829,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -18449,6 +18497,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -19932,6 +19992,18 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                - name: Is BIOS version supported (ALWAYS_RUN)
+                  exec_name: cros_flex_check_bios_version
+                  docs:
+                    - Check the BIOS version.
+                  conditions:
+                    - name: Is Flex device (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
+                      docs:
+                        - Check that DUT is a Flex board
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -22615,6 +22687,18 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                - name: Is BIOS version supported (ALWAYS_RUN)
+                  exec_name: cros_flex_check_bios_version
+                  docs:
+                    - Check the BIOS version.
+                  conditions:
+                    - name: Is Flex device (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
+                      docs:
+                        - Check that DUT is a Flex board
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -24337,6 +24421,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -25904,6 +26000,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -27471,6 +27579,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -29038,6 +29158,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -30702,6 +30834,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -32322,6 +32466,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -34576,6 +34732,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -38860,6 +39028,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -41095,6 +41275,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -43857,6 +44049,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -45464,6 +45668,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -47403,6 +47619,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -49735,6 +49963,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -52455,6 +52695,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -56940,6 +57192,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -59861,6 +60125,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -63393,6 +63669,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -65008,6 +65296,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -66624,6 +66924,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -68269,6 +68581,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -69912,6 +70236,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -71568,6 +71904,18 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: Is BIOS version supported (ALWAYS_RUN)
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Check the BIOS version.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -73213,6 +73561,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -74854,6 +75214,18 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: Is BIOS version supported (ALWAYS_RUN)
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Check the BIOS version.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -76496,6 +76868,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -78075,6 +78459,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -79703,6 +80099,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -81282,6 +81690,18 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                    - name: Is BIOS version supported (ALWAYS_RUN)
+                                      exec_name: cros_flex_check_bios_version
+                                      docs:
+                                        - Check the BIOS version.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -82917,6 +83337,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -84519,6 +84951,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -86091,6 +86535,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -87673,6 +88129,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -89343,6 +89811,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -91939,6 +92419,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -94757,6 +95249,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -96443,6 +96947,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -99962,6 +100478,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -101561,6 +102089,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -104848,6 +105388,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -106623,6 +107175,18 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                        - name: Is BIOS version supported (ALWAYS_RUN)
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Check the BIOS version.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -108554,6 +109118,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -110151,6 +110727,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -111718,6 +112306,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -113285,6 +113885,18 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                            - name: Is BIOS version supported (ALWAYS_RUN)
+                              exec_name: cros_flex_check_bios_version
+                              docs:
+                                - Check the BIOS version.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -114852,6 +115464,18 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                - name: Is BIOS version supported (ALWAYS_RUN)
+                                  exec_name: cros_flex_check_bios_version
+                                  docs:
+                                    - Check the BIOS version.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -119475,6 +120099,18 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                    - name: Is BIOS version supported (ALWAYS_RUN)
+                      exec_name: cros_flex_check_bios_version
+                      docs:
+                        - Check the BIOS version.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
