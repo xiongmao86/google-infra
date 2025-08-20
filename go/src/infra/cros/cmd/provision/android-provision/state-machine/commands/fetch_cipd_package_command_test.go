@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+//go:build !windows
+
 package commands
 
 import (
@@ -12,7 +14,6 @@ import (
 	"github.com/golang/mock/gomock"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
-	"go.chromium.org/luci/common/testing/citest"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -23,7 +24,6 @@ import (
 )
 
 func TestFetchCIPDPackageCommand(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/402551644")
 	t.Parallel()
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
