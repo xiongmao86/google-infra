@@ -16,6 +16,24 @@
       "message": "i think that is not recommended by go/gotip/episodes/52",
       "revId": "d3a10608faa9ee7e7151b299eddbaac55f0e1172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f751e5e_a2b22e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-20T20:16:43Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "7d16d3d9_9ed693d7",
+      "revId": "d3a10608faa9ee7e7151b299eddbaac55f0e1172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
