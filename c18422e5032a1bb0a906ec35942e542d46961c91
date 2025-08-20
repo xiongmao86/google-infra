@@ -16,6 +16,92 @@
       "message": "Let me know if there are any other places that could use comments.",
       "revId": "c18422e5032a1bb0a906ec35942e542d46961c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f89f6a_83f1ae83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T16:00:12Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c18422e5032a1bb0a906ec35942e542d46961c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac06ba8c_c1fd4d47",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T16:00:12Z",
+      "side": 1,
+      "message": "please move it to rpm_cpi.go .",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "c18422e5032a1bb0a906ec35942e542d46961c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462ecf49_2550d835",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_cpi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T16:00:12Z",
+      "side": 1,
+      "message": "nits: probably just a `login` as part of cpiRPM struct.",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "c18422e5032a1bb0a906ec35942e542d46961c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055528a3_4760b98f",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_cpi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-20T16:00:12Z",
+      "side": 1,
+      "message": "nits: that seem execute the action. maybe something like `execute`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "c18422e5032a1bb0a906ec35942e542d46961c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
