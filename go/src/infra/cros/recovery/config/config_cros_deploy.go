@@ -269,9 +269,11 @@ func deployActions() map[string]*Action {
 		"Verify boot in recovery mode": {
 			Docs: []string{
 				"Devices deployed with servo in the pools required secure mode need to be able to be boot in recovery mode.",
+				"b/437173371: This step is skipped for DUTs in the mp_firmware_testing pool because they have special verification requirements.",
 			},
 			Conditions: []string{
 				"Setup has servo info",
+				"device_not_in_mp_firmware_testing_pool",
 			},
 			Dependencies: []string{
 				"Is servod running",

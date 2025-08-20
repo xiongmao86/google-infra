@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/gbb"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
+	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/infra/cros/recovery/version"
 )
 
@@ -467,4 +468,16 @@ func init() {
 	execs.Register("cros_switch_to_secure_mode", crosSwitchToSecureModeExec)
 	execs.Register("cros_update_crossystem", updateCrossystemExec)
 	execs.Register("cros_log_typec_status", logTypeCStatus)
+	execs.Register("device_not_in_mp_firmware_testing_pool", deviceNotInMpFirmwareTestingPoolExec)
+}
+
+// deviceNotInMpFirmwareTestingPoolExec checks that the DUT is not in the mp_firmware_testing pool.
+func deviceNotInMpFirmwareTestingPoolExec(ctx context.Context, info *execs.ExecInfo) error {
+	pools := info.GetDut().ExtraAttributes[tlw.ExtraAttributePools]
+	for _, p := range pools {
+		if p == "mp_firmware_testing" {
+			return errors.Reason("device in mp_firmware_testing pool").Err()
+		}
+	}
+	return nil
 }
