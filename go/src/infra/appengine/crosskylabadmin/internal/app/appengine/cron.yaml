@@ -56,3 +56,7 @@ cron:
   url: /internal/cron/dump-stable-version-to-datastore
   # No retry, if it fails it can catch the next cron train.
   schedule: every 3 minutes
+
+- description: Submit repair jobs for ATE DUTs
+  url: /internal/cron/submit-ate-repair-jobs
+  schedule: every 10 minutes
