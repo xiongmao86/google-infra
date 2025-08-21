@@ -6,8 +6,10 @@ package ufs
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
+	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 
@@ -50,6 +52,7 @@ func ContextWithNamespace(ctx context.Context, namespace string) context.Context
 // Client exposes a deliberately chosen subset of the UFS functionality.
 type Client interface {
 	GetMachineLSE(context.Context, *ufsAPI.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error)
+	ListMachineLSEs(context.Context, *ufsAPI.ListMachineLSEsRequest, ...grpc.CallOption) (*ufsAPI.ListMachineLSEsResponse, error)
 	GetDeviceData(context.Context, *ufsAPI.GetDeviceDataRequest, ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error)
 	GetDUTsForLabstation(context.Context, *ufsAPI.GetDUTsForLabstationRequest, ...grpc.CallOption) (*ufsAPI.GetDUTsForLabstationResponse, error)
 }
@@ -97,4 +100,51 @@ func GetDutV1(ctx context.Context, hostname string) (*inventory.DeviceUnderTest,
 		return nil, err
 	}
 	return res.GetChromeOsDeviceData().GetDutV1(), nil
+}
+
+// GetDutsByHive retrieves all DUTs belonging to a specific hive from UFS.
+func GetDutsByHive(ctx context.Context, ufsClient Client, hive string) ([]*models.MachineLSE, error) {
+	if ufsClient == nil {
+		return nil, errors.New("GetDutsByHive: ufsClient cannot be nil")
+	}
+	if hive == "" {
+		return nil, errors.New("GetDutsByHive: hive cannot be empty")
+	}
+	fleetClient, ok := ufsClient.(ufsAPI.FleetClient)
+	if !ok {
+		return nil, errors.New("GetDutsByHive: ufsClient is not a ufsAPI.FleetClient")
+	}
+
+	filter := fmt.Sprintf("%s=%s", ufsUtil.HiveFilterName, hive)
+	var duts []*models.MachineLSE
+	res, err := shivasUtils.BatchList(ctx, fleetClient, listMachineLSEs, []string{filter}, 0, false, false, nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "GetDutsByHive").Err()
+	}
+	for _, r := range res {
+		duts = append(duts, r.(*models.MachineLSE))
+	}
+
+	logging.Infof(ctx, "Found %d DUTs in hive %q", len(duts), hive)
+	return duts, nil
+}
+
+// listMachineLSEs is a helper function to list MachineLSEs from UFS.
+func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pageToken, filter string, keysOnly, full bool) ([]proto.Message, string, error) {
+	req := &ufsAPI.ListMachineLSEsRequest{
+		PageSize:  pageSize,
+		PageToken: pageToken,
+		Filter:    filter,
+		KeysOnly:  keysOnly,
+		Full:      full,
+	}
+	res, err := ic.ListMachineLSEs(ctx, req)
+	if err != nil {
+		return nil, "", err
+	}
+	protos := make([]proto.Message, len(res.GetMachineLSEs()))
+	for i, lse := range res.GetMachineLSEs() {
+		protos[i] = lse
+	}
+	return protos, res.GetNextPageToken(), nil
 }
