@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b9aded_85375338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-21T06:02:46Z",
+      "side": 1,
+      "message": "Not sure whether this will work since we don\u0027t have the metadata at the first place.",
+      "revId": "4309ff8664880187dc8d5f10a7224b0dd0f8df91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
