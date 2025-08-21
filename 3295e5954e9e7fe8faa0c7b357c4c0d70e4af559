@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0389f54a_b0654c59",
+        "filename": "go/test_teardown.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-21T19:10:26Z",
+      "side": 1,
+      "message": "consider:\n * put this in `infra_repo_trybot.resources/` and then get the path to it. devs don\u0027t need this for any reason when doing go stuff on any platform. You can get the path to it as `api.resource(\u0027name_of_script.py\u0027)` inside the infra_repo_trybot recipe.\n * make this error out on windows - no need to print anything, just make it fail.",
+      "revId": "3295e5954e9e7fe8faa0c7b357c4c0d70e4af559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7489bf2f_7032db90",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-21T19:10:26Z",
+      "side": 1,
+      "message": "imo just do the platform switch here instead of the script: the platform module in recipe engine will be sufficient https://chromium.googlesource.com/infra/luci/recipes-py.git/+/master/README.recipes.md#recipe_modules-platform  `if api.platform.is_win: ...` and the simulator output will reflect this",
+      "revId": "3295e5954e9e7fe8faa0c7b357c4c0d70e4af559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
