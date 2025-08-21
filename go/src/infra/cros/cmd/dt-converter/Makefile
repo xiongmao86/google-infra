@@ -28,4 +28,10 @@ mhcp:
 	@mkdir -p /usr/local/google/mobileharness/ate/cipd_packages/
 	@cp dt-converter /usr/local/google/mobileharness/ate/cipd_packages/
 
-mh: build mhcp
+tfcp:
+	@echo "Copy to local tradefed directory"
+	@mkdir -p /tradefed/cipd_packages/
+	@cp dt-converter /tradefed/cipd_packages/
+
+
+ate: build mhcp tfcp
