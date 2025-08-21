@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7def7040_8c3622f4",
+        "filename": "go/test_teardown.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-21T19:51:24Z",
+      "side": 1,
+      "message": "The resources thing is very, very useful.\n\nI was working on an experimental thing to just eval bits of Python code as a step, but resources does it much more cleanly.\n\nIt\u0027s not very discoverable though.\n\n-----------------------------------------------------\n\nDone.\n\nDone.",
+      "parentUuid": "0389f54a_b0654c59",
+      "revId": "3295e5954e9e7fe8faa0c7b357c4c0d70e4af559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7489bf2f_7032db90",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-21T19:10:26Z",
       "side": 1,
       "message": "imo just do the platform switch here instead of the script: the platform module in recipe engine will be sufficient https://chromium.googlesource.com/infra/luci/recipes-py.git/+/master/README.recipes.md#recipe_modules-platform  `if api.platform.is_win: ...` and the simulator output will reflect this",
+      "revId": "3295e5954e9e7fe8faa0c7b357c4c0d70e4af559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1908f7d3_9e26f843",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-21T19:51:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7489bf2f_7032db90",
       "revId": "3295e5954e9e7fe8faa0c7b357c4c0d70e4af559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
