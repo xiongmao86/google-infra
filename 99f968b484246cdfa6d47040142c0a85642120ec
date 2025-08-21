@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cd934f_b458dcc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-08-21T17:29:20Z",
+      "side": 1,
+      "message": "This CL has been updated and is now ready for review.",
+      "revId": "99f968b484246cdfa6d47040142c0a85642120ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
