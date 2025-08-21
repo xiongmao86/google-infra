@@ -171,6 +171,12 @@ def RunSteps(api, go_version_variant, run_lint, skip_python_tests):
           '\n'
           'Search with "--- FAIL:" in stdout if this step has test failures.')
 
+    # This odd step was originally created to clean up >260 character paths.
+    # It is possible that, over time, it has grown to include other
+    # responsibilities.
+    api.step(
+        'post-test cleanup',
+        ['vpython3', '-u', co.path / patch_root / 'go' / 'test_teardown.py'])
 
     # Do slow *.cipd packaging tests only when touching build/* or DEPS. This
     # will build all registered packages (without uploading them), and run
