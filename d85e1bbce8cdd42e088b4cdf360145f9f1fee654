@@ -16,6 +16,109 @@
       "message": "I don\u0027t think Terry knows enough to review this CL. I will review this later this week. A bit busy at this moment. Sorry for the delay.",
       "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f24c65a_7fa6fec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T23:19:44Z",
+      "side": 1,
+      "message": "Sorry. I didn\u0027t have much time. I just my initial review",
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39232163_73656a1c",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T23:19:44Z",
+      "side": 1,
+      "message": "Move this to server.go",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6bcf8b_c4410aed",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T23:19:44Z",
+      "side": 1,
+      "message": "Move this to server.go",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45aae783_69e0d221",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T23:19:44Z",
+      "side": 1,
+      "message": "I think you can just call context.Background() here. It will make the code simpler.",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f6c44b_9c4bc789",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T23:19:44Z",
+      "side": 1,
+      "message": "Do you need to modify NewServer?\n\nI think it is simpler if you do this\n\n```\n\tserver :\u003d NewServer(logger, logDir)\n\tif labserviceAddr !\u003d \"\" {\n\t    if err :\u003d server.initializeByLabservice(labserviceAddr， dutName); err !\u003d nil {\n\t        return fmt.Errof(\"failed to be initialized by lab service.\")\n\t    }\n\t}\n\n```",
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
