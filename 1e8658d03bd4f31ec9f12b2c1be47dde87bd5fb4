@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faabed59_f44c0167",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-21T15:51:50Z",
+      "side": 1,
+      "message": "please add test for this function as reading is complicated\n\nalso please add description as i think FindElement can rerun nil and that is not covered here, also on line 38 (findIntInResponse, seems i missed in previous reviews)",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb50d91e_71c5baa9",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
         "patchSetId": 4
@@ -14,6 +31,58 @@
       "writtenOn": "2025-08-21T13:45:42Z",
       "side": 1,
       "message": "I have b/439858344 open to store this somewhere better.",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46fccda_e7f8924f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-21T15:51:50Z",
+      "side": 1,
+      "message": "please add your comment as todo here.",
+      "parentUuid": "fb50d91e_71c5baa9",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d81b4fd_add618d2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-21T15:51:50Z",
+      "side": 1,
+      "message": "nit: please also add found version in the error message.",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb5940c_79bc0d8f",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-21T15:51:50Z",
+      "side": 1,
+      "message": "nit: please print the found version and tell that it is correct.",
       "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
