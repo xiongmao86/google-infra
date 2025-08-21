@@ -6,7 +6,6 @@ package rpc_services
 
 import (
 	"context"
-	"fmt"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
@@ -23,7 +22,7 @@ func (s *SatlabRpcServiceServer) ListAndroidBuilds(ctx context.Context, in *pb.L
 	rt := &android_services.PartnerType{}
 
 	req := androidapi.BuildGetRequest{
-		Branch:             fmt.Sprintf("partner-%s-temp-main-throttled-fs", in.Board),
+		Branch:             in.GetBranch(),
 		BuildAttemptStatus: "complete",
 		BuildType:          "submitted",
 		MaxResults:         "100",
@@ -115,4 +114,32 @@ func (s *SatlabRpcServiceServer) ListAndroidTestModules(ctx context.Context, in 
 	}
 
 	return &pb.ListAndroidTestModulesResponse{Modules: resp}, nil
+}
+
+// ValidateAndroidBuild verifies the validity of a specific Android build using the provided branch, targets, and build ID.
+func (s *SatlabRpcServiceServer) ValidateAndroidBuild(ctx context.Context, in *pb.ValidateAndroidBuildRequest) (*pb.ValidateAndroidBuildResponse, error) {
+	rt := &android_services.PartnerType{}
+
+	req := androidapi.BuildGetRequest{
+		Branch:             in.GetBranch(),
+		BuildAttemptStatus: "complete",
+		BuildType:          "submitted",
+		MaxResults:         "100",
+		SortingType:        "creationTimestamp",
+		Successful:         "true",
+		TargetType:         in.Targets,
+		BuildID:            in.Build,
+	}
+
+	logging.Infof(ctx, "calling `validate_android_build` for android desktop request: %v", req)
+
+	buildApi := androidapi.AndroidBuildFactory()
+	resp, err := buildApi.ListBuilds(rt, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return &pb.ValidateAndroidBuildResponse{
+		IsValid: len(resp.Builds) > 0,
+	}, nil
 }
