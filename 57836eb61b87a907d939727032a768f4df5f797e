@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10745670_fcffc3b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-21T12:26:10Z",
+      "side": 1,
+      "message": "I actually added the enum to the proto, to be able to use it in the shivas side as well, so I won\u0027t have hardcoded ones.",
+      "parentUuid": "0c913deb_1ee68e0c",
+      "revId": "57836eb61b87a907d939727032a768f4df5f797e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26c758b_162c2caa",
         "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
         "patchSetId": 2
