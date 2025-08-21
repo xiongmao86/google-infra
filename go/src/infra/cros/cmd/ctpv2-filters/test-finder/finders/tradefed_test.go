@@ -6,6 +6,7 @@
 package finders
 
 import (
+	"sort"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -295,6 +296,138 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 				t.Errorf("createTestCaseFromTFTestInfo mismatch (-want +got):\n%s", diff)
 			}
 		})
+	}
+}
+
+func sortTestCaseMetadata(metadata []*api.TestCaseMetadata) {
+	sort.Slice(metadata, func(i, j int) bool {
+		return metadata[i].GetTestCase().GetId().GetValue() < metadata[j].GetTestCase().GetId().GetValue()
+	})
+}
+
+// TestTranslateTFSrcToMetadata verifies that the function correctly parses a JSON
+// metadata source and generates a complete list of test cases, including all
+// parameterized variants.
+func TestTranslateTFSrcToMetadata(t *testing.T) {
+	// Mock JSON source containing a parameterized test module.
+	mockJSON := []byte(`
+	{
+		"version": "1.0",
+		"suite": "cts",
+		"branch": "main",
+		"targets": ["target1"],
+		"build_id": "123456",
+		"modules": [
+			{
+				"name": "CtsOsTestCases",
+				"parameters": ["instant", "run-on-work-profile"],
+				"abis": ["arm64-v8a"],
+				"bug_components": [1111]
+			}
+		],
+		"target_build": []
+	}
+	`)
+
+	// The source for our function is a slice of byte slices.
+	src := [][]byte{mockJSON}
+	actualMetadata := TranslateTFSrcToMetadata(src)
+
+	// Define the expected output, which should include the base module and all its variants.
+	expectedMetadata := []*api.TestCaseMetadata{
+		// Expected base test case: CtsOsTestCases
+		{
+			TestCase: &api.TestCase{
+				Name: "cts.CtsOsTestCases",
+				Tags: []*api.TestCase_Tag{
+					{Value: "param:instant"},
+					{Value: "param:run-on-work-profile"},
+					{Value: "suite:cts"},
+					{Value: "branch:main"},
+					{Value: "build_id:123456"},
+					{Value: "target:target1"},
+					{Value: "build_id:arm64-v8a"},
+				},
+				Id: &api.TestCase_Id{
+					Value: "tradefed.cts.CtsOsTestCases",
+				},
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				BugComponent: &api.BugComponent{Value: "1111"},
+			},
+			TestCaseExec: &api.TestCaseExec{
+				TestHarness: &api.TestHarness{
+					TestHarnessType: &api.TestHarness_Tradefed_{
+						Tradefed: &api.TestHarness_Tradefed{},
+					},
+				},
+			},
+		},
+		// Expected parameterized test case: CtsOsTestCases[instant]
+		{
+			TestCase: &api.TestCase{
+				Name: "cts.CtsOsTestCases[instant]",
+				Tags: []*api.TestCase_Tag{
+					{Value: "param:instant"},
+					{Value: "param:run-on-work-profile"},
+					{Value: "suite:cts"},
+					{Value: "branch:main"},
+					{Value: "build_id:123456"},
+					{Value: "target:target1"},
+					{Value: "build_id:arm64-v8a"},
+				},
+				Id: &api.TestCase_Id{
+					Value: "tradefed.cts.CtsOsTestCases[instant]",
+				},
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				BugComponent: &api.BugComponent{Value: "1111"},
+			},
+			TestCaseExec: &api.TestCaseExec{
+				TestHarness: &api.TestHarness{
+					TestHarnessType: &api.TestHarness_Tradefed_{
+						Tradefed: &api.TestHarness_Tradefed{},
+					},
+				},
+			},
+		},
+		// Expected parameterized test case: CtsOsTestCases[run-on-work-profile]
+		{
+			TestCase: &api.TestCase{
+				Name: "cts.CtsOsTestCases[run-on-work-profile]",
+				Tags: []*api.TestCase_Tag{
+					{Value: "param:instant"},
+					{Value: "param:run-on-work-profile"},
+					{Value: "suite:cts"},
+					{Value: "branch:main"},
+					{Value: "build_id:123456"},
+					{Value: "target:target1"},
+					{Value: "build_id:arm64-v8a"},
+				},
+				Id: &api.TestCase_Id{
+					Value: "tradefed.cts.CtsOsTestCases[run-on-work-profile]",
+				},
+			},
+			TestCaseInfo: &api.TestCaseInfo{
+				BugComponent: &api.BugComponent{Value: "1111"},
+			},
+			TestCaseExec: &api.TestCaseExec{
+				TestHarness: &api.TestHarness{
+					TestHarnessType: &api.TestHarness_Tradefed_{
+						Tradefed: &api.TestHarness_Tradefed{},
+					},
+				},
+			},
+		},
+	}
+
+	// Sort both the actual and expected slices to ensure reliable comparison.
+	sortTestCaseMetadata(actualMetadata)
+	sortTestCaseMetadata(expectedMetadata)
+
+	// Compare the actual result with the expected result using a deep comparison.
+	if diff := cmp.Diff(expectedMetadata, actualMetadata, protocmp.Transform()); diff != "" {
+		t.Errorf("TranslateTFSrcToMetadata mismatch (-want +got):\n%s", diff)
 	}
 }
 
