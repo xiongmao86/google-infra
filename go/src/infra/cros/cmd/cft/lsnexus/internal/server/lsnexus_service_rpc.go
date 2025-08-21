@@ -29,6 +29,15 @@ func (s *LsNexus) StartServod(ctx context.Context, req *lsnexus.StartServodReque
 		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
 	}
 	defer s.setCurrentLogFileNameIfEmpty(ctx)
+	if err := s.startServod(ctx, req.GetReuseExisting()); err != nil {
+		return nil, s.logAndReturnErr(err)
+	}
+	s.log("Successfully served StartServod request")
+	return &lsnexus.StartServodResponse{}, nil
+}
+
+// startServod sends a request to the BOLS service to start the servod daemon.
+func (s *LsNexus) startServod(ctx context.Context, reuseExisting bool) error {
 	config := ""
 	if pools := s.pools; len(pools) > 0 {
 		for _, p := range pools {
@@ -44,16 +53,15 @@ func (s *LsNexus) StartServod(ctx context.Context, req *lsnexus.StartServodReque
 			ServoSerial:   s.servodSerial,
 			ContainerName: s.servodContainer,
 		},
-		Board:  s.board,
-		Model:  s.model,
-		Config: config,
+		Board:         s.board,
+		Model:         s.model,
+		Config:        config,
+		ReuseExisting: reuseExisting,
 	}
 	if _, err := s.cl.StartServod(ctx, bolsReq); err != nil {
-		s.logAndReturnErr(fmt.Errorf("failed to start servod: %w", err))
-		return nil, err
+		return fmt.Errorf("failed to start servod: %w", err)
 	}
-	s.log("Successfully served StartServod request")
-	return &lsnexus.StartServodResponse{}, nil
+	return nil
 }
 
 func (s *LsNexus) StopServod(ctx context.Context, req *lsnexus.StopServodRequest) (*lsnexus.StopServodResponse, error) {
@@ -532,6 +540,12 @@ func (s *LsNexus) DownloadServoLogs(ctx context.Context, req *lsnexus.DownloadSe
 }
 
 func (s *LsNexus) saveServodLogs(ctx context.Context) error {
+	// To make sure servod container is running if BOLS is running on satlab.
+	if err := s.startServod(ctx, true); err != nil {
+		// Log the error but don't fail the entire log saving process,
+		// as the container might be stopped but logs could still be accessible.
+		s.log("Warning: failed to ensure servod was running before saving logs:", err)
+	}
 	servodLogDir := fmt.Sprintf("/var/log/servod_%d", s.servodPort)
 	destDir := filepath.Join(s.artifactDir, "log",
 		fmt.Sprintf("/servod_%d", s.servodPort))
@@ -539,7 +553,14 @@ func (s *LsNexus) saveServodLogs(ctx context.Context) error {
 		return err
 	}
 	if err := s.getFile(ctx, "/var/log/messages", filepath.Join(destDir, "system.log")); err != nil {
-		s.log("Warning: failed to download /var/log/messages: ", err)
+		errStr := err.Error()
+		// Check for the specific Docker "file not found" error to provide a cleaner log message.
+		if substrIndex := strings.Index(errStr, "Could not find the file"); substrIndex != -1 {
+			// Log just the relevant part of the error message from the Docker daemon.
+			s.log("Warning: ", errStr[substrIndex:])
+		} else {
+			s.log("Warning: failed to download /var/log/messages: ", err)
+		}
 	}
 	s.extractServodMCULogs(destDir)
 	s.downloadServodDMesgLogs(ctx, destDir)
