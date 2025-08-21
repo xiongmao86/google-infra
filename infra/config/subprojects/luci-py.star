@@ -23,12 +23,11 @@ def try_builder(
         owner_whitelist = None,
         mode_allowlist = None,
         properties = None,
-        in_cq = True,
-        use_python3 = True):
+        in_cq = True):
     infra.builder(
         name = name,
         bucket = "try",
-        executable = infra.recipe(recipe or "luci_py", use_python3 = use_python3),
+        executable = infra.recipe(recipe or "luci_py"),
         os = os,
         properties = properties,
     )

@@ -151,7 +151,6 @@ def builder(
         build_numbers = True,
         triggered_by = [triggered_by] if triggered_by else None,
         schedule = schedule,
-        experiments = {"luci.recipes.use_python3": 100},
         shadow_service_account = "infra-codesearch@chops-service-accounts.iam.gserviceaccount.com",
     )
 
