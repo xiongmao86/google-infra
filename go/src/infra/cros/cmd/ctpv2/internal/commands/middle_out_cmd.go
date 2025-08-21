@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -129,6 +130,9 @@ func (cmd *MiddleOutRequestCmd) extractDepsFromFilterStateKeeper(
 	// due to the nature of how fixtures work in Tast. So only enable this for the ChromeOS Cq flow.
 	cmd.DurationBasedSharding = false
 	if sk.CtpReq.GetSchedulerInfo().GetQsAccount() == common.PcqQsAccount && !sk.IsAlRun {
+		cmd.DurationBasedSharding = true
+	}
+	if slices.Contains(sk.BuildState.Build().GetInput().GetExperiments(), common.DurationBasedSharding) {
 		cmd.DurationBasedSharding = true
 	}
 

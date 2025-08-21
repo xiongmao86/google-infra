@@ -110,8 +110,9 @@ const (
 	FilePermission = 0644
 
 	// Experiments
-	DynamicExperiment  = "chromeos.cros_infra_config.dynamic_trv2"
-	CloudRunExperiment = "chromeos.cros_infra_config.cloudrun_enabled"
+	DynamicExperiment     = "chromeos.cros_infra_config.dynamic_trv2"
+	CloudRunExperiment    = "chromeos.cros_infra_config.cloudrun_enabled"
+	DurationBasedSharding = "chromeos.cros_infra_config.ctp_sharding.duration_based_sharding"
 
 	// Data Sizes
 	KB = 1024
