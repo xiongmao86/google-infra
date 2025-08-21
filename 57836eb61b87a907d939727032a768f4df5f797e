@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5baa5542_2138acc6",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-21T13:00:51Z",
+      "side": 1,
+      "message": "Tried to do that. It actually breaks a lot of stuff because of the e.g. calls like this: `ufsds.GetACL(ctx, \u0026ufspb.MachineLSE{Name: id}, newMachineLSERealmEntity, util.InventoriesGet)`,\nNot sure whether it is best to skip the validation or add dummy lse\u0027s/devices in this calls.",
+      "parentUuid": "f26c758b_162c2caa",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 46
+      },
+      "revId": "57836eb61b87a907d939727032a768f4df5f797e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbb47527_230a3096",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 2
@@ -90,6 +114,30 @@
       "writtenOn": "2025-08-20T22:31:41Z",
       "side": 1,
       "message": "Validity check? If its unspecified, should we return an error?",
+      "range": {
+        "startLine": 177,
+        "startChar": 20,
+        "endLine": 177,
+        "endChar": 38
+      },
+      "revId": "57836eb61b87a907d939727032a768f4df5f797e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7b72fc_601d03db",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-21T13:00:51Z",
+      "side": 1,
+      "message": "Same here",
+      "parentUuid": "fbb47527_230a3096",
       "range": {
         "startLine": 177,
         "startChar": 20,
