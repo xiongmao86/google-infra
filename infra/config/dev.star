@@ -160,7 +160,7 @@ def ci_builder(
     infra.builder(
         name = name,
         bucket = "ci",
-        executable = infra.recipe(recipe, use_python3 = True),
+        executable = infra.recipe(recipe),
         os = os,
         cpu = "x86-64",
         pool = "luci.chromium.ci",
@@ -189,7 +189,7 @@ ci_builder(name = "infra-continuous-win11-64", os = "Windows-11", tree_closing =
 luci.builder(
     name = "mac-arm-vm-launcher",
     bucket = "vm",
-    executable = infra.recipe("vm_launcher", use_python3 = True),
+    executable = infra.recipe("vm_launcher"),
     service_account = "adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com",
     dimensions = {
         "os": "Mac-11|Mac-12",
@@ -239,7 +239,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "futures:examples/background_helper",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     schedule = "with 10m interval",
 )
@@ -249,7 +248,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "futures:examples/background_helper",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     schedule = "with 10m interval",
 )
@@ -260,7 +258,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "placeholder",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     properties = {
         "status": "SUCCESS",
@@ -319,7 +316,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "placeholder",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     properties = {
         "status": "SUCCESS",
@@ -354,7 +350,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "placeholder",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     description_html = "No-op builder to measure and monitor bbagent overhead",
     properties = {
@@ -377,7 +372,6 @@ adhoc_builder(
     executable = luci.recipe(
         name = "placeholder",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     properties = {
         "status": "SUCCESS",
