@@ -61,6 +61,9 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 
 	// dump information from stable version file to datastore
 	r.GET("/internal/cron/dump-stable-version-to-datastore", mwCron, logAndSetHTTPErr(dumpStableVersionToDatastoreHandler))
+
+	// ATE repair jobs.
+	r.GET("/internal/cron/submit-ate-repair-jobs", mwCron, logAndSetHTTPErr(frontend.SubmitATERepairJobsCronHandler))
 }
 
 func importServiceConfig(c *router.Context) error {

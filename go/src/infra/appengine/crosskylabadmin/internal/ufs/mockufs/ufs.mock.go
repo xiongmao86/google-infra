@@ -101,3 +101,23 @@ func (mr *MockClientMockRecorder) GetMachineLSE(arg0, arg1 interface{}, arg2 ...
 	varargs := append([]interface{}{arg0, arg1}, arg2...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMachineLSE", reflect.TypeOf((*MockClient)(nil).GetMachineLSE), varargs...)
 }
+
+// ListMachineLSEs mocks base method.
+func (m *MockClient) ListMachineLSEs(arg0 context.Context, arg1 *ufspb0.ListMachineLSEsRequest, arg2 ...grpc.CallOption) (*ufspb0.ListMachineLSEsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{arg0, arg1}
+	for _, a := range arg2 {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListMachineLSEs", varargs...)
+	ret0, _ := ret[0].(*ufspb0.ListMachineLSEsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListMachineLSEs indicates an expected call of ListMachineLSEs.
+func (mr *MockClientMockRecorder) ListMachineLSEs(arg0, arg1 interface{}, arg2 ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{arg0, arg1}, arg2...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListMachineLSEs", reflect.TypeOf((*MockClient)(nil).ListMachineLSEs), varargs...)
+}
