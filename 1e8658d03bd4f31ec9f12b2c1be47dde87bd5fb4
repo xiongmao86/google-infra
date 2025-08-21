@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb50d91e_71c5baa9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-21T13:45:42Z",
+      "side": 1,
+      "message": "I have b/439858344 open to store this somewhere better.",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
