@@ -395,7 +395,10 @@ func startLSNexusServer(ctx context.Context, dir string) (stopFunc func(), addr 
 	logger := common.NewLogger(logFile)
 	log.SetOutput(logger.Writer())
 
-	server := NewServer(logger, dir)
+	server, err := NewServer(ctx, logger, dir, "", "")
+	if err != nil {
+		return nil, "", fmt.Errorf("failed to create a server: %w", err)
+	}
 
 	l, err := net.Listen("tcp", "localhost:0")
 	if err != nil {

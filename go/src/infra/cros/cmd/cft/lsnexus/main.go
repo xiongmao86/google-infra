@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"os"
 
@@ -18,7 +19,8 @@ const (
 )
 
 func main() {
-	err := server.StartServer(name, defaultLogDir)
+	ctx := context.Background()
+	err := server.StartServer(ctx, name, defaultLogDir)
 	if err != nil {
 		log.Println(err.Error())
 		os.Exit(1)
