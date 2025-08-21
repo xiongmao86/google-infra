@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1824f7_585263bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T15:41:42Z",
+      "side": 1,
+      "message": "I don\u0027t think Terry knows enough to review this CL. I will review this later this week. A bit busy at this moment. Sorry for the delay.",
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
