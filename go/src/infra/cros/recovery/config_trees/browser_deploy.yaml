@@ -13812,9 +13812,16 @@ plans:
                 - after_reboot_allow_use_servo_reset:true
               docs:
                 - Devices deployed with servo in the pools required secure mode need to be able to be boot in recovery mode.
+                - 'b/437173371: This step is skipped for DUTs in the mp_firmware_testing pool because they have special verification requirements.'
               conditions:
                 - name: Setup has servo info (RUN_ONCE)
                   exec_name: dut_servo_host_present
+                - name: Is not in mp_firmware_testing pool
+                  exec_name: dut_not_in_pool
+                  exec_args:
+                    - mp_firmware_testing
+                  docs:
+                    - Verify that DUT is not in mp_firmware_testing pool.
               dependencies:
                 - name: Is servod running (ALWAYS_RUN)
                   exec_name: sample_pass
