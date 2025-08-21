@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd227a31_92d04580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-08-21T15:46:19Z",
+      "side": 1,
+      "message": "Need to check on the location",
+      "revId": "308530620c29c851df8fc097fcf52fa50da18db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
