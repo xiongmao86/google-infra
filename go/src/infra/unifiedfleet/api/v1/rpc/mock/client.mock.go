@@ -1205,6 +1205,26 @@ func (mr *MockFleetClientMockRecorder) DeleteVlan(ctx, in interface{}, opts ...i
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteVlan", reflect.TypeOf((*MockFleetClient)(nil).DeleteVlan), varargs...)
 }
 
+// FixVlan mocks base method.
+func (m *MockFleetClient) FixVlan(ctx context.Context, in *ufspb1.FixVlanRequest, opts ...grpc.CallOption) (*ufspb1.FixVlanResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "FixVlan", varargs...)
+	ret0, _ := ret[0].(*ufspb1.FixVlanResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// FixVlan indicates an expected call of FixVlan.
+func (mr *MockFleetClientMockRecorder) FixVlan(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FixVlan", reflect.TypeOf((*MockFleetClient)(nil).FixVlan), varargs...)
+}
+
 // GetAsset mocks base method.
 func (m *MockFleetClient) GetAsset(ctx context.Context, in *ufspb1.GetAssetRequest, opts ...grpc.CallOption) (*ufspb.Asset, error) {
 	m.ctrl.T.Helper()
@@ -3731,6 +3751,21 @@ func (m *MockFleetServer) DeleteVlan(arg0 context.Context, arg1 *ufspb1.DeleteVl
 func (mr *MockFleetServerMockRecorder) DeleteVlan(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteVlan", reflect.TypeOf((*MockFleetServer)(nil).DeleteVlan), arg0, arg1)
+}
+
+// FixVlan mocks base method.
+func (m *MockFleetServer) FixVlan(arg0 context.Context, arg1 *ufspb1.FixVlanRequest) (*ufspb1.FixVlanResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "FixVlan", arg0, arg1)
+	ret0, _ := ret[0].(*ufspb1.FixVlanResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// FixVlan indicates an expected call of FixVlan.
+func (mr *MockFleetServerMockRecorder) FixVlan(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FixVlan", reflect.TypeOf((*MockFleetServer)(nil).FixVlan), arg0, arg1)
 }
 
 // GetAsset mocks base method.

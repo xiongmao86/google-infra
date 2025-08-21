@@ -267,6 +267,9 @@ service Fleet {
   // ImportOSVlans imports the ChromeOS vlans, ips, and dhcp configs.
   rpc ImportOSVlans(ImportOSVlansRequest) returns (google.rpc.Status);
 
+  // FixVlan fixes a vlan with incorrect IP address allocations.
+  rpc FixVlan(FixVlanRequest) returns (FixVlanResponse);
+
   // UpdateState updates the state for a resource.
   // If the state doesn't exist before, it will create the state record for the resource.
   rpc UpdateState(UpdateStateRequest) returns (models.StateRecord);
@@ -1765,6 +1768,23 @@ message ImportOSVlansRequest {
     MachineDBSource machine_db_source = 1;
     ConfigSource config_source = 2;
   }
+}
+
+message FixVlanRequest {
+  // The names of the vlans to fix.
+  repeated string names = 1;
+}
+
+message FixVlanResponse {
+  // The results of the fix operation for each vlan.
+  repeated VlanFixResult results = 1;
+}
+
+message VlanFixResult {
+  // The name of the vlan.
+  string name = 1;
+  // The status of the fix operation.
+  google.rpc.Status status = 2;
 }
 
 message GetStateRequest {

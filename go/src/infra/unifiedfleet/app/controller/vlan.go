@@ -571,3 +571,86 @@ func stringOr(a, b string) string {
 	}
 	return a
 }
+
+func FixVlan(ctx context.Context, req *ufsAPI.FixVlanRequest) (*ufsAPI.FixVlanResponse, error) {
+	res := &ufsAPI.FixVlanResponse{}
+	for _, vlanName := range req.GetNames() {
+		result := &ufsAPI.VlanFixResult{
+			Name: vlanName,
+		}
+		if err := fixVlan(ctx, vlanName); err != nil {
+			result.Status = status.New(codes.Internal, err.Error()).Proto()
+		} else {
+			result.Status = status.New(codes.OK, "Successfully fixed vlan").Proto()
+		}
+		res.Results = append(res.Results, result)
+	}
+	return res, nil
+}
+
+func fixVlan(ctx context.Context, vlanName string) error {
+	vlan, err := configuration.GetVlan(ctx, vlanName)
+	if err != nil {
+		return errors.Annotate(err, "failed to get vlan").Err()
+	}
+
+	logging.Infof(ctx, "Processing VLAN: %s", vlan.GetName())
+
+	// Recalculate the IPs using the corrected ParseVlan logic.
+	newIPs, _, _, _, _, err := util.ParseVlan(
+		vlan.GetName(),
+		vlan.GetVlanAddress(),
+		vlan.GetFreeStartIp(),
+		vlan.GetFreeEndIp(),
+	)
+	if err != nil {
+		return errors.Annotate(err, "failed to parse VLAN").Err()
+	}
+
+	// Compare the existing IPs with the newly generated IPs.
+	existingIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": vlan.GetName()})
+	if err != nil {
+		return errors.Annotate(err, "failed to query IPs for VLAN").Err()
+	}
+
+	// Calculate the diff and update the datastore.
+	if err := updateIPs(ctx, vlan.GetName(), existingIPs, newIPs); err != nil {
+		return errors.Annotate(err, "failed to update IPs for VLAN").Err()
+	}
+	logging.Infof(ctx, "Successfully updated IPs for VLAN %s", vlan.GetName())
+	return nil
+}
+
+func updateIPs(ctx context.Context, vlanName string, existingIPs, newIPs []*ufspb.IP) error {
+	existingIPMap := make(map[string]*ufspb.IP)
+	for _, ip := range existingIPs {
+		existingIPMap[ip.GetId()] = ip
+	}
+
+	newIPMap := make(map[string]*ufspb.IP)
+	for _, ip := range newIPs {
+		newIPMap[ip.GetId()] = ip
+	}
+
+	var ipsToAdd []*ufspb.IP
+	for id, ip := range newIPMap {
+		if _, ok := existingIPMap[id]; !ok {
+			ipsToAdd = append(ipsToAdd, ip)
+		}
+	}
+
+	if len(ipsToAdd) > 0 {
+		logging.Infof(ctx, "Adding %d IPs to VLAN %s", len(ipsToAdd), vlanName)
+		for i := 0; ; i += util.OperationPageSize {
+			end := util.Min(i+util.OperationPageSize, len(ipsToAdd))
+			if _, err := configuration.BatchUpdateIPs(ctx, ipsToAdd[i:end]); err != nil {
+				return errors.Annotate(err, "failed to batch add IPs").Err()
+			}
+			if i+util.OperationPageSize >= len(ipsToAdd) {
+				break
+			}
+		}
+	}
+
+	return nil
+}

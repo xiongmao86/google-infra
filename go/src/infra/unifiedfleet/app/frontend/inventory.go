@@ -854,3 +854,8 @@ func getMachineLseIfExists(ctx context.Context, id, hostname string) (*ufspb.Mac
 	}
 	return lse, nil
 }
+
+// FixVlan fixes a vlan with incorrect IP address allocations.
+func (fs *FleetServerImpl) FixVlan(ctx context.Context, req *ufsAPI.FixVlanRequest) (*ufsAPI.FixVlanResponse, error) {
+	return controller.FixVlan(ctx, req)
+}

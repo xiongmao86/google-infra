@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
 	. "go.chromium.org/infra/unifiedfleet/app/model/datastore"
 	"go.chromium.org/infra/unifiedfleet/app/model/history"
@@ -781,6 +782,39 @@ func TestBatchGetVlans(t *testing.T) {
 			resp, err = configuration.BatchGetVlans(ctx, input)
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
+		})
+	})
+}
+
+func TestFixVlan(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	ftt.Run("FixVlan", t, func(t *ftt.Test) {
+		t.Run("FixVlan - happy path", func(t *ftt.Test) {
+			vlan1 := mockVlan("fix-vlan-1", "192.168.100.0/27")
+			_, err := CreateVlan(ctx, vlan1)
+			assert.NoErr(t, err)
+
+			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
+
+			// Delete some IPs
+			err = configuration.BatchDeleteIPs(ctx, []string{ips[0].Id, ips[1].Id})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(30))
+
+			_, err = FixVlan(ctx, &ufsAPI.FixVlanRequest{
+				Names: []string{"fix-vlan-1"},
+			})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
 		})
 	})
 }
