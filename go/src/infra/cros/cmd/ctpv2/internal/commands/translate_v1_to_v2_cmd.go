@@ -371,6 +371,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 	testType := common.OSTestType // default to OS type testing if not provided by ATP
 	plan := ""
 	testArgs := ""
+	skipProvisioning := false
 
 	executionMetadata := &api.ExecutionMetadata{}
 	if testJobMsg.Test != nil {
@@ -437,6 +438,9 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 					return nil, fmt.Errorf("invalid value for timeout_minutes: %w", err)
 				}
 				maxDuration = &durationpb.Duration{Seconds: timeoutMinutes * 60}
+			} else if arg.Key == "skip_provisioning" {
+				// The key being present means the boolean is considered true, otherwise defaults to false.
+				skipProvisioning = true
 			} else {
 				for _, value := range arg.Values {
 					// add each value separately since we don't wanna enforce any parsing rule for downstream
@@ -511,7 +515,8 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 		MaximumDuration: maxDuration,
 		MaxInShard:      int64(maxInShard),
 		DddSuite:        dddSuite,
-		RetryCount:      retryCount}, nil
+		RetryCount:      retryCount,
+		SkipProvision:   skipProvisioning}, nil
 }
 
 func populatePrimaryBuildInfo(build *common.BuildMessage, executionMetadata *api.ExecutionMetadata) {
