@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/infra/libs/fleet/admintask"
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/fleet/scheduling/schedulers"
+	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	ufsutil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
@@ -101,6 +102,7 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 			callCtx := metadata.NewOutgoingContext(ctx, md)
 
 			var schedukeErr error
+			unitName = heuristics.NormalizeBotNameToDeviceName(unitName)
 			pools, err := device.GetPools(callCtx, ufsClient, unitName)
 			if err != nil {
 
