@@ -31,7 +31,8 @@ type convert struct {
 	unitNames      []string
 	lSNexusesAddrs []string
 	labserviceAddr string
-	logDir         string
+	resultDir      string
+	mhConfigName   string
 
 	// Supported modes.
 	tfMode bool
@@ -53,7 +54,8 @@ var ConvertCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.labserviceAddr, "labservice", "", "Labservice address")
 		c.Flags.BoolVar(&c.tfMode, "tf", false, "Enable Tradefed mode")
 		c.Flags.BoolVar(&c.mhMode, "mh", false, "Enable Mobile Harness mode")
-		c.Flags.StringVar(&c.logDir, "logdir", "logs", "Log directory")
+		c.Flags.StringVar(&c.mhConfigName, "config_name", "test_config.yml", "File name of the config filename for Mobly. The logdir will be used as location for config file.")
+		c.Flags.StringVar(&c.resultDir, "logdir", "logs", "Directory for storing logs, results, and the generated Mobly config file.")
 		return c
 	},
 }
@@ -79,7 +81,7 @@ func (c *convert) innerRun(a subcommands.Application, _ []string, env subcommand
 }
 
 func (c *convert) Convert(ctx context.Context) error {
-	logFile, err := createLogFile(c.logDir)
+	logFile, err := createLogFile(c.resultDir)
 	if err != nil {
 		return err
 	}
@@ -112,11 +114,11 @@ func (c *convert) Convert(ctx context.Context) error {
 		if err := addLSNexus(testParams, c.allDuts, c.lSNexusesAddrs); err != nil {
 			return fmt.Errorf("failed to map lsnexus with duts: %w", err)
 		}
+		moblyConfigPath := filepath.Join(c.resultDir, c.mhConfigName)
 		mhc := duttopology.NewMoblyConfig(logger, serials, metadata, c.allDuts, testParams)
-		if err := mhc.Write(logger, c.logDir); err != nil {
+		if err := mhc.Write(logger, moblyConfigPath); err != nil {
 			return fmt.Errorf("generating Mobly config: %w", err)
 		}
-		moblyConfigPath := filepath.Join(c.logDir, "test_config.yml")
 		fmt.Println("-c " + moblyConfigPath)
 	}
 	return nil

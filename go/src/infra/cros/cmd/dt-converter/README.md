@@ -31,7 +31,7 @@ dt-converter convert -unit <unit1> -labservice <labservice_address> [-mh -tf -ls
 **Example:**
 
 ```bash
-dt-converter convert -unit chromeos8-row28-rack17-host6 -labservice localhost:1485 -tf -mh -lsnexus localhost:9100 2>/dev/null
+dt-converter convert -unit chromeos8-row28-rack17-host6 -labservice localhost:1485 -tf -mh -lsnexus localhost:9100 -logdir /tmp -config_name=my.ha 2>/dev/null
 ```
 
 ## Push to prod
@@ -47,6 +47,5 @@ The cli only depends to the labservice.
 
 ```bash
 $ cd ~/cr/infra/go/src/infra/cros/cmd/labservice
-$ go build
-$ ./labservice  -addr 0.0.0.0:1485 -service-account-json ~/.ssh/service-account.json -ufs-service ufs.api.cr.dev
+$ go build && ./labservice  -addr 0.0.0.0:1485 -service-account-json ~/.ssh/service-account.json -ufs-service ufs.api.cr.dev
 ```
