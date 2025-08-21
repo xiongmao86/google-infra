@@ -9,7 +9,6 @@ import (
 	"context"
 	"fmt"
 	"path/filepath"
-	"time"
 
 	"github.com/maruel/subcommands"
 
@@ -20,9 +19,9 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"go.chromium.org/infra/cmdsupport/cmdlib"
-	"go.chromium.org/infra/cros/cmd/dt-converter/internal/labservice"
 	"go.chromium.org/infra/cros/lib/duttopology"
 	"go.chromium.org/infra/cros/lib/duttopology/duts"
+	"go.chromium.org/infra/cros/lib/labservice"
 )
 
 // convert struct holds the parameters for the data conversion.
@@ -127,7 +126,7 @@ func (c *convert) collectDuts(ctx context.Context) error {
 		return nil
 	}
 	for _, unit := range c.unitNames {
-		topology, err := labservice.DutTopology(ctx, unit, c.labserviceAddr, 30*time.Second)
+		topology, err := labservice.DutTopology(ctx, unit, c.labserviceAddr)
 		if err != nil {
 			return errors.Fmt("run: failed to get topology for unit %s: %w", unit, err)
 		}

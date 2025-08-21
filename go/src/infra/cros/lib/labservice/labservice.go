@@ -6,7 +6,6 @@ package labservice
 
 import (
 	"context"
-	"time"
 
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
@@ -15,7 +14,7 @@ import (
 )
 
 // DutTopology retrieves the DUT topology from labservice.
-func DutTopology(ctx context.Context, unitname, addr string, timeout time.Duration) (*labapi.DutTopology, error) {
+func DutTopology(ctx context.Context, unitname, addr string) (*labapi.DutTopology, error) {
 	if unitname == "" {
 		return nil, errors.Fmt("dut-topology: unit name is not provided")
 	}
