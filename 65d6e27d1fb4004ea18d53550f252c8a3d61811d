@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f369fd_80f0e9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-21T18:23:14Z",
+      "side": 1,
+      "message": "This CL make LSNexus start servod container if it is not running before downloading logs. Please review. Thanks.",
+      "revId": "65d6e27d1fb4004ea18d53550f252c8a3d61811d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
