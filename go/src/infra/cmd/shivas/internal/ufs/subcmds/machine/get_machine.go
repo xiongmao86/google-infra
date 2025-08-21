@@ -220,13 +220,9 @@ func listMachines(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32, pa
 	if err != nil {
 		return nil, "", err
 	}
-	// Filter for machine types that do not have their own dedicated "get" subcommand.
-	// This includes ChromeBrowserMachine and ServerMachine.
-	protos := make([]proto.Message, 0)
-	for _, m := range res.GetMachines() {
-		if m.GetChromeBrowserMachine() != nil || m.GetServerMachine() != nil {
-			protos = append(protos, m)
-		}
+	protos := make([]proto.Message, len(res.GetMachines()))
+	for i, m := range res.GetMachines() {
+		protos[i] = m
 	}
 	return protos, res.GetNextPageToken(), nil
 }
