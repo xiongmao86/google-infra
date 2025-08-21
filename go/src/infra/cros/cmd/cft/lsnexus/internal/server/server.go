@@ -45,29 +45,51 @@ type LsNexus struct {
 	currentLogFileName string
 }
 
-func NewServer(logger *log.Logger, artifactDir string) *grpc.Server {
+func NewServer(ctx context.Context, logger *log.Logger, artifactDir string, labserviceAddr string, dutName string) (*grpc.Server, error) {
 	s := &LsNexus{
 		logger:      logger,
 		artifactDir: artifactDir,
 	}
 	server := grpc.NewServer()
+	if labserviceAddr != "" && dutName != "" {
+		s.logger.Println("Starting initialization by labservice for dut:" + dutName)
+		if err := s.initializeByLabservice(ctx, labserviceAddr, dutName); err != nil {
+			return nil, fmt.Errorf("failed to initialize by labservice: %w", err)
+		}
+		s.logger.Println("Service intialized by labservice")
+	} else {
+		s.logger.Println("Service need to be initialized after start!")
+	}
 	lsnexus.RegisterLSNexusServiceServer(server, s)
 	api.RegisterGenericServiceServer(server, s)
 	reflection.Register(server)
 
-	return server
+	return server, nil
 }
 
-func StartServer(name, defaultLogDir string) error {
+func StartServer(ctx context.Context, name, defaultLogDir string) error {
 	var port int
 	var logDir string
+	var labserviceAddr string
+	var dutName string
+
 	flagSet := flag.NewFlagSet(name, flag.ContinueOnError)
 	flagSet.IntVar(&port, "port", 0, "Specify the port for the server. Default value: 0")
 	flagSet.StringVar(&logDir, "logs", defaultLogDir, "Directory used for logs. Default value: "+defaultLogDir)
 	// The tool is expecting to be extended, so we skip the second parameter which is the tool name.
 	// Example usage:
 	// lsnexus server --port=12345 --logs=/tmp/logs
+	flagSet.StringVar(&labserviceAddr, "labservice", "", "Address of the labservice")
+	flagSet.StringVar(&dutName, "dut", "", "Name of the DUT")
+
 	flagSet.Parse(os.Args[2:])
+
+	if labserviceAddr != "" || dutName != "" {
+		// potential request for self-prepartion which requires received both params.
+		if labserviceAddr == "" || dutName == "" {
+			return fmt.Errorf("both -labservice and -dut must be provided if one is provided")
+		}
+	}
 
 	logFile, err := common.CreateLogFile(logDir)
 	if err != nil {
@@ -87,8 +109,10 @@ func StartServer(name, defaultLogDir string) error {
 	if err != nil {
 		return fmt.Errorf("failed to write metadata port: %w", err)
 	}
-	server := NewServer(logger, logDir)
-
+	server, err := NewServer(ctx, logger, logDir, labserviceAddr, dutName)
+	if err != nil {
+		return fmt.Errorf("failed to create a server: %w", err)
+	}
 	err = server.Serve(l)
 	if err != nil {
 		return fmt.Errorf("failed to initialize server: %w", err)

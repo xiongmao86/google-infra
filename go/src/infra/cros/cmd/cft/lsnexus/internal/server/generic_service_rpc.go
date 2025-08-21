@@ -13,7 +13,34 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+
+	"go.chromium.org/infra/cros/lib/labservice"
 )
+
+func (service *LsNexus) initializeByLabservice(ctx context.Context, labserviceAddr, unit string) error {
+	if unit == "" {
+		return fmt.Errorf("initialize by labservice: unit is not provided")
+	}
+	if labserviceAddr == "" {
+		return fmt.Errorf("initialize by labservice: labservice address is not provided")
+	}
+	topology, err := labservice.DutTopology(ctx, unit, labserviceAddr)
+	if err != nil {
+		return fmt.Errorf("initialize by labservice: failed to get topology for unit %s: %w", unit, err)
+	}
+	if len(topology.GetDuts()) == 0 {
+		return fmt.Errorf("initialize by labservice: no dut found for unit %s", unit)
+	}
+	if len(topology.GetDuts()) > 1 {
+		return fmt.Errorf("initialize by labservice: more than one dut found for unit %s", unit)
+	}
+	dut := topology.GetDuts()[0]
+	req := make(map[string]*anypb.Any)
+	service.parseAndInitService(req, dut)
+	service.initBolsClient("", dut)
+	service.printServiceInfo()
+	return nil
+}
 
 func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartRequest) (*api.GenericStartResponse, error) {
 	req := start.GetMessage().GetValues()
@@ -22,8 +49,8 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 		service.logger.Printf("%s: %s", key, val.String())
 	}
 
-	dut := labapi.Dut{}
-	if err := extractDUTTo(req, "dut", &dut); err != nil {
+	dut := &labapi.Dut{}
+	if err := extractDUTTo(req, "dut", dut); err != nil {
 		service.logger.Println("Failed to extract DUT topology: ", err)
 		// Do not return error until lsnexus code is stabilized.
 		return &api.GenericStartResponse{}, nil
@@ -35,6 +62,27 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 	}
 
 	// Parse out the request to fill in values for LsNexus.
+	service.parseAndInitService(req, dut)
+
+	// Clean up any existing BOLS connection before establishing a new one
+	if service.bolsConn != nil {
+		service.logger.Println("GenericStart: Closing existing BOLS connection.")
+		service.bolsConn.Close()
+		service.bolsConn = nil
+		service.cl = nil
+	}
+
+	var bolsAddr string
+	if err := extractStringTo(req, "bols_addr", &bolsAddr); err != nil {
+		service.logger.Println("Failed to parse bols_addr argument: ", err)
+	}
+	service.initBolsClient(bolsAddr, dut)
+	service.printServiceInfo()
+
+	return &api.GenericStartResponse{}, nil
+}
+
+func (service *LsNexus) parseAndInitService(req map[string]*anypb.Any, dut *labapi.Dut) {
 	if err := extractStringTo(req, "board", &service.board); err != nil {
 		service.logger.Println("Failed to parse board argument: ", err)
 	}
@@ -82,43 +130,36 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 	if service.servodPort == 0 {
 		service.servodPort = dut.GetChromeos().GetServo().GetServodAddress().GetPort()
 	}
-	var bolsAddr string
-	if err := extractStringTo(req, "bols_addr", &bolsAddr); err != nil {
-		service.logger.Println("Failed to parse bols_addr argument: ", err)
-	}
+}
+
+func (service *LsNexus) initBolsClient(bolsAddr string, dut *labapi.Dut) {
 	if bolsAddr == "" {
+		// if not provided then try to read from service or DUT.
 		if service.servodContainer != "" {
 			// BOLS is in a satlab. The BOLS address should be bols:9100
 			bolsAddr = "bols:9100"
 		} else if dut.GetChromeos().GetServo().GetServodAddress().GetAddress() != "" {
 			bolsAddr = fmt.Sprintf("%s:%d",
-				dut.GetChromeos().GetServo().GetServodAddress().GetAddress(), 9100) // Example: use a default or configured BOLS port
+				dut.GetChromeos().GetServo().GetServodAddress().GetAddress(), 9100)
 		}
 	}
-
-	// Clean up any existing BOLS connection before establishing a new one
-	if service.bolsConn != nil {
-		service.logger.Println("GenericStart: Closing existing BOLS connection.")
-		service.bolsConn.Close()
-		service.bolsConn = nil
-		service.cl = nil
-	}
-
-	if bolsAddr != "" {
-		service.logger.Println("Connecting to BOLS at address: ", bolsAddr)
-		bolsClient, conn, clientErr := connectToBOLS(bolsAddr) // Use updated connectToBOLS
-		if clientErr != nil {
-			service.logger.Printf("Failed to connect to BOLS at %s: %v\n", bolsAddr, clientErr)
-			// Decide if this is a fatal error for Start. Currently, it logs and continues.
-		} else {
-			service.cl = bolsClient
-			service.bolsConn = conn // Store the connection
-			service.logger.Println("Connected to BOLS")
-		}
-	} else {
+	if bolsAddr == "" {
 		service.logger.Println("No BOLS address configured. LSNexus will operate without a BOLS client.")
+		return
 	}
+	service.logger.Println("Connecting to BOLS at address: ", bolsAddr)
+	bolsClient, conn, clientErr := connectToBOLS(bolsAddr) // Use updated connectToBOLS
+	if clientErr != nil {
+		service.logger.Printf("Failed to connect to BOLS at %s: %v\n", bolsAddr, clientErr)
+		// Decide if this is a fatal error for Start. Currently, it logs and continues.
+	} else {
+		service.cl = bolsClient
+		service.bolsConn = conn // Store the connection
+		service.logger.Println("Connected to BOLS")
+	}
+}
 
+func (service *LsNexus) printServiceInfo() {
 	service.logger.Println("Successfully served Start request")
 	service.logger.Println("board: ", service.board)
 	service.logger.Println("model: ", service.model)
@@ -126,8 +167,6 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 	service.logger.Println("servod_serial: ", service.servodSerial)
 	service.logger.Println("servod_container: ", service.servodContainer)
 	service.logger.Println("servod_port: ", service.servodPort)
-
-	return &api.GenericStartResponse{}, nil
 }
 
 func (service *LsNexus) Stop(ctx context.Context, req *api.GenericStopRequest) (*api.GenericStopResponse, error) {
