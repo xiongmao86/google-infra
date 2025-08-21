@@ -16,6 +16,24 @@
       "message": "Do we want a timeout?",
       "revId": "34d544f5800a207e4175af56491f56bdcc6ffe95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0381c50c_43361a69",
+        "filename": "go/src/infra/cros/lib/labservice/labservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-21T05:21:08Z",
+      "side": 1,
+      "message": "not at this point. later we can add if that is required. this one never worked by default.",
+      "parentUuid": "3f7c7c11_7185f7ec",
+      "revId": "34d544f5800a207e4175af56491f56bdcc6ffe95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
