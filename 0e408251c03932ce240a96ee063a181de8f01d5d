@@ -16,6 +16,24 @@
       "message": "High-level comment:\n\nWhy does the RPC handler work this way instead of calling an RPC?\n\nAs it stands now the current version has no test coverage, but making the cron handler itself very thin (and basically just call an RPC) would get us there without too much cost.\n\nMy concern isn\u0027t the CL itself but future changes to CrosSkylabAdmin (such as finally migrating it to Cloud Run or w/e) ... in that situation we\u0027re going to lean pretty heavily on test coverage to guide the refactor.",
       "revId": "0e408251c03932ce240a96ee063a181de8f01d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d075ad53_c1706911",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-21T18:10:56Z",
+      "side": 1,
+      "message": "s/RPC handler work this way/cron handler work this way.",
+      "parentUuid": "0a8a3d9c_c0439869",
+      "revId": "0e408251c03932ce240a96ee063a181de8f01d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
