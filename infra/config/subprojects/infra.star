@@ -16,7 +16,6 @@ def ci_builder(
         os,
         cpu = None,
         recipe = None,
-        use_python3 = True,
         console_category = None,
         properties = None,
         extra_dimensions = None,
@@ -27,7 +26,7 @@ def ci_builder(
     infra.builder(
         name = name,
         bucket = "ci",
-        executable = infra.recipe(recipe or "infra_continuous", use_python3 = use_python3),
+        executable = infra.recipe(recipe or "infra_continuous"),
         os = os,
         cpu = cpu,
         triggered_by = [infra.poller()] if infra_triggered else None,
@@ -55,12 +54,11 @@ def try_builder(
         properties = None,
         caches = None,
         in_cq = True,
-        use_python3 = True,
         location_filters = None):
     infra.builder(
         name = name,
         bucket = "try",
-        executable = infra.recipe(recipe or "infra_repo_trybot", use_python3 = use_python3),
+        executable = infra.recipe(recipe or "infra_repo_trybot"),
         os = os,
         cpu = cpu,
         properties = properties,
@@ -244,7 +242,6 @@ infra.builder(
         name = "engine_placeholder",
         recipe = "placeholder",
         cipd_package = "infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
-        use_python3 = True,
     ),
     properties = {
         "status": "SUCCESS",
@@ -256,7 +253,7 @@ infra.builder(
     bucket = "try",
     name = "gcs_dep_autoroller_temp",
     os = "Ubuntu",
-    executable = infra.recipe("gcs_dep_autoroller", use_python3 = True),
+    executable = infra.recipe("gcs_dep_autoroller"),
     properties = {
         "source_url": "https://chromium.googlesource.com/chromium/src.git",
         "destination_url": "https://foo.googlesource.com/bar.git",
