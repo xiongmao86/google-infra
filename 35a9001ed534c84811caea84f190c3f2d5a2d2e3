@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5208bf53_c13f4739",
+        "filename": "go/test_teardown.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-21T16:51:24Z",
+      "side": 1,
+      "message": "all the other python code uses `sys.platform` for this - is there a reason to use `platform.system()` now? (I\u0027m not keeping up with the python joneses)",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "35a9001ed534c84811caea84f190c3f2d5a2d2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
