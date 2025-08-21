@@ -50,6 +50,7 @@ func ContextWithNamespace(ctx context.Context, namespace string) context.Context
 // Client exposes a deliberately chosen subset of the UFS functionality.
 type Client interface {
 	GetMachineLSE(context.Context, *ufsAPI.GetMachineLSERequest, ...grpc.CallOption) (*models.MachineLSE, error)
+	ListMachineLSEs(context.Context, *ufsAPI.ListMachineLSEsRequest, ...grpc.CallOption) (*ufsAPI.ListMachineLSEsResponse, error)
 	GetDeviceData(context.Context, *ufsAPI.GetDeviceDataRequest, ...grpc.CallOption) (*ufsAPI.GetDeviceDataResponse, error)
 	GetDUTsForLabstation(context.Context, *ufsAPI.GetDUTsForLabstationRequest, ...grpc.CallOption) (*ufsAPI.GetDUTsForLabstationResponse, error)
 }
@@ -97,4 +98,9 @@ func GetDutV1(ctx context.Context, hostname string) (*inventory.DeviceUnderTest,
 		return nil, err
 	}
 	return res.GetChromeOsDeviceData().GetDutV1(), nil
+}
+
+func SetUfsNameSpace(ctx context.Context, nameSpace string) context.Context {
+	md := metadata.Pairs(ufsUtil.Namespace, nameSpace)
+	return metadata.NewOutgoingContext(ctx, md)
 }
