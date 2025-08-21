@@ -127,6 +127,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "272ea8a3_ff0ddb1d",
+        "filename": "go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-21T16:53:04Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/unifiedfleet/app/model/inventory/machine_lse.go;l\u003d339?q\u003dnewMachineLSERealmEntity\u0026ss\u003dchromium%2Finfra%2Finfra_superproject",
+      "parentUuid": "5baa5542_2138acc6",
+      "range": {
+        "startLine": 201,
+        "startChar": 25,
+        "endLine": 201,
+        "endChar": 46
+      },
+      "revId": "57836eb61b87a907d939727032a768f4df5f797e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbb47527_230a3096",
         "filename": "go/src/infra/unifiedfleet/app/model/registration/machine.go",
         "patchSetId": 2
