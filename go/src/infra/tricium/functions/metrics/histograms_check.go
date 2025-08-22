@@ -129,6 +129,7 @@ var (
 	expiryDatePattern      = regexp.MustCompile(`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])$`)
 	expiryMilestonePattern = regexp.MustCompile(`^M([0-9]{2,3})$`)
 	osxNamespaceDeprecated = regexp.MustCompile(`^OSX$`)
+	tokenPattern           = regexp.MustCompile(`\{(.+?)\}`)
 	// Match valid summaries for histograms with units=("microseconds", "us", "usec").
 	highResolutionUnits        = regexp.MustCompile(`^microsec(onds)?|^us$|^usec.*$`)
 	highResolutionUnitsSummary = regexp.MustCompile(`all\suser|(high|low)(\s|-)resolution`)
@@ -607,7 +608,8 @@ func processExpiryDateDiff(inputDate time.Time) (findingDef findingDefinition, l
 	dateDiff := int(inputDate.Sub(now()).Hours() / 24)
 	if dateDiff < 0 {
 		return pastExpiryFinding, "[WARNING]: Expiry in past"
-	} else if dateDiff >= 420 {
+	}
+	if dateDiff >= 420 {
 		// Use a threshold of 420 days to give users a 2-month grace period for
 		// expiry dates past 1 year. When a histogram is nearing expiry, an
 		// automated system will file a bug reminding developers to update the
@@ -758,28 +760,36 @@ func newMetadata(defaultLineNum int) *metadata {
 // names after expansion.
 func expandHistograms(hists map[string]*histogram, variants map[string]*variants) stringset.Set {
 	histogramNames := make(stringset.Set)
-	for name := range hists {
-		hist := hists[name]
+	for name, hist := range hists {
 		// Skip the histogram if it's already obsolete.
 		if hist.Obsolete != "" {
 			continue
 		}
-		if hist.Tokens == nil {
-			histogramNames.Add(name)
-		} else {
-			currHistogramNames := make(stringset.Set)
-			currHistogramNames.Add(name)
+
+		currHistogramNames := make(stringset.Set)
+		currHistogramNames.Add(name)
+		tokensSeen := make(stringset.Set)
+
+		// Process explicit tokens.
+		if hist.Tokens != nil {
 			for _, token := range hist.Tokens {
+				if tokensSeen.Has(token.Key) {
+					continue
+				}
+				tokensSeen.Add(token.Key)
+
 				newHistogramNames := make(stringset.Set)
 				for patternedName := range currHistogramNames {
-					currVariants := token.Variants
-					// If there's no inline variants defined, we'll get the variants from
-					// out-of-line <variants>.
-					if currVariants == nil {
-						currVariants = variants[token.VariantsName].Variants
+					// Combine out-of-line and inline variants.
+					var currVariants []variant
+					if token.VariantsName != "" {
+						if v, ok := variants[token.VariantsName]; ok {
+							currVariants = append(currVariants, v.Variants...)
+						}
 					}
+					currVariants = append(currVariants, token.Variants...)
+
 					for _, variant := range currVariants {
-						// Skip obsolete variants.
 						if variant.Obsolete != "" {
 							continue
 						}
@@ -788,8 +798,34 @@ func expandHistograms(hists map[string]*histogram, variants map[string]*variants
 				}
 				currHistogramNames = newHistogramNames
 			}
-			histogramNames = histogramNames.Union(currHistogramNames)
 		}
+
+		// Process implicit tokens from the histogram name pattern.
+		matches := tokenPattern.FindAllStringSubmatch(name, -1)
+		for _, match := range matches {
+			tokenKey := match[1]
+			if tokensSeen.Has(tokenKey) {
+				continue
+			}
+			tokensSeen.Add(tokenKey)
+
+			newHistogramNames := make(stringset.Set)
+			for patternedName := range currHistogramNames {
+				var currVariants []variant
+				if v, ok := variants[tokenKey]; ok {
+					currVariants = v.Variants
+				}
+
+				for _, variant := range currVariants {
+					if variant.Obsolete != "" {
+						continue
+					}
+					newHistogramNames.Add(strings.ReplaceAll(patternedName, "{"+tokenKey+"}", variant.Name))
+				}
+			}
+			currHistogramNames = newHistogramNames
+		}
+		histogramNames = histogramNames.Union(currHistogramNames)
 	}
 	return histogramNames
 }
