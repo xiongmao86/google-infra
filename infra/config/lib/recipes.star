@@ -52,7 +52,7 @@ def simulation_tester(
     luci.builder(
         name = name,
         bucket = "ci",
-        executable = infra.recipe("recipe_simulation", use_python3 = True),
+        executable = infra.recipe("recipe_simulation"),
         properties = properties,
         dimensions = {
             "os": os,
@@ -88,7 +88,7 @@ def roll_trybots(upstream, downstream, cq_group, os = "Ubuntu"):
         luci.builder(
             name = name,
             bucket = "try",
-            executable = infra.recipe("recipe_roll_tryjob", use_python3 = True),
+            executable = infra.recipe("recipe_roll_tryjob"),
             properties = {
                 "upstream_id": upstream,
                 "upstream_url": _repo_url(upstream),
@@ -112,7 +112,7 @@ def led_recipes_tester(name, cq_group, repo_name, os = "Ubuntu-22.04"):
     luci.builder(
         name = name,
         bucket = "try",
-        executable = build.recipe("led_recipes_tester", use_python3 = True),
+        executable = build.recipe("led_recipes_tester"),
         properties = {"repo_name": repo_name},
         dimensions = {
             "os": os,

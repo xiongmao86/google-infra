@@ -15,11 +15,11 @@ infra.console_view(
 )
 infra.cq_group(name = "luci-go", repo = REPO_URL)
 
-def ci_builder(name, os, tree_closing = False, properties = None, use_python3 = True):
+def ci_builder(name, os, tree_closing = False, properties = None):
     infra.builder(
         name = name,
         bucket = "ci",
-        executable = infra.recipe("luci_go", use_python3 = use_python3),
+        executable = infra.recipe("luci_go"),
         os = os,
         properties = properties,
         triggered_by = [
@@ -49,12 +49,11 @@ def try_builder(
         experiment_percentage = None,
         owner_whitelist = None,
         mode_allowlist = None,
-        use_python3 = True,
         location_filters = None):
     infra.builder(
         name = name,
         bucket = "try",
-        executable = infra.recipe(recipe or "luci_go", use_python3 = use_python3),
+        executable = infra.recipe(recipe or "luci_go"),
         os = os,
         properties = properties,
         caches = caches,

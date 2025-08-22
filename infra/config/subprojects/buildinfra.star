@@ -28,7 +28,6 @@ def ci_builder(name, os):
         bucket = "ci",
         executable = infra.recipe(
             "buildinfra",
-            use_python3 = True,
         ),
         os = os,
         triggered_by = [
@@ -52,7 +51,6 @@ def try_builder(name, os):
         bucket = "try",
         executable = infra.recipe(
             "buildinfra",
-            use_python3 = True,
         ),
         os = os,
     )

@@ -22,7 +22,6 @@ def cron(name, recipe, description_html = None, execution_timeout = None, schedu
         service_account = "wpt-autoroller@chops-service-accounts.iam.gserviceaccount.com",
         execution_timeout = execution_timeout or time.hour,
         schedule = schedule or "with 60s interval",
-        experiments = {"luci.recipes.use_python3": 100},
     )
     luci.list_view_entry(
         builder = name,
