@@ -647,6 +647,26 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 		}}, nil
 }
 
+// RunGSCTool runs the gsctool command on the labstation.
+func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (*bols.RunGSCToolResponse, error) {
+	s.logger.Println("Receive RunGSCTool Request")
+	// No specific parameter validation for gsctool is required at this level.
+	cmd := exec.CommandContext(ctx, "gsctool", req.GetParams()...)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("failed to run gsctool: %s: %w", stderr.String(), err))
+	}
+	s.logger.Println("Served RunGSCTool Request Successfully")
+	return &bols.RunGSCToolResponse{
+		Output: &bols.OutputStream{
+			Stdout: stdout.Bytes(),
+			Stderr: stderr.Bytes(),
+		}}, nil
+}
+
 // GetDolosVersion returns the current dolos version.
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
