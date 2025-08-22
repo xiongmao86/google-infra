@@ -22,6 +22,30 @@
       },
       "revId": "6996f302a44761b298a62d11e32fa3d8cd5ae462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8925d30_d4cb9b13",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-22T18:02:51Z",
+      "side": 1,
+      "message": "Thanks. I think we can use the new enumeration without many issues when we do the migration work, they seem to map 1 to 1 with ChromeOS statuses: go/chromeos-rdb-status-mapping",
+      "parentUuid": "a858947d_92ef98b1",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 35
+      },
+      "revId": "6996f302a44761b298a62d11e32fa3d8cd5ae462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
