@@ -42,19 +42,18 @@ func NewPullVBMetaImgState(service *service.KernelProvisionService) commonutils.
 }
 
 func (s *PullVBMetaImgState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	dutAddress := s.service.DUT.GetChromeos().GetSsh().GetAddress()
-	if err := adb.RetrySetupAdb(log, dutAddress, time.Minute); err != nil {
+	if err := adb.RetrySetupAdb(log, s.service.GetDUTAddress(), time.Minute); err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("connecting to adb: %w", err)
 	}
 
 	// We must be root for this.
-	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(dutAddress), "root"}, log, 3, 30); err != nil {
+	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "root"}, log, 3, 30); err != nil {
 		fmt.Printf("%s\n", out)
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("running adb root: %w", err)
 	}
 
 	// Wait a moment, as rooting sometimes isn't immediate.
-	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(dutAddress), "wait-for-device"}, log, 3, 30); err != nil {
+	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "wait-for-device"}, log, 3, 30); err != nil {
 		fmt.Printf("%s\n", out)
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("running adb wait-for-device: %w", err)
 	}
@@ -65,7 +64,7 @@ func (s *PullVBMetaImgState) Execute(ctx context.Context, log *log.Logger) (*any
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
 	}
 	destPath := filepath.Join(destDir, "vbmeta.img")
-	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(dutAddress), "pull", "/dev/block/by-name/vbmeta_a", destPath}, log, 3, 60); err != nil {
+	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "pull", "/dev/block/by-name/vbmeta_a", destPath}, log, 3, 60); err != nil {
 		fmt.Printf("%s\n", out)
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("pulling vbmeta image from DUT: %w", err)
 	}

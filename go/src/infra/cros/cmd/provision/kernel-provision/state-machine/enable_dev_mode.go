@@ -42,10 +42,10 @@ func (s *EnableDevSwitchState) Execute(ctx context.Context, log *log.Logger) (*a
 	// 0x00000008 = VB2_GBB_FLAG_FORCE_DEV_SWITCH_ON.
 	// 0x00000001 = VB2_GBB_FLAG_DEV_SCREEN_SHORT_DELAY (reduces timeout from 30 sec to 2 sec).
 	// Thus, the total mask is +0x00000009.
-	if err := gbb.SetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress(), "+0x00000009"); err != nil {
+	if err := gbb.SetGBBFlags(ctx, log, s.service.GetDUTAddress(), "+0x00000009"); err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("setting gbb mask +0x00000009: %w", err)
 	}
-	updatedGBBFlags, err := gbb.GetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress())
+	updatedGBBFlags, err := gbb.GetGBBFlags(ctx, log, s.service.GetDUTAddress())
 	if err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("checking gbb flags after editing: %w", err)
 	}
