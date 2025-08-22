@@ -24,6 +24,8 @@ type KernelProvisionService struct {
 	// The keys are the full Android Build paths (i.e., partition_image.image_path.Path),
 	// and the values are absolute local paths to the downloaded files.
 	LocalArtifactPaths map[string]string
+	// VBMetaImgPath is the local path of the vbmeta.img that was pulled from the DUT.
+	VBMetaImgPath string
 	// FastbootPath contains the local path to the downloaded fastboot executable.
 	FastbootPath string
 	// AVBToolPath contains the local path to the downloaded avbtool executable.
