@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779a59f3_dbeef9e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-22T20:32:49Z",
+      "side": 1,
+      "message": "Thanks, and sorry I missed this CL.\n\nCompared to the current approach of displaying complete test output per failed test to users and relying on them to interpret it (or any subset as decided by the reader), I have some concerns on feasibility of getting to a reliable, consistent experience by attempting best-effort extraction. Perhaps this is a lesser concern if it is convenient for users in the UI to fall back to the complete test output in cases during the instances when the failure/skip reasons extraction heuristics end up not working out.\n\nI understand the goal here is to try it out, and so it makes sense to proceed since we\u0027ll gain more information that way.",
+      "revId": "362e1dd0eafcdf4f115dcb1f3acac2239ff48994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885fca18_87169c02",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-22T20:32:49Z",
+      "side": 1,
+      "message": "Note that encoding some of that knowledge here might cause more friction in the future, as upstream conventions may change over time and end up breaking this.",
+      "revId": "362e1dd0eafcdf4f115dcb1f3acac2239ff48994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6784a0bf_11f2b44d",
+        "filename": "go/src/infra/tools/result_adapter/go.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-22T20:32:49Z",
+      "side": 1,
+      "message": "The test output given to this function is before any limits on its size, right? In case there are rare instances when test output size is quite large, and since this is already best-effort, maybe it\u0027s worthwhile to limit the processing here to no more than the last N bytes for some reasonable N.",
+      "revId": "362e1dd0eafcdf4f115dcb1f3acac2239ff48994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
