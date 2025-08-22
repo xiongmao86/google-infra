@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9ddd79_30028eb7",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-22T00:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39232163_73656a1c",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6bcf8b_c4410aed",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-08-21T23:19:44Z",
       "side": 1,
       "message": "Move this to server.go",
+      "range": {
+        "startLine": 135,
+        "startChar": 24,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6473e45_12f385ff",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-22T00:35:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f6bcf8b_c4410aed",
       "range": {
         "startLine": 135,
         "startChar": 24,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b10b8b5_de618c15",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-22T00:35:58Z",
+      "side": 1,
+      "message": "done by extracting logic outside.",
+      "parentUuid": "45aae783_69e0d221",
+      "range": {
+        "startLine": 56,
+        "startChar": 37,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0f6c44b_9c4bc789",
@@ -117,6 +189,24 @@
       "writtenOn": "2025-08-21T23:19:44Z",
       "side": 1,
       "message": "Do you need to modify NewServer?\n\nI think it is simpler if you do this\n\n```\n\tserver :\u003d NewServer(logger, logDir)\n\tif labserviceAddr !\u003d \"\" {\n\t    if err :\u003d server.initializeByLabservice(labserviceAddr， dutName); err !\u003d nil {\n\t        return fmt.Errof(\"failed to be initialized by lab service.\")\n\t    }\n\t}\n\n```",
+      "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10e25e3_fd8c0684",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-22T00:35:58Z",
+      "side": 1,
+      "message": "not exactly, done.",
+      "parentUuid": "d0f6c44b_9c4bc789",
       "revId": "d85e1bbce8cdd42e088b4cdf360145f9f1fee654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
