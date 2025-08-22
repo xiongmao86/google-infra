@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4d44013_5bce92cf",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-22T08:43:11Z",
+      "side": 1,
+      "message": "Thank you, I will make a change.",
+      "parentUuid": "ee7d04d1_275f5283",
+      "range": {
+        "startLine": 27,
+        "startChar": 63,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "a41632ebe9b90c322a76438ccfc54da6142d404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3718a883_e515e458",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2025-08-22T08:32:38Z",
       "side": 1,
       "message": "nit: GetBoard()",
+      "range": {
+        "startLine": 131,
+        "startChar": 63,
+        "endLine": 131,
+        "endChar": 68
+      },
+      "revId": "a41632ebe9b90c322a76438ccfc54da6142d404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749920c1_1e93223e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-22T08:43:11Z",
+      "side": 1,
+      "message": "Thank you, I will make a change.",
+      "parentUuid": "3718a883_e515e458",
       "range": {
         "startLine": 131,
         "startChar": 63,
@@ -89,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a74d768e_1bea610e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-22T08:43:11Z",
+      "side": 1,
+      "message": "Thank you, I will make a change.",
+      "parentUuid": "4c49dba8_ee5bf78b",
+      "revId": "a41632ebe9b90c322a76438ccfc54da6142d404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5839f9_2caa17d0",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
         "patchSetId": 2
@@ -100,6 +166,24 @@
       "writtenOn": "2025-08-22T08:32:38Z",
       "side": 1,
       "message": "nit: GetBuild()",
+      "revId": "a41632ebe9b90c322a76438ccfc54da6142d404f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdf4f44_c78c3a2e",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/android_services.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-22T08:43:11Z",
+      "side": 1,
+      "message": "Thank you, I will make a change.",
+      "parentUuid": "1f5839f9_2caa17d0",
       "revId": "a41632ebe9b90c322a76438ccfc54da6142d404f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
