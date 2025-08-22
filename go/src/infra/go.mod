@@ -7,9 +7,7 @@ module go.chromium.org/infra
 //
 // To update golangci-lint modify `infra/3pp/tools/golangci-lint/${{platform}}`
 // entry in the DEPS file.
-go 1.24.2
-
-toolchain go1.24.6
+go 1.25.0
 
 require (
 	cloud.google.com/go v0.121.0
