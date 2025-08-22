@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7b6e3f_c60438a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-22T17:42:50Z",
+      "side": 1,
+      "message": "This CL is adding support for gsctool. No one is calling this APIs. We just need to make sure it builds. Please review. Thanks.",
+      "revId": "59c6c1ba9c02e352ed364a8338f59c4c7e8ce170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
