@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1759a9_4735ce8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-08-22T04:05:42Z",
+      "side": 1,
+      "message": "+Alex for approval.",
+      "revId": "e293ccd55bdf53fbcfc4ba689fb36e1a98443705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1035ed_f2a6283e",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/common/helpers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-08-22T04:05:42Z",
+      "side": 1,
+      "message": "May be we should match the results status from AnTS here, but that can be a follow-up CL",
+      "range": {
+        "startLine": 347,
+        "startChar": 8,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "e293ccd55bdf53fbcfc4ba689fb36e1a98443705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
