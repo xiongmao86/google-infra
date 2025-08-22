@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82269e07_fb5a42ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-22T23:22:18Z",
+      "side": 1,
+      "message": "The script doesn\u0027t have permission to clean the cache.\n\nThat\u0027s surprising.",
+      "revId": "59ea976f4d3c659048f42ee50c63a718eeeb1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
