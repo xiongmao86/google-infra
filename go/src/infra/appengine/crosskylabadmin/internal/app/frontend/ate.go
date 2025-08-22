@@ -37,6 +37,11 @@ const (
 	dynamicATEHost = "DYNAMIC_ATE_HOST"
 )
 
+var (
+	// submitMobileHarnessJobFunc makes it possible to mock submitMobileHarnessJob in tests.
+	submitMobileHarnessJobFunc = submitMobileHarnessJob
+)
+
 // ateRepairJobPusher holds the dependencies for submitting ATE repair jobs.
 type ateRepairJobPusher struct {
 	ufsClient ufs.Client
@@ -140,7 +145,7 @@ func (p *ateRepairJobPusher) submitATERepairJobsImpl(ctx context.Context, w http
 		logging.Infof(ctx, "ATE repair found DUT: %s, ATE host: %s", dutName, ateHost)
 		if ateHost == dynamicATEHost {
 			logging.Infof(ctx, "Submitting repair job for ATE dynamic host dut not in swarming: %s, %s", dutName, ateHost)
-			if err := submitMobileHarnessJob(ctx, dutName, ateHost); err != nil {
+			if err := submitMobileHarnessJobFunc(ctx, dutName, ateHost); err != nil {
 				logging.Errorf(ctx, "failed to submit Mobile Harness job for %s: %s", dutName, err)
 				// Continue to the next DUT even if one fails.
 			}
