@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1456757_46937208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-22T20:12:16Z",
+      "side": 1,
+      "message": "This looks more like a @kimjae@chromium.org content review.\n\nTo remove the go.mod and go.sum changes the change will need to be re-uploaded with a workspace that had `gclient sync` ran in it.",
+      "revId": "a074f5ccaac58244e349b2816f55ba002c3bf8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
