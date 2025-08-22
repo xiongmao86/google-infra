@@ -52,6 +52,24 @@
       "parentUuid": "504dce73_8f26bc84",
       "revId": "7276498e132570388220507f41fa2e825b50a973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaf9740_2a43c690",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-22T19:52:48Z",
+      "side": 1,
+      "message": "For LUCI that\u0027s a very good argument. LUCI is go-importable so there might be users out in the wild that this would inconvenience.\n\nLUCI doesn\u0027t really have versions though and makes breaking changes all the time, and fixing that is a bigger issue.",
+      "parentUuid": "094bffcd_e3e31db3",
+      "revId": "7276498e132570388220507f41fa2e825b50a973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
