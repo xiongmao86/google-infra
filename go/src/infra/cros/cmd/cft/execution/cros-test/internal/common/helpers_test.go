@@ -311,3 +311,193 @@ func TestTranslateMoblyResults(t *testing.T) {
 		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
 	}
 }
+
+func TestTranslateMoblyResults_ErrorCase(t *testing.T) {
+	var moblyErrorResultYaml = `
+---
+Requested Tests:
+- test_wifi_with_wpa2_tkip
+Type: TestNameList
+...
+---
+Begin Time: 1755575575597
+Details: Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.
+End Time: 1755575608192
+Extra Errors: {}
+Extras: null
+Parent: null
+Result: ERROR
+Retry Parent: null
+Signature: test_wifi_with_wpa2_tkip-1755575575597
+Stacktrace: "Traceback (most recent call last):\n"
+Termination Signal Type: AndroidWiFiError
+Test Class: SimpleConnectTest_Unstable
+Test Name: test_wifi_with_wpa2_tkip
+Type: Record
+UID: null
+...
+---
+Controller Info:
+-   arch: mipsel_24kc
+    build_profile: ubnt_unifi-6-lite
+    build_time: '2025-08-11T06:54:53.752151879Z'
+    custom_image_name: standard-0.0.1
+    description: OpenWrt 24.10.0 r28427-6df0e3d02a
+    device_name: Ubiquiti UniFi 6 Lite
+    image_type: OpenWrt
+    image_uuid: a2c91eeb-b0fe-44b6-b6a8-98989ae035c2
+    release: 24.10.0
+    revision: r28427-6df0e3d02a
+    router_features: WIFI_ROUTER_FEATURE_IEEE_802_11_B,WIFI_ROUTER_FEATURE_IEEE_802_11_G,WIFI_ROUTER_FEATURE_IEEE_802_11_N,WIFI_ROUTER_FEATURE_IEEE_802_11_A,WIFI_ROUTER_FEATURE_IEEE_802_11_AC,WIFI_ROUTER_FEATURE_DOUBLE_BRIDGE_OVER_VETH,WIFI_ROUTER_FEATURE_IEEE_802_11_AX,WIFI_ROUTER_FEATURE_SAE_EXT_KEY,WIFI_ROUTER_FEATURE_GCMP,WIFI_ROUTER_FEATURE_NOT_U6PLUS_ROUTER
+    serial: chromeos15-row15-rack5-host5-router:22
+    taints: no-all
+    target: ramips/mt7621
+-   arch: mipsel_24kc
+    build_profile: ubnt_unifi-6-lite
+    build_time: '2025-08-11T06:54:53.752151879Z'
+    custom_image_name: standard-0.0.1
+    description: OpenWrt 24.10.0 r28427-6df0e3d02a
+    device_name: Ubiquiti UniFi 6 Lite
+    image_type: OpenWrt
+    image_uuid: a2c91eeb-b0fe-44b6-b6a8-98989ae035c2
+    release: 24.10.0
+    revision: r28427-6df0e3d02a
+    router_features: WIFI_ROUTER_FEATURE_IEEE_802_11_B,WIFI_ROUTER_FEATURE_IEEE_802_11_G,WIFI_ROUTER_FEATURE_IEEE_802_11_N,WIFI_ROUTER_FEATURE_IEEE_802_11_A,WIFI_ROUTER_FEATURE_IEEE_802_11_AC,WIFI_ROUTER_FEATURE_DOUBLE_BRIDGE_OVER_VETH,WIFI_ROUTER_FEATURE_IEEE_802_11_AX,WIFI_ROUTER_FEATURE_SAE_EXT_KEY,WIFI_ROUTER_FEATURE_GCMP,WIFI_ROUTER_FEATURE_NOT_U6PLUS_ROUTER
+    serial: chromeos15-row15-rack5-host5-pcap:22
+    taints: no-all
+    target: ramips/mt7621
+Controller Name: OpenWrtDevice
+Test Class: SimpleConnectTest_Unstable
+Timestamp: 1755575663.0223315
+Type: ControllerInfo
+...
+---
+Controller Info:
+-   build_info:
+        build_characteristics: desktop
+        build_fingerprint: google/corsola/corsola:Baklava/MAIN/13952415:userdebug/dev-keys
+        build_id: MAIN
+        build_product: corsola
+        build_type: userdebug
+        build_version_codename: Baklava
+        build_version_incremental: '13952415'
+        build_version_sdk: '36'
+        build_version_sdk_full: '36.1'
+        debuggable: '1'
+        hardware: android-desktop
+        product_name: corsola
+    model: corsola
+    serial: chromeos15-row15-rack5-host5:5555
+    user_added_info:
+        role: source_device
+Controller Name: AndroidDevice
+Test Class: SimpleConnectTest_Unstable
+Timestamp: 1755575663.0291414
+Type: ControllerInfo
+...
+---
+Error: 1
+Executed: 1
+Failed: 0
+Passed: 0
+Requested: 1
+Skipped: 0
+Type: Summary
+...
+`
+	resultsRootDir := "test_results"
+	startTime := time.UnixMilli(1755575575597)
+	endTime := time.UnixMilli(1755575608192)
+	duration := endTime.Sub(startTime)
+	protoStartTime := timestamppb.New(startTime)
+	expectedStackTrace := "Traceback (most recent call last):\n"
+	expectedAllTestCases := []*api.TestCaseResult{
+		{
+			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+			ResultDirPath: &_go.StoragePath{
+				HostType: _go.StoragePath_LOCAL,
+				Path:     resultsRootDir,
+			},
+			Verdict: &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+			Reason:  "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+			Errors: []*api.TestCaseResult_Error{
+				{
+					Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					StackTrace: expectedStackTrace,
+				},
+			},
+			TestHarness: &api.TestHarness{
+				TestHarnessType: &api.TestHarness_Mobly_{
+					Mobly: &api.TestHarness_Mobly{},
+				},
+			},
+			StartTime: protoStartTime,
+			Duration:  durationpb.New(duration),
+			TestCaseMetadata: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+					Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
+		},
+	}
+	expectedGivenTestCases := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "SimpleConnectTest_Unstable",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "test_wifi_with_wpa2_tkip"},
+					Verdict:    &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+					Reason:     "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					Errors: []*api.TestCaseResult_Error{
+						{
+							Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+							StackTrace: expectedStackTrace,
+						},
+					},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+					StartTime: protoStartTime,
+					Duration:  durationpb.New(duration),
+					TestCaseMetadata: &api.TestCaseMetadata{
+						TestCase: &api.TestCase{
+							Id:   &api.TestCase_Id{Value: "test_wifi_with_wpa2_tkip"},
+							Name: "test_wifi_with_wpa2_tkip",
+						},
+						TestCaseExec: &api.TestCaseExec{
+							TestHarness: &api.TestHarness{
+								TestHarnessType: &api.TestHarness_Mobly_{
+									Mobly: &api.TestHarness_Mobly{},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir)
+	if err != nil {
+		t.Errorf("Cannot translate mobly result: %s", err)
+	}
+
+	if diff := cmp.Diff(gotAllTestCases, expectedAllTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for allTestCases (-got +want):\n%s", diff)
+	}
+
+	if diff := cmp.Diff(gotGivenTestCases, expectedGivenTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
+	}
+}
