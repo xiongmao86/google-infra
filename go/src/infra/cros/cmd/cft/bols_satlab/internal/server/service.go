@@ -811,6 +811,30 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 		}}, nil
 }
 
+// RunGSCTool runs the gsctool command in the specified container.
+func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (*bols.RunGSCToolResponse, error) {
+	s.logger.Println("Receive RunGSCTool Request")
+	// No special parameter validation is noted for gsctool.
+	args := append([]string{"gsctool"}, req.GetParams()...)
+	c, err := dockerClient(ctx, req.StationId.GetContainerName())
+	if err != nil {
+		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
+	}
+
+	stdout, stderr, err := containerExecCmd(ctx, c, req.StationId.GetContainerName(), args, timeRemaining(ctx))
+	if err != nil {
+		// containerExecCmd already includes stderr in the error message.
+		return nil, s.logAndReturnErrorf("fail to execute gsctool command: %w", err)
+	}
+
+	s.logger.Println("Served RunGSCTool Request Successfully")
+	return &bols.RunGSCToolResponse{
+		Output: &bols.OutputStream{
+			Stdout: []byte(stdout),
+			Stderr: []byte(stderr),
+		}}, nil
+}
+
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
