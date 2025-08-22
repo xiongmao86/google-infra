@@ -46,6 +46,7 @@ func getApplication() *cli.Application {
 			tasks.TestStateChange,
 			tasks.ProvisionBtpeers,
 			tasks.Labqual,
+			tasks.SendHeartbeat,
 			tasks.SetFwTarget,
 		},
 	}
