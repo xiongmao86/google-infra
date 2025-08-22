@@ -15,13 +15,16 @@ import (
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
+	"google.golang.org/protobuf/types/known/anypb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
 	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	"go.chromium.org/infra/cros/cmd/cft/common/portdiscovery"
 	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/lib/labservice"
 )
 
 type LsNexus struct {
@@ -45,7 +48,7 @@ type LsNexus struct {
 	currentLogFileName string
 }
 
-func NewServer(logger *log.Logger, artifactDir string) *grpc.Server {
+func NewServer(logger *log.Logger, artifactDir string) (*LsNexus, *grpc.Server) {
 	s := &LsNexus{
 		logger:      logger,
 		artifactDir: artifactDir,
@@ -55,19 +58,32 @@ func NewServer(logger *log.Logger, artifactDir string) *grpc.Server {
 	api.RegisterGenericServiceServer(server, s)
 	reflection.Register(server)
 
-	return server
+	return s, server
 }
 
-func StartServer(name, defaultLogDir string) error {
+func StartServer(ctx context.Context, name, defaultLogDir string) error {
 	var port int
 	var logDir string
+	var labserviceAddr string
+	var dutName string
+
 	flagSet := flag.NewFlagSet(name, flag.ContinueOnError)
 	flagSet.IntVar(&port, "port", 0, "Specify the port for the server. Default value: 0")
 	flagSet.StringVar(&logDir, "logs", defaultLogDir, "Directory used for logs. Default value: "+defaultLogDir)
 	// The tool is expecting to be extended, so we skip the second parameter which is the tool name.
 	// Example usage:
 	// lsnexus server --port=12345 --logs=/tmp/logs
+	flagSet.StringVar(&labserviceAddr, "labservice", "", "Address of the labservice")
+	flagSet.StringVar(&dutName, "dut", "", "Name of the DUT")
+
 	flagSet.Parse(os.Args[2:])
+
+	if labserviceAddr != "" || dutName != "" {
+		// potential request for self-prepartion which requires received both params.
+		if labserviceAddr == "" || dutName == "" {
+			return fmt.Errorf("both -labservice and -dut must be provided if one is provided")
+		}
+	}
 
 	logFile, err := common.CreateLogFile(logDir)
 	if err != nil {
@@ -87,8 +103,14 @@ func StartServer(name, defaultLogDir string) error {
 	if err != nil {
 		return fmt.Errorf("failed to write metadata port: %w", err)
 	}
-	server := NewServer(logger, logDir)
-
+	ls, server := NewServer(logger, logDir)
+	logger.Println("Server created!")
+	if labserviceAddr != "" {
+		if err := ls.initializeByLabservice(ctx, labserviceAddr, dutName); err != nil {
+			return fmt.Errorf("failed to initialize from labservice: %w", err)
+		}
+		logger.Println("Service intialized from labservice")
+	}
 	err = server.Serve(l)
 	if err != nil {
 		return fmt.Errorf("failed to initialize server: %w", err)
@@ -223,4 +245,56 @@ func StartServerForTesting(
 	}
 
 	return addr, stopFunc, nil
+}
+
+func (service *LsNexus) initializeByLabservice(ctx context.Context, labserviceAddr, unit string) error {
+	if unit == "" {
+		return fmt.Errorf("initialize by labservice: unit is not provided")
+	}
+	if labserviceAddr == "" {
+		return fmt.Errorf("initialize by labservice: labservice address is not provided")
+	}
+	topology, err := labservice.DutTopology(ctx, unit, labserviceAddr)
+	if err != nil {
+		return fmt.Errorf("initialize by labservice: failed to get topology for unit %s: %w", unit, err)
+	}
+	if len(topology.GetDuts()) == 0 {
+		return fmt.Errorf("initialize by labservice: no dut found for unit %s", unit)
+	}
+	if len(topology.GetDuts()) > 1 {
+		return fmt.Errorf("initialize by labservice: more than one dut found for unit %s", unit)
+	}
+	dut := topology.GetDuts()[0]
+	req := make(map[string]*anypb.Any)
+	service.parseAndInitService(req, dut)
+	service.initBolsClient("", dut)
+	service.printServiceInfo()
+	return nil
+}
+
+func (service *LsNexus) initBolsClient(bolsAddr string, dut *labapi.Dut) {
+	if bolsAddr == "" {
+		// if not provided then try to read from service or DUT.
+		if service.servodContainer != "" {
+			// BOLS is in a satlab. The BOLS address should be bols:9100
+			bolsAddr = "bols:9100"
+		} else if dut.GetChromeos().GetServo().GetServodAddress().GetAddress() != "" {
+			bolsAddr = fmt.Sprintf("%s:%d",
+				dut.GetChromeos().GetServo().GetServodAddress().GetAddress(), 9100)
+		}
+	}
+	if bolsAddr == "" {
+		service.logger.Println("No BOLS address configured. LSNexus will operate without a BOLS client.")
+		return
+	}
+	service.logger.Println("Connecting to BOLS at address: ", bolsAddr)
+	bolsClient, conn, clientErr := connectToBOLS(bolsAddr) // Use updated connectToBOLS
+	if clientErr != nil {
+		service.logger.Printf("Failed to connect to BOLS at %s: %v\n", bolsAddr, clientErr)
+		// Decide if this is a fatal error for Start. Currently, it logs and continues.
+	} else {
+		service.cl = bolsClient
+		service.bolsConn = conn // Store the connection
+		service.logger.Println("Connected to BOLS")
+	}
 }
