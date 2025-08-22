@@ -30,7 +30,7 @@ func NewExitFastbootdState(service *service.KernelProvisionService) commonutils.
 }
 
 func (s *ExitFastbootdState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	if err := fastboot.RebootOutOfFastboot(ctx, log, s.service.FastbootPath, s.service.DUT.GetChromeos().GetSsh().GetAddress()); err != nil {
+	if err := fastboot.RebootOutOfFastboot(ctx, log, s.service.FastbootPath, s.service.GetDUTAddress()); err != nil {
 		log.Println("Failed to reboot from fastbootd back into normal mode.")
 		return nil, api.InstallResponse_STATUS_POST_PROVISION_SETUP_FAILED, fmt.Errorf("rebooting from fastbootd into normal mode: %w", err)
 	}

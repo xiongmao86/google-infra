@@ -42,10 +42,10 @@ func (s *KernelProvisionCleanUpState) resetGBBFlags(ctx context.Context, log *lo
 	if s.service.OriginalGBBFlags == "" {
 		return fmt.Errorf("original gbb flags not found during kernel-provision cleanup")
 	}
-	if err := gbb.SetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress(), s.service.OriginalGBBFlags); err != nil {
+	if err := gbb.SetGBBFlags(ctx, log, s.service.GetDUTAddress(), s.service.OriginalGBBFlags); err != nil {
 		return fmt.Errorf("setting gbb flags back to original value %s: %w", s.service.OriginalGBBFlags, err)
 	}
-	if newFlags, err := gbb.GetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress()); err != nil {
+	if newFlags, err := gbb.GetGBBFlags(ctx, log, s.service.GetDUTAddress()); err != nil {
 		return fmt.Errorf("checking gbb flags after resetting: %w", err)
 	} else if newFlags != s.service.OriginalGBBFlags {
 		return fmt.Errorf("got gbb flags %s after attempting to reset to original value %s", newFlags, s.service.OriginalGBBFlags)
