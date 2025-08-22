@@ -44,6 +44,7 @@ func LuciBuildExecution() {
 			if isProd {
 				label = common.LabelProd
 			}
+			vars.BBID = fmt.Sprint(st.Build().GetId())
 			err := executeContainerUprev(ctx, dockerKeyFile, label, label, []string{})
 			if err != nil {
 				logging.Infof(ctx, "error found: %s", err)

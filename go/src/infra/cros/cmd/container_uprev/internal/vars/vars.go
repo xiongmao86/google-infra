@@ -8,4 +8,5 @@ import "go.chromium.org/luci/auth"
 
 var (
 	LoginMode = auth.SilentLogin
+	BBID      = ""
 )

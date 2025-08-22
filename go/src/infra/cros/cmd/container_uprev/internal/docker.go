@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/luciexe/build"
 
 	"go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/container_uprev/internal/vars"
 )
 
 const (
@@ -136,7 +137,7 @@ func pushImage(ctx context.Context, fullname string) (stdout string, stderr stri
 
 // buildAndPush builds and pushes the docker image to the artifact
 // directory and returns the sha produced.
-func buildAndPush(ctx context.Context, imageCache *sync.Map, repo *Repository, dir, name, entrypoint, tag string) (containerInfoItem *common.ContainerInfoItem, err error) {
+func buildAndPush(ctx context.Context, imageCache *sync.Map, repo *Repository, dir, name, entrypoint, configName, tag string) (containerInfoItem *common.ContainerInfoItem, err error) {
 	step, ctx := build.StartStep(ctx, "Build and Push")
 	defer func() { step.End(err) }()
 
@@ -167,6 +168,14 @@ func buildAndPush(ctx context.Context, imageCache *sync.Map, repo *Repository, d
 		innerErr = errors.Fmt("failed to push image: %w", innerErr)
 		err = errors.Append(err, innerErr)
 		return
+	}
+
+	// Tag image with LUCI build url.
+	if vars.BBID != "" {
+		urlTag := fmt.Sprintf("%s_bbid_%s", configName, vars.BBID)
+		fullnameWithUrl := fmt.Sprintf(ContainerFormat, repo.Hostname, repo.Project, name, urlTag)
+		tagImage(ctx, localname, fullnameWithUrl)
+		pushImage(ctx, fullnameWithUrl)
 	}
 
 	sha, innerErr := extractDigestFromPushOutput(stdout)
