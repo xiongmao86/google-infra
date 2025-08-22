@@ -5,6 +5,7 @@
 package dutssh
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -22,17 +23,18 @@ func runCommand(args ...string) ([]byte, error) {
 	defer cancel()
 
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
+
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+
 	log.Printf("Running %+v", cmd.Args)
 	stdout, err := cmd.Output()
 	if err != nil {
-		var stderr []byte
-		var exitErr *exec.ExitError
-		if errors.As(err, &exitErr) {
-			stderr = exitErr.Stderr
-		}
-
-		return nil, fmt.Errorf("Failed to run %+v: %w\nstdout: %s\nstderr: %s", cmd.Args, err, string(stdout), string(stderr))
+		return nil, fmt.Errorf("Failed to run %+v: %w\nstdout: %s\nstderr: %s", cmd.Args, err, string(stdout), stderr.String())
 	}
+	// Always log these since `adb connect` always returns 0 (even on failure).
+	log.Printf("stdout: %s\nstderr: %s", string(stdout), stderr.String())
+
 	return stdout, nil
 }
 
