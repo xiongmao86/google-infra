@@ -37,6 +37,11 @@ func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, re
 }
 
 func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) (*fleetconsolerpc.CountRepairMetricsResponse, error) {
+	if filters != "" {
+		filters += " AND "
+	}
+	filters += "host_group != \"\" AND run_target != \"\""
+
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).
 		WithRawSelectClause(`
 			SELECT
@@ -53,8 +58,27 @@ func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) 
 		return nil, err
 	}
 
+	qBuilder, err = queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).
+		WithRawSelectClause(`
+			SELECT
+				COUNT(*) as total_repair_group,
+				COUNT(CASE WHEN priority = 'BREACHED' THEN 1 END) AS breached_repair_group,
+				COUNT(CASE WHEN priority = 'WATCH' THEN 1 END) AS watch_repair_group,
+				COUNT(CASE WHEN priority = 'NICE' THEN 1 END) AS nice_repair_group
+		`).WithWhereClause(filters, nil)
+	if err != nil {
+		return nil, err
+	}
+	repairGroupTableQuery, err := qBuilder.Build(nil)
+	if err != nil {
+		return nil, err
+	}
+
 	actualQuery := fmt.Sprintf(`
 		with agg_table as (
+			%s
+		),
+		repair_group_table as (
 			%s
 		),
 		devices_count as (
@@ -75,18 +99,30 @@ func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) 
 		)
 
 		SELECT
+			r.total_repair_group,
+			r.breached_repair_group,
+			r.watch_repair_group,
+			r.nice_repair_group,
 			d.total_devices,
 			d.offline_devices,
 			h.total_hosts,
 			h.offline_hosts
-		FROM devices_count AS d
+		FROM repair_group_table AS r
+		CROSS JOIN devices_count AS d
 		CROSS JOIN host_count AS h
 		`,
 		strings.TrimSuffix(aggTableQuery.Statement, ";"),
+		strings.TrimSuffix(repairGroupTableQuery.Statement, ";"),
 	)
+	fmt.Printf("actualQuery: %v\n", actualQuery)
 
 	var res fleetconsolerpc.CountRepairMetricsResponse
+	// no need to pass repairGroupTableQuery.Parameters since they are going to be the same and the already share the ${NUMBER}
 	err = db.QueryRowContext(ctx, actualQuery, aggTableQuery.Parameters...).Scan(
+		&res.TotalRepairGroup,
+		&res.BreachedRepairGroup,
+		&res.WatchRepairGroup,
+		&res.NiceRepairGroup,
 		&res.TotalDevices,
 		&res.OfflineDevices,
 		&res.TotalHosts,

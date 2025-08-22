@@ -498,6 +498,10 @@ message CountRepairMetricsResponse {
   int32 offline_hosts = 2;
   int32 total_devices = 3;
   int32 offline_devices = 4;
+  int32 total_repair_group = 5;
+  int32 breached_repair_group = 6;
+  int32 watch_repair_group = 7;
+  int32 nice_repair_group = 8;
 }
 
 message GetRepairMetricsDimensionsRequest {
