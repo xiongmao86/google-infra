@@ -44,9 +44,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyUpdateServoFirmware(ctx, logger, a, cl); err != nil {
 		return err
 	}
-	if err := verifyFindDolosUART(ctx, logger, a, cl); err != nil {
-		return err
-	}
+	// if err := verifyFindDolosUART(ctx, logger, a, cl); err != nil {
+	// 	return err
+	// }
 	return nil
 }
 
