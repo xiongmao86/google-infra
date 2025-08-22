@@ -16,6 +16,24 @@
       "message": "Will it work if we do this?\n\n```\nfunc NewServer(logger *log.Logger, artifactDir string) (*LsNexus)\n```",
       "revId": "6db998cc0177c80fdd3477b898206b837c0113e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aabc47e_b8a6a3bf",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-22T16:35:48Z",
+      "side": 1,
+      "message": "Never mind. I made a mistake.",
+      "parentUuid": "86d3d079_9aa775a0",
+      "revId": "6db998cc0177c80fdd3477b898206b837c0113e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
