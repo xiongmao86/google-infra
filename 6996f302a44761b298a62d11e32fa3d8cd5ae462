@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a858947d_92ef98b1",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-22T10:52:45Z",
+      "side": 1,
+      "message": "FYI only, this is using a deprecated status enumeration.\nSee go/resultdb-test-status-evolution for details about the replacement.",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 35
+      },
+      "revId": "6996f302a44761b298a62d11e32fa3d8cd5ae462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
