@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ab8643_13b6a21e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-22T22:18:32Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/b/8705799293850284865/infra\n\n```\n2025/08/22 22:02:51 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row3-rack8-host11:5555 root\n2025/08/22 22:02:54 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row3-rack8-host11:5555 wait-for-device\n2025/08/22 22:02:55 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row3-rack8-host11:5555 pull /dev/block/by-name/vbmeta_a /tmp/vbmeta-3609969610/vbmeta.img\n2025/08/22 22:02:55 pull_vbmeta_img.go:77: \u003cfoil-provision\u003eSuccessfully pulled vbmeta.img from DUT (path\u003d/tmp/vbmeta-3609969610/vbmeta.img, size\u003d4194304 bytes)\n```",
+      "revId": "98aafdbd1a60502cf74e2a553bd5341c6323bfb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
