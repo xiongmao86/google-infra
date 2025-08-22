@@ -34,6 +34,24 @@
       "parentUuid": "0a8a3d9c_c0439869",
       "revId": "0e408251c03932ce240a96ee063a181de8f01d5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9e9fe3_29485a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-22T18:04:39Z",
+      "side": 1,
+      "message": "I missed the cron.go when I first looked into the codebase. I\u0027ve updated it to match the other cron jobs. I\u0027ve also added the unit test for ate. As for the possible moving to cloud run. I think it\u0027s best just keep it simple. The current crosskylabadmin is too convoluted. I am not sure if we need migration since there is also recovery service in android world.",
+      "parentUuid": "d075ad53_c1706911",
+      "revId": "0e408251c03932ce240a96ee063a181de8f01d5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
