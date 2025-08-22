@@ -25,10 +25,11 @@ func verify(ctx context.Context, logger *log.Logger, a *args) error {
 	defer conn.Close()
 	cl := bols.NewBolsServiceClient(conn)
 
-	if a.testServod {
-		if err := verifyServodAPIs(ctx, logger, a, cl); err != nil {
-			return fmt.Errorf("failed to verify servod related APIs in BOLS at %s: %w", a.bolsAddr, err)
-		}
+	if err := verifyServodAPIs(ctx, logger, a, cl); err != nil {
+		return fmt.Errorf("failed to verify servod related APIs in BOLS at %s: %w", a.bolsAddr, err)
+	}
+	if err := verifyFirmwareAPIs(ctx, logger, a, cl); err != nil {
+		return fmt.Errorf("failed to verify firmware related APIs in BOLS at %s: %w", a.bolsAddr, err)
 	}
 	if err := verifyFileAPIs(ctx, logger, a, cl); err != nil {
 		return fmt.Errorf("failed to verify file related APIs in BOLS at %s: %w", a.bolsAddr, err)

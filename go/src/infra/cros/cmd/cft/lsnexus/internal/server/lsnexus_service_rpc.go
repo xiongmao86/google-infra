@@ -446,6 +446,39 @@ func (s *LsNexus) RunFlashEC(ctx context.Context, req *lsnexus.RunFlashECRequest
 	}, nil
 }
 
+func (s *LsNexus) RunGSCTool(ctx context.Context, req *lsnexus.RunGSCToolRequest) (*lsnexus.RunGSCToolResponse, error) {
+	s.log("Serving RunGSCTool request")
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.RunGSCToolRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Params: req.GetParams(),
+	}
+
+	s.log(fmt.Sprintf("Calling BOLS RunGSCTool with params: %v", bolsReq.Params))
+	bolsRsp, err := s.cl.RunGSCTool(ctx, bolsReq)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS RunGSCTool: %w", err))
+	}
+
+	output := bolsRsp.GetOutput()
+	lsnexusOutput := &lsnexus.OutputStream{}
+	if output != nil {
+		lsnexusOutput.Stdout = output.GetStdout()
+		lsnexusOutput.Stderr = output.GetStderr()
+	}
+
+	return &lsnexus.RunGSCToolResponse{
+		Output: lsnexusOutput,
+	}, nil
+}
+
 func (s *LsNexus) log(args ...any) {
 	if s.logger == nil {
 		return
