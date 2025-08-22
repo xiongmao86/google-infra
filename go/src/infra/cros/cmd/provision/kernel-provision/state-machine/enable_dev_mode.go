@@ -54,7 +54,7 @@ func (s *EnableDevSwitchState) Execute(ctx context.Context, log *log.Logger) (*a
 }
 
 func (s *EnableDevSwitchState) Next() commonutils.ServiceState {
-	return NewEnterFastbootdState(s.service)
+	return NewPullVBMetaImgState(s.service)
 }
 
 func (s *EnableDevSwitchState) Name() string {
