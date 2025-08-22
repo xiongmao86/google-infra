@@ -16,6 +16,24 @@
       "message": "No action needed but I wanted to ask and check: one of the effects of the [go directive](https://go.dev/ref/mod#go-mod-file-go) is that sets the minimum permitted Go toolchain version to use this module, and for any potential downstream users of this module. So this change means if anyone imports wishes to continue to support 1.24 for some time longer, they won\u0027t be able to pick up new versions of go.chromium.org/infra, or to do so, they\u0027d be required to raise their own minimum to 1.25 too. I understand that is the intention of this change.",
       "revId": "7276498e132570388220507f41fa2e825b50a973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cc00d6_5480a9ca",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-22T19:47:56Z",
+      "side": 1,
+      "message": "Oh, I intended to leave this comment in the context of the go.chromium.org/luci module rather than this one. Should\u0027ve posted it on crrev.com/c/6874180.",
+      "parentUuid": "504dce73_8f26bc84",
+      "revId": "7276498e132570388220507f41fa2e825b50a973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
