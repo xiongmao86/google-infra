@@ -203,6 +203,10 @@ func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestRespo
 			TestHarness: result.TestHarness,
 		}
 
+		if result.Errors != nil {
+			childTestCase.Errors = result.Errors
+		}
+
 		childTestCase.TestCaseMetadata = &api.TestCaseMetadata{
 			TestCase: &api.TestCase{
 				Id:   childTestCase.TestCaseId,
@@ -249,12 +253,13 @@ func parseResult(node *yaml.Node, resultsRootDir string) (*api.TestCaseResult, e
 
 func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCaseResult, error) {
 	const (
-		testClassKey = "Test Class"
-		testNameKey  = "Test Name"
-		resultKey    = "Result"
-		detailKey    = "Details"
-		startTimeKey = "Begin Time"
-		endTimeKey   = "End Time"
+		testClassKey  = "Test Class"
+		testNameKey   = "Test Name"
+		resultKey     = "Result"
+		detailKey     = "Details"
+		startTimeKey  = "Begin Time"
+		endTimeKey    = "End Time"
+		stackTraceKey = "Stacktrace"
 	)
 	var name string
 	var class string
@@ -262,6 +267,7 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 	var detail string
 	var startTime time.Time
 	var endTime time.Time
+	var stackTrace string
 
 	nameValue, ok := raw[testNameKey]
 	if !ok {
@@ -303,10 +309,15 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 	} else {
 		testID = name
 	}
+	if stackTraceValue, ok := raw[stackTraceKey]; ok && stackTraceValue != nil {
+		stackTrace = stackTraceValue.(string)
+	}
 
 	duration := endTime.Sub(startTime)
 	protoStartTime := timestamppb.New(startTime)
 	protoDuration := durationpb.New(duration)
+
+	testError := &api.TestCaseResult_Error{Message: detail, StackTrace: stackTrace}
 
 	r := &api.TestCaseResult{
 		TestCaseId: &api.TestCase_Id{Value: testID},
@@ -343,6 +354,7 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 		} else {
 			r.Reason = "Failure reason is not available"
 		}
+		r.Errors = []*api.TestCaseResult_Error{testError}
 	case "SKIP":
 		r.Verdict = &api.TestCaseResult_Skip_{Skip: &api.TestCaseResult_Skip{}}
 		if detail != "" {
@@ -350,6 +362,7 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 		} else {
 			r.Reason = "Skip reason is not available"
 		}
+		r.Errors = []*api.TestCaseResult_Error{testError}
 	}
 	return r, nil
 }
