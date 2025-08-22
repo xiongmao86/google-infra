@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ae289b_9c4a56d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-22T03:38:25Z",
+      "side": 1,
+      "message": "Submitted because the last remaining builder was `infra-try-win`.",
+      "revId": "9b36dc7d2764a10ea5fff9715145e5297e04bf87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
