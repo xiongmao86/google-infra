@@ -14,3 +14,15 @@ test:
 
 clean:
 	$(RM) lsnexus
+
+mhcp:
+	@echo "Copy to local mobileharness directory"
+	@mkdir -p /usr/local/google/mobileharness/ate/cipd_packages/
+	@cp lsnexus /usr/local/google/mobileharness/ate/cipd_packages/
+
+tfcp:
+	@echo "Copy to local tradefed directory"
+	@mkdir -p /tradefed/cipd_packages/
+	@cp lsnexus /tradefed/cipd_packages/
+
+ate: lsnexus mhcp tfcp
