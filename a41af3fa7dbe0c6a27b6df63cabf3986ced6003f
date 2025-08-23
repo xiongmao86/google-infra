@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0f6193_0af7edb3",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-23T20:25:15Z",
+      "side": 1,
+      "message": "Why do you need move this to common? I don\u0027t see any package need this.",
+      "revId": "a41af3fa7dbe0c6a27b6df63cabf3986ced6003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada8335c_54e4b51e",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_common_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-23T20:25:15Z",
+      "side": 1,
+      "message": "We can have this this. I have no problem with this.",
+      "revId": "a41af3fa7dbe0c6a27b6df63cabf3986ced6003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
