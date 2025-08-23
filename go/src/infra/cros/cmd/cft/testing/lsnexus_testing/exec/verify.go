@@ -59,6 +59,9 @@ func verify(ctx context.Context, logger *log.Logger, a *args) error {
 	if err := verifyServodAPIs(ctx, logger, a, cl); err != nil {
 		return fmt.Errorf("failed to verify servod related APIs via LSNexus at %s: %w", lsnexusTestServerAddr, err)
 	}
+	if err := verifyFirmwareAPIs(ctx, logger, a, cl); err != nil {
+		return fmt.Errorf("failed to verify firmware related APIs via LSNexus at %s: %w", lsnexusTestServerAddr, err)
+	}
 	// Verify file-related APIs.
 	if err := verifyFileAPIs(ctx, logger, a, cl); err != nil {
 		return fmt.Errorf("failed to verify file related APIs via LSNexus at %s: %w", lsnexusTestServerAddr, err)
