@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c190a095_45e79328",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_common_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-23T20:16:01Z",
+      "side": 0,
+      "message": "Why do you need to remove etstPrintServiceInfo?",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 25
+      },
+      "revId": "e77490eb56b95ba3c38e319b750847acbe1051cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

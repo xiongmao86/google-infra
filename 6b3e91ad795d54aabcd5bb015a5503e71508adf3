@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed6a661_b84250de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-23T20:16:01Z",
+      "side": 1,
+      "message": "I had a hard time to review both refactoring and new signal handler at the same time. Can we do it two separate CL?",
+      "revId": "6b3e91ad795d54aabcd5bb015a5503e71508adf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e7de76_984499f8",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/service_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-23T20:16:01Z",
+      "side": 1,
+      "message": "Why do we need to epxpose this struct? Only server package use it, right?",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 20
+      },
+      "revId": "6b3e91ad795d54aabcd5bb015a5503e71508adf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
