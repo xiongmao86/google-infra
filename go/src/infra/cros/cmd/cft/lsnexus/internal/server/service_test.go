@@ -52,7 +52,7 @@ func TestStartServod(t *testing.T) {
 		}
 		return &bols.StartServodResponse{}, nil
 	}
-	bolsService := &mockBolsService{
+	bolsService := &MockBolsService{
 		startServodHandler: handler,
 	}
 	stopBols, bolsAddr, err := startMockBolsServer(bolsService)
@@ -115,7 +115,7 @@ func TestStopServod(t *testing.T) {
 		}
 		return &bols.StopServodResponse{}, nil
 	}
-	bolsService := &mockBolsService{
+	bolsService := &MockBolsService{
 		stopServodHandler: handler,
 	}
 	stopBols, bolsAddr, err := startMockBolsServer(bolsService)
@@ -185,7 +185,7 @@ func TestCallServodSet(t *testing.T) {
 		}
 		return &bols.SetServodResponse{}, nil
 	}
-	bolsService := &mockBolsService{
+	bolsService := &MockBolsService{
 		setServodHandler: handler,
 	}
 	stopBols, bolsAddr, err := startMockBolsServer(bolsService)
@@ -264,7 +264,7 @@ func TestCallServodGet(t *testing.T) {
 			Value:   &bols.ServodValue{Value: &bols.ServodValue_StringValue{StringValue: value}},
 		}, nil
 	}
-	bolsService := &mockBolsService{
+	bolsService := &MockBolsService{
 		getServodHandler: handler,
 	}
 	stopBols, bolsAddr, err := startMockBolsServer(bolsService)
@@ -319,43 +319,51 @@ func TestCallServodGet(t *testing.T) {
 }
 
 // service holds info for server.
-type mockBolsService struct {
+type MockBolsService struct {
 	bols.UnimplementedBolsServiceServer
 	startServodHandler func(context.Context, *bols.StartServodRequest) (*bols.StartServodResponse, error)
 	stopServodHandler  func(context.Context, *bols.StopServodRequest) (*bols.StopServodResponse, error)
 	getServodHandler   func(context.Context, *bols.GetServodRequest) (*bols.GetServodResponse, error)
 	setServodHandler   func(context.Context, *bols.SetServodRequest) (*bols.SetServodResponse, error)
+	getFileStatHandler func(context.Context, *bols.GetFileStatRequest) (*bols.GetFileStatResponse, error)
 }
 
-func (s *mockBolsService) StartServod(ctx context.Context, req *bols.StartServodRequest) (*bols.StartServodResponse, error) {
+func (s *MockBolsService) StartServod(ctx context.Context, req *bols.StartServodRequest) (*bols.StartServodResponse, error) {
 	if s.startServodHandler != nil {
 		return s.startServodHandler(ctx, req)
 	}
 	return nil, status.Error(codes.Unimplemented, "method StartServod not implemented")
 }
 
-func (s *mockBolsService) StopServod(ctx context.Context, req *bols.StopServodRequest) (*bols.StopServodResponse, error) {
+func (s *MockBolsService) StopServod(ctx context.Context, req *bols.StopServodRequest) (*bols.StopServodResponse, error) {
 	if s.stopServodHandler != nil {
 		return s.stopServodHandler(ctx, req)
 	}
 	return nil, status.Error(codes.Unimplemented, "method StopServod not implemented")
 }
 
-func (s *mockBolsService) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
+func (s *MockBolsService) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	if s.getServodHandler != nil {
 		return s.getServodHandler(ctx, req)
 	}
 	return nil, status.Error(codes.Unimplemented, "method GetServod not implemented")
 }
 
-func (s *mockBolsService) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
+func (s *MockBolsService) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
 	if s.setServodHandler != nil {
 		return s.setServodHandler(ctx, req)
 	}
 	return nil, status.Error(codes.Unimplemented, "method GetServod not implemented")
 }
 
-func startMockBolsServer(mockServer *mockBolsService) (stopFunc func(), addr string, err error) {
+func (s *MockBolsService) GetFileStat(ctx context.Context, req *bols.GetFileStatRequest) (*bols.GetFileStatResponse, error) {
+	if s.getFileStatHandler != nil {
+		return s.getFileStatHandler(ctx, req)
+	}
+	return nil, status.Error(codes.Unimplemented, "method GetFileStat not implemented")
+}
+
+func startMockBolsServer(mockServer *MockBolsService) (stopFunc func(), addr string, err error) {
 	srv := grpc.NewServer()
 	bols.RegisterBolsServiceServer(srv, mockServer)
 	lis, err := net.Listen("tcp", "localhost:0")

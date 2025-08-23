@@ -20,7 +20,7 @@ const (
 
 func main() {
 	ctx := context.Background()
-	err := server.StartServer(ctx, name, defaultLogDir)
+	err := server.Start(ctx, name, defaultLogDir)
 	if err != nil {
 		log.Println(err.Error())
 		os.Exit(1)
