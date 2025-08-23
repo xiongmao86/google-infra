@@ -16,6 +16,46 @@
       "message": "This CL add implement fur RunGSCTool of LSNexus and add tests for RunGSCTool. Please review.",
       "revId": "96f22658675efba22035f9fa88956980f5238123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37380959_3d111cb9",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-23T00:04:48Z",
+      "side": 1,
+      "message": "nit: we still need this later?",
+      "revId": "96f22658675efba22035f9fa88956980f5238123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60241e8_4930056e",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-23T00:04:48Z",
+      "side": 1,
+      "message": "nit: we still need this later?",
+      "range": {
+        "startLine": 233,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 4
+      },
+      "revId": "96f22658675efba22035f9fa88956980f5238123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
