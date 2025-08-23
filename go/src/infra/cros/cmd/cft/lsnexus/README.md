@@ -11,8 +11,16 @@ The `lsnexus` CLI helps you manage communication with a labstation and Servod. I
 
 ### Example
 
+#### Start service like in CFT
+
+```
+server --port=12345 --logs=/tmp/
+```
+
+#### Start service with self initizlization
+
 ```bash
-lsnexus server --port=12345 --logs=/tmp/ -labservice localhost:1485 -dut chromeos8-row16-rack16-host18
+lsnexus server --port=12345 --logs=/tmp/ -labservice localhost:1485 -dut chromeos8-row14-rack8-host13
 ```
 
 ### Start local labservice
