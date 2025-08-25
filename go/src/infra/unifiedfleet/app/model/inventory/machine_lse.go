@@ -63,6 +63,7 @@ type MachineLSEEntity struct {
 	LogicalZone           string                `gae:"logical_zone"`
 	Realm                 string                `gae:"realm"`
 	Hive                  string                `gae:"hive"`
+	Type                  string                `gae:"type"`
 	// ufspb.MachineLSE cannot be directly used as it contains pointer.
 	MachineLSE []byte `gae:",noindex"`
 }
@@ -84,6 +85,23 @@ func (e *MachineLSEEntity) Validate() error {
 // GetRealm returns the realm for the MachineLSE.
 func (e *MachineLSEEntity) GetRealm() string {
 	return e.Realm
+}
+
+// getMachineLSEType returns the type of the MachineLSE.
+// this is purely added for ds indexing and filtering.
+func getMachineLSEType(p *ufspb.MachineLSE) string {
+	switch p.GetLse().(type) {
+	case *ufspb.MachineLSE_ChromeBrowserMachineLse:
+		return ufspb.MachineLSEType_MACHINE_LSE_TYPE_CHROME_BROWSER.String()
+	case *ufspb.MachineLSE_ChromeosMachineLse:
+		return ufspb.MachineLSEType_MACHINE_LSE_TYPE_CHROME_OS.String()
+	case *ufspb.MachineLSE_AttachedDeviceLse:
+		return ufspb.MachineLSEType_MACHINE_LSE_TYPE_ATTACHED_DEVICE.String()
+	case *ufspb.MachineLSE_AndroidHostLse:
+		return ufspb.MachineLSEType_MACHINE_LSE_TYPE_ANDROID_HOST.String()
+	default:
+		return ufspb.MachineLSEType_MACHINE_LSE_TYPE_UNSPECIFIED.String()
+	}
 }
 
 func newMachineLSERealmEntity(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
@@ -179,6 +197,7 @@ func newMachineLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEnti
 		LogicalZone:           p.GetLogicalZone().String(),
 		Realm:                 p.GetRealm(),
 		Hive:                  hive,
+		Type:                  getMachineLSEType(p),
 	}, nil
 }
 
@@ -726,6 +745,8 @@ func GetMachineLSEIndexedFieldName(input string) (string, error) {
 		field = "logical_zone"
 	case util.HiveFilterName:
 		field = "hive"
+	case util.TypeFilterName:
+		field = "type"
 	default:
 		return "", status.Errorf(codes.InvalidArgument, "Invalid field name %s - field name for host are nic/machine/machineprototype/rpm/rpmport/rpmtype/vlan/servo/servotype/zone/rack/switch/man/free/tag/state/os/vdc(virtualdatacenter)/pools/logicalzone/hive", input)
 	}
@@ -756,6 +777,7 @@ func validateListMachineLSEFilters(filterMap map[string][]any) error {
 		case "pools":
 		case "logical_zone":
 		case "hive":
+		case "type":
 			continue
 		default:
 			return errors.Fmt("Cannot filter on %s", field)
