@@ -16,6 +16,24 @@
       "message": "https://ci.chromium.org/ui/tree-status/buildinfra\n\n\ncode: 7 (PERMISSION_DENIED) desc: tree has not been configured, see go/luci-guide-tree-status#creating-a-tree-and-setting-up-permissions for more information\n\n?",
       "revId": "bdab1bf4a0f9662a5e084afa572aa4d3806d7a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad5daf5_2ca2d12b",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-25T08:06:35Z",
+      "side": 1,
+      "message": "\u003e go/luci-guide-tree-status#creating-a-tree-and-setting-up-permissions for more information\n\nAh, it\u0027s explained here. Thanks.",
+      "parentUuid": "4c2aa109_3bf1b5c0",
+      "revId": "bdab1bf4a0f9662a5e084afa572aa4d3806d7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
