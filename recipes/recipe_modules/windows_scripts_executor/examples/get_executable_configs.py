@@ -42,7 +42,6 @@ DEPS = [
     'windows_adk',
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 PROPERTIES = input_pb.Inputs
 

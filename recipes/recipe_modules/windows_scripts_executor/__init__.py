@@ -12,6 +12,5 @@ DEPS = [
     'recipe_engine/buildbucket', 'powershell', 'qemu'
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 ENV_PROPERTIES = input_pb.EnvProperties
