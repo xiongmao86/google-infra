@@ -14,6 +14,33 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
 
+// Start receives the generic start request, which contains DUT and other
+// attributes needed to set up the LsNexus service. This function initializes
+// the BOLS client for further communication.
+//
+// The start request is expected to contain a message with various key-value
+// pairs that configure the service. The primary keys extracted are:
+//   - "dut": A labapi.Dut protobuf message containing DUT topology information.
+//   - "bols_addr": The address of the BOLS service (e.g., "localhost:8080").
+//   - "board": The board name of the DUT.
+//   - "model": The model name of the DUT.
+//   - "pools": A list of pools the DUT belongs to.
+//   - "servod_serial": The serial number for the servod connection.
+//   - "servod_container": The container name for the servod connection.
+//   - "servod_port": The port number for the servod connection.
+//
+// If some of these values are not provided in the request, the service will
+// attempt to fall back to the values found within the "dut" message.
+//
+// Example of expected structure within the GenericStartRequest:
+//
+//	Message: {
+//	  "dut": <labapi.Dut message>,
+//	  "bols_addr": "127.0.0.1:9006",
+//	  "board": "my-board",
+//	  "model": "my-model",
+//	  ...
+//	}
 func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartRequest) (*api.GenericStartResponse, error) {
 	req := start.GetMessage().GetValues()
 
@@ -54,67 +81,9 @@ func (service *LsNexus) Start(ctx context.Context, start *api.GenericStartReques
 	return &api.GenericStartResponse{}, nil
 }
 
-func (service *LsNexus) parseAndInitService(req map[string]*anypb.Any, dut *labapi.Dut) {
-	if err := extractStringTo(req, "board", &service.board); err != nil {
-		service.logger.Println("Failed to parse board argument: ", err)
-	}
-	if service.board == "" {
-		service.board = dut.GetChromeos().GetDutModel().GetBuildTarget()
-	}
-
-	if err := extractStringTo(req, "model", &service.model); err != nil {
-		service.logger.Println("Failed to parse model argument: ", err)
-	}
-	if service.model == "" {
-		service.model = dut.GetChromeos().GetDutModel().GetModelName()
-	}
-
-	pools, err := extractList(req, "pools")
-	if err != nil {
-		service.logger.Println("Failed to parse pools argument: ", err)
-	}
-	if len(pools) > 0 {
-		service.pools = make([]string, len(pools))
-		for i, pool := range pools {
-			service.pools[i] = pool.GetStringValue()
-		}
-	} else {
-		service.pools = dut.GetPools()
-	}
-
-	if err := extractStringTo(req, "servod_serial", &service.servodSerial); err != nil {
-		service.logger.Println("Failed to parse servod_serial argument: ", err)
-	}
-	if service.servodSerial == "" {
-		service.servodSerial = dut.GetChromeos().GetServo().GetSerial()
-	}
-
-	if err := extractStringTo(req, "servod_container", &service.servodContainer); err != nil {
-		service.logger.Println("Failed to parse servod_container argument: ", err)
-	}
-	if service.servodContainer == "" {
-		service.servodContainer = dut.GetChromeos().GetServo().GetContainerName()
-	}
-
-	if err := extractIntTo(req, "servod_port", &service.servodPort); err != nil {
-		service.logger.Println("Failed to parse servod_port argument: ", err)
-	}
-	if service.servodPort == 0 {
-		service.servodPort = dut.GetChromeos().GetServo().GetServodAddress().GetPort()
-	}
-}
-
-func (service *LsNexus) printServiceInfo() {
-	service.logger.Println("Successfully served Start request")
-	service.logger.Println("board: ", service.board)
-	service.logger.Println("model: ", service.model)
-	service.logger.Println("pools: ", service.pools)
-	service.logger.Println("servod_serial: ", service.servodSerial)
-	service.logger.Println("servod_container: ", service.servodContainer)
-	service.logger.Println("servod_port: ", service.servodPort)
-}
-
-func (service *LsNexus) Stop(ctx context.Context, req *api.GenericStopRequest) (*api.GenericStopResponse, error) {
+// Stop receives the generic stop request. This function closes the BOLS
+// connection and attempts to save the servod logs.
+func (service *LsNexus) Stop(ctx context.Context, _ *api.GenericStopRequest) (*api.GenericStopResponse, error) {
 	service.logger.Println("Received Stop request.")
 	if service.cl == nil {
 		service.logger.Println("LSNexus will not save servod log because there is no BOLS client (service.cl is nil)")
