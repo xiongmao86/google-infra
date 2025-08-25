@@ -8,6 +8,7 @@ package converter
 import (
 	"context"
 	"fmt"
+	"log"
 	"path/filepath"
 
 	"github.com/maruel/subcommands"
@@ -28,7 +29,7 @@ import (
 type convert struct {
 	subcommands.CommandRunBase
 	unitNames      []string
-	lSNexusesAddrs []string
+	lSNexusMap     lsnexusFlag
 	labserviceAddr string
 	resultDir      string
 	mhConfigName   string
@@ -43,13 +44,13 @@ type convert struct {
 
 // ConvertCmd definition for the subcommands package.
 var ConvertCmd = &subcommands.Command{
-	UsageLine: "convert -unit <unit1,unit2,...> -lsnexus <lsnexus1,lsnexus2,...> -labservice <labservice_address> [-tf] [-mh] [-logdir <log_directory>]",
+	UsageLine: "convert -unit <unit1,unit2,...> -lsnexus <dut-name|lsnexus_address> -labservice <labservice_address> [-tf] [-mh] [-logdir <log_directory>]",
 	ShortDesc: "Executes the data conversion with specified parameters.",
 	LongDesc:  "Executes the data conversion with specified parameters. This command converts data from one format to another, using the specified units, lsnexuses, labservice, and optional Tradefed/Mobile Harness modes. It also allows specifying a log directory.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &convert{}
 		c.Flags.Var(flag.StringSlice(&c.unitNames), "unit", "Unit name to convert.")
-		c.Flags.Var(flag.StringSlice(&c.lSNexusesAddrs), "lsnexus", "Lsnexus service address, please provide with the same sequence as unit.")
+		c.Flags.Var(&c.lSNexusMap, "lsnexus", "Lsnexus service address, in format <dut-name|address>. Can be specified multiple times.")
 		c.Flags.StringVar(&c.labserviceAddr, "labservice", "", "Labservice address")
 		c.Flags.BoolVar(&c.tfMode, "tf", false, "Enable Tradefed mode")
 		c.Flags.BoolVar(&c.mhMode, "mh", false, "Enable Mobile Harness mode")
@@ -88,39 +89,60 @@ func (c *convert) Convert(ctx context.Context) error {
 	if err := c.collectDuts(ctx); err != nil {
 		return err
 	}
-	serials, err := duts.ExtractSerials(c.allDuts)
-	if err != nil {
-		return fmt.Errorf("failed to extract serials from duts: %w", err)
-	}
-	if c.tfMode && len(c.allDuts) == 1 {
-		var lsnIps []*labapi.IpEndpoint
-		for _, lsNexus := range c.lSNexusesAddrs {
-			ip, err := toIpEndpoint(lsNexus)
-			if err != nil {
-				return fmt.Errorf("failed to parse lsnexus address %q: %w", lsNexus, err)
-			}
-			lsnIps = append(lsnIps, ip)
+
+	if c.tfMode {
+		params, err := c.generateTFConfig()
+		if err != nil {
+			return err
 		}
-		tfc := duttopology.NewTradefedConfig(serials, lsnIps)
-		for _, p := range tfc.CombinedParams {
+		for _, p := range params {
 			fmt.Println(p)
 		}
 	}
 	if c.mhMode {
 		logger := newLogger(logFile)
-		var metadata []*api.Arg
-		testParams := make(map[string]string)
-		if err := addLSNexus(testParams, c.allDuts, c.lSNexusesAddrs); err != nil {
-			return fmt.Errorf("failed to map lsnexus with duts: %w", err)
+		configPath, err := c.generateMHConfig(logger)
+		if err != nil {
+			return err
 		}
-		moblyConfigPath := filepath.Join(c.resultDir, c.mhConfigName)
-		mhc := duttopology.NewMoblyConfig(logger, serials, metadata, c.allDuts, testParams)
-		if err := mhc.Write(logger, moblyConfigPath); err != nil {
-			return fmt.Errorf("generating Mobly config: %w", err)
-		}
-		fmt.Println("-c " + moblyConfigPath)
+		fmt.Println("-c " + configPath)
 	}
 	return nil
+}
+
+func (c *convert) generateTFConfig() ([]string, error) {
+	serials, err := duts.ExtractSerials(c.allDuts)
+	if err != nil {
+		return nil, fmt.Errorf("failed to extract serials from duts: %w", err)
+	}
+	var lsnIps []*labapi.IpEndpoint
+	for dutName, lsNexusAddr := range c.lSNexusMap {
+		ip, err := toIpEndpoint(lsNexusAddr)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse lsnexus address %q for dut %q: %w", lsNexusAddr, dutName, err)
+		}
+		lsnIps = append(lsnIps, ip)
+	}
+	tfc := duttopology.NewTradefedConfig(serials, lsnIps)
+	return tfc.CombinedParams, nil
+}
+
+func (c *convert) generateMHConfig(logger *log.Logger) (string, error) {
+	serials, err := duts.ExtractSerials(c.allDuts)
+	if err != nil {
+		return "", fmt.Errorf("failed to extract serials from duts: %w", err)
+	}
+	var metadata []*api.Arg
+	testParams := make(map[string]string)
+	for dutName, lsNexusAddr := range c.lSNexusMap {
+		testParams[fmt.Sprintf("lsnexus_%s", dutName)] = lsNexusAddr
+	}
+	moblyConfigPath := filepath.Join(c.resultDir, c.mhConfigName)
+	mhc := duttopology.NewMoblyConfig(logger, serials, metadata, c.allDuts, testParams)
+	if err := mhc.Write(logger, moblyConfigPath); err != nil {
+		return "", fmt.Errorf("generating Mobly config: %w", err)
+	}
+	return moblyConfigPath, nil
 }
 
 func (c *convert) collectDuts(ctx context.Context) error {
