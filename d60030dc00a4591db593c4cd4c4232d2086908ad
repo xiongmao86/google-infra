@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012baa98_28f7c6ab",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/tradefed_utils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-08-25T04:18:57Z",
+      "side": 1,
+      "message": "IIUC, you\u0027re trying to match all test names with all parameters. Is that correct? This will effectively multiply the size of test metadata, since majority of test modules have number of parameters in the range of 2-8.",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "d60030dc00a4591db593c4cd4c4232d2086908ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
