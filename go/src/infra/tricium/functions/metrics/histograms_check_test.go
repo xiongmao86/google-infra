@@ -899,6 +899,144 @@ func TestHistogramsCheck(t *testing.T) {
 
 }
 
+func TestExpandHistograms(t *testing.T) {
+	t.Parallel()
+
+	testCases := []struct {
+		name     string
+		hists    map[string]*histogram
+		variants map[string]*variants
+		want     stringset.Set
+	}{
+		{
+			name: "No tokens",
+			hists: map[string]*histogram{
+				"Test.Hist": {Name: "Test.Hist"},
+			},
+			variants: map[string]*variants{},
+			want:     stringset.NewFromSlice("Test.Hist"),
+		},
+		{
+			name: "Obsolete histogram",
+			hists: map[string]*histogram{
+				"Test.Hist": {Name: "Test.Hist", Obsolete: "obsolete"},
+			},
+			variants: map[string]*variants{},
+			want:     stringset.New(0),
+		},
+		{
+			name: "Explicit token with inline variants",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}", Tokens: []token{{Key: "Token", Variants: []variant{{Name: "Variant1"}, {Name: "Variant2"}}}}},
+			},
+			variants: map[string]*variants{},
+			want:     stringset.NewFromSlice("Test.Variant1", "Test.Variant2"),
+		},
+		{
+			name: "Explicit token with out-of-line variants",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}", Tokens: []token{{Key: "Token", VariantsName: "TokenVariants"}}},
+			},
+			variants: map[string]*variants{
+				"TokenVariants": {Name: "TokenVariants", Variants: []variant{{Name: "VariantA"}, {Name: "VariantB"}}},
+			},
+			want: stringset.NewFromSlice("Test.VariantA", "Test.VariantB"),
+		},
+		{
+			name: "Explicit token with both inline and out-of-line variants",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}", Tokens: []token{{Key: "Token", VariantsName: "TokenVariants", Variants: []variant{{Name: "Variant1"}}}}},
+			},
+			variants: map[string]*variants{
+				"TokenVariants": {Name: "TokenVariants", Variants: []variant{{Name: "VariantA"}}},
+			},
+			want: stringset.NewFromSlice("Test.VariantA", "Test.Variant1"),
+		},
+		{
+			name: "Implicit token",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}"},
+			},
+			variants: map[string]*variants{
+				"Token": {Name: "Token", Variants: []variant{{Name: "VariantA"}, {Name: "VariantB"}}},
+			},
+			want: stringset.NewFromSlice("Test.VariantA", "Test.VariantB"),
+		},
+		{
+			name: "Explicit and implicit tokens",
+			hists: map[string]*histogram{
+				"Test.{Token1}.{Token2}": {Name: "Test.{Token1}.{Token2}", Tokens: []token{{Key: "Token1", Variants: []variant{{Name: "V1"}}}}},
+			},
+			variants: map[string]*variants{
+				"Token2": {Name: "Token2", Variants: []variant{{Name: "V2"}}},
+			},
+			want: stringset.NewFromSlice("Test.V1.V2"),
+		},
+		{
+			name: "Obsolete variant",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}", Tokens: []token{{Key: "Token", Variants: []variant{{Name: "Variant1"}, {Name: "Variant2", Obsolete: "obsolete"}}}}},
+			},
+			variants: map[string]*variants{},
+			want:     stringset.NewFromSlice("Test.Variant1"),
+		},
+		{
+			name: "Duplicate token key in name",
+			hists: map[string]*histogram{
+				"Test.{Token}.{Token}": {Name: "Test.{Token}.{Token}"},
+			},
+			variants: map[string]*variants{
+				"Token": {Name: "Token", Variants: []variant{{Name: "V1"}}},
+			},
+			want: stringset.NewFromSlice("Test.V1.V1"),
+		},
+		{
+			name: "Explicit token takes precedence over implicit",
+			hists: map[string]*histogram{
+				"Test.{Token}": {Name: "Test.{Token}", Tokens: []token{{Key: "Token", Variants: []variant{{Name: "V.Explicit"}}}}},
+			},
+			variants: map[string]*variants{
+				"Token": {Name: "Token", Variants: []variant{{Name: "V.Implicit"}}},
+			},
+			want: stringset.NewFromSlice("Test.V.Explicit"),
+		},
+		{
+			name: "Multiple tokens",
+			hists: map[string]*histogram{
+				"Test.{Token1}.{Token2}": {Name: "Test.{Token1}.{Token2}", Tokens: []token{
+					{Key: "Token1", Variants: []variant{{Name: "V1a"}, {Name: "V1b"}}},
+					{Key: "Token2", Variants: []variant{{Name: "V2a"}, {Name: "V2b"}}},
+				}},
+			},
+			variants: map[string]*variants{},
+			want:     stringset.NewFromSlice("Test.V1a.V2a", "Test.V1a.V2b", "Test.V1b.V2a", "Test.V1b.V2b"),
+		},
+		{
+			name: "Combine out-of-line and inline variants from bug report",
+			hists: map[string]*histogram{
+				"{UserChoice}.Test": {Name: "{UserChoice}.Test", Tokens: []token{{Key: "UserChoice", VariantsName: "TOS", Variants: []variant{{Name: "TOSIgnored"}}}}},
+			},
+			variants: map[string]*variants{
+				"TOS": {Name: "TOS", Variants: []variant{{Name: "TOSAccepted"}, {Name: "TOSDeclined"}}},
+			},
+			want: stringset.NewFromSlice("TOSAccepted.Test", "TOSDeclined.Test", "TOSIgnored.Test"),
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			got := expandHistograms(tc.hists, tc.variants)
+			if diff := got.Difference(tc.want); len(diff) != 0 {
+				t.Errorf("expandHistograms() got %v, want %v, unexpected items: %v", got, tc.want, diff)
+			}
+			if diff := tc.want.Difference(got); len(diff) != 0 {
+				t.Errorf("expandHistograms() got %v, want %v, missing items: %v", got, tc.want, diff)
+			}
+		})
+	}
+}
+
 func makeRange(min, max int) []int {
 	a := make([]int, max-min+1)
 	for i := range a {
