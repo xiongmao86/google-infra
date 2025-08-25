@@ -53,6 +53,7 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetBuild(), should.Equal("release"))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(), should.Equal("gs://chromeos-image-archive/board-release/R123.0.0"))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetVariant(), should.BeEmpty)
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 	})
 
 	ftt.Run("Multi Translation, no grouping", t, func(t *ftt.Test) {
@@ -68,6 +69,8 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		assert.Loosely(t, result.GetRequests()[1].GetScheduleTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[1].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
+		assert.Loosely(t, result.GetRequests()[1].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 
 		request1 := result.GetRequests()[0]
 		request2 := result.GetRequests()[1]
@@ -101,6 +104,7 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets(), should.HaveLength(2))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[1].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 		target1 := result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0]
 		target2 := result.GetRequests()[0].GetScheduleTargets()[1].GetTargets()[0]
 		if target1.GetHwTarget().GetLegacyHw().GetModel() != "model" {
@@ -125,6 +129,8 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		assert.Loosely(t, result.GetRequests()[1].GetScheduleTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[1].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
+		assert.Loosely(t, result.GetRequests()[1].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 		target1 := result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0]
 		target2 := result.GetRequests()[1].GetScheduleTargets()[0].GetTargets()[0]
 		if target1.GetSwTarget().GetLegacySw().GetGcsPath() != "gs://chromeos-image-archive/public-manifest-release/R123.0.0" {
@@ -148,6 +154,7 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets(), should.HaveLength(2))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
 		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[1].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 		target1 := result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0]
 		target2 := result.GetRequests()[0].GetScheduleTargets()[1].GetTargets()[0]
 		if target1.GetHwTarget().GetLegacyHw().GetModel() != "model" {
@@ -157,6 +164,44 @@ func TestCTPv1Tov2Translation(t *testing.T) {
 		}
 		assert.Loosely(t, target1.GetHwTarget().GetLegacyHw().GetModel(), should.Equal("model"))
 		assert.Loosely(t, target2.GetHwTarget().GetLegacyHw().GetModel(), should.Equal("model2"))
+	})
+
+	ftt.Run("With outlive parent", t, func(t *ftt.Test) {
+		requests := map[string]*test_platform.Request{
+			"r1": getCTPv1Request("board", "model", "board-release/R123.0.0", "suite", "", "", false, false),
+		}
+		requests["r1"].Params.Scheduling.CanOutliveParent = test_platform.Request_Params_Scheduling_OUTLIVE_PARENT_YES
+		v2RequestMap, _, _ := builders.NewCTPV2FromV1WithCustomManifestFetcher(context.Background(), requests, MockManifestFetcher, &build.State{}).BuildRequest()
+		result := ConstructCtpv2Req(v2RequestMap)
+
+		assert.Loosely(t, result.GetRequests(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetHwTarget().GetLegacyHw().GetBoard(), should.Equal("board"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetHwTarget().GetLegacyHw().GetModel(), should.Equal("model"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetBuild(), should.Equal("release"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(), should.Equal("gs://chromeos-image-archive/board-release/R123.0.0"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetVariant(), should.BeEmpty)
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_YES))
+	})
+
+	ftt.Run("With outlive parent no", t, func(t *ftt.Test) {
+		requests := map[string]*test_platform.Request{
+			"r1": getCTPv1Request("board", "model", "board-release/R123.0.0", "suite", "", "", false, false),
+		}
+		requests["r1"].Params.Scheduling.CanOutliveParent = test_platform.Request_Params_Scheduling_OUTLIVE_PARENT_NO
+		v2RequestMap, _, _ := builders.NewCTPV2FromV1WithCustomManifestFetcher(context.Background(), requests, MockManifestFetcher, &build.State{}).BuildRequest()
+		result := ConstructCtpv2Req(v2RequestMap)
+
+		assert.Loosely(t, result.GetRequests(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetHwTarget().GetLegacyHw().GetBoard(), should.Equal("board"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetHwTarget().GetLegacyHw().GetModel(), should.Equal("model"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetBuild(), should.Equal("release"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(), should.Equal("gs://chromeos-image-archive/board-release/R123.0.0"))
+		assert.Loosely(t, result.GetRequests()[0].GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetVariant(), should.BeEmpty)
+		assert.Loosely(t, result.GetRequests()[0].GetSuiteRequest().GetCanOutliveParent(), should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_NO))
 	})
 }
 
@@ -220,8 +265,8 @@ func TestGetVariant(t *testing.T) {
 func TestCTP2Grouping(t *testing.T) {
 	ftt.Run("Same build, same suite, diff boards", t, func(t *ftt.Test) {
 		groupings, _ := builders.GroupEligibleV2Requests(context.Background(), []*builders.V2WithKey{
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R123.0.0", "", "suite1", ""),
-			getCTPv2WithKeyRequest("board2", "model1", "release", "board1-release/R123.0.0", "", "suite1", ""),
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_YES),
+			getCTPv2WithKeyRequest("board2", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_YES),
 		})
 
 		assert.Loosely(t, groupings, should.HaveLength(1))
@@ -231,12 +276,31 @@ func TestCTP2Grouping(t *testing.T) {
 		assert.Loosely(t, groupings[0].V2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(),
 			should.Equal(
 				groupings[0].V2.GetScheduleTargets()[1].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath()))
+		assert.Loosely(t, groupings[0].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_YES))
+	})
+
+	ftt.Run("Same build, same suite, diff boards, diff outlive", t, func(t *ftt.Test) {
+		groupings, _ := builders.GroupEligibleV2Requests(context.Background(), []*builders.V2WithKey{
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED),
+			getCTPv2WithKeyRequest("board2", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_YES),
+		})
+
+		assert.Loosely(t, groupings, should.HaveLength(2))
+		assert.Loosely(t, groupings[0].V2.GetScheduleTargets(), should.HaveLength(1))
+		assert.Loosely(t, groupings[1].V2.GetScheduleTargets(), should.HaveLength(1))
+		assert.Loosely(t, groupings[0].V2.GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, groupings[1].V2.GetScheduleTargets()[0].GetTargets(), should.HaveLength(1))
+		assert.Loosely(t, groupings[0].V2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(),
+			should.Equal(
+				groupings[1].V2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath()))
+		assert.Loosely(t, groupings[0].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
+		assert.Loosely(t, groupings[1].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_YES))
 	})
 
 	ftt.Run("Same build, diff suite", t, func(t *ftt.Test) {
 		groupings, _ := builders.GroupEligibleV2Requests(context.Background(), []*builders.V2WithKey{
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R123.0.0", "", "suite1", ""),
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R123.0.0", "", "suite2", ""),
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_NO),
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite2", testapi.SuiteRequest_OUTLIVE_PARENT_YES),
 		})
 
 		assert.Loosely(t, groupings, should.HaveLength(2))
@@ -245,12 +309,14 @@ func TestCTP2Grouping(t *testing.T) {
 		assert.Loosely(t, groupings[0].V2.GetSuiteRequest().GetTestSuite().GetName(),
 			should.NotEqual(
 				groupings[1].V2.GetSuiteRequest().GetTestSuite().GetName()))
+		assert.Loosely(t, groupings[0].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_NO))
+		assert.Loosely(t, groupings[1].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_YES))
 	})
 
 	ftt.Run("Diff build, same suite", t, func(t *ftt.Test) {
 		groupings, _ := builders.GroupEligibleV2Requests(context.Background(), []*builders.V2WithKey{
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R123.0.0", "", "suite1", ""),
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R124.0.0", "", "suite1", ""),
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_YES),
+			getCTPv2WithKeyRequest("board1", "board1-release/R124.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED),
 		})
 
 		assert.Loosely(t, groupings, should.HaveLength(2))
@@ -261,12 +327,14 @@ func TestCTP2Grouping(t *testing.T) {
 		assert.Loosely(t, groupings[0].V2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath(),
 			should.NotEqual(
 				groupings[1].V2.GetScheduleTargets()[0].GetTargets()[0].GetSwTarget().GetLegacySw().GetGcsPath()))
+		assert.Loosely(t, groupings[0].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_YES))
+		assert.Loosely(t, groupings[1].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 	})
 
 	ftt.Run("Diff build, diff suite", t, func(t *ftt.Test) {
 		groupings, _ := builders.GroupEligibleV2Requests(context.Background(), []*builders.V2WithKey{
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R123.0.0", "", "suite1", ""),
-			getCTPv2WithKeyRequest("board1", "model1", "release", "board1-release/R124.0.0", "", "suite2", ""),
+			getCTPv2WithKeyRequest("board1", "board1-release/R123.0.0", "suite1", testapi.SuiteRequest_OUTLIVE_PARENT_NO),
+			getCTPv2WithKeyRequest("board1", "board1-release/R124.0.0", "suite2", testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED),
 		})
 
 		assert.Loosely(t, groupings, should.HaveLength(2))
@@ -280,6 +348,8 @@ func TestCTP2Grouping(t *testing.T) {
 		assert.Loosely(t, groupings[0].V2.GetSuiteRequest().GetTestSuite().GetName(),
 			should.NotEqual(
 				groupings[1].V2.GetSuiteRequest().GetTestSuite().GetName()))
+		assert.Loosely(t, groupings[0].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_NO))
+		assert.Loosely(t, groupings[1].V2.SuiteRequest.CanOutliveParent, should.Equal(testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED))
 	})
 }
 
@@ -325,7 +395,11 @@ func getCTPv1Request(board, model, build, suite, testArgs string, analyticsName 
 	}
 }
 
-func getCTPv2WithKeyRequest(board, model, build, gcsPath, variant, suite, testArgs string) *builders.V2WithKey {
+func getCTPv2WithKeyRequest(board, gcsPath, suite string, canOutliveParent testapi.SuiteRequest_OutliveParent) *builders.V2WithKey {
+	model := "model1"
+	build := "release"
+	variant := ""
+	testArgs := ""
 	ctpReq := &testapi.CTPRequest{
 		Pool: "schedukeTest",
 		SchedulerInfo: &testapi.SchedulerInfo{
@@ -343,7 +417,8 @@ func getCTPv2WithKeyRequest(board, model, build, gcsPath, variant, suite, testAr
 					},
 				},
 			},
-			TestArgs: testArgs,
+			TestArgs:         testArgs,
+			CanOutliveParent: canOutliveParent,
 		},
 		ScheduleTargets: []*testapi.ScheduleTargets{
 			{

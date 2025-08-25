@@ -321,6 +321,13 @@ func buildSuiteRequest(v1 *test_platform.Request) *testapi.SuiteRequest {
 	if v1.GetParams().GetScheduling().GetTrHours() > 0 {
 		tags = append(tags, fmt.Sprintf("tr-hours:%d", v1.GetParams().GetScheduling().GetTrHours()))
 	}
+	canOutliveParent := testapi.SuiteRequest_OUTLIVE_PARENT_UNSPECIFIED
+	switch v1.GetParams().GetScheduling().CanOutliveParent {
+	case test_platform.Request_Params_Scheduling_OUTLIVE_PARENT_YES:
+		canOutliveParent = testapi.SuiteRequest_OUTLIVE_PARENT_YES
+	case test_platform.Request_Params_Scheduling_OUTLIVE_PARENT_NO:
+		canOutliveParent = testapi.SuiteRequest_OUTLIVE_PARENT_NO
+	}
 
 	return &testapi.SuiteRequest{
 		SuiteRequest: &testapi.SuiteRequest_TestSuite{
@@ -336,6 +343,7 @@ func buildSuiteRequest(v1 *test_platform.Request) *testapi.SuiteRequest {
 		IgnoreVariantCategory: v1.GetTestPlan().GetIgnoreVariantCategory(),
 		Tags:                  tags,
 		SkipProvision:         v1.GetParams().GetSkipProvisioning(),
+		CanOutliveParent:      canOutliveParent,
 	}
 }
 
