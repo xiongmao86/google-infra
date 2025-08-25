@@ -60,11 +60,11 @@ def try_builder(name, os):
     )
 
 ci_builder(name = "buildinfra-continuous-linux", os = "Ubuntu-22.04")
-ci_builder(name = "buildinfra-continuous-mac", os = "Mac-11")
+ci_builder(name = "buildinfra-continuous-mac", os = "Mac-12")
 ci_builder(name = "buildinfra-continuous-win", os = "Windows-10")
 
 try_builder(name = "buildinfra-try-linux", os = "Ubuntu-22.04")
-try_builder(name = "buildinfra-try-mac", os = "Mac-11")
+try_builder(name = "buildinfra-try-mac", os = "Mac-12")
 try_builder(name = "buildinfra-try-win", os = "Windows-10")
 
 # Presubmit trybot.
