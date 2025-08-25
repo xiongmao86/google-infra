@@ -39,7 +39,7 @@ func (s *KernelProvisionInitState) Execute(ctx context.Context, log *log.Logger)
 
 // storeOriginalGBBFlags gets the DUT's GBB flags, and stores them in the KernelProvisionService.
 func (s *KernelProvisionInitState) storeOriginalGBBFlags(ctx context.Context, log *log.Logger) error {
-	gbbFlags, err := gbb.GetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress())
+	gbbFlags, err := gbb.GetGBBFlags(ctx, log, s.service.GetDUTAddress())
 	if err != nil {
 		return fmt.Errorf("getting gbb flags: %w", err)
 	}

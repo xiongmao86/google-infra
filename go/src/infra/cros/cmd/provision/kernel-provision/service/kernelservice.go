@@ -40,3 +40,8 @@ func NewKernelProvisionService(kp *api.KernelPrebuilts, osImagePath *storage_pat
 		LocalArtifactPaths: map[string]string{},
 	}
 }
+
+// GetDUTAddress returns the SSH address of the DUT used for this test.
+func (s *KernelProvisionService) GetDUTAddress() string {
+	return s.DUT.GetChromeos().GetSsh().GetAddress()
+}
