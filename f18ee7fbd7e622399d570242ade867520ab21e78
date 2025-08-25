@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6a4bac_938545ff",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T20:34:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f2543942_2f4ba387",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "f18ee7fbd7e622399d570242ade867520ab21e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74212a01_d22b4856",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "no, that is a blocker which hold the progress till the signal is received. if we put it before the log then it will not be start the service.",
       "parentUuid": "74212a01_d22b4856",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "f18ee7fbd7e622399d570242ade867520ab21e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61780864_0525c9b5",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T20:34:11Z",
+      "side": 1,
+      "message": "Sorry, my mistake.",
+      "parentUuid": "502efccb_6db118d2",
       "range": {
         "startLine": 115,
         "startChar": 0,
