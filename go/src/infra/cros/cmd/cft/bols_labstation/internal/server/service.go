@@ -667,6 +667,26 @@ func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (
 		}}, nil
 }
 
+// RunUARTStressTester runs the uart_stress_tester.py command on the labstation.
+func (s *service) RunUARTStressTester(ctx context.Context, req *bols.RunUARTStressTesterRequest) (*bols.RunUARTStressTesterResponse, error) {
+	s.logger.Println("Receive RunUARTStressTester Request")
+	// No specific parameter validation is required at this level.
+	cmd := exec.CommandContext(ctx, "uart_stress_tester.py", req.GetParams()...)
+	var stdout, stderr bytes.Buffer
+	cmd.Stdout = &stdout
+	cmd.Stderr = &stderr
+	if err := cmd.Run(); err != nil {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("failed to run uart_stress_tester.py: %s: %w", stderr.String(), err))
+	}
+	s.logger.Println("Served RunUARTStressTester Request Successfully")
+	return &bols.RunUARTStressTesterResponse{
+		Output: &bols.OutputStream{
+			Stdout: stdout.Bytes(),
+			Stderr: stderr.Bytes(),
+		}}, nil
+}
+
 // GetDolosVersion returns the current dolos version.
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
