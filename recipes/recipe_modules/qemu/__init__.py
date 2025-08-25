@@ -12,4 +12,3 @@ DEPS = [
     'recipe_engine/json',
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'

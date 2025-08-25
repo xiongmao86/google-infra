@@ -9,7 +9,6 @@ DEPS = [
     'qemu', 'recipe_engine/raw_io', 'recipe_engine/json', 'recipe_engine/path'
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 
 def RunSteps(api):

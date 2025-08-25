@@ -11,7 +11,6 @@ from PB.go.chromium.org.luci.buildbucket.proto import common as common_pb2
 
 from RECIPE_MODULES.infra.support_3pp.resolved_spec import PACKAGE_EPOCH
 
-PYTHON_VERSION_COMPATIBILITY = "PY3"
 
 DEPS = [
     'recipe_engine/buildbucket',

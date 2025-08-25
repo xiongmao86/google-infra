@@ -8,7 +8,6 @@ from recipe_engine.post_process import DropExpectation
 
 from PB.go.chromium.org.luci.buildbucket.proto.common import GerritChange
 
-PYTHON_VERSION_COMPATIBILITY = 'PY2+3'
 
 DEPS = [
     'infra_checkout',

@@ -14,7 +14,6 @@ DEPS = [
     'recipe_engine/properties', 'recipe_engine/platform'
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 PROPERTIES = vm.QEMU_VM
 

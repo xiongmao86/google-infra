@@ -17,7 +17,6 @@ DEPS = [
     'recipe_engine/path',
 ]
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 PROPERTIES = wib.Image
 
