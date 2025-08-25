@@ -154,6 +154,7 @@ func extractFileFromZip(zipPath, fileToExtract string) (string, error) {
 		if err != nil {
 			return "", fmt.Errorf("failed to create temporary file: %w", err)
 		}
+		defer tempFile.Close()
 		_, err = io.Copy(tempFile, zippedFile)
 		if err != nil {
 			return "", fmt.Errorf("failed to copy zip member to temporary file: %w", err)

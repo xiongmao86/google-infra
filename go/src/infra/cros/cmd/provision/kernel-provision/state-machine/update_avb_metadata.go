@@ -12,7 +12,10 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strconv"
+	"strings"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
@@ -72,10 +75,12 @@ func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (
 		s.dynamicallyUpdatedPartitionImagesDir = dir
 	}
 
-	// TODO: b/425976596 - Update the hashtree footers for any partitions
-	// whose ramdisks were overwritten. This must come before updating
-	// vbmeta.img, because vbmeta.img's hash calculation depends on these
-	// partitions.
+	// Update the AVB hashtree footers on the DUT for all dynamically
+	// updated partitions. This must come before updating vbmeta.img,
+	// because vbmeta.img's hash calculation depends on these rewrites.
+	if err := s.updateHashFooters(ctx, log); err != nil {
+		return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("updating hash footers: %w", err)
+	}
 
 	// TODO: b/425976596 - Update the VBMeta struct in vbmeta.img.
 	if err := s.updateVBMeta(); err != nil {
@@ -120,6 +125,67 @@ func (s *UpdateAVBMetadataState) fetchDynamicallyUpdatedPartitionImages(ctx cont
 		}
 	}
 	return dir, nil
+}
+
+// updateHashFooters rewrites the AVB hash footer on the local image file for
+// any partition images that were dynamically updated, and then flashes the
+// updated images (with updated footers) onto the DUT.
+func (s *UpdateAVBMetadataState) updateHashFooters(ctx context.Context, log *log.Logger) error {
+	for _, pi := range s.service.KPRequest.GetPartitionImages() {
+		// We only need to update hash footers for partitions that were
+		// dynamically updated: i.e., where only a ramdisk fragment was
+		// provisioned.
+		if pi.GetRamdiskName() == "" {
+			continue
+		}
+
+		imagePath := filepath.Join(s.dynamicallyUpdatedPartitionImagesDir, fmt.Sprintf("%s.img", pi.GetPartitionName()))
+		imageInfo, err := os.Stat(imagePath)
+		if err != nil {
+			return fmt.Errorf("failed to read image file for dynamically updated partition %s at %s: %w", pi.GetPartitionName(), imagePath, err)
+		}
+
+		// Get the partition name without the "_a" or "_b" suffix.
+		// For example, vendor_boot_a would become vendor_boot.
+		var shortPartitionName string
+		if strings.HasSuffix(pi.GetPartitionName(), "_a") {
+			shortPartitionName, _ = strings.CutSuffix(pi.GetPartitionName(), "_a")
+		} else if strings.HasSuffix(pi.GetPartitionName(), "_b") {
+			shortPartitionName, _ = strings.CutSuffix(pi.GetPartitionName(), "_b")
+		} else {
+			shortPartitionName = pi.GetPartitionName()
+		}
+
+		// Run avbtool to rewrite the hash footer on the local file.
+		// The local file will be modified in-place.
+		avbToolArgs := []string{
+			"add_hash_footer",
+			"--image",
+			imagePath,
+			"--partition_name",
+			shortPartitionName,
+			"--partition_size",
+			strconv.FormatInt(imageInfo.Size(), 10),
+			"--salt",
+			"deadbeef",
+		}
+		cmd := exec.CommandContext(ctx, s.service.AVBToolPath, avbToolArgs...)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			log.Printf("Error running avbtool with args %+v:\n%s\n", avbToolArgs, out)
+			return fmt.Errorf("error running avbtool: %w", err)
+		}
+		log.Printf("Updated AVB hash footer for partition %s at %s.", pi.GetPartitionName(), imagePath)
+
+		// Run fastboot flash to write the updated image to the DUT.
+		fastbootArgs := []string{"flash", pi.GetPartitionName(), imagePath}
+		cmd = fastboot.CommandContext(ctx, s.service.FastbootPath, fastbootArgs, s.service.GetDUTAddress())
+		if out, err := cmd.CombinedOutput(); err != nil {
+			log.Printf("Error running fastboot with args %+v:\n%s\n", fastbootArgs, out)
+			return fmt.Errorf("error running fastboot flash: %w", err)
+		}
+		log.Printf("Flashed partition %s with new AVB hash footer.", pi.GetPartitionName())
+	}
+	return nil
 }
 
 // updateVBMeta writes a new vbmeta.img onto the DUT.
