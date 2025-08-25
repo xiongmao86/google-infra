@@ -3,7 +3,7 @@ create {
   source {
     url {
       download_url: "https://www.7-zip.org/a/7z2409-src.tar.xz"
-      version: "24.09"
+      version: "25.01"
       extension: "tar.xz"
     }
     patch_dir: "patches"
