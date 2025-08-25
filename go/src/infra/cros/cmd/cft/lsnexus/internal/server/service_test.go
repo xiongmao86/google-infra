@@ -325,6 +325,7 @@ type mockBolsService struct {
 	stopServodHandler  func(context.Context, *bols.StopServodRequest) (*bols.StopServodResponse, error)
 	getServodHandler   func(context.Context, *bols.GetServodRequest) (*bols.GetServodResponse, error)
 	setServodHandler   func(context.Context, *bols.SetServodRequest) (*bols.SetServodResponse, error)
+	getFileStatHandler func(context.Context, *bols.GetFileStatRequest) (*bols.GetFileStatResponse, error)
 }
 
 func (s *mockBolsService) StartServod(ctx context.Context, req *bols.StartServodRequest) (*bols.StartServodResponse, error) {
@@ -353,6 +354,13 @@ func (s *mockBolsService) SetServod(ctx context.Context, req *bols.SetServodRequ
 		return s.setServodHandler(ctx, req)
 	}
 	return nil, status.Error(codes.Unimplemented, "method GetServod not implemented")
+}
+
+func (s *mockBolsService) GetFileStat(ctx context.Context, req *bols.GetFileStatRequest) (*bols.GetFileStatResponse, error) {
+	if s.getFileStatHandler != nil {
+		return s.getFileStatHandler(ctx, req)
+	}
+	return nil, status.Error(codes.Unimplemented, "method GetFileStat not implemented")
 }
 
 func startMockBolsServer(mockServer *mockBolsService) (stopFunc func(), addr string, err error) {
