@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bd87656_6cc63785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T16:11:27Z",
+      "side": 1,
+      "message": "Not sure if this comment was seen. Unresolve it for now.",
+      "parentUuid": "1ed6a661_b84250de",
+      "revId": "6b3e91ad795d54aabcd5bb015a5503e71508adf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9e7de76_984499f8",
         "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/service_test.go",
         "patchSetId": 1
