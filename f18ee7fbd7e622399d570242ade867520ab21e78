@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac4de1f_b4a83ad5",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T18:32:49Z",
+      "side": 1,
+      "message": "Should it done before the server.Serve call.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "f18ee7fbd7e622399d570242ade867520ab21e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74212a01_d22b4856",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T18:32:49Z",
+      "side": 1,
+      "message": "I think it is better to put it inside go func() before \n\n```\n\t\tls.logger.Printf(\"Starting %s on %s\", name, l.Addr().String())\n```",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "f18ee7fbd7e622399d570242ade867520ab21e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
