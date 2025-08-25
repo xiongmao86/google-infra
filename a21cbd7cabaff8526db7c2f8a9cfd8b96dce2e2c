@@ -22,6 +22,30 @@
       },
       "revId": "a21cbd7cabaff8526db7c2f8a9cfd8b96dce2e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece7914_23f2b7f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-25T17:13:10Z",
+      "side": 1,
+      "message": "thanks for example message. which ai generated it?",
+      "parentUuid": "d159858c_60383077",
+      "range": {
+        "startLine": 9,
+        "startChar": 143,
+        "endLine": 9,
+        "endChar": 144
+      },
+      "revId": "a21cbd7cabaff8526db7c2f8a9cfd8b96dce2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
