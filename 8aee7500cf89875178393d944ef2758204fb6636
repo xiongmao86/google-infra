@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7afacc0_adb2131d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-25T22:51:16Z",
+      "side": 1,
+      "message": "This CL implements RunUARTStressTester for LsNexus and BOLS. Nobody is using this service yet. Testing will be done after the containers are created. Please review. Thanks.",
+      "revId": "8aee7500cf89875178393d944ef2758204fb6636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
