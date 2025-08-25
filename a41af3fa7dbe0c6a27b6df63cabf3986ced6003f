@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4016b9_9393b253",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-25T02:05:04Z",
+      "side": 1,
+      "message": "the code shared between server and rpc, the server file more for grp-service creation and an another file to work with GenericService. i just try to split the parts to organize files and add more test for testing.",
+      "parentUuid": "6d0f6193_0af7edb3",
+      "revId": "a41af3fa7dbe0c6a27b6df63cabf3986ced6003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ada8335c_54e4b51e",
