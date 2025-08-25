@@ -265,6 +265,9 @@ func buildResultReportingArgs(logger *log.Logger, metadata *api.ExecutionMetadat
 		cmd = append(cmd, "--invocation-data", "android-build-environment=prod")
 	}
 
+	// Use this property to indicate the results uploader is using TF Plugin.
+	cmd = append(cmd, "--invocation-data", fmt.Sprintf("invocation-property=tfplugin:%s", strconv.FormatBool(uploadToAnts)))
+
 	return cmd
 }
 
