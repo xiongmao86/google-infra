@@ -5,10 +5,13 @@
 package converter
 
 import (
+	"os"
 	"sort"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+
+	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
 
 func TestConvert_Run(t *testing.T) {
@@ -18,7 +21,7 @@ func TestConvert_Run(t *testing.T) {
 		name           string
 		args           []string
 		unitNames      []string
-		lSNexusesAddrs []string
+		lSNexusMap     lsnexusFlag
 		labserviceAddr string
 		resultDir      string
 		tfMode         bool
@@ -30,9 +33,9 @@ func TestConvert_Run(t *testing.T) {
 	testCases := []testCase{
 		{
 			name:           "valid input",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-tf", "-mh", "-logdir", "testlogs"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-tf", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -42,9 +45,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "valid input with default logdir",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-tf", "-mh"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-tf", "-mh"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "logs",
 			tfMode:         true,
@@ -54,9 +57,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "valid input with empty unit",
-			args:           []string{"-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-tf", "-mh", "-logdir", "testlogs"},
+			args:           []string{"-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-tf", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -68,7 +71,7 @@ func TestConvert_Run(t *testing.T) {
 			name:           "valid input with empty lsnexus",
 			args:           []string{"-unit", "unit1", "-unit", "unit2", "-labservice", "testlab", "-tf", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{},
+			lSNexusMap:     nil,
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -78,9 +81,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "missing labservice",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-tf", "-mh", "-logdir", "testlogs"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-tf", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -90,9 +93,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "valid input with tf only",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-tf", "-logdir", "testlogs"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-tf", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -102,9 +105,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "valid input with mh only",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-mh", "-logdir", "testlogs"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         false,
@@ -114,9 +117,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "valid input with no tf or mh",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-logdir", "testlogs"},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-logdir", "testlogs"},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "testlogs",
 			tfMode:         false,
@@ -126,9 +129,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "missing unit and labservice",
-			args:           []string{"-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-tf", "-mh", "-logdir", "testlogs"},
+			args:           []string{"-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-tf", "-mh", "-logdir", "testlogs"},
 			unitNames:      []string{},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "",
 			resultDir:      "testlogs",
 			tfMode:         true,
@@ -138,9 +141,9 @@ func TestConvert_Run(t *testing.T) {
 		},
 		{
 			name:           "invalid logdir value",
-			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "lsnexus1", "-lsnexus", "lsnexus2", "-labservice", "testlab", "-tf", "-mh", "-logdir", ""},
+			args:           []string{"-unit", "unit1", "-unit", "unit2", "-lsnexus", "dut1=localhost:9101", "-lsnexus", "dut2=localhost:9102", "-labservice", "testlab", "-tf", "-mh", "-logdir", ""},
 			unitNames:      []string{"unit1", "unit2"},
-			lSNexusesAddrs: []string{"lsnexus1", "lsnexus2"},
+			lSNexusMap:     lsnexusFlag{"dut1": "localhost:9101", "dut2": "localhost:9102"},
 			labserviceAddr: "testlab",
 			resultDir:      "",
 			tfMode:         true,
@@ -167,10 +170,8 @@ func TestConvert_Run(t *testing.T) {
 			} else if diff := cmp.Diff(cmd.unitNames, tc.unitNames, trans); diff != "" {
 				t.Errorf("Units = %v, want %v, diff = %v", cmd.unitNames, tc.unitNames, diff)
 			}
-			if len(cmd.lSNexusesAddrs) == 0 && len(tc.lSNexusesAddrs) == 0 {
-				// Both are empty
-			} else if !cmp.Equal(cmd.lSNexusesAddrs, tc.lSNexusesAddrs, trans) {
-				t.Errorf("LSNexuses =  %v, want %v", cmd.lSNexusesAddrs, tc.lSNexusesAddrs)
+			if diff := cmp.Diff(cmd.lSNexusMap, tc.lSNexusMap); diff != "" {
+				t.Errorf("LSNexusMap = %v, want %v, diff = %v", cmd.lSNexusMap, tc.lSNexusMap, diff)
 			}
 			if cmd.labserviceAddr != tc.labserviceAddr {
 				t.Errorf("Labservice = %v, want %v", cmd.labserviceAddr, tc.labserviceAddr)
@@ -185,5 +186,107 @@ func TestConvert_Run(t *testing.T) {
 				t.Errorf("LogDir = %v, want %v", cmd.resultDir, tc.resultDir)
 			}
 		})
+	}
+}
+
+func TestGenerateTFConfig(t *testing.T) {
+	t.Parallel()
+	c := &convert{
+		allDuts: []*labapi.Dut{
+			{
+				Id: &labapi.Dut_Id{Value: "dut1"},
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						Ssh: &labapi.IpEndpoint{Address: "192.168.1.1", Port: 22},
+					},
+				},
+			},
+		},
+		lSNexusMap: lsnexusFlag{"dut1": "localhost:9101"},
+	}
+	params, err := c.generateTFConfig()
+	if err != nil {
+		t.Fatalf("generateTFConfig failed: %v", err)
+	}
+	if len(params) == 0 {
+		t.Errorf("generateTFConfig returned no params")
+	}
+}
+
+func TestGenerateMHConfig(t *testing.T) {
+	t.Parallel()
+	tmpDir := t.TempDir()
+	c := &convert{
+		allDuts: []*labapi.Dut{
+			{
+				Id: &labapi.Dut_Id{Value: "my-test-dut"},
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						Ssh:  &labapi.IpEndpoint{Address: "my-test-dut", Port: 22},
+						Name: "my-test-dut",
+						BluetoothPeers: []*labapi.BluetoothPeer{
+							{Hostname: "my-test-dut-btpeer1"},
+							{Hostname: "my-test-dut-btpeer2"},
+							{Hostname: "my-test-dut-btpeer3"},
+							{Hostname: "my-test-dut-btpeer4"},
+						},
+						Chameleon: &labapi.Chameleon{
+							Hostname: "my-test-dut-chameleon",
+						},
+					},
+				},
+			},
+		},
+		lSNexusMap:   lsnexusFlag{"my-test-dut": "localhost:9100"},
+		resultDir:    tmpDir,
+		mhConfigName: "test_config.yml",
+	}
+	logFile, err := createLogFile(tmpDir)
+	if err != nil {
+		t.Fatalf("failed to create log file: %v", err)
+	}
+	defer logFile.Close()
+	logger := newLogger(logFile)
+	configPath, err := c.generateMHConfig(logger)
+	if err != nil {
+		t.Fatalf("generateMHConfig failed: %v", err)
+	}
+	if configPath == "" {
+		t.Errorf("generateMHConfig returned empty config path")
+	}
+
+	// Verify the content of the generated file.
+	content, err := os.ReadFile(configPath)
+	if err != nil {
+		t.Fatalf("failed to read generated config file: %v", err)
+	}
+
+	wantContent := `TestBeds:
+- Name: LocalTestBed
+  TestParams:
+    lsnexus_my-test-dut: localhost:9100
+  Controllers:
+    AndroidDevice:
+    - serial: my-test-dut:5555
+      role: source_device
+    BtReferenceDevice:
+    - hostname: my-test-dut-btpeer1
+      username: root
+      password: test0000
+    - hostname: my-test-dut-btpeer2
+      username: root
+      password: test0000
+    - hostname: my-test-dut-btpeer3
+      username: root
+      password: test0000
+    - hostname: my-test-dut-btpeer4
+      username: root
+      password: test0000
+    ChameleonDevice:
+    - chameleon_ip: my-test-dut-chameleon
+      chameleon_xmlrpc_port: "9992"
+`
+	if diff := cmp.Diff(wantContent, string(content)); diff != "" {
+		t.Errorf("config file content mismatch (-want +got):\n%s", diff)
 	}
 }
