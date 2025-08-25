@@ -20,6 +20,7 @@ infra.console_view(
 infra.cq_group(
     name = "buildinfra",
     repo = REPO_URL,
+    tree_status_name = "buildinfra",
 )
 
 def ci_builder(name, os):
