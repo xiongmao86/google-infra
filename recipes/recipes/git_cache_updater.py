@@ -13,7 +13,6 @@ from PB.go.chromium.org.luci.buildbucket.proto import common as bb_common_pb
 from PB.recipes.infra import git_cache_updater as git_cache_updater_pb
 
 
-PYTHON_VERSION_COMPATIBILITY = "PY2+3"
 
 DEPS = [
   'recipe_engine/buildbucket',

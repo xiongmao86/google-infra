@@ -7,7 +7,6 @@
 from PB.recipes.infra.cv_testing import tryjob as pb
 from PB.go.chromium.org.luci.common.proto.findings import findings as findings_pb
 
-PYTHON_VERSION_COMPATIBILITY = 'PY2+3'
 
 DEPS = [
     'recipe_engine/buildbucket',

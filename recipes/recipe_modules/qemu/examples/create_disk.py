@@ -9,7 +9,6 @@ from textwrap import dedent
 
 DEPS = ['qemu', 'recipe_engine/path', 'recipe_engine/raw_io']
 
-PYTHON_VERSION_COMPATIBILITY = 'PY3'
 
 
 def RunSteps(api):
