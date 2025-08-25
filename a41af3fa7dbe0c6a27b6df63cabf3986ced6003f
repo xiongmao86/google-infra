@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1588400a_d3c538c8",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/lsnexus_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-25T03:50:35Z",
+      "side": 1,
+      "message": "i can rename to lsnexus.go, just wonder if will confuse more. let me know what you think. if that is ok to rename after merge then I will prefer it.",
+      "parentUuid": "8e4016b9_9393b253",
+      "revId": "a41af3fa7dbe0c6a27b6df63cabf3986ced6003f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ada8335c_54e4b51e",
