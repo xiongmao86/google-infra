@@ -336,6 +336,21 @@ func (cmd *TranslateV1ToV2Cmd) constructCtpReqFromEncodedTestJobMsg(ctx context.
 	return nil
 }
 
+func getQsAccountFromArgs(testJobMsg *common.TestJobMessage) (string, error) {
+	if testJobMsg.Test != nil {
+		for _, arg := range testJobMsg.Test.Args {
+			if arg.Key == "qs_account" {
+				// qs_account should have exactly one value.
+				if len(arg.Values) != 1 {
+					return "", fmt.Errorf("exactly one value is expected for qs_account, found %d", len(arg.Values))
+				}
+				return arg.Values[0], nil
+			}
+		}
+	}
+	return "", nil
+}
+
 func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg *common.TestJobMessage, buildState *build.State) error {
 	var err error
 	triggerType := getTriggerType(testJobMsg)
@@ -352,7 +367,10 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 		// Default to dut_pool_quota
 		ctpReq.Pool = common.DefaultQuotaPool
 	}
-	ctpReq.SchedulerInfo = buildSchedulerInfo(ctpReq.Pool, triggerType)
+	ctpReq.SchedulerInfo, err = buildSchedulerInfo(testJobMsg, ctpReq.Pool, triggerType)
+	if err != nil {
+		return errors.Fmt("build scheduler info err: %s: %w", err.Error(), err)
+	}
 	ctpReq.KarbonFilters = getKarbonFilters(testJobMsg)
 	ctpReq.RunDynamic = true
 
@@ -371,7 +389,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 	testType := common.OSTestType // default to OS type testing if not provided by ATP
 	plan := ""
 	testArgs := ""
-	skipProvisioning := false
 
 	executionMetadata := &api.ExecutionMetadata{}
 	if testJobMsg.Test != nil {
@@ -425,6 +442,9 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 				executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: "plan", Value: plan})
 			} else if arg.Key == "test_args" {
 				testArgs = arg.Values[0]
+			} else if arg.Key == "qs_account" {
+				// Ignore qs_account arg, it will be parsed seperately to build scheduler info.
+				continue
 			} else if arg.Key == "karbon_filter_binary_args" || arg.Key == "karbon_filter_binary_names" {
 				// Ignore karbon_filter args, they will be parsed separately.
 				continue
@@ -438,9 +458,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 					return nil, fmt.Errorf("invalid value for timeout_minutes: %w", err)
 				}
 				maxDuration = &durationpb.Duration{Seconds: timeoutMinutes * 60}
-			} else if arg.Key == "skip_provisioning" {
-				// The key being present means the boolean is considered true, otherwise defaults to false.
-				skipProvisioning = true
 			} else {
 				for _, value := range arg.Values {
 					// add each value separately since we don't wanna enforce any parsing rule for downstream
@@ -515,8 +532,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 		MaximumDuration: maxDuration,
 		MaxInShard:      int64(maxInShard),
 		DddSuite:        dddSuite,
-		RetryCount:      retryCount,
-		SkipProvision:   skipProvisioning}, nil
+		RetryCount:      retryCount}, nil
 }
 
 func populatePrimaryBuildInfo(build *common.BuildMessage, executionMetadata *api.ExecutionMetadata) {
@@ -796,26 +812,34 @@ func getKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
 	return filters
 }
 
-func buildSchedulerInfo(pool string, triggerType ATPTriggerType) *api.SchedulerInfo {
-	if pool == common.DefaultQuotaPool {
-		// For mainpool, run through Scheduke with QSaccount specified for different priority
-		qsAccount := "unmanaged_p1"
-		if triggerType == PresubmitBlocking {
-			qsAccount = common.ATPBlockingQuotaAccount
-		} else if triggerType == PostsubmitBlocking {
-			qsAccount = "postsubmit"
-		}
+func buildSchedulerInfo(testJobMsg *common.TestJobMessage, pool string, triggerType ATPTriggerType) (*api.SchedulerInfo, error) {
+	qsAccount, err := getQsAccountFromArgs(testJobMsg)
+	if err != nil {
+		return nil, err
+	}
 
-		return &api.SchedulerInfo{
-			QsAccount: qsAccount,
-			Scheduler: api.SchedulerInfo_SCHEDUKE,
+	// If no qs_account is provided, derive it based on pool and trigger type.
+	if qsAccount == "" {
+		if pool == common.DefaultQuotaPool {
+			// For mainpool, run through Scheduke with QSaccount specified for different priority
+			switch triggerType {
+			case PresubmitBlocking:
+				qsAccount = common.ATPBlockingQuotaAccount
+			case PostsubmitBlocking:
+				qsAccount = "postsubmit"
+			default:
+				qsAccount = "unmanaged_p1"
+			}
+		} else {
+			// In non-mainpool, everything runs with highest pri now
+			qsAccount = common.ATPBlockingQuotaAccount
 		}
 	}
 
 	return &api.SchedulerInfo{
-		QsAccount: common.ATPBlockingQuotaAccount, // In non-mainpool, everything runs with highest pri now
+		QsAccount: qsAccount,
 		Scheduler: api.SchedulerInfo_SCHEDUKE,
-	}
+	}, nil
 }
 
 func getSchedulingPool(testJobMsg *common.TestJobMessage) string {
