@@ -327,7 +327,8 @@
       "@@@STEP_TEXT@Pretending to run gsutil command@@@",
       "@@@STEP_LOG_LINE@command@python3 -u RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py -- RECIPE_REPO[depot_tools]/gsutil.py ---- cp [START_DIR]/infra/out/Debug/chromium_linux.kzip gs://chrome-codesearch/prod/chromium_linux_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@",
       "@@@STEP_LOG_END@command@@@",
-      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/prod/chromium_linux_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@"
+      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/prod/chromium_linux_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@",
+      "@@@SET_BUILD_PROPERTY@gsutil_urls@{\"gsutil upload kythe index pack\": \"gs://chrome-codesearch/prod/chromium_linux_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip\"}@@@"
     ]
   },
   {
@@ -337,7 +338,8 @@
       "@@@STEP_TEXT@Pretending to run gsutil command@@@",
       "@@@STEP_LOG_LINE@command@python3 -u RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py -- RECIPE_REPO[depot_tools]/gsutil.py ---- cp [START_DIR]/infra/out/Debug/compile_commands.json gs://chrome-codesearch/debug/compile_commands_linux_123.json@@@",
       "@@@STEP_LOG_END@command@@@",
-      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/debug/compile_commands_linux_123.json@@@"
+      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/debug/compile_commands_linux_123.json@@@",
+      "@@@SET_BUILD_PROPERTY@gsutil_urls@{\"gsutil upload compile_commands.json\": \"gs://chrome-codesearch/debug/compile_commands_linux_123.json\"}@@@"
     ]
   },
   {
@@ -347,7 +349,8 @@
       "@@@STEP_TEXT@Pretending to run gsutil command@@@",
       "@@@STEP_LOG_LINE@command@python3 -u RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py -- RECIPE_REPO[depot_tools]/gsutil.py ---- cp [START_DIR]/infra/out/Debug/gn_targets.json gs://chrome-codesearch/debug/gn_targets_linux_123.json@@@",
       "@@@STEP_LOG_END@command@@@",
-      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/debug/gn_targets_linux_123.json@@@"
+      "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/debug/gn_targets_linux_123.json@@@",
+      "@@@SET_BUILD_PROPERTY@gsutil_urls@{\"gsutil upload gn_targets.json\": \"gs://chrome-codesearch/debug/gn_targets_linux_123.json\"}@@@"
     ]
   },
   {
