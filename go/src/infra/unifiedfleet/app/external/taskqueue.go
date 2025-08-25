@@ -10,8 +10,6 @@ import (
 	"fmt"
 	"time"
 
-	"google.golang.org/protobuf/encoding/protojson"
-	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/server/tq"
@@ -57,7 +55,6 @@ func RegisterChangeHandler(ctx context.Context, prod bool) context.Context {
 		Prototype:   &ufspb.EntityUpdate{},
 		Kind:        tq.Transactional,
 		TopicPicker: topicPicker,
-		Custom:      payloadWithMetadata,
 	})
 	return installPubsubHandler(ctx, func(ctx context.Context, payload *ufspb.EntityUpdate) error {
 		if !prod {
@@ -87,17 +84,4 @@ func topicPicker(ctx context.Context, task *tq.Task) (string, error) {
 	default:
 		return "", errors.New("Cannot find pubsub topic for the realm")
 	}
-}
-
-// payloadWithMetadata adds an entity_type annotation for subscriber filtering
-func payloadWithMetadata(ctx context.Context, m proto.Message) (*tq.CustomPayload, error) {
-	entityUpdate := m.(*ufspb.EntityUpdate)
-	blob, err := (protojson.MarshalOptions{Indent: "\t"}).Marshal(entityUpdate)
-	if err != nil {
-		return nil, err
-	}
-	return &tq.CustomPayload{
-		Meta: map[string]string{"entity_type": entityUpdate.GetEntityType()},
-		Body: blob,
-	}, nil
 }
