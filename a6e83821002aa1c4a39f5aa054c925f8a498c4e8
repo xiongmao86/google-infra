@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71504105_759f1096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2025-08-25T15:07:54Z",
+      "side": 1,
+      "message": "very cool! lgtm, adding luc to stamp",
+      "revId": "a6e83821002aa1c4a39f5aa054c925f8a498c4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
