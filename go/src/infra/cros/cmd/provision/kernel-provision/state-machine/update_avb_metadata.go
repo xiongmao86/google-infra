@@ -8,7 +8,10 @@ package statemachine
 
 import (
 	"context"
+	_ "embed"
+	"fmt"
 	"log"
+	"os"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
@@ -17,6 +20,14 @@ import (
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
+
+// kernelSubkeyContents contains the private key that avbtool needs to sign
+// vbmeta.img. Even though it's a "private" key, we actually use a dev key that
+// is publicly available through vboot_reference. See resources/README.md for
+// details.
+//
+//go:embed resources/kernel_subkey.pem
+var kernelSubkeyContents []byte
 
 // UpdateAVBMetadataState represents the tasks needed to replace the AVB metadata on the device:
 // namely, the VBMeta struct in the vbmeta.img, and the hashtrees in certain other partitions.
@@ -42,10 +53,26 @@ func NewUpdateAVBMetadataState(service *service.KernelProvisionService) commonut
 }
 
 func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	// TODO: b/425976596 - Update the hashtree footers for any partitions whose ramdisks were overwritten.
-	// This must come before overwriting the vbmeta.img, because the vbmeta.img's hash calculation depends on these partitions.
+	// TODO: b/425976596 - Update the hashtree footers for any partitions
+	// whose ramdisks were overwritten. This must come before updating
+	// vbmeta.img, because vbmeta.img's hash calculation depends on these
+	// partitions.
+
 	// TODO: b/425976596 - Update the VBMeta struct in vbmeta.img.
+	if err := s.updateVBMeta(); err != nil {
+		return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("updating vbmeta.img: %w", err)
+	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
+}
+
+func (s *UpdateAVBMetadataState) updateVBMeta() error {
+	// TODO: b/425976596 - Update the partition descriptors in vbmeta.img.
+	kernelSubkeyFile, err := writeKernelSubkeyFile()
+	if err != nil {
+		return fmt.Errorf("writing kernel subkey file: %w", err)
+	}
+	defer os.Remove(kernelSubkeyFile.Name())
+	return nil
 }
 
 func (s *UpdateAVBMetadataState) Next() commonutils.ServiceState {
@@ -58,4 +85,33 @@ func (s *UpdateAVBMetadataState) Name() string {
 
 func (s *UpdateAVBMetadataState) Retry() bool {
 	return false
+}
+
+// writeKernelSubkeyFile creates a local file that contains kernelSubkeyContents.
+//
+// It may seem silly to write this to a file when it already came from a local
+// resource file. This is necessary because the local resource file doesn't get
+// compiled with the rest of the Go program. We must embed the file contents at
+// compile-time, and write them to a file at run-time.
+//
+// (The embed library also permits embedding a filesystem, so it might seem more
+// direct to embed the entire resource dir so that we can access the original
+// resource's path. However, embed.FS doesn't give a way to access the embedded
+// files' paths. It's just a filesystem-like way to access embedded contents.)
+func writeKernelSubkeyFile() (*os.File, error) {
+	f, err := os.CreateTemp("", "kernel_subkey-*.pem")
+	if err != nil {
+		return nil, fmt.Errorf("creating tempfile for kernel subkey: %w", err)
+	}
+	defer f.Close()
+	bytesWritten, err := f.Write(kernelSubkeyContents)
+	if err != nil {
+		os.Remove(f.Name())
+		return nil, err
+	}
+	if bytesWritten == 0 {
+		os.Remove(f.Name())
+		return nil, fmt.Errorf("wrote zero bytes to kernel subkey file")
+	}
+	return f, nil
 }
