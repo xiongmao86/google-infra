@@ -7,9 +7,6 @@ package server
 import (
 	"context"
 
-	"google.golang.org/protobuf/types/known/anypb"
-	"google.golang.org/protobuf/types/known/structpb"
-
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 )
@@ -109,46 +106,4 @@ func (service *LsNexus) Stop(ctx context.Context, _ *api.GenericStopRequest) (*a
 
 	service.logger.Println("LSNexus Stop request processed.")
 	return &api.GenericStopResponse{}, nil
-}
-
-func extractStringTo(req map[string]*anypb.Any, key string, to *string) error {
-	if untyped, ok := req[key]; ok {
-		val := structpb.Value{}
-		if err := untyped.UnmarshalTo(&val); err != nil {
-			return err
-		}
-		*to = val.GetStringValue()
-	}
-	return nil
-}
-
-func extractIntTo(req map[string]*anypb.Any, key string, to *int32) error {
-	if untyped, ok := req[key]; ok {
-		val := structpb.Value{}
-		if err := untyped.UnmarshalTo(&val); err != nil {
-			return err
-		}
-		*to = int32(val.GetNumberValue())
-	}
-	return nil
-}
-
-func extractList(req map[string]*anypb.Any, key string) ([]*structpb.Value, error) {
-	if untyped, ok := req[key]; ok {
-		val := structpb.Value{}
-		if err := untyped.UnmarshalTo(&val); err != nil {
-			return nil, err
-		}
-		return val.GetListValue().GetValues(), nil
-	}
-	return nil, nil
-}
-
-func extractDUTTo(req map[string]*anypb.Any, key string, to *labapi.Dut) error {
-	if untyped, ok := req[key]; ok {
-		if err := untyped.UnmarshalTo(to); err != nil {
-			return err
-		}
-	}
-	return nil
 }
