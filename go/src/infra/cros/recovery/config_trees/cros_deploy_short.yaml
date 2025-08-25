@@ -4422,6 +4422,7 @@ plans:
             - name: Verify boot in recovery mode ('cros_install_in_recovery_mode') (time:'25m0s')
               conditions:
                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                - name: Is not in mp_firmware_testing pool ('dut_not_in_pool')
               dependencies:
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:

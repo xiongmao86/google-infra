@@ -115,6 +115,15 @@ func deployActions() map[string]*Action {
 				"Install OS in DEV mode by USB-drive",
 			},
 		},
+		"Is not in mp_firmware_testing pool": {
+			Docs: []string{
+				"Verify that DUT is not in mp_firmware_testing pool.",
+			},
+			ExecName: "dut_not_in_pool",
+			ExecExtraArgs: []string{
+				"mp_firmware_testing",
+			},
+		},
 		"DUT has expected firmware version": {
 			Docs: []string{
 				"Verify that FW on the DUT has dev keys.",
@@ -269,9 +278,11 @@ func deployActions() map[string]*Action {
 		"Verify boot in recovery mode": {
 			Docs: []string{
 				"Devices deployed with servo in the pools required secure mode need to be able to be boot in recovery mode.",
+				"b/437173371: This step is skipped for DUTs in the mp_firmware_testing pool because they have special verification requirements.",
 			},
 			Conditions: []string{
 				"Setup has servo info",
+				"Is not in mp_firmware_testing pool",
 			},
 			Dependencies: []string{
 				"Is servod running",
