@@ -11,9 +11,15 @@ lsnexus:
 
 test:
 	go test ./...
+	go test ./../testing/...
 
 clean:
 	$(RM) lsnexus
+
+fmt:
+	@echo "Format code"
+	go fmt ./...
+	golangci-lint run --fix ./...
 
 mhcp:
 	@echo "Copy to local mobileharness directory"
