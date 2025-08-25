@@ -21,6 +21,7 @@ import (
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/infra/unifiedfleet/app/config"
+	"go.chromium.org/infra/unifiedfleet/app/external"
 	"go.chromium.org/infra/unifiedfleet/app/model/inventory"
 	"go.chromium.org/infra/unifiedfleet/app/model/registration"
 	"go.chromium.org/infra/unifiedfleet/app/util"
@@ -39,12 +40,15 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 				return err
 			}
 		}
-		_, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
 		if err != nil {
 			return err
 		}
 		hc.LogAssetChanges(nil, asset)
-		return hc.SaveChangeEvents(ctx)
+		if err := hc.SaveChangeEvents(ctx); err != nil {
+			return err
+		}
+		return external.PublishChangeMessage(ctx, assetEntityUpdate(a[0], false))
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return nil, errors.Fmt("AddAsset - unable to update asset %s: %w", asset.GetName(), err)
@@ -102,6 +106,11 @@ func UpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.Field
 			}
 		}
 		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{updatableAsset})
+		if err != nil {
+			return err
+		}
+
+		err = external.PublishChangeMessage(ctx, assetEntityUpdate(a[0], false))
 		if err != nil {
 			return err
 		}
@@ -207,6 +216,10 @@ func DeleteAsset(ctx context.Context, name string) error {
 		if err != nil {
 			return errors.Fmt("DeleteAsset - failed to delete %s: %w", name, err)
 		}
+		err = external.PublishChangeMessage(ctx, assetEntityUpdate(asset, true))
+		if err != nil {
+			return errors.Fmt("DeleteAsset - unable to query asset pubsub msg")
+		}
 		hc.LogAssetChanges(asset, nil)
 		err = hc.SaveChangeEvents(ctx)
 		if err != nil {
@@ -234,13 +247,22 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 		if err := registration.DeleteAsset(ctx, oldName); err != nil {
 			return errors.Fmt("RenameAsset - unable to delete asset %s: %w", oldName, err)
 		}
+		err = external.PublishChangeMessage(ctx, assetEntityUpdate(oldAsset, true))
+		if err != nil {
+			return err
+		}
 		// Rename the asset to the new name given.
 		asset.Name = newName
 		if info := asset.GetInfo(); info != nil {
 			asset.Info.AssetTag = newName
 		}
 		// Write the renamed asset to DB.
-		if _, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset}); err != nil {
+		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		if err != nil {
+			return err
+		}
+		err = external.PublishChangeMessage(ctx, assetEntityUpdate(a[0], false))
+		if err != nil {
 			return err
 		}
 		// Rename the machine if it's a DUT or a Labstation.
@@ -313,6 +335,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 	if err := updateMachineFromAsset(ctx, machine, asset, hc); err != nil {
 		return err
 	}
+	// TODO(echoyang): Publish pub/sub msg with machine update
 	if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
 		return errors.Fmt("unable to create machine: %w", err)
 	}
@@ -730,4 +753,14 @@ func updateIndexInAsset(ctx context.Context, indexName, oldValue, newValue strin
 		return errors.Fmt("failed to batch update assets: %w", err)
 	}
 	return nil
+}
+
+func assetEntityUpdate(asset *ufspb.Asset, deleted bool) *ufspb.EntityUpdate {
+	return &ufspb.EntityUpdate{
+		EntityType: util.AssetCollection,
+		EntityId:   asset.GetName(),
+		Realm:      asset.GetRealm(),
+		UpdateTime: asset.GetUpdateTime(),
+		Deleted:    deleted,
+	}
 }
