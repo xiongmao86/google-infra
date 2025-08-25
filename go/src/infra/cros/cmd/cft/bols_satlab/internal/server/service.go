@@ -835,6 +835,28 @@ func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (
 		}}, nil
 }
 
+// RunUARTStressTester runs the uart_stress_tester.py command in the specified container.
+func (s *service) RunUARTStressTester(ctx context.Context, req *bols.RunUARTStressTesterRequest) (*bols.RunUARTStressTesterResponse, error) {
+	s.logger.Println("Receive RunUARTStressTester Request")
+	args := append([]string{"uart_stress_tester.py"}, req.GetParams()...)
+	c, err := dockerClient(ctx, req.StationId.GetContainerName())
+	if err != nil {
+		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
+	}
+
+	stdout, stderr, err := containerExecCmd(ctx, c, req.StationId.GetContainerName(), args, timeRemaining(ctx))
+	if err != nil {
+		return nil, s.logAndReturnErrorf("fail to execute uart_stress_tester.py command: %w", err)
+	}
+
+	s.logger.Println("Served RunUARTStressTester Request Successfully")
+	return &bols.RunUARTStressTesterResponse{
+		Output: &bols.OutputStream{
+			Stdout: []byte(stdout),
+			Stderr: []byte(stderr),
+		}}, nil
+}
+
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
