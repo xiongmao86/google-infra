@@ -4,7 +4,6 @@
 
 """Recipe to build windows depot_tools bootstrap zipfile."""
 
-PYTHON_VERSION_COMPATIBILITY = "PY2+3"
 
 DEPS = [
     'depot_tools/git',
