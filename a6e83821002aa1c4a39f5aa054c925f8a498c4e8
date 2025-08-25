@@ -16,6 +16,24 @@
       "message": "very cool! lgtm, adding luc to stamp",
       "revId": "a6e83821002aa1c4a39f5aa054c925f8a498c4e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4130a9a8_252e89ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1554177
+      },
+      "writtenOn": "2025-08-25T15:09:34Z",
+      "side": 1,
+      "message": "emmm wait now i can code review +1 even as a non-committer? that\u0027s nice!",
+      "parentUuid": "71504105_759f1096",
+      "revId": "a6e83821002aa1c4a39f5aa054c925f8a498c4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
