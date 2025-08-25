@@ -59,4 +59,4 @@ cron:
 
 - description: Submit repair jobs for ATE DUTs
   url: /internal/cron/submit-ate-repair-jobs
-  schedule: every 10 minutes
+  schedule: every 3 minutes
