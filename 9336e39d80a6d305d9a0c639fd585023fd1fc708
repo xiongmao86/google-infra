@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f150f6_b283c1e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-25T19:44:41Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/b/8705537277155231137/infra\n\n```\n2025/08/25 19:28:58 update_avb_metadata.go:119: \u003cfoil-provision\u003eFetched partition image for partition vendor_boot_a to path /tmp/dynamically-updated-images-2614709855/vendor_boot_a.img (33554432 bytes)\n```",
+      "revId": "9336e39d80a6d305d9a0c639fd585023fd1fc708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
