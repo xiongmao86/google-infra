@@ -12,11 +12,13 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
+	"go.chromium.org/infra/cros/cmd/cft/common/fastboot"
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
@@ -46,6 +48,12 @@ var kernelSubkeyContents []byte
 // For more about AVB, see http://g3doc/third_party/avb/avb.
 type UpdateAVBMetadataState struct {
 	service *service.KernelProvisionService
+
+	// dynamicallyUpdatedPartitionImagesDir is a directory that we will
+	// populate with image files for partitions that were dynamically
+	// updated on the DUT. In practice, this refers to partitions where we
+	// flashed a single ramdisk instead of flashing a whole partition image.
+	dynamicallyUpdatedPartitionImagesDir string
 }
 
 func NewUpdateAVBMetadataState(service *service.KernelProvisionService) commonutils.ServiceState {
@@ -53,6 +61,15 @@ func NewUpdateAVBMetadataState(service *service.KernelProvisionService) commonut
 }
 
 func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
+	// Fetch dynamically updated images. We will need to update the hashtree
+	// footers for these images.
+	dir, err := s.fetchDynamicallyUpdatedPartitionImages(ctx, log)
+	defer os.RemoveAll(dir)
+	if err != nil {
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("fetching dynamically updated partition images from DUT: %w", err)
+	}
+	s.dynamicallyUpdatedPartitionImagesDir = dir
+
 	// TODO: b/425976596 - Update the hashtree footers for any partitions
 	// whose ramdisks were overwritten. This must come before updating
 	// vbmeta.img, because vbmeta.img's hash calculation depends on these
@@ -65,6 +82,45 @@ func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
+// fetchDynamicallyUpdatedPartitionImages fetches partition images from the DUT
+// for any partitions that were dynamically flashed: that is, where we flashed
+// only a single ramdisk fragment, rather than a whole partition image.
+//
+// The return string is the directory which contains these image files.
+// The filenames within that directory will all be %PARTITION_NAME%.img, where
+// %PARTITION_NAME% is specified by the KernelProvisionRequest: for example,
+// vendor_boot_a.img.
+func (s *UpdateAVBMetadataState) fetchDynamicallyUpdatedPartitionImages(ctx context.Context, log *log.Logger) (string, error) {
+	dir, err := os.MkdirTemp("", "dynamically-updated-images-*")
+	if err != nil {
+		return "", err
+	}
+	for _, pi := range s.service.KPRequest.GetPartitionImages() {
+		// We only need to fetch images for dynamically updated
+		// partitions: i.e., those where we flashed a ramdisk fragment
+		// rather than flashing a whole partition image.
+		if pi.GetRamdiskName() == "" {
+			continue
+		}
+		imagePath := filepath.Join(dir, fmt.Sprintf("%s.img", pi.GetPartitionName()))
+		fastbootArgs := []string{"fetch", pi.GetPartitionName(), imagePath}
+		cmd := fastboot.CommandContext(ctx, s.service.FastbootPath, fastbootArgs, s.service.GetDUTAddress())
+		if out, err := cmd.CombinedOutput(); err != nil {
+			log.Printf("Error running fastboot with args %+v:\n%s\n", fastbootArgs, out)
+			return dir, fmt.Errorf("running fastboot fetch: %w", err)
+		}
+
+		// Validate that the file was written OK.
+		info, err := os.Stat(imagePath)
+		if err != nil {
+			return dir, fmt.Errorf("failed getting file info for fetched image file %s: %w", imagePath, err)
+		}
+		log.Printf("Fetched partition image for partition %s to path %s (%d bytes)", pi.GetPartitionName(), imagePath, info.Size())
+	}
+	return dir, nil
+}
+
+// updateVBMeta writes a new vbmeta.img onto the DUT.
 func (s *UpdateAVBMetadataState) updateVBMeta() error {
 	// TODO: b/425976596 - Update the partition descriptors in vbmeta.img.
 	kernelSubkeyFile, err := writeKernelSubkeyFile()
