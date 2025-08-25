@@ -34,6 +34,24 @@
       "parentUuid": "4c2aa109_3bf1b5c0",
       "revId": "bdab1bf4a0f9662a5e084afa572aa4d3806d7a10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439e6c9f_08fb392e",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-25T08:12:08Z",
+      "side": 1,
+      "message": "It looks like we need to have a new LUCI project to have a dedicated status tree.",
+      "parentUuid": "2ad5daf5_2ca2d12b",
+      "revId": "bdab1bf4a0f9662a5e084afa572aa4d3806d7a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
