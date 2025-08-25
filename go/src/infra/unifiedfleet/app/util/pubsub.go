@@ -16,6 +16,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/libs/skylab/jsonutil"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
@@ -119,9 +120,10 @@ func PublishHeartbeat(ctx context.Context, myProject string, theirProject string
 		return nil, err
 	}
 	topic := client.Topic("heartbeat")
-	_ = topic.Publish(ctx, &pubsub.Message{
+	publishResult := topic.Publish(ctx, &pubsub.Message{
 		Data: []byte(data),
 	})
-
-	return req, nil
+	id, err := publishResult.Get(ctx)
+	logging.Infof(ctx, "publish heartbeat result is %d", id)
+	return req, err
 }
