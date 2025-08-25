@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d159858c_60383077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-25T17:07:08Z",
+      "side": 1,
+      "message": "Typo? \n\nconsider explaining why this change \"will reduce pressure to missing parts\" would be helpful. or consider the AI generated commit message example. \n\ndt-converter: Support multi-DUT lsnexus address mapping\n\nRefactor the `-lsnexus` flag to a key-value format (`\u003cdut-name\u003e\u003d\u003clsnexus_address\u003e`)\nto enable explicit association between a DUT and its LSNexus address. This\nchange resolves an issue where the old positional-based mapping would fail\nin multi-DUT testbeds.\n\nThe previous implementation relied on a 1:1 positional mapping between `-unit`\nand `-lsnexus` flags. This approach was brittle and didn\u0027t support testbeds\nwith multiple DUTs.\n\nThe changes include:\n* **New flag type:** A custom `lsnexusFlag` type is introduced to parse and store\n  the key-value pairs in a map.\n* **Code refactoring:** The logic for mapping DUTs to lsnexus addresses is\n  updated to use the new map, ensuring the correct address is used for each\n  DUT.\n* **Documentation update:** The README is updated to reflect the new `-lsnexus`\n  flag format and the tool\u0027s purpose as a configuration generator for test\n  frameworks.",
+      "range": {
+        "startLine": 9,
+        "startChar": 143,
+        "endLine": 9,
+        "endChar": 144
+      },
+      "revId": "a21cbd7cabaff8526db7c2f8a9cfd8b96dce2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
