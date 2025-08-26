@@ -17,9 +17,14 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	"go.chromium.org/infra/build/siso/subcmd/ninja/ninjalog"
 )
+
+// SisoMetadata contains metadata that is populated directly by siso.
+// It should match go.chromium.org/build/siso/subcmd/ninja/ninjalog.
+type SisoMetadata struct {
+	// SisoVersion is the SemVer of siso.
+	SisoVersion string `json:"siso_version"`
+}
 
 // Step is one step in ninja_log file.
 // time is measured from ninja start time.
@@ -163,7 +168,7 @@ type Metadata struct {
 	Targets []string `json:"targets"`
 
 	// Metadata populated by siso. Not populated ninja builds, or by older versions of siso.
-	SisoMetadata *ninjalog.SisoMetadata `json:"siso_metadata"`
+	SisoMetadata *SisoMetadata `json:"siso_metadata"`
 
 	// Raw is raw string for metadata.
 	Raw string
