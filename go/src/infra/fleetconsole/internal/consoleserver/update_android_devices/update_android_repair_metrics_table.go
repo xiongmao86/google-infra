@@ -55,7 +55,6 @@ func UpdateAndroidRepairMetricsTable(
 func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int) {
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidDevicesTable).
 		WithCustomSelectClause(
-			queryutils.CountIf("LOWER(state)", nil).In("allocated", "busy"),
 			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"),
 			queryutils.CountAll(nil),
 		).
@@ -75,15 +74,14 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
 	}
 
-	var allocatedDb, offlineDb, totalDb sql.NullFloat64
+	var offlineDb, totalDb sql.NullFloat64
 	err = tx.QueryRowContext(ctx, q.Statement, q.Parameters...).
-		Scan(&allocatedDb, &offlineDb, &totalDb)
+		Scan(&offlineDb, &totalDb)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get android devices: %v", err)
 		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
 	}
 	// Map any NULL value to 0
-	allocated := allocatedDb.Float64
 	offline := offlineDb.Float64
 	total := totalDb.Float64
 
@@ -102,11 +100,6 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 	if err != nil {
 		logging.Errorf(ctx, "failed to get 14 days android_daily_max_devices: %v", err)
 		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
-	}
-
-	// the `!= O` check is needed in case the query doesn't find any row
-	if allocated > maxDevicesAllocatedIn24Hours && maxDevicesAllocatedIn24Hours != 0 {
-		logging.Errorf(ctx, "Something has gone wrong, allocated should never be greater than maxDevicesAllocatedIn24Hours")
 	}
 
 	priority := calculatePriority(offline, total, maxDevicesAllocatedIn24Hours)
