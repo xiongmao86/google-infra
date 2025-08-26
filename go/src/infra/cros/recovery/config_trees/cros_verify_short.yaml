@@ -400,10 +400,6 @@ plans:
                 - name: Has Bluetooth peers ('cros_has_btpeers') (ALWAYS_RUN)
               dependencies:
                 - name: Device is accessible ('cros_access') (ALWAYS_RUN) (time:'15s')
-            - name: FW WP is disabled (Allow to fail) ('servo_check_servod_control') (ALWAYS_RUN)
-              conditions:
-                - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
-                - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
             - name: Check if OS on required version for camerabox tablet ('is_camerabox_tablet_on_os_version')
               conditions:
                 - name: Run only for camerabox_tablet pool ('dut_is_in_pool') (RUN_ONCE)
@@ -526,6 +522,16 @@ plans:
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: CBI is present ('cros_cbi_is_present')
                 - name: UFS contains CBI contents ('cros_ufs_contains_cbi_contents')
+            - name: FW WP is disabled (Allow to fail) ('servo_check_servod_control') (ALWAYS_RUN)
+              conditions:
+                - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
+                - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
+                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
             - name: Update provisioned info ('cros_update_provision_info') (ALWAYS_RUN)
             - name: Is crosid readable ('cros_run_command')
               conditions:

@@ -116,7 +116,6 @@ func crosRepairActions() map[string]*Action {
 				"Verify servo keyboard firmware",
 				"FPMCU is working",
 				"Validate btclient adapter output",
-				"FW WP is disabled",
 				"Check if OS on required version for camerabox tablet",
 				"Check audio latency toolkit state",
 				"Collect audio beamforming type",
@@ -141,6 +140,9 @@ func crosRepairActions() map[string]*Action {
 				"Update Servo NIC mac address",
 				"Backup CBI",
 				"Check CBI",
+				// Only action to recover peripherals.
+				"FW WP is disabled",
+				// Only collectors of testbed details or logs.
 				"Update provisioned info",
 				"Is crosid readable",
 				"Update special device labels",
@@ -5439,6 +5441,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Run only on ChromeOS hardware",
 				"Device not in MP Signed AP FW pool",
+				"Is servod running",
 			},
 			ExecName: "servo_check_servod_control",
 			ExecExtraArgs: []string{

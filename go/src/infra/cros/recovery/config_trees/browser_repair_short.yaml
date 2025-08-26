@@ -24070,16 +24070,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-            - name: FW WP is disabled (Allow to fail) ('servo_check_servod_control') (ALWAYS_RUN)
-              conditions:
-                - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
-                - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
-              recoveries:
-                - name: Set fw_wp_state to force_off ('servo_set') (ALWAYS_RUN)
-                  dependencies:
-                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
-                      dependencies:
-                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
             - name: Check if OS on required version for camerabox tablet ('is_camerabox_tablet_on_os_version')
               conditions:
                 - name: Run only for camerabox_tablet pool ('dut_is_in_pool') (RUN_ONCE)
@@ -27468,6 +27458,22 @@ plans:
                     - name: Invalidate CBI cache ('cros_invalidate_cbi_cache')
                       dependencies:
                         - name: CBI is present ('cros_cbi_is_present')
+            - name: FW WP is disabled (Allow to fail) ('servo_check_servod_control') (ALWAYS_RUN)
+              conditions:
+                - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
+                - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
+                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+              recoveries:
+                - name: Set fw_wp_state to force_off ('servo_set') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
             - name: Update provisioned info ('cros_update_provision_info') (ALWAYS_RUN)
               recoveries:
                 - name: Sleep 1s (Allow to fail) ('sample_sleep') (ALWAYS_RUN)
