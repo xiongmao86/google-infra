@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8882a6_8eaf2592",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T12:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faabed59_f44c0167",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb50d91e_71c5baa9",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c247a5a1_0cc59166",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T12:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46fccda_e7f8924f",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d81b4fd_add618d2",
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff68bd1_55049d98",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T12:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d81b4fd_add618d2",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb5940c_79bc0d8f",
@@ -83,6 +137,24 @@
       "writtenOn": "2025-08-21T15:51:50Z",
       "side": 1,
       "message": "nit: please print the found version and tell that it is correct.",
+      "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97947b7e_34ab6c1c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/flex_execs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T12:03:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cb5940c_79bc0d8f",
       "revId": "1e8658d03bd4f31ec9f12b2c1be47dde87bd5fb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
