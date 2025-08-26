@@ -46,6 +46,13 @@ type RepairTaskRequest struct {
 	OnlyVerify bool
 }
 
+type LabqualTaskRequest struct {
+	Task
+	UnitName  string
+	OsVersion string
+	FwVersion string
+}
+
 type ScheduleTaskResult struct {
 	TaskURL string
 	// TODO: b/394429368 - add relevant fields needed for fleet console backend, e.g., TaskID, BuildID, etc

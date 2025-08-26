@@ -94,3 +94,72 @@ func (c *Client) ScheduleRepairTask(
 	}
 	return result, nil
 }
+
+func (c *Client) ScheduleLabqualTask(ctx context.Context, t *LabqualTaskRequest) (result *ScheduleTaskResult, err error) {
+	builderName := "labqual"
+	taskName := "labqual"
+
+	hive := ufsUtil.GetHiveForDut(t.UnitName, getHive(ctx, c.UFSClient, t.UnitName))
+	realBuilderName := buildbucket.BuilderNamePerHive(builderName, hive)
+
+	c.InventoryNamespace = readContextNamespace(ctx, ufsUtil.OSNamespace)
+	if c.InventoryNamespace == ufsUtil.OSPartnerNamespace {
+		// Partner do not have options with stable version.
+		c.AdminServiceAddress = ""
+	}
+
+	di, err := device.GetDeviceInfo(ctx, c.UFSClient, t.UnitName)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get device info").Err()
+	}
+
+	tags := make([]string, len(t.ExtraTags))
+	copy(tags, t.ExtraTags)
+
+	var userEmail string
+	if user := auth.CurrentUser(ctx); user != nil && user.Email != "" {
+		userEmail = user.Email
+	} else if c.AuthOptions != nil {
+		// fall back to authenticator if user is not authenticated via luci-auth
+		// not sure if SilentLogin is the best option here, but it should work for most cases
+		authenticator := luciauth.NewAuthenticator(ctx, luciauth.SilentLogin, *c.AuthOptions)
+		email, err := authenticator.GetEmail()
+		if err != nil {
+			logging.Warningf(ctx, "failed to get user email for client tag: %s", err)
+		} else {
+			userEmail = email
+		}
+	}
+
+	if userEmail != "" {
+		tags = append(tags, fmt.Sprintf("client_user:%s", userEmail))
+	}
+	url, _, err := buildbucket.CreateTask(
+		ctx,
+		c.BBClient,
+		c.SchedukeClient,
+		c.Version,
+		&buildbucket.Params{
+			UnitName:           t.UnitName,
+			UnitID:             di.ID,
+			TaskName:           taskName,
+			BuilderName:        realBuilderName,
+			BuilderBucket:      t.BuilderBucket,
+			EnableRecovery:     false,
+			AdminService:       c.AdminServiceAddress,
+			InventoryService:   c.InventoryServiceAddress,
+			InventoryNamespace: c.InventoryNamespace,
+			UpdateInventory:    t.UpdateInventory,
+			ExtraTags:          tags,
+		},
+		ClientTag,
+	)
+
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create task").Err()
+	}
+	result = &ScheduleTaskResult{
+		TaskURL: url,
+	}
+	return result, nil
+}
