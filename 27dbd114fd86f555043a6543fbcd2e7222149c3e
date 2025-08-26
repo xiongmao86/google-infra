@@ -16,6 +16,23 @@
       "message": "This CL add tests to test RunUARTStressTester. Please review. Thanks.",
       "revId": "27dbd114fd86f555043a6543fbcd2e7222149c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e222ecec_76805e62",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/firmware.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-26T22:23:52Z",
+      "side": 1,
+      "message": "nit: what about `const expectedSubstring \u003d \"usage: uart_stress_tester.py\"` since you would like to use it as a constant in multiple places?",
+      "revId": "27dbd114fd86f555043a6543fbcd2e7222149c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
