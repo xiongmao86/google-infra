@@ -9,7 +9,10 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"os"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
@@ -72,28 +75,61 @@ func Start(ctx context.Context, name, defaultLogDir string) error {
 	log.SetOutput(logger.Writer())
 	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", args.port, args.logDir)
 
+	ls, server := NewServer(logger, args.logDir)
+	logger.Println("Server created!")
+
+	return startServer(ctx, server, name, ls, args)
+}
+
+func startServer(ctx context.Context, server *grpc.Server, name string, ls *LsNexus, args *inputArgs) error {
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", args.port))
 	if err != nil {
 		return fmt.Errorf("failed to create a net listener: %w", err)
 	}
-	err = portdiscovery.WriteServiceMetadata(name, l.Addr().String(), logger)
+	err = portdiscovery.WriteServiceMetadata(name, l.Addr().String(), ls.logger)
 	if err != nil {
 		return fmt.Errorf("failed to write metadata port: %w", err)
 	}
-	ls, server := NewServer(logger, args.logDir)
-	logger.Println("Server created!")
-	if args.labserviceAddr != "" {
+	// initialize the service state from it.
+	if args.useSelfInitializetion() {
 		if err := ls.initializeByLabservice(ctx, args.labserviceAddr, args.dutName); err != nil {
 			return fmt.Errorf("failed to initialize from labservice: %w", err)
 		}
-		logger.Println("Service intialized from labservice")
+		ls.logger.Println("Service initialized from labservice")
 	}
-	err = server.Serve(l)
-	if err != nil {
-		return fmt.Errorf("failed to initialize server: %w", err)
-	}
-	logger.Printf("Started %s on %s", name, l.Addr().String())
 
+	// Start the gRPC server in a background goroutine. This allows the main
+	// thread to handle shutdown logic without blocking on the server loop.
+	go func() {
+		if err := server.Serve(l); err != nil {
+			// Log a fatal error if the server fails to start, as this is an
+			// unrecoverable state.
+			ls.logger.Fatalf("failed to serve: %v", err)
+		}
+		ls.logger.Printf("Started %s on %s", name, l.Addr().String())
+	}()
+
+	// Set up a channel to listen for interrupt and termination signals.
+	sigChan := make(chan os.Signal, 1)
+	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
+
+	// Block execution until a signal is received.
+	<-sigChan
+	// Upon receiving a signal, initiate a graceful shutdown.
+	ls.logger.Println("Received termination signal. Shutting down server...")
+
+	// Service was not initialized withGenericService API so we need to shut it down manually.
+	if args.useSelfInitializetion() {
+		// Attempt to stop the LsNexus service, which includes cleanup tasks
+		// like saving logs.
+		if _, err := ls.Stop(ctx, &api.GenericStopRequest{}); err != nil {
+			ls.logger.Printf("Error during LsNexus Stop: %v", err)
+		}
+		ls.logger.Println("Service stop finished!")
+	}
+	// Gracefully stop the gRPC server, allowing ongoing requests to complete.
+	server.GracefulStop()
+	ls.logger.Println("Server stopped gracefully.")
 	return nil
 }
 
