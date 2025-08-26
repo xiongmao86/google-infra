@@ -82181,46 +82181,6 @@ plans:
                       docs:
                         - Wait DUT to be pingable after some action on it.
                         - Waiting time 150 seconds.
-            - name: FW WP is disabled (Allow to fail) (ALWAYS_RUN)
-              exec_name: servo_check_servod_control
-              exec_args:
-                - command:fw_wp_state
-                - expected_string_value:force_off
-              docs:
-                - Validate if WP is enabled or not.
-              conditions:
-                - name: Run only on ChromeOS hardware (RUN_ONCE)
-                  exec_name: dut_check_board
-                  exec_args:
-                    - string_values:aurora,reven
-                    - invert_result:true
-                  docs:
-                    - Check that DUT is a Chromebook by checking for non-Chromebook boards
-                - name: Device not in MP Signed AP FW pool (RUN_ONCE)
-                  exec_name: dut_not_in_pool
-                  exec_args:
-                    - mp_firmware_testing
-                  docs:
-                    - Verify that DUT is not in the pool that requires MP signed AP firmware.
-                    - The firmware validation only applies to dev signed AP firmware
-                    - currently. Depending on how widespread MP signed AP firmware
-                    - testing is, we could add a parallel validation for MP AP firmware.
-              recoveries:
-                - name: Set fw_wp_state to force_off (ALWAYS_RUN)
-                  exec_name: servo_set
-                  exec_args:
-                    - command:fw_wp_state
-                    - string_value:force_off
-                  docs:
-                    - Force disable WP of FW by servo.
-                  dependencies:
-                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
-                      exec_name: servod_echo
-                      exec_args:
-                        - ssh_check:false
-                      dependencies:
-                        - name: Setup has servo info (RUN_ONCE)
-                          exec_name: dut_servo_host_present
             - name: Check if OS on required version for camerabox tablet
               exec_name: is_camerabox_tablet_on_os_version
               docs:
@@ -93996,6 +93956,60 @@ plans:
                           exec_name: cros_cbi_is_present
                           docs:
                             - Check if CBI is present on the DUT (most devices manufactured after 2020 should have CBI) go/cros-board-info
+            - name: FW WP is disabled (Allow to fail) (ALWAYS_RUN)
+              exec_name: servo_check_servod_control
+              exec_args:
+                - command:fw_wp_state
+                - expected_string_value:force_off
+              docs:
+                - Validate if WP is enabled or not.
+              conditions:
+                - name: Run only on ChromeOS hardware (RUN_ONCE)
+                  exec_name: dut_check_board
+                  exec_args:
+                    - string_values:aurora,reven
+                    - invert_result:true
+                  docs:
+                    - Check that DUT is a Chromebook by checking for non-Chromebook boards
+                - name: Device not in MP Signed AP FW pool (RUN_ONCE)
+                  exec_name: dut_not_in_pool
+                  exec_args:
+                    - mp_firmware_testing
+                  docs:
+                    - Verify that DUT is not in the pool that requires MP signed AP firmware.
+                    - The firmware validation only applies to dev signed AP firmware
+                    - currently. Depending on how widespread MP signed AP firmware
+                    - testing is, we could add a parallel validation for MP AP firmware.
+                - name: Is servod running (ALWAYS_RUN)
+                  exec_name: sample_pass
+                  docs:
+                    - Verify that servo host specified in setup and servod is running.
+                  dependencies:
+                    - name: Setup has servo info (RUN_ONCE)
+                      exec_name: dut_servo_host_present
+                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                      exec_name: servod_echo
+                      exec_args:
+                        - ssh_check:false
+                      dependencies:
+                        - name: Setup has servo info (RUN_ONCE)
+                          exec_name: dut_servo_host_present
+              recoveries:
+                - name: Set fw_wp_state to force_off (ALWAYS_RUN)
+                  exec_name: servo_set
+                  exec_args:
+                    - command:fw_wp_state
+                    - string_value:force_off
+                  docs:
+                    - Force disable WP of FW by servo.
+                  dependencies:
+                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                      exec_name: servod_echo
+                      exec_args:
+                        - ssh_check:false
+                      dependencies:
+                        - name: Setup has servo info (RUN_ONCE)
+                          exec_name: dut_servo_host_present
             - name: Update provisioned info (ALWAYS_RUN)
               exec_name: cros_update_provision_info
               exec_args:
