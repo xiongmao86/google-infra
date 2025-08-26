@@ -404,6 +404,12 @@ plans:
               conditions:
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
+                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
             - name: Check if OS on required version for camerabox tablet ('is_camerabox_tablet_on_os_version')
               conditions:
                 - name: Run only for camerabox_tablet pool ('dut_is_in_pool') (RUN_ONCE)

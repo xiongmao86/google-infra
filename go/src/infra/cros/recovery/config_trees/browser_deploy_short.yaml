@@ -27906,6 +27906,12 @@ plans:
               conditions:
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
+                - name: Is servod running ('sample_pass') (ALWAYS_RUN)
+                  dependencies:
+                    - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+                    - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
+                      dependencies:
+                        - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
               recoveries:
                 - name: Set fw_wp_state to force_off ('servo_set') (ALWAYS_RUN)
                   dependencies:

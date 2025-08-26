@@ -94349,6 +94349,20 @@ plans:
                     - The firmware validation only applies to dev signed AP firmware
                     - currently. Depending on how widespread MP signed AP firmware
                     - testing is, we could add a parallel validation for MP AP firmware.
+                - name: Is servod running (ALWAYS_RUN)
+                  exec_name: sample_pass
+                  docs:
+                    - Verify that servo host specified in setup and servod is running.
+                  dependencies:
+                    - name: Setup has servo info (RUN_ONCE)
+                      exec_name: dut_servo_host_present
+                    - name: Verify servod is responsive (ALWAYS_RUN) (time:'10s')
+                      exec_name: servod_echo
+                      exec_args:
+                        - ssh_check:false
+                      dependencies:
+                        - name: Setup has servo info (RUN_ONCE)
+                          exec_name: dut_servo_host_present
               recoveries:
                 - name: Set fw_wp_state to force_off (ALWAYS_RUN)
                   exec_name: servo_set

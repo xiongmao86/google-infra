@@ -5439,6 +5439,7 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Run only on ChromeOS hardware",
 				"Device not in MP Signed AP FW pool",
+				"Is servod running",
 			},
 			ExecName: "servo_check_servod_control",
 			ExecExtraArgs: []string{
