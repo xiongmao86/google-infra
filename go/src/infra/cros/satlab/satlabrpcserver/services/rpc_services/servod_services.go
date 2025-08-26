@@ -184,9 +184,13 @@ func getExecCmd(in *api.StartServodRequest) []string {
 
 // generateVols return the array of mounting volumes for servod container.
 func generateVols(in *api.StartServodRequest) []string {
+	logVolume := in.GetSerialName()
+	if logVolume == "" {
+		logVolume = in.GetServodDockerContainerName()
+	}
 	return []string{
 		"/dev:/dev",
-		fmt.Sprintf("%s_log:/var/log/servod_9999/", in.GetServodDockerContainerName()),
+		fmt.Sprintf("%s_log:/var/log/servod_9999/", logVolume),
 	}
 }
 

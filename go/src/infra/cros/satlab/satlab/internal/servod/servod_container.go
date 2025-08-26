@@ -105,11 +105,11 @@ func generateEnvVars(board string, model string, servoSerial string, servoSetup 
 }
 
 // generateVols builds a string array of volumes needed to launch servod in docker
-func generateVols(servoContainerName string) []string {
+func generateVols(servoSerial string) []string {
 	var vols []string
 
 	vols = append(vols, "/dev:/dev")
-	vols = append(vols, fmt.Sprintf("%s_log:/var/log/servod_9999/", servoContainerName))
+	vols = append(vols, fmt.Sprintf("%s_log:/var/log/servod_9999/", servoSerial))
 
 	return vols
 }
