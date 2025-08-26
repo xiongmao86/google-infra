@@ -18,6 +18,9 @@ func verifyFirmwareAPIs(ctx context.Context, logger *log.Logger, a *args, cl lsn
 	if err := verifyRunGSCTool(ctx, logger, a, cl); err != nil {
 		return err
 	}
+	if err := verifyRunUARTStressTester(ctx, logger, a, cl); err != nil {
+		return err
+	}
 	logger.Println("verifyFirmwareAPIs: All firmware related verifications were successful.")
 	return nil
 }
@@ -50,5 +53,36 @@ func verifyRunGSCTool(ctx context.Context, logger *log.Logger, _ *args, cl lsnex
 	}
 
 	logger.Println("verifyRunGSCTool: verification was successful")
+	return nil
+}
+
+// verifyRunUARTStressTester verifies the RunUARTStressTester RPC by executing `uart_stress_tester.py --help`.
+func verifyRunUARTStressTester(ctx context.Context, logger *log.Logger, _ *args, cl lsnexus.LSNexusServiceClient) error {
+	logger.Println("verifyRunUARTStressTester: Verifying RunUARTStressTester API")
+
+	req := &lsnexus.RunUARTStressTesterRequest{
+		Params: []string{"--help"},
+	}
+
+	resp, err := cl.RunUARTStressTester(ctx, req)
+	if err != nil {
+		return fmt.Errorf("RunUARTStressTester RPC failed: %w", err)
+	}
+
+	stdout := string(resp.GetOutput().GetStdout())
+	stderr := string(resp.GetOutput().GetStderr())
+
+	// uart_stress_tester.py --help should have a non-empty stdout.
+	if stdout == "" {
+		return fmt.Errorf("RunUARTStressTester with --help returned empty stdout. Stderr: %q", stderr)
+	}
+
+	// Check for the usage string in the help message to confirm it's the right output.
+	expectedSubstring := "usage: uart_stress_tester.py"
+	if !strings.Contains(stdout, expectedSubstring) {
+		return fmt.Errorf("RunUARTStressTester --help stdout did not contain expected string %q. Got: %q", expectedSubstring, stdout)
+	}
+
+	logger.Println("verifyRunUARTStressTester: verification was successful")
 	return nil
 }
