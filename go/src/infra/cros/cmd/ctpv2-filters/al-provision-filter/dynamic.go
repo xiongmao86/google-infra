@@ -27,7 +27,7 @@ var (
 	// TODO: b/406307693 - Remove staging special casing once QA builds on
 	// git_main-throttled have been created.
 	DefaultStagingBranch = "git_main-al-dev"
-	PDKBranch            = "partner-brya-temp-main-throttled-fs"
+	PDKBranch            = "partner-brya-main-fs"
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
