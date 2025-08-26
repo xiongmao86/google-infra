@@ -6,6 +6,7 @@ package controller
 
 import (
 	"context"
+	"fmt"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -580,6 +581,15 @@ func (c *OpenWrtRouterController) validateImageArchivePath(imageArchiveGCSPath s
 	}
 	if !strings.HasSuffix(imageArchiveGCSPath, openWrtArchiveFileExt) {
 		return errors.Reason("must end with %q", openWrtArchiveFileExt).Err()
+	}
+	return nil
+}
+
+func (c *OpenWrtRouterController) SyncTime(ctx context.Context) error {
+	ntpServer := "time.google.com"
+	log.Infof(ctx, "Syncing time on OpenWrt router with NTP server %q", ntpServer)
+	if _, err := c.sshRunner.Run(ctx, 5*time.Second, "ntpd", fmt.Sprintf("-dnq -p %s", ntpServer)); err != nil {
+		return errors.Annotate(err, "failed to sync time on OpenWrt router").Err()
 	}
 	return nil
 }

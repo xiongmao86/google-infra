@@ -283,8 +283,16 @@ func wifiRouterRepairPlan() *Plan {
 				Docs: []string{
 					"Retrieves the production OpenWrt image config from GCS and stores it in the controller state for later reference.",
 				},
-				ExecName:   "wifi_router_openwrt_fetch_config",
-				RunControl: RunControl_RUN_ONCE,
+				ExecName: "wifi_router_openwrt_fetch_config",
+				RecoveryActions: []string{
+					"Sync time on device",
+				},
+			},
+			"Sync time on device": {
+				Docs: []string{
+					"Syncs the time on the device to the current time.",
+				},
+				ExecName: "wifi_router_openwrt_sync_time",
 			},
 			"Identify expected OS image for this OpenWrt device": {
 				Docs: []string{

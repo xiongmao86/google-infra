@@ -7873,10 +7873,15 @@ plans:
               exec_name: wifi_router_openwrt_fetch_build_info
               docs:
                 - Retrieves the OpenWrt OS image build info from the device and stores it in the controller state for later reference.
-            - name: Fetch OpenWrt image config from GCS (RUN_ONCE)
+            - name: Fetch OpenWrt image config from GCS
               exec_name: wifi_router_openwrt_fetch_config
               docs:
                 - Retrieves the production OpenWrt image config from GCS and stores it in the controller state for later reference.
+              recoveries:
+                - name: Sync time on device
+                  exec_name: wifi_router_openwrt_sync_time
+                  docs:
+                    - Syncs the time on the device to the current time.
             - name: Identify expected OS image for this OpenWrt device (RUN_ONCE)
               exec_name: wifi_router_openwrt_identify_expected_image
               docs:
