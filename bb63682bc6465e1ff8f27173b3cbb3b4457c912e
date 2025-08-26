@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6242589_cf5305e0",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-26T08:44:27Z",
+      "side": 1,
+      "message": "There\u0027s a missing `}` here",
+      "revId": "bb63682bc6465e1ff8f27173b3cbb3b4457c912e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
