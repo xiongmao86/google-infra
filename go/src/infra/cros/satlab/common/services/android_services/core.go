@@ -102,3 +102,38 @@ func makeRequest(ctx context.Context, client *http.Client, url string) ([]byte, 
 
 	return body, nil
 }
+
+// PageableRequest is an interface for requests that support pagination
+type PageableRequest interface {
+	SetPageToken(token string) PageableRequest
+}
+
+// PageFetcher is a function type that fetches a single page of results
+// It returns the next page token, the current page data, and any error
+type pageFetcher[T any, R PageableRequest] func(ctx context.Context, client *http.Client, req R) (nextPageToken string, data []T, err error)
+
+// FetchAll retrieves all pages of data using the provided page fetcher function
+func fetchAll[T any, R PageableRequest](ctx context.Context, client *http.Client, initialReq R, fetcher pageFetcher[T, R]) ([]T, error) {
+	var allResults []T
+	// Create a copy to avoid modifying the original
+	req := initialReq
+
+	for {
+		pageToken, pageData, err := fetcher(ctx, client, req)
+		if err != nil {
+			return nil, err
+		}
+
+		allResults = append(allResults, pageData...)
+
+		if pageToken == "" {
+			break
+		}
+
+		req = req.SetPageToken(pageToken).(R)
+
+	}
+
+	return allResults, nil
+
+}
