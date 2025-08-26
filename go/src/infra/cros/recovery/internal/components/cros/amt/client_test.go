@@ -16,6 +16,18 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 )
 
+func TestFindIntInResponse(t *testing.T) {
+	response := "<foo><bar><TestTag>123</TestTag></bar></foo>"
+	resint, _ := findIntInResponse(response, "TestTag")
+	assert.That(t, resint, should.Equal(123))
+}
+
+func TestFindStringInResponse(t *testing.T) {
+	response := "<foo><bar><TestTag>ABC</TestTag></bar></foo>"
+	resstr, _ := findStringInResponse(response, "TestTag")
+	assert.That(t, resstr, should.Equal("ABC"))
+}
+
 func TestFindReturnValue(t *testing.T) {
 	response := `<?xml version="1.0" encoding="UTF-8"?><a:Envelope xmlns:a="http://www.w3.org/2003/05/soap-envelope" xmlns:b="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:c="http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd" xmlns:d="http://schemas.xmlsoap.org/ws/2005/02/trust" xmlns:e="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:f="http://schemas.dmtf.org/wbem/wsman/1/cimbinding.xsd" xmlns:g="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><a:Header><b:To>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</b:To><b:RelatesTo>uuid:2ff63a59-c845-4477-b633-02878ed55fd0</b:RelatesTo><b:Action a:mustUnderstand="true">http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService/RequestPowerStateChangeResponse</b:Action><b:MessageID>uuid:00000000-8086-8086-8086-000000000010</b:MessageID><c:ResourceURI>http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_PowerManagementService</c:ResourceURI></a:Header><a:Body><g:RequestPowerStateChange_OUTPUT><g:ReturnValue>0</g:ReturnValue></g:RequestPowerStateChange_OUTPUT></a:Body></a:Envelope>`
 	retvalue, _ := findReturnValue(response)
@@ -28,6 +40,14 @@ func TestFindPowerState(t *testing.T) {
 	pstate, _ := findPowerState(response)
 
 	assert.That(t, pstate, should.Equal(2))
+}
+
+func TestFindBIOSVersion(t *testing.T) {
+	response := `<?xml version="1.0" encoding="UTF-8"?><a:Envelope xmlns:a="http://www.w3.org/2003/05/soap-envelope" xmlns:b="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:c="http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd" xmlns:d="http://schemas.xmlsoap.org/ws/2005/02/trust" xmlns:e="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:f="http://schemas.dmtf.org/wbem/wsman/1/cimbinding.xsd" xmlns:g="http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_BIOSElement" xmlns:h="http://schemas.dmtf.org/wbem/wscim/1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><a:Header><b:To>http://schemas.xmlsoap.org/ws/2004/08/addressing/role/anonymous</b:To><b:RelatesTo>uuid:93a1239f-81d4-41e1-832e-8294f97b2d0c</b:RelatesTo><b:Action a:mustUnderstand="true">http://schemas.xmlsoap.org/ws/2004/09/transfer/GetResponse</b:Action><b:MessageID>uuid:00000000-8086-8086-8086-000000000090</b:MessageID><c:ResourceURI>http://schemas.dmtf.org/wbem/wscim/1/cim-schema/2/CIM_BIOSElement</c:ResourceURI></a:Header><a:Body><g:CIM_BIOSElement><g:ElementName>Primary BIOS</g:ElementName><g:Manufacturer>American Megatrends International, LLC.</g:Manufacturer><g:Name>Primary BIOS</g:Name><g:OperationalStatus>0</g:OperationalStatus><g:PrimaryBIOS>true</g:PrimaryBIOS><g:ReleaseDate><h:Datetime>2023-11-08T00:00:00Z</h:Datetime></g:ReleaseDate><g:SoftwareElementID>1.07</g:SoftwareElementID><g:SoftwareElementState>2</g:SoftwareElementState><g:TargetOperatingSystem>66</g:TargetOperatingSystem><g:Version>1.07</g:Version></g:CIM_BIOSElement></a:Body></a:Envelope>`
+
+	version, _ := findBIOSVersion(response)
+
+	assert.That(t, version, should.Equal("1.07"))
 }
 
 func TestNewAmtClient(t *testing.T) {
