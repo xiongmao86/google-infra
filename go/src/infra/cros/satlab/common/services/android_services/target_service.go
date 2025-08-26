@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 
 	log "go.chromium.org/luci/common/logging"
 
@@ -16,7 +17,15 @@ import (
 )
 
 type TargetGetRequest struct {
-	Branch string
+	Branch     string
+	MaxResults string
+
+	pageToken string
+}
+
+func (r TargetGetRequest) SetPageToken(token string) PageableRequest {
+	r.pageToken = token
+	return r
 }
 
 const (
@@ -24,16 +33,37 @@ const (
 )
 
 // formTargetAPIURL generates the fully qualified API URL for fetching targets of a specified branch.
-func formTargetAPIURL(req TargetGetRequest) string {
-	return fmt.Sprintf(targetsEndpoint, req.Branch)
+func formTargetAPIURL(req TargetGetRequest) (string, error) {
+	link := fmt.Sprintf(targetsEndpoint, req.Branch)
+	parsedURL, err := url.Parse(link)
+	if err != nil {
+		return "", fmt.Errorf("invalid base URL: %w", err)
+	}
+	query := parsedURL.Query()
+
+	if req.pageToken != "" {
+		query.Set("pageToken", req.pageToken)
+	}
+	if req.MaxResults != "" {
+		query.Set("maxResults", req.MaxResults)
+	}
+
+	parsedURL.RawQuery = query.Encode()
+
+	return parsedURL.String(), nil
 }
 
 // listTargets retrieves a list of target names for the specified branch using the provided HTTP client and context.
-func listTargets(ctx context.Context, client *http.Client, targetReq TargetGetRequest) ([]string, error) {
-	requestURL := formTargetAPIURL(targetReq)
+func listTargets(ctx context.Context, client *http.Client, targetReq TargetGetRequest) (string, []string, error) {
+	requestURL, err := formTargetAPIURL(targetReq)
+	if err != nil {
+		e := fmt.Errorf("error forming URL: %w", err)
+		log.Errorf(ctx, "%s", e.Error())
+		return "", nil, e
+	}
 	resp, err := makeRequest(ctx, client, requestURL)
 	if err != nil {
-		return nil, err
+		return "", nil, err
 	}
 
 	var jsonResp targetsGetResponse
@@ -41,7 +71,7 @@ func listTargets(ctx context.Context, client *http.Client, targetReq TargetGetRe
 	if err := json.Unmarshal(resp, &jsonResp); err != nil {
 		e := fmt.Errorf("decoding json failed: %w", err)
 		log.Errorf(ctx, "%s", e.Error())
-		return nil, e
+		return "", nil, e
 	}
 
 	var res []string
@@ -50,11 +80,12 @@ func listTargets(ctx context.Context, client *http.Client, targetReq TargetGetRe
 		res = append(res, item.Name)
 	}
 
-	return res, nil
+	return jsonResp.NextPageToken, res, nil
 }
 
 type targetsGetResponse struct {
-	Targets []target `json:"targets"`
+	NextPageToken string   `json:"nextPageToken"`
+	Targets       []target `json:"targets"`
 }
 
 type target struct {
@@ -71,5 +102,5 @@ func ListTargets(ctx context.Context, req TargetGetRequest) ([]string, error) {
 		return nil, e
 	}
 
-	return listTargets(ctx, httpClient, req)
+	return fetchAll(ctx, httpClient, req, listTargets)
 }
