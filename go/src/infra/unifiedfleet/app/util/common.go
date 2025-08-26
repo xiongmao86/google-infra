@@ -72,6 +72,7 @@ func IsInBrowserZone(name string) bool {
 	switch name {
 	case "ZONE_ATLANTA",
 		"ZONE_ATL97",
+		"ZONE_ATL97_BROWSER",
 		"ZONE_IAD97",
 		"ZONE_MTV96",
 		"ZONE_MTV97",
