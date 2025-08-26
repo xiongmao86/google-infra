@@ -17,8 +17,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-
-	"go.chromium.org/infra/build/siso/subcmd/ninja/ninjalog"
 )
 
 // Step is one step in ninja_log file.
@@ -87,6 +85,13 @@ type ByWeightedTime struct {
 // Less is used to sort a list by Weighted duration.
 func (s ByWeightedTime) Less(i, j int) bool {
 	return s.Weighted[s.Steps[i].Out] < s.Weighted[s.Steps[j].Out]
+}
+
+// SisoMetadata contains metadata that is populated by siso.
+// Copied from https://pkg.go.dev/go.chromium.org/build/siso/subcmd/ninja/ninjalog#SisoMetadata
+type SisoMetadata struct {
+	// SisoVersion is the SemVer of siso.
+	SisoVersion string `json:"siso_version"`
 }
 
 // Metadata is data added by compile.py or json sent from ninjalog uploader.
@@ -163,7 +168,7 @@ type Metadata struct {
 	Targets []string `json:"targets"`
 
 	// Metadata populated by siso. Not populated ninja builds, or by older versions of siso.
-	SisoMetadata *ninjalog.SisoMetadata `json:"siso_metadata"`
+	SisoMetadata *SisoMetadata `json:"siso_metadata"`
 
 	// Raw is raw string for metadata.
 	Raw string
