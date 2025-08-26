@@ -12,6 +12,8 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
@@ -22,6 +24,10 @@ import (
 func TestCalculateSlo(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
+	// Enable loggs on stdout via the flag -test.v
+	if testing.Verbose() {
+		ctx = logging.SetLevel(gologger.StdConfig.Use(ctx), logging.Debug)
+	}
 
 	mockTarget := RunTargetsLabNamesHostGroups{
 		RunTarget: "test-target",
@@ -29,7 +35,7 @@ func TestCalculateSlo(t *testing.T) {
 		HostGroup: "test-group",
 	}
 
-	deviceCountsCols := []string{"allocated", "offline", "total"}
+	deviceCountsCols := []string{"offline", "total"}
 	maxAllocatedCols := []string{"max"}
 
 	t.Run("Nice SLO", func(t *testing.T) {
@@ -37,12 +43,11 @@ func TestCalculateSlo(t *testing.T) {
 		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
-		// 1 offline, 100 total, 10 max allocated
+		// 1 offline, 100 total
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
-			COUNT(*) AS v2
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v0,
+			COUNT(*) AS v1
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
@@ -50,7 +55,7 @@ func TestCalculateSlo(t *testing.T) {
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(9, 0, 100))
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -79,12 +84,11 @@ func TestCalculateSlo(t *testing.T) {
 		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
-		// 9 offline, 100 total, 85 max allocated
+		// 11 offline, 100 total, 25 max allocated
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
-			COUNT(*) AS v2
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v0,
+			COUNT(*) AS v1
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
@@ -92,7 +96,7 @@ func TestCalculateSlo(t *testing.T) {
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(21, 11, 100))
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -122,9 +126,8 @@ func TestCalculateSlo(t *testing.T) {
 		// 11 offline, 100 total, 80 max allocated
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
-			COUNT(*) AS v2
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v0,
+			COUNT(*) AS v1
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
@@ -132,7 +135,7 @@ func TestCalculateSlo(t *testing.T) {
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(79, 11, 100))
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -161,9 +164,8 @@ func TestCalculateSlo(t *testing.T) {
 		mock.ExpectBegin()
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
-			COUNT(*) AS v2
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v0,
+			COUNT(*) AS v1
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
@@ -171,7 +173,7 @@ func TestCalculateSlo(t *testing.T) {
 			(run_target = $3))
 		;
 		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0))
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
