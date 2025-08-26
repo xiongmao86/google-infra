@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc591b44_c9afb3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-26T18:03:15Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "ebab316bdeff83404ee82c7cac181cdf9933f378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c492c8c_78699e12",
+        "filename": "go/src/infra/libs/fleet/admintask/labqual.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-26T18:03:15Z",
+      "side": 1,
+      "message": "please add description for the function and LabqualTaskRequest with details.",
+      "revId": "ebab316bdeff83404ee82c7cac181cdf9933f378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
