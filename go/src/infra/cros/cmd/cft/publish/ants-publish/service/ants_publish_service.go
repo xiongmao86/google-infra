@@ -469,9 +469,11 @@ func (aps *AntsPublishService) uploadArtifact(path string) (*atp.BuildArtifactMe
 }
 
 func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactMetadata {
-	// Mime type is of the form `text/plain; charset utf-8`
-	// Just use the content type from this.
-	contentType := strings.Split(mime.TypeByExtension(filepath.Ext(path)), ";")[0]
+	// Retrieve content type based on mapping in tradefed tests
+	contentType := contentType(path)
+	ext := filepath.Ext(path)
+
+	log.Printf("content type is: %s for file: %s with extension: %s", contentType, path, ext)
 	artName := strings.TrimPrefix(path, artifactsDir)
 
 	// For logs.txt, use the full name as the display name. Context: b/398954496
@@ -486,6 +488,86 @@ func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactM
 		ContentType:  contentType,
 		ArtifactType: artifactType(path),
 	}
+}
+
+// contentType gets the content type for the given file
+// This is as per https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:tools/tradefederation/core/common_util/com/android/tradefed/result/LogDataType.java
+func contentType(path string) string {
+	ext := filepath.Ext(path)
+	// Handle compound extensions first.
+	if strings.HasSuffix(path, ".tar.gz") {
+		return "application/gzip"
+	}
+	if strings.HasSuffix(path, ".perfetto-trace") {
+		return "application/octet-stream"
+	}
+	switch ext {
+	case ".txt":
+		return "text/plain"
+	case ".yaml":
+		return "text/yaml"
+	case ".json":
+		return "application/json"
+	case ".uix":
+		return "text/xml"
+	case ".xml":
+		return "text/xml"
+	case ".html":
+		return "text/html"
+	case ".png":
+		return "image/png"
+	case ".ppm":
+		return "image/ppm"
+	case ".mp4":
+		return "video/mp4"
+	case ".ear":
+		return "application/octet-stream"
+	case ".zip":
+		return "application/zip"
+	case ".7z":
+		return "application/x-7z-compressed"
+	case ".bits":
+		return "application/octet-stream"
+	case ".jpeg":
+		return "image/jpeg"
+	case ".gz":
+		return "application/gzip"
+	case ".hprof":
+		return "application/octet-stream"
+	case ".ec":
+		return "text/plain"
+	case ".profdata":
+		return "text/plain"
+	case ".pb":
+		return "application/octet-stream"
+	case ".textproto":
+		return "text/plain"
+	case ".trace":
+		return "application/octet-stream"
+	case ".csv":
+		return "text/csv"
+	case ".exec":
+		return "application/octet-stream"
+	case ".atr":
+		return "text/plain"
+	case ".dat":
+		return "text/plain"
+	case ".cfg":
+		return "application/octet-stream"
+	case ".log":
+		return "application/octet-stream"
+	case ".winscope":
+		return "application/octet-stream"
+	case ".bmp":
+		return "image/bmp"
+	case ".INFO":
+		return "text/plain"
+	case ".DEBUG":
+		return "text/plain"
+	}
+
+	// Default to use mime type
+	return strings.Split(mime.TypeByExtension(filepath.Ext(path)), ";")[0]
 }
 
 // artifactType gets the artifact type for the given file
