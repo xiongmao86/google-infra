@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e28bea2_0b84a5de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-26T20:23:13Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/b/8705443663686095841/infra\n\nIn this run, the provisioning container successfully creates an updated vbmeta.img, and flashes the updated vbmeta.img to the DUT. However, when it reboots from fastbootd mode into normal mode, it fails to boot. This is expected, because we haven\u0027t yet flashed the kernel partitions that it describes―that\u0027ll be in the next CL. So this failure actually validates that we _are_ successfully flashing a new, different vbmeta.img.",
+      "revId": "09809a4aa5932af3096263843671b698a022e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
