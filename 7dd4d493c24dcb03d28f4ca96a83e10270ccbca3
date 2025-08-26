@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202b8c1c_8f376a1b",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T17:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "828a71b8_db8b7fd2",
+      "revId": "7dd4d493c24dcb03d28f4ca96a83e10270ccbca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e623c3b4_c9cd1df5",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5854fef7_49f864b0",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T17:20:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e623c3b4_c9cd1df5",
+      "range": {
+        "startLine": 99,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "7dd4d493c24dcb03d28f4ca96a83e10270ccbca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced233a9_10a299f7",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-08-26T15:47:26Z",
       "side": 1,
       "message": "please more close to the function which uses it.",
+      "revId": "7dd4d493c24dcb03d28f4ca96a83e10270ccbca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109b8190_dee9c8a0",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T17:20:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ced233a9_10a299f7",
       "revId": "7dd4d493c24dcb03d28f4ca96a83e10270ccbca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
