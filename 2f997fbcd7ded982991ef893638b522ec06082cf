@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd000d8_1043e507",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5398,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T19:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2fafc6_fda59792",
+      "range": {
+        "startLine": 5398,
+        "startChar": 2,
+        "endLine": 5398,
+        "endChar": 29
+      },
+      "revId": "2f997fbcd7ded982991ef893638b522ec06082cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dbcf65b_151c87be",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-26T15:33:37Z",
       "side": 1,
       "message": "nits: that is redundant.",
+      "range": {
+        "startLine": 5402,
+        "startChar": 3,
+        "endLine": 5404,
+        "endChar": 5
+      },
+      "revId": "2f997fbcd7ded982991ef893638b522ec06082cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a223b020_37651017",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5404,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-08-26T19:22:43Z",
+      "side": 1,
+      "message": "Thanks for noticing. It looks like \"Is Flex device\" can be removed from a couple other actions as well. I will do it in another CL.",
+      "parentUuid": "3dbcf65b_151c87be",
       "range": {
         "startLine": 5402,
         "startChar": 3,
