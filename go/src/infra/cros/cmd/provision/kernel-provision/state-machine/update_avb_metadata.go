@@ -80,8 +80,8 @@ func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (
 		return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("updating hash footers: %w", err)
 	}
 
-	// TODO: b/425976596 - Update the VBMeta struct in vbmeta.img.
-	if err := s.updateVBMeta(); err != nil {
+	// Update the VBMeta struct in vbmeta.img.
+	if err := s.updateVBMeta(ctx, log); err != nil {
 		return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("updating vbmeta.img: %w", err)
 	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
@@ -187,13 +187,79 @@ func (s *UpdateAVBMetadataState) updateHashFooters(ctx context.Context, log *log
 }
 
 // updateVBMeta writes a new vbmeta.img onto the DUT.
-func (s *UpdateAVBMetadataState) updateVBMeta() error {
-	// TODO: b/425976596 - Update the partition descriptors in vbmeta.img.
+func (s *UpdateAVBMetadataState) updateVBMeta(ctx context.Context, log *log.Logger) error {
 	kernelSubkeyFile, err := writeKernelSubkeyFile()
 	if err != nil {
 		return fmt.Errorf("writing kernel subkey file: %w", err)
 	}
 	defer os.Remove(kernelSubkeyFile.Name())
+
+	// latestVBMetaImagePath tracks the vbmeta.img file with the most
+	// updated partition descriptors. It starts as the original vbmeta.img
+	// that was pulled from the DUT. After we are done iterating, the final
+	// latestVBMetaImagePath will be the file we need to flash onto the DUT.
+	latestVBMetaImagePath := s.service.VBMetaImgPath
+
+	// Create a tempdir to store intermediate output vbmeta.img files.
+	tmpVBMetaImagesDir, err := os.MkdirTemp("", "tmp-vbmeta-images-*")
+	if err != nil {
+		return err
+	}
+
+	for i, pi := range s.service.KPRequest.GetPartitionImages() {
+		// Find the local image file that matches the partition image on
+		// the DUT.
+		var partitionImagePath string
+		if pi.GetRamdiskName() == "" {
+			abPath := pi.GetImagePath().GetPath()
+			var ok bool
+			partitionImagePath, ok = s.service.LocalArtifactPaths[abPath]
+			if !ok {
+				return fmt.Errorf("could not find local image path for %s in LocalArtifactPaths: %+v", abPath, s.service.LocalArtifactPaths)
+			}
+		} else {
+			partitionImagePath = filepath.Join(s.dynamicallyUpdatedPartitionImagesDir, fmt.Sprintf("%s.img", pi.GetPartitionName()))
+		}
+
+		// Validate that the local image file exists.
+		if info, err := os.Stat(partitionImagePath); err != nil {
+			return fmt.Errorf("failed to get file info for partition image %s: %w", partitionImagePath, err)
+		} else if info.Size() == 0 {
+			return fmt.Errorf("partition image file %s has size 0", partitionImagePath)
+		}
+
+		outputPath := filepath.Join(tmpVBMetaImagesDir, fmt.Sprintf("vbmeta-%d.img", i))
+		avbToolArgs := []string{
+			"update_partition_descriptor",
+			"--image",
+			latestVBMetaImagePath,
+			"--partition_image",
+			partitionImagePath,
+			"--output",
+			outputPath,
+			"--key",
+			kernelSubkeyFile.Name(),
+			"--algorithm",
+			"SHA256_RSA4096",
+		}
+		log.Printf("Updating vbmeta image %s with avbtool args %+v...\n", latestVBMetaImagePath, avbToolArgs)
+		if out, err := exec.CommandContext(ctx, s.service.AVBToolPath, avbToolArgs...).CombinedOutput(); err != nil {
+			log.Printf("Error running avbtool with args %+v:\n%s\n", avbToolArgs, out)
+			return fmt.Errorf("error running avbtool on vbmeta.img: %w", err)
+		}
+
+		latestVBMetaImagePath = outputPath
+	}
+
+	// Flash the fully updated VBMeta image onto the DUT.
+	fastbootArgs := []string{"flash", "vbmeta", latestVBMetaImagePath}
+	cmd := fastboot.CommandContext(ctx, s.service.FastbootPath, fastbootArgs, s.service.GetDUTAddress())
+	if out, err := cmd.CombinedOutput(); err != nil {
+		log.Printf("Error running fastboot with args %+v:\n%s\n", fastbootArgs, out)
+		return fmt.Errorf("error running fastboot flash: %w", err)
+	}
+	log.Printf("Flashed vbmeta partition with fully updated vbmeta.img file %s.", latestVBMetaImagePath)
+
 	return nil
 }
 
