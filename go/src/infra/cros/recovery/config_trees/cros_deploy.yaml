@@ -8993,13 +8993,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -9174,13 +9167,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -10942,13 +10928,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -11123,13 +11102,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -15216,13 +15188,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -15397,13 +15362,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -16797,13 +16755,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -16978,13 +16929,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -18429,13 +18373,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -18610,13 +18547,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -19888,13 +19818,6 @@ plans:
                   docs:
                     - DUT is a Flex device with the AMT manager peripheral.
                   dependencies:
-                    - name: Is Flex device (RUN_ONCE)
-                      exec_name: dut_check_board
-                      exec_args:
-                        - string_values:aurora,reven
-                        - invert_result:false
-                      docs:
-                        - Check that DUT is a Flex board
                     - name: Are AMT details known (ALWAYS_RUN)
                       exec_name: cros_flex_amt_known
                       docs:
@@ -20069,13 +19992,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -22547,13 +22463,6 @@ plans:
                   docs:
                     - DUT is a Flex device with the AMT manager peripheral.
                   dependencies:
-                    - name: Is Flex device (RUN_ONCE)
-                      exec_name: dut_check_board
-                      exec_args:
-                        - string_values:aurora,reven
-                        - invert_result:false
-                      docs:
-                        - Check that DUT is a Flex board
                     - name: Are AMT details known (ALWAYS_RUN)
                       exec_name: cros_flex_amt_known
                       docs:
@@ -22728,13 +22637,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -24245,13 +24147,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -24426,13 +24321,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -25788,13 +25676,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -25969,13 +25850,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -27331,13 +27205,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -27512,13 +27379,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -28874,13 +28734,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -29055,13 +28908,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -30514,13 +30360,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -30695,13 +30534,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -32110,13 +31942,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -32291,13 +32116,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -34340,13 +34158,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -34521,13 +34332,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -38600,13 +38404,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -38781,13 +38578,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -40811,13 +40601,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -40992,13 +40775,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -43549,13 +43325,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -43730,13 +43499,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -45132,13 +44894,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -45313,13 +45068,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -47047,13 +46795,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -47228,13 +46969,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -49355,13 +49089,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -49536,13 +49263,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -52051,13 +51771,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -52232,13 +51945,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -56512,13 +56218,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -56693,13 +56392,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -59409,13 +59101,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -59590,13 +59275,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -62917,13 +62595,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -63098,13 +62769,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -64508,13 +64172,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -64689,13 +64346,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -66100,13 +65750,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -66281,13 +65924,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -67721,13 +67357,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -67902,13 +67531,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -69340,13 +68962,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -69521,13 +69136,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -70972,13 +70580,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -71153,13 +70754,6 @@ plans:
                                           docs:
                                             - DUT is a Flex device with the AMT manager peripheral.
                                           dependencies:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                             - name: Are AMT details known (ALWAYS_RUN)
                                               exec_name: cros_flex_amt_known
                                               docs:
@@ -72593,13 +72187,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -72774,13 +72361,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -74210,13 +73790,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -74391,13 +73964,6 @@ plans:
                                           docs:
                                             - DUT is a Flex device with the AMT manager peripheral.
                                           dependencies:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                             - name: Are AMT details known (ALWAYS_RUN)
                                               exec_name: cros_flex_amt_known
                                               docs:
@@ -75828,13 +75394,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -76009,13 +75568,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -77383,13 +76935,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -77564,13 +77109,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -78987,13 +78525,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -79168,13 +78699,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -80542,13 +80066,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -80723,13 +80240,6 @@ plans:
                                           docs:
                                             - DUT is a Flex device with the AMT manager peripheral.
                                           dependencies:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                             - name: Are AMT details known (ALWAYS_RUN)
                                               exec_name: cros_flex_amt_known
                                               docs:
@@ -82153,13 +81663,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -82334,13 +81837,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -83731,13 +83227,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -83912,13 +83401,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -85279,13 +84761,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -85460,13 +84935,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -86837,13 +86305,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -87018,13 +86479,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -88483,13 +87937,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -88664,13 +88111,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -91055,13 +90495,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -91236,13 +90669,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -93849,13 +93275,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -94030,13 +93449,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -95471,13 +94883,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -95652,13 +95057,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -98966,13 +98364,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -99147,13 +98538,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -100541,13 +99925,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -100722,13 +100099,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -103804,13 +103174,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -103985,13 +103348,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -105555,13 +104911,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:
@@ -105736,13 +105085,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -107516,13 +106858,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -107697,13 +107032,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -109089,13 +108417,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -109270,13 +108591,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -110632,13 +109946,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -110813,13 +110120,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -112175,13 +111475,6 @@ plans:
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
                               dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                                 - name: Are AMT details known (ALWAYS_RUN)
                                   exec_name: cros_flex_amt_known
                                   docs:
@@ -112356,13 +111649,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -113718,13 +113004,6 @@ plans:
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
                                   dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                                     - name: Are AMT details known (ALWAYS_RUN)
                                       exec_name: cros_flex_amt_known
                                       docs:
@@ -113899,13 +113178,6 @@ plans:
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
                                       dependencies:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                                         - name: Are AMT details known (ALWAYS_RUN)
                                           exec_name: cros_flex_amt_known
                                           docs:
@@ -118317,13 +117589,6 @@ plans:
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
                       dependencies:
-                        - name: Is Flex device (RUN_ONCE)
-                          exec_name: dut_check_board
-                          exec_args:
-                            - string_values:aurora,reven
-                            - invert_result:false
-                          docs:
-                            - Check that DUT is a Flex board
                         - name: Are AMT details known (ALWAYS_RUN)
                           exec_name: cros_flex_amt_known
                           docs:
@@ -118498,13 +117763,6 @@ plans:
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
                           dependencies:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                             - name: Are AMT details known (ALWAYS_RUN)
                               exec_name: cros_flex_amt_known
                               docs:

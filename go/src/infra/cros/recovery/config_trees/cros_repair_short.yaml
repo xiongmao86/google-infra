@@ -2493,7 +2493,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Device has Intel AMT ('sample_pass')
                   dependencies:
-                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -2547,7 +2546,6 @@ plans:
                   conditions:
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -3290,7 +3288,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Device has Intel AMT ('sample_pass')
                   dependencies:
-                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -3344,7 +3341,6 @@ plans:
                   conditions:
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -3783,7 +3779,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -3837,7 +3832,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -4233,7 +4227,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -4287,7 +4280,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -4683,7 +4675,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -4737,7 +4728,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -5133,7 +5123,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -5187,7 +5176,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -5601,7 +5589,6 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -5655,7 +5642,6 @@ plans:
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -6064,7 +6050,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -6118,7 +6103,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -6713,7 +6697,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -6767,7 +6750,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -7938,7 +7920,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -7992,7 +7973,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -8584,7 +8564,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -8638,7 +8617,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -9387,7 +9365,6 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -9441,7 +9418,6 @@ plans:
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -9851,7 +9827,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -9905,7 +9880,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -10407,7 +10381,6 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -10461,7 +10434,6 @@ plans:
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -11082,7 +11054,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -11136,7 +11107,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -11867,7 +11837,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -11921,7 +11890,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -13157,7 +13125,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -13211,7 +13178,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -13993,7 +13959,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -14047,7 +14012,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15003,7 +14967,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15057,7 +15020,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15472,7 +15434,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15526,7 +15487,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15941,7 +15901,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -15995,7 +15954,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -16420,7 +16378,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -16474,7 +16431,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -16899,7 +16855,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -16953,7 +16908,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -17381,7 +17335,6 @@ plans:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -17435,7 +17388,6 @@ plans:
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
                                           dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -17861,7 +17813,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -17915,7 +17866,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -18339,7 +18289,6 @@ plans:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -18393,7 +18342,6 @@ plans:
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
                                           dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -18816,7 +18764,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -18870,7 +18817,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -19270,7 +19216,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -19324,7 +19269,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -19742,7 +19686,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -19796,7 +19739,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -20196,7 +20138,6 @@ plans:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -20250,7 +20191,6 @@ plans:
                                       conditions:
                                         - name: Device has Intel AMT ('sample_pass')
                                           dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -20671,7 +20611,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -20725,7 +20664,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -21129,7 +21067,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -21183,7 +21120,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -21579,7 +21515,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -21633,7 +21568,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -22033,7 +21967,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -22087,7 +22020,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -22504,7 +22436,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -22558,7 +22489,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -23252,7 +23182,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -23306,7 +23235,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -24063,7 +23991,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -24117,7 +24044,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -24542,7 +24468,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -24596,7 +24521,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -25546,7 +25470,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -25600,7 +25523,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -26006,7 +25928,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -26060,7 +25981,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -26930,7 +26850,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -26984,7 +26903,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -27436,7 +27354,6 @@ plans:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -27490,7 +27407,6 @@ plans:
                           conditions:
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28004,7 +27920,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28058,7 +27973,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28462,7 +28376,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28516,7 +28429,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28912,7 +28824,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -28966,7 +28877,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -29362,7 +29272,6 @@ plans:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Device has Intel AMT ('sample_pass')
                               dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -29416,7 +29325,6 @@ plans:
                               conditions:
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -29812,7 +29720,6 @@ plans:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Device has Intel AMT ('sample_pass')
                                   dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -29866,7 +29773,6 @@ plans:
                                   conditions:
                                     - name: Device has Intel AMT ('sample_pass')
                                       dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -31161,7 +31067,6 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Device has Intel AMT ('sample_pass')
                       dependencies:
-                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
@@ -31215,7 +31120,6 @@ plans:
                       conditions:
                         - name: Device has Intel AMT ('sample_pass')
                           dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
