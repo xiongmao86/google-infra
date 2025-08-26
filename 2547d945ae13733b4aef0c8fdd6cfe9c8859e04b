@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "959a0eb4_09c3f40f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T18:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5855a80_a182d78d",
+      "range": {
+        "startLine": 146,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e02b7bee_2bb1b3a7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef5496d_1da364b6",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T18:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02b7bee_2bb1b3a7",
+      "range": {
+        "startLine": 156,
+        "startChar": 1,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6deedec4_9057e69c",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-19T18:33:12Z",
       "side": 1,
       "message": "why client can be nil?",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 51
+      },
+      "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bae7d2_3fbdcf70",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-26T18:16:43Z",
+      "side": 1,
+      "message": "It can\u0027t. Fixed the implementation",
+      "parentUuid": "6deedec4_9057e69c",
       "range": {
         "startLine": 187,
         "startChar": 1,
