@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8511e4_2d5ee926",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-08-26T16:44:03Z",
+      "side": 1,
+      "message": "This isn\u0027t right, but I can regenerate all the files in a follow-up CL.",
+      "revId": "b6058a03b7fa7aaae33a1fd40d24189d6412db82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
