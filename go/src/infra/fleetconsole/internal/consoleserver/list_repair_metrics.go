@@ -129,9 +129,13 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 func override(orderBy *aip132.OrderBy) (string, bool) {
 	column := orderBy.FieldPath.GetSegments()[0]
 
-	if column == "devices_offline_ratio" || column == "devices_offline_percentage" {
+	if column == "devices_offline_percentage" {
 		// need to cast as float otherwise we get integer division
 		return "CAST(devices_offline AS FLOAT) / NULLIF(total_devices, 0)", true
+	}
+	if column == "devices_offline_ratio" {
+		// need to cast as float otherwise we get integer division
+		return "CAST(devices_offline AS FLOAT)", true
 	}
 	if column == "priority" {
 		return `
