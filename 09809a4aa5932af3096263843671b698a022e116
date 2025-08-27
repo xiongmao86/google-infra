@@ -39,6 +39,30 @@
       },
       "revId": "09809a4aa5932af3096263843671b698a022e116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91640951_8395b6ed",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/update_avb_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-08-27T19:30:04Z",
+      "side": 1,
+      "message": "This one is not redundant. It\u0027s the optional branch of the `if` block at L215, which doesn\u0027t necessarily return. Maybe you misread it as the optional branch of the `if` block at L219 (which _does_ return)?",
+      "parentUuid": "3dbc57a4_c2141047",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 10
+      },
+      "revId": "09809a4aa5932af3096263843671b698a022e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
