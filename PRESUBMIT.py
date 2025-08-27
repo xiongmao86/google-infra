@@ -164,11 +164,13 @@ def GoCheckers(input_api, output_api):
             # with --fix.
             name=f'Check golint on {pretty}',
             # This command cannot be run from any directory.
-            # Eg. for the package "infra/build/siso/build":
-            # * `golangci-lint .` from `src/infra/build/sisa/build` works
-            # * `golangci-lint siso/build` from `src/infra/build` works
-            # * `golangci-lint build/siso/build` from `src/infra` works
-            # * `golangci-lint infra/build/siso/build` from `src` doesn't
+            # Eg. for the package "infra/tools/pkgbuild/pkg", these work:
+            # * `golangci-lint run .` from `src/infra/tools/pkgbuild/pkg`
+            # * `golangci-lint run pkg/spec` from `src/infra/tool/pkgbuild`
+            # * `golangci-lint run pkgbuild/pkg/spec` from `src/infra/tools`
+            # * `golangci-lint run tools/pkgbuild/pkg/spec` from `src/infra`
+            # But this doesn't:
+            # * `golangci-lint run infra/tools/pkgbuild/pkg/spec` from `src`
 
             # The easiest way to bypass this problem is to just always run
             # from the directory you're trying to lint.

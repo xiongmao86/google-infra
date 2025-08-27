@@ -380,44 +380,6 @@ linters:
           appengine/sheriff-o-matic/som/client/simpleclient.go|\
           appengine/sheriff-o-matic/som/handler/admin.go|\
           appengine/sheriff-o-matic/som/handler/analyze.go|\
-          build/kajiya/capabilities/service.go|\
-          build/runmc/machine_type.go|\
-          build/runmc/main.go|\
-          build/siso/build/buildconfig/star.go|\
-          build/siso/build/buildconfig/star_filegroups.go|\
-          build/siso/build/cmd_output_log.go|\
-          build/siso/build/deps_msvc.go|\
-          build/siso/build/file_access_trace.go|\
-          build/siso/build/limits.go|\
-          build/siso/build/ninjabuild/ninjabuild.go|\
-          build/siso/build/plan.go|\
-          build/siso/build/progress.go|\
-          build/siso/build/run_cmd.go|\
-          build/siso/build/step.go|\
-          build/siso/build/trace.go|\
-          build/siso/execute/cmd.go|\
-          build/siso/hashfs/fs.go|\
-          build/siso/hashfs/fs_test.go|\
-          build/siso/hashfs/osfs/install_helper.go|\
-          build/siso/reapi/reapitest/reapitest.go|\
-          build/siso/scandeps/cpp.go|\
-          build/siso/scandeps/scan.go|\
-          build/siso/subcmd/fscmd/flush.go|\
-          build/siso/subcmd/metricscmd/load.go|\
-          build/siso/subcmd/ninja/e2e_cleandead_test.go|\
-          build/siso/subcmd/ninja/e2e_gn_test.go|\
-          build/siso/subcmd/ninja/ninja.go|\
-          build/siso/subcmd/ps/local.go|\
-          build/siso/subcmd/ps/ps.go|\
-          build/siso/subcmd/query/deps.go|\
-          build/siso/subcmd/query/targets.go|\
-          build/siso/subcmd/scandeps/scandeps.go|\
-          build/siso/sync/semaphore/semaphore_test.go|\
-          build/siso/toolsupport/ninjautil/chunk_parser.go|\
-          build/siso/toolsupport/ninjautil/deps_log.go|\
-          build/siso/toolsupport/ninjautil/eval.go|\
-          build/siso/webui/runbuild_handlers.go|\
-          build/siso/webui/serve.go|\
           chromeperf/pinpoint/cli/analyze.go|\
           chromeperf/pinpoint/cli/artifacts.go|\
           chromeperf/pinpoint/cli/experiment_telemetry.go|\
