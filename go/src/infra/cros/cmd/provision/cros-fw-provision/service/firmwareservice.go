@@ -68,7 +68,7 @@ type FirmwareService struct {
 	// LegacyECName is the name of the ec binary for legacy_fw (i.e. firmware-board branches) builds.
 	LegacyECName string
 
-	force bool
+	forceFlashSameVersion bool
 
 	ecChip string
 
@@ -130,18 +130,18 @@ func NewFirmwareService(ctx context.Context, dutServer api.DutServiceClient,
 	}
 
 	fws := FirmwareService{
-		connection:     dutAdapter,
-		DUTServer:      dutServer,
-		servoClient:    servoClient,
-		servoConfig:    servoConfig,
-		board:          board,
-		model:          model,
-		force:          false,
-		useServo:       useServo,
-		imagesMetadata: make(map[string]ImageArchiveMetadata),
-		CacheServer:    cacheServer,
-		durableTmpDir:  durableTmpDir,
-		isAndroid:      isAndroid,
+		connection:            dutAdapter,
+		DUTServer:             dutServer,
+		servoClient:           servoClient,
+		servoConfig:           servoConfig,
+		board:                 board,
+		model:                 model,
+		forceFlashSameVersion: metadata.GetForceFlashSameVersion(),
+		useServo:              useServo,
+		imagesMetadata:        make(map[string]ImageArchiveMetadata),
+		CacheServer:           cacheServer,
+		durableTmpDir:         durableTmpDir,
+		isAndroid:             isAndroid,
 	}
 
 	// Firmware may be updated in write-protected mode, where only 'rw' regions
@@ -255,8 +255,6 @@ func (fws *FirmwareService) PrintRequestInfo() {
 	informationString += "Board: " + fws.board + ". "
 
 	informationString += "Model: " + fws.model + ". "
-
-	informationString += fmt.Sprintf("Force: %v.", fws.force)
 
 	log.Println("[FW Provisioning]", informationString)
 }
@@ -550,6 +548,11 @@ func (fws *FirmwareService) GetVersions() *api.FirmwareProvisionResponse {
 	return r
 }
 
+// SkipFlashIfVersionIsCorrect returns true if it is ok to skip flashing when the version already matches.
+func (fws *FirmwareService) SkipFlashIfVersionIsCorrect() bool {
+	return !fws.forceFlashSameVersion && !fws.RestartRequired
+}
+
 // ActiveFirmwareVersions returns the firmware versions currently running on the DUT.
 func (fws *FirmwareService) ActiveFirmwareVersions(ctx context.Context) (*FirmwareVersions, error) {
 	var versions FirmwareVersions
@@ -685,10 +688,6 @@ func (fws *FirmwareService) runFutilityViaSSH(ctx context.Context, rwOnly bool, 
 		futilityArgs = append(futilityArgs, "--wp=0")
 	}
 
-	if fws.force {
-		futilityArgs = append(futilityArgs, "--force")
-	}
-
 	fws.RestartRequired = true
 	// ec_partial_recovery should prevent the EC from sysjumping and losing ethernet.
 	if ecImagePath != "" {
@@ -763,11 +762,6 @@ func (fws *FirmwareService) GetConnectionToFlashingDevice() commonutils.ServiceA
 // IsServoUsed returns whether servo is used during the provisioning.
 func (fws *FirmwareService) IsServoUsed() bool {
 	return fws.useServo
-}
-
-// IsForceUpdate returns whether an update is forced during the provisioning.
-func (fws *FirmwareService) IsForceUpdate() bool {
-	return fws.force
 }
 
 // GetMainRwPath returns the path of the read/write part of the AP firmware.

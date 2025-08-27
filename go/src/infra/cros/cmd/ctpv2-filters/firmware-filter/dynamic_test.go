@@ -91,6 +91,11 @@ func TestGoldenFile(t *testing.T) {
 			Ro:             LatestFirmwareBranch + "," + OSSource,
 			FirmwareBuilds: firmwareBuilds,
 		}},
+		{"testdata/input1.textpb", "testdata/output_force.textpb", &FirmwareSpecs{
+			Ro:             LatestFirmwareBranch + "," + OSSource,
+			FirmwareBuilds: firmwareBuilds,
+			ForceFlash:     true,
+		}},
 		{"testdata/input2.textpb", "testdata/output2.textpb", &FirmwareSpecs{
 			Ro:             LatestFirmwareBranch + "," + OSSource,
 			FirmwareBuilds: firmwareBuilds,
