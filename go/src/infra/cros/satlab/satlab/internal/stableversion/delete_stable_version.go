@@ -39,6 +39,7 @@ var DeleteStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
 		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `weather to delete Desktop OS version)`)
 		r.Flags.BoolVar(&r.deleteFile, "all", false, `weather to remove all stable versions for given board/model)`)
+		r.Flags.StringVar(&r.osType, "os-type", site.ChromeOSType, "type of operating system on the DUT")
 
 		return r
 	},
@@ -57,6 +58,7 @@ type deleteStableVersionRun struct {
 	hostname   string
 	isDesktop  bool
 	deleteFile bool
+	osType     string
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -79,6 +81,7 @@ func (c *deleteStableVersionRun) innerRun(ctx context.Context, a subcommands.App
 
 // DeleteStableVersionPartner deletes local stable version.
 func (c *deleteStableVersionRun) deleteStableVersionPartner() error {
+	c.osType = preprocessOSType(c.osType, c.isDesktop)
 	if err := c.validateBoardModelArgs(); err != nil {
 		return err
 	}
@@ -97,7 +100,7 @@ func (c *deleteStableVersionRun) deleteStableVersionPartner() error {
 	fmt.Println("Successfully deleted requested stable version!")
 	if err == nil {
 		// Found the recovery version to preserve.
-		if err := misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory, c.isDesktop); err != nil {
+		if err := misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory); err != nil {
 			return errors.Fmt("write stable version to file for second target: %s", err)
 		}
 	}

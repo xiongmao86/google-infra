@@ -83,3 +83,14 @@ func preprocessHostname(ctx context.Context, common site.CommonFlags, hostname s
 	}
 	return fmt.Sprintf("satlab-%s-%s", satlabID, hostname), nil
 }
+
+func preprocessOSType(osType string, isDesktop bool) string {
+	if isDesktop {
+		return  site.AndroidOSType
+	}
+	if osType == "" {
+		// ChromeOS is the default OS type.
+		return site.ChromeOSType
+	}
+	return osType
+}

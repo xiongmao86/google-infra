@@ -60,7 +60,7 @@ type IBuildService interface {
 	FindMostStableBuild(ctx context.Context, board string) (string, error)
 
 	// FindMostStableBuildByBoardAndModel find the stable recovery version by board and model.
-	FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error)
+	FindMostStableBuildByBoardAndModel(ctx context.Context, board, model, osType string) (*models.RecoveryVersion, error)
 
 	// CheckBuildStageStatus check the build version is staged by given board, model, build version, and bucket name.
 	CheckBuildStageStatus(ctx context.Context, board, model, buildVersion, bucketName string) (bool, error)

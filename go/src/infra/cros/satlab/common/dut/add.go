@@ -54,6 +54,7 @@ type AddDUT struct {
 	OSRestriction            string
 
 	IsDesktop        bool
+	OSType			 string
 	IgnoreUFS        bool
 	DeployTags       []string
 	DeploymentTicket string
@@ -179,6 +180,16 @@ func (c *AddDUT) setupSatlabID(ctx context.Context, executor executor.IExecComma
 	return nil
 }
 
+func (c *AddDUT) setupOSType() {
+	if c.IsDesktop {
+		c.OSType = site.AndroidOSType
+	}
+	if c.OSType == "" {
+		// ChromeOS is the default OS type.
+		c.OSType = site.ChromeOSType
+	}
+}
+
 func (c *AddDUT) TriggerRun(
 	ctx context.Context,
 	executor executor.IExecCommander,
@@ -219,24 +230,26 @@ func (c *AddDUT) TriggerRun(
 	c.setupServo(dockerHostBoxIdentifier)
 	// setup zone
 	c.setupZone()
+	// setup OS type
+	c.setupOSType()
 
 	if site.IsPartner() {
-		if shouldCreateStableVersion(c.Board, c.Model, c.IsDesktop) {
+		if shouldCreateStableVersion(c.Board, c.Model, c.OSType) {
 			service, err := build_service.New(ctx)
 			if err != nil {
 				logging.Errorf(ctx, "failed to set up new Moblab API build connector: %s", err.Error())
-				return errors.Annotate(err, "new Moblab API").Err()
+				return errors.Fmt("new Moblab API: %w", err)
 			}
-			recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.Board, c.Model, c.IsDesktop)
+			recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.Board, c.Model, c.OSType)
 			if err != nil {
 				logging.Errorf(ctx, "failed to find the most stable build: %s", err.Error())
-				return errors.Annotate(err, "find most stable build").Err()
+				return errors.Fmt("find most stable build: %w", err)
 			}
 
-			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.IsDesktop)
+			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory)
 			if err != nil {
 				logging.Errorf(ctx, "failed to write local stable version: %s", err.Error())
-				return errors.Annotate(err, "stage and write local stable version").Err()
+				return errors.Fmt("stage and write local stable version: %w", err)
 			}
 		}
 	}
@@ -454,7 +467,7 @@ func makeAddShivasFlags(c *AddDUT) flagmap {
 	if c.Hive != "" {
 		out["hive"] = []string{c.Hive}
 	}
-	if c.IsDesktop {
+	if c.OSType == site.AndroidOSType {
 		out["os-restriction"] = []string{"ANDROID_ONLY"}
 	}
 	return out
@@ -484,7 +497,7 @@ func validateBoardAndModel(board, model string) error {
 	return nil
 }
 
-func shouldCreateStableVersion(board, model string, isDesktop bool) bool {
-	_, err := misc.StableVersionFromFile(board, model, isDesktop)
+func shouldCreateStableVersion(board, model, osType string) bool {
+	_, err := misc.StableVersionFromFile(board, model, osType)
 	return err != nil
 }

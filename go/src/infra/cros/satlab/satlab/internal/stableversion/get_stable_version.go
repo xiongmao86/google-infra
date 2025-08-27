@@ -40,6 +40,7 @@ var GetStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.model, "model", "", "the model")
 		r.Flags.StringVar(&r.hostname, "hostname", "", "the hostname")
 		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `weather to get Desktop OS version)`)
+		r.Flags.StringVar(&r.osType, "os-type", site.ChromeOSType, "type of operating system on the DUT")
 		return r
 	},
 }
@@ -56,6 +57,7 @@ type getStableVersionRun struct {
 	model     string
 	hostname  string
 	isDesktop bool
+	osType    string
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -79,17 +81,18 @@ func (c *getStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 
 // GetStableVersionPartner fetches local stable version
 func (c *getStableVersionRun) getStableVersionPartner() error {
+	c.osType = preprocessOSType(c.osType, c.isDesktop)
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
-	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.isDesktop)
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.osType)
 	if err != nil {
-		return errors.Annotate(err, "get stable version from file").Err()
+		return errors.Fmt("get stable version from file: %w", err)
 	}
 
 	rv, err := json.MarshalIndent(recoveryVersion, "", " ")
 	if err != nil {
-		return errors.Annotate(err, "marshal recovery version").Err()
+		return errors.Fmt("marshal recovery version: %w", err)
 	}
 	fmt.Println("Found Local Stable Version: ", string(rv))
 	return nil
