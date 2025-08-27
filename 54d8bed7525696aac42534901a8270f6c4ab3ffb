@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96840476_70933aa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2025-08-27T20:47:32Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"shapshot\" is a possible misspelling of \"snapshot\".\n\nTo bypass Spellchecker, add...\n\n\"shapshot\" is a possible misspelling of \"snapshot\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "54d8bed7525696aac42534901a8270f6c4ab3ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
