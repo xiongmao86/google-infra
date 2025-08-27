@@ -16,6 +16,29 @@
       "message": "https://ci.chromium.org/b/8705443663686095841/infra\n\nIn this run, the provisioning container successfully creates an updated vbmeta.img, and flashes the updated vbmeta.img to the DUT. However, when it reboots from fastbootd mode into normal mode, it fails to boot. This is expected, because we haven\u0027t yet flashed the kernel partitions that it describes―that\u0027ll be in the next CL. So this failure actually validates that we _are_ successfully flashing a new, different vbmeta.img.",
       "revId": "09809a4aa5932af3096263843671b698a022e116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbc57a4_c2141047",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/update_avb_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-27T16:03:26Z",
+      "side": 1,
+      "message": "super nitpicky but just trying to keep consistent on my reviews in the stack. This else is redundant and can just be removed.",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 10
+      },
+      "revId": "09809a4aa5932af3096263843671b698a022e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
