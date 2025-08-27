@@ -53,6 +53,7 @@ type FirmwareSpecs struct {
 	VersionCache map[string]string
 	// TestArgReplacements are user requested test args that need resolved to paths.
 	TestArgReplacements map[string]string
+	ForceFlash          bool
 }
 
 // Specification strings for the Ro, Rw, ECRO, and ECRW specs above.
@@ -201,6 +202,7 @@ func (specs *FirmwareSpecs) Init(fs *flag.FlagSet, args []string) error {
 	fs.StringVar(&specs.ECRO, "ec-ro", "", "Comma separated list of specs for EC firmware RO")
 	fs.StringVar(&specs.ECRW, "ec-rw", "", "Comma separated list of specs for EC firmware RW")
 	fs.StringVar(&specs.SAFile, "serviceAccountCred", "/creds/service_accounts/service-account-chromeos.json", "Path to service account credential json file")
+	fs.BoolVar(&specs.ForceFlash, "force", false, "Force the firmware to be reinstalled, even if it is already the correct version")
 	fs.Func("testarg", "key=SPEC to add to test arguments", func(s string) error {
 		parts := strings.SplitN(s, "=", 2)
 		if len(parts) != 2 {

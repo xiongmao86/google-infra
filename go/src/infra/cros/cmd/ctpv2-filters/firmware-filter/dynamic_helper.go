@@ -130,7 +130,7 @@ func (DH *DynamicFirmwareProvisionHelper) GenerateProvisionRequest(ctx context.C
 	err := GenerateFWProvisionRequest(
 		req, taskID, deviceID,
 		containerBuilders,
-		DH.newFirmwareInstallRequest(test_plan.IsAlRun(req)),
+		DH.newFirmwareInstallRequest(test_plan.IsAlRun(req), DH.specs.ForceFlash),
 	)
 	if err != nil {
 		return err
@@ -175,7 +175,7 @@ func DefaultFWProvisionStartUpRequest(deviceId *common.DeviceIdentifier) *interf
 
 // newFirmwareInstallRequest creates placeholder firmware configs
 // based on the provided firmware specs.
-func (DH *DynamicFirmwareProvisionHelper) newFirmwareInstallRequest(isAndroid bool) *interfaces.ProvisionTaskInstallRequest {
+func (DH *DynamicFirmwareProvisionHelper) newFirmwareInstallRequest(isAndroid, forceFlash bool) *interfaces.ProvisionTaskInstallRequest {
 	var ro *gobuildapi.FirmwarePayload
 	var rw *gobuildapi.FirmwarePayload
 	var ecro *gobuildapi.FirmwarePayload
@@ -211,7 +211,8 @@ func (DH *DynamicFirmwareProvisionHelper) newFirmwareInstallRequest(isAndroid bo
 			MainRwPayload: rw,
 			EcRwPayload:   ecrw,
 		},
-		Os: os,
+		Os:                    os,
+		ForceFlashSameVersion: forceFlash,
 	})
 	return &interfaces.ProvisionTaskInstallRequest{
 		StaticMetadata: fwProvisionMetadata,
