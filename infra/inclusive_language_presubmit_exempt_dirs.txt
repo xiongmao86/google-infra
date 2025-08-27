@@ -75,8 +75,6 @@ go/src/infra/appengine/cros/lab_inventory/api/bigquery/scripts 1 1
 go/src/infra/appengine/cros/lab_inventory/api/v1 2 2
 go/src/infra/appengine/cros/lab_inventory/app/config 4 2
 go/src/infra/appengine/test-results 5 1
-go/src/infra/build/siso/docs 2 1
-go/src/infra/build/siso/toolsupport/ninjautil 2 2
 go/src/infra/chromeperf 1 1
 go/src/infra/chromeperf/doc/pinpoint/cli 2 2
 go/src/infra/chromeperf/pinpoint/cli 1 1
