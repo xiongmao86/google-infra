@@ -7,6 +7,7 @@ from recipe_engine.post_process import (
     StatusException,
     StatusSuccess,
     StepCommandContains,
+    StepCommandDoesNotContain,
     SummaryMarkdownRE,
 )
 from recipe_engine.recipe_api import Property
@@ -21,13 +22,17 @@ DEPS = [
 
 PROPERTIES = {
     'out_path': Property(),
+    'build_config': Property(default=None),
 }
 
 
-def RunSteps(api, out_path):
+def RunSteps(api, out_path, build_config):
   api.path.checkout_dir = api.path.cache_dir.joinpath('builder')
   api.codesearch.set_config(
-      'chromium', PROJECT='chromium', CORPUS='test-corpus')
+      'chromium',
+      PROJECT='chromium',
+      CORPUS='test-corpus',
+      BUILD_CONFIG=build_config)
   api.codesearch.c.out_path = out_path
   api.codesearch.run_rust_project_extractor(
       source_dir=api.path.checkout_dir.joinpath('src'))
@@ -48,9 +53,9 @@ def GenTests(api):
               '--output',
               '[CLEANUP]/tmp_tmp_1',
               '--vnames_json_path',
-              # api.raw_io.input_text outputs a placeholder that is resolved to a
-              # filename when running the recipe, however for testing purposes will
-              # resolve to the actual file contents.
+              # api.raw_io.input_text outputs a placeholder that resolves to a
+              # filename when running the recipe, however for testing purposes
+              # will resolve to the actual file contents.
               api.json.dumps([{
                   'pattern': '../../(.*)',
                   'vname': {
@@ -67,6 +72,48 @@ def GenTests(api):
               '[CACHE]/builder/src/out/linux-Debug',
               '--project_json',
               '[CACHE]/builder/src/out/linux-Debug/rust-project.json',
+          ]),
+      api.post_process(StepCommandDoesNotContain, 'extract Rust kzips',
+                       ['--build_config']),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'with_build_config',
+      api.properties(
+          out_path=api.path.checkout_dir.joinpath('src', 'out', 'linux-Debug'),
+          build_config='test-build-config',
+      ),
+      api.post_process(
+          StepCommandContains,
+          'extract Rust kzips',
+          [
+              # Should be same as above but with an extra --build_config flag.
+              '[START_DIR]/packages/kythe/extractors/rustproject_extractor',
+              '--corpus',
+              'test-corpus',
+              '--output',
+              '[CLEANUP]/tmp_tmp_1',
+              '--vnames_json_path',
+              api.json.dumps([{
+                  'pattern': '../../(.*)',
+                  'vname': {
+                      'path': '@1@'
+                  },
+              }, {
+                  'pattern': '([^.].*)',
+                  'vname': {
+                      'path': 'linux-Debug/@1@',
+                      'root': 'out'
+                  },
+              }]),
+              '--root',
+              '[CACHE]/builder/src/out/linux-Debug',
+              '--project_json',
+              '[CACHE]/builder/src/out/linux-Debug/rust-project.json',
+              '--build_config',
+              'test-build-config',
           ]),
       api.post_process(StatusSuccess),
       api.post_process(DropExpectation),
