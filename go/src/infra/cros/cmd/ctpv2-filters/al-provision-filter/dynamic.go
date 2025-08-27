@@ -115,9 +115,9 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 			return fmt.Errorf("fetching kernel build: %+w", err)
 		}
 		// android15-6.6 produces a partition image named `system_dlkm.img`,
-		// while other branches produce `system_dlkm.erofs.img`.
+		// while other branches produce `system_dlkm.flatten.erofs.img`.
 		// See http://b/417259537#comment7 for additional context.
-		system_dlkm_img_name := "system_dlkm.erofs.img"
+		system_dlkm_img_name := "system_dlkm.flatten.erofs.img"
 		if strings.Contains(kernelBranch, "android15-6.6") {
 			system_dlkm_img_name = "system_dlkm.img"
 		}
