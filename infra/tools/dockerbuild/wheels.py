@@ -1630,6 +1630,7 @@ SPECS.update({
         Universal('multiprocessing-logging', '0.3.1'),
         Universal('mypy', '1.2.0', pyversions=['py3']),
         Universal('mypy', '1.13.0', pyversions=['py3']),
+        Universal('mypy', '1.17.1', pyversions=['py3']),
         Universal('mypy-extensions', '0.4.3', pyversions=['py3']),
         Universal('mypy-extensions', '1.0.0', pyversions=['py3']),
         Universal('natsort', '8.3.1', pyversions=['py3']),
