@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c897a8f8_a3d54105",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/update_avb_metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-27T16:01:00Z",
+      "side": 1,
+      "message": "Any reason this can just be written as:\n```\ndir, err :\u003d s.fetchDynamicallyUpdatedPartitionImages(ctx, log)\ndefer os.RemoveAll(dir)\nif err !\u003d nil {\n\t\treturn nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf(\"fetching dynamically updated partition images from DUT: %w\", err)\n\t}\n\t\t\ns.dynamicallyUpdatedPartitionImagesDir \u003d dir\n```\n\nIMO it keeps it much cleaner using the suggested style of unnecessary else\u0027s.\n\nhttps://go.dev/doc/effective_go#control-structures",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "6574d462f07c30658474ee8003badf9731ba0680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb39c99_c4ae34c6",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/update_avb_metadata.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-27T16:01:00Z",
+      "side": 1,
+      "message": "similarly this else isn\u0027t needed since if there is no error this would get called anyway without being within the else block.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "6574d462f07c30658474ee8003badf9731ba0680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
