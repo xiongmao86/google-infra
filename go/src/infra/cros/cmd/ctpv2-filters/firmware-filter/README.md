@@ -9,6 +9,7 @@ Arg                    | Description
 `-ec-ro SPEC,SPEC,...` | Flash the RO EC firmware from specified location. Defaults to the same as AP RO.
 `-ec-rw SPEC,SPEC,...` | Flash the RW EC firmware from specified location. Defaults to the same as AP RW.
 `-testarg key=SPEC`    | Resolve SPEC and populate test args with result. It will add a new arg or replace existing.
+`-force`               | Force the firmware to be reinstalled, even if it is already the correct version.
 
 The SPEC arg can be one of the following:
 
