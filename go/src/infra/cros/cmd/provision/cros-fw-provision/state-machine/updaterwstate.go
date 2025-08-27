@@ -66,25 +66,27 @@ func (s FirmwareUpdateRwState) Execute(ctx context.Context, log *log.Logger) (*a
 		}
 	}
 
-	log.Printf("[FW Provisioning: Update RW] checking versions")
-	if err := s.service.ExtractFirmwareVersions(ctx, true /* WP */, futilityImageArgs, mainRwPath); err != nil {
-		return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-	}
-	versions, err := s.service.ActiveFirmwareVersions(ctx)
-	if err != nil {
-		return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-	}
-	expected := &firmwareservice.FirmwareVersions{}
-	expected.AP.Versions.RW = s.service.ExpectedVersions.AP.Versions.RW
-	expected.EC.Versions.RW = s.service.ExpectedVersions.EC.Versions.RW
-	expected.EC.Versions.RWHash = s.service.ExpectedVersions.EC.Versions.RWHash
-	ok, err = s.service.CompareVersions(ctx, versions, expected)
-	if err != nil {
-		return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-	}
-	if ok {
-		log.Printf("[FW Provisioning: Update RW] Existing version is correct, skipping flashing")
-		return nil, api.InstallResponse_STATUS_SUCCESS, nil
+	if s.service.SkipFlashIfVersionIsCorrect() {
+		log.Printf("[FW Provisioning: Update RW] checking versions")
+		if err := s.service.ExtractFirmwareVersions(ctx, true /* WP */, futilityImageArgs, mainRwPath); err != nil {
+			return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
+		}
+		versions, err := s.service.ActiveFirmwareVersions(ctx)
+		if err != nil {
+			return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
+		}
+		expected := &firmwareservice.FirmwareVersions{}
+		expected.AP.Versions.RW = s.service.ExpectedVersions.AP.Versions.RW
+		expected.EC.Versions.RW = s.service.ExpectedVersions.EC.Versions.RW
+		expected.EC.Versions.RWHash = s.service.ExpectedVersions.EC.Versions.RWHash
+		ok, err = s.service.CompareVersions(ctx, versions, expected)
+		if err != nil {
+			return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
+		}
+		if ok {
+			log.Printf("[FW Provisioning: Update RW] Existing version is correct, skipping flashing")
+			return nil, api.InstallResponse_STATUS_SUCCESS, nil
+		}
 	}
 
 	log.Printf("[FW Provisioning: Update RW] flashing RW firmware with futility\n")
