@@ -93,7 +93,7 @@ class CodesearchApi(recipe_api.RecipeApi):
     if self._kythe_dir is None:
       packages_root = self.m.path.start_dir / 'packages'
       ensure_file = self.m.cipd.EnsureFile().add_package(
-          'infra/3pp/tools/kythe', 'version:3@v0.0.71', 'kythe')
+          'infra/3pp/tools/kythe', 'version:3@v0.0.73', 'kythe')
       self.m.cipd.ensure(packages_root, ensure_file)
       self._kythe_dir = packages_root / 'kythe'
     return self._kythe_dir
@@ -141,22 +141,22 @@ class CodesearchApi(recipe_api.RecipeApi):
     vnames_config_json = self.m.json.dumps(vnames_config)
 
     rust_kzip_path = self.m.path.mkstemp()
-    self.m.step(
-        "extract Rust kzips",
-        [
-            self.ensure_kythe().joinpath('extractors', 'rustproject_extractor'),
-            '--corpus',
-            self.c.CORPUS,
-            '--output',
-            rust_kzip_path,
-            '--vnames_json_path',
-            self.m.raw_io.input_text(vnames_config_json, suffix='.json'),
-            '--root',
-            self.c.out_path,
-            '--project_json',
-            self.c.out_path / 'rust-project.json',
-        ],
-    )
+    args = [
+        self.ensure_kythe().joinpath('extractors', 'rustproject_extractor'),
+        '--corpus',
+        self.c.CORPUS,
+        '--output',
+        rust_kzip_path,
+        '--vnames_json_path',
+        self.m.raw_io.input_text(vnames_config_json, suffix='.json'),
+        '--root',
+        self.c.out_path,
+        '--project_json',
+        self.c.out_path / 'rust-project.json',
+    ]
+    if self.c.BUILD_CONFIG:
+      args.extend(['--build_config', self.c.BUILD_CONFIG])
+    self.m.step("extract Rust kzips", args)
     return rust_kzip_path
 
   def run_kzip_merge(self, *kzip_inputs):

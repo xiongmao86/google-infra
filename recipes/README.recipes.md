@@ -1753,10 +1753,10 @@ The protos are exported via a symlink in
 &mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py#19)(api):**
 ### *recipes* / [codesearch:tests/run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py)
 
-[DEPS](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#14): [codesearch](#recipe_modules-codesearch), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
+[DEPS](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#15): [codesearch](#recipe_modules-codesearch), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
 
 
-&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#27)(api, out_path):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#29)(api, out_path, build_config):**
 ### *recipes* / [codesearch:tests/upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/tests/upload_kythe_index_pack.py)
 
 [DEPS](/recipes/recipe_modules/codesearch/tests/upload_kythe_index_pack.py#9): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [codesearch](#recipe_modules-codesearch), [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
