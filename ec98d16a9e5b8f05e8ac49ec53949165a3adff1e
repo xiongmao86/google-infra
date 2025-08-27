@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903fb75e_6d956647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-27T16:05:53Z",
+      "side": 1,
+      "message": "@ctmcnamara@chromium.org is so important he should\u0027ve never left ChromeOS. It appears removing him from the OWNERS list breaks the tree.\n\nRemoving myself so GWSQ can stop bugging me about the CL. Sorry Conor, unsure what is happening here to be honest.",
+      "revId": "ec98d16a9e5b8f05e8ac49ec53949165a3adff1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
