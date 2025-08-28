@@ -188,6 +188,30 @@
       },
       "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364704a1_e53b9f0f",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-28T00:44:30Z",
+      "side": 1,
+      "message": "I added the nil case base because for some reason it causes panic when I write tests",
+      "parentUuid": "24bae7d2_3fbdcf70",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 51
+      },
+      "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
