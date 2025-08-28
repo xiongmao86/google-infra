@@ -7,11 +7,12 @@ This service manages servod during test provisioning.
 To run all the format, lint checks, tests, and build the binary, run:
 
 ```
-eval `~/infra/infra/go/env.py` && \
-( cd ~/infra/infra/go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/dut/cros-servod/... ) && \
-( cd ~/infra/infra/go/src/infra && golangci-lint run --fix cros/cmd/cft/dut/cros-servod/... ) && \
-( cd ~/infra/infra/go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/dut/cros-servod/... ) && \
-( cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-servod)
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/dut/cros-servod/...  && \
+golangci-lint run --fix cros/cmd/cft/dut/cros-servod/...  && \
+go test go.chromium.org/infra/cros/cmd/cft/dut/cros-servod/...  && \
+go install go.chromium.org/infra/cros/cmd/cft/dut/cros-servod )
 ```
 
 ## Running locally
@@ -34,7 +35,7 @@ ssh -L 3333:satlab_rpcserver:6003 -L 7575:192.168.231.1:2375 moblab@satlab-0wgtf
 Then start cros-servod
 
 ```
-~/infra/infra/go/bin/cros-servod server -server_port 8124 -satlab_rpc_server localhost:3333 -docker_host tcp://localhost:7575
+cros-servod server -server_port 8124 -satlab_rpc_server localhost:3333 -docker_host tcp://localhost:7575
 ```
 
 #### Start servod

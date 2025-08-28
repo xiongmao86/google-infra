@@ -129,7 +129,8 @@ The binary will be installed into ~/infra/infra/go/bin
 Build the binary (above), then run these commands to upload to CIPD:
 
 ```shell
-cipd create -pkg-def ~/infra/infra/build/packages/firmware-filter.yaml -ref $USER-test -pkg-var exe_suffix: -verbose
+cd ~/infra && \
+cipd create -pkg-def infra/build/packages/firmware-filter.yaml -ref $USER-test -pkg-var exe_suffix: -verbose
 ```
 
 ## Uprev docker container
