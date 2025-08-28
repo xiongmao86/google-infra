@@ -167,15 +167,45 @@ func TestCreateActionWithSwarmingAndBuildbucketID(t *testing.T) {
 	}
 }
 
-// TestCreateObservation makes sure that that CreateObservation fails because
-// it isn't implemented.
+// TestCreateObservation makes sure that that CreateObservation returns the observation it created and that the observation is present in datastore.
 func TestCreateObservation(t *testing.T) {
 	t.Parallel()
 	ctx := testsupport.NewTestingContext(context.Background())
 	k := NewKarteFrontend("")
-	_, err := k.CreateObservation(ctx, &kartepb.CreateObservationRequest{})
-	if err == nil {
-		t.Error("expected Create Observation to fail")
+	resp, err := k.CreateObservation(ctx, &kartepb.CreateObservationRequest{
+		Observation: &kartepb.Observation{
+			Name:       "",
+			ActionName: "action_name",
+		},
+	})
+	expected := &kartepb.Observation{
+		Name:       "zzzzUzzzzzzzzzJ00000zzzzzk",
+		ActionName: "action_name",
+	}
+	if err != nil {
+		t.Error(err)
+	}
+	if diff := cmp.Diff(expected, resp, protocmp.Transform()); diff != "" {
+		t.Errorf("mismatch (-want +got):\n%s", diff)
+	}
+	// Here we inspect the contents of datastore.
+	q, err := newObservationEntitiesQuery("", "")
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	datastoreObservationEntities, err := q.Next(ctx, 0)
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	if datastoreObservationEntities == nil {
+		t.Errorf("observation entities should not be nil")
+	}
+	switch len(datastoreObservationEntities) {
+	case 0:
+		t.Errorf("datastore should not be empty")
+	case 1:
+	default:
+		t.Errorf("datastore should not have more than 1 item")
 	}
 }
 
@@ -193,6 +223,50 @@ func TestListActionsSmokeTest(t *testing.T) {
 	}
 	if err != nil {
 		t.Errorf("expected error to be nil not %s", err)
+	}
+}
+
+// TestCreateFailure makes sure that that CreateFailure returns the failure it created and that the failure is present in datastore.
+func TestCreateFailure(t *testing.T) {
+	t.Parallel()
+	ctx := testsupport.NewTestingContext(context.Background())
+	k := NewKarteFrontend("")
+	resp, err := k.CreateFailure(ctx, &kartepb.CreateFailureRequest{
+		Failure: &kartepb.Failure{
+			Name:        "",
+			FailureType: kartepb.Failure_FAILURE_TYPE_PROVISIONING,
+			CreatedTime: scalars.ConvertTimeToTimestampPtr(time.Unix(1, 2).UTC()),
+		},
+	})
+	expected := &kartepb.Failure{
+		Name:        "zzzzUzzzzzzzzzJ00000zzzzzk",
+		FailureType: kartepb.Failure_FAILURE_TYPE_PROVISIONING,
+		CreatedTime: scalars.ConvertTimeToTimestampPtr(time.Unix(1, 2).UTC()),
+	}
+	if err != nil {
+		t.Error(err)
+	}
+	if diff := cmp.Diff(expected, resp, protocmp.Transform()); diff != "" {
+		t.Errorf("mismatch (-want +got):\n%s", diff)
+	}
+	// Here we inspect the contents of datastore.
+	q, err := newFailureEntitiesQuery("", "")
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	datastoreFailureEntities, err := q.Next(ctx, 0)
+	if err != nil {
+		t.Errorf("unexpected error: %s", err)
+	}
+	if datastoreFailureEntities == nil {
+		t.Errorf("failure entities should not be nil")
+	}
+	switch len(datastoreFailureEntities) {
+	case 0:
+		t.Errorf("datastore should not be empty")
+	case 1:
+	default:
+		t.Errorf("datastore should not have more than 1 item")
 	}
 }
 
