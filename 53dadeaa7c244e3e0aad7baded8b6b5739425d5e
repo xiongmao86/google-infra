@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b40da89_d0ffef3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-08-28T21:27:54Z",
+      "side": 1,
+      "message": "There\u0027s currently a way to provide the cts-branch/flavor/build by using execution metadata and `extractTestInfoFromExecutionMetadata` method. Why can\u0027t you use it rather than adding another set of arguments?",
+      "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
