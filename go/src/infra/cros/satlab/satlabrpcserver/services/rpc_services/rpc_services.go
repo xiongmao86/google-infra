@@ -1149,10 +1149,15 @@ func (s *SatlabRpcServiceServer) DeleteDuts(ctx context.Context, in *pb.DeleteDu
 		return nil, err
 	}
 
-	res, err := innerDeleteDuts(ctx, s.commandExecutor, ufs, in.GetHostnames(), false)
+	res, err := innerDeleteDuts(ctx, s.commandExecutor, ufs, in.GetHostnames(), true)
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: delete_duts: %w", err)
 		return nil, err
+	}
+
+	// We add log here if we tried to delete assets failed.
+	if len(res.AssetResults.Fail) > 0 {
+		logging.Errorf(ctx, "gRPC service error: delete assets failed list: %v", res.AssetResults.Fail)
 	}
 
 	return &pb.DeleteDutsResponse{
