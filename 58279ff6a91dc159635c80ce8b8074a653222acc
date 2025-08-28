@@ -16,6 +16,24 @@
       "message": "Instead of this approach, did we consider using a dumper job to automatically fix all the vlans in one go? For ex: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/dep/infra.git/go/src/infra/unifiedfleet/app/dumper/indexer.go;l\u003d158;drc\u003d5cb6677b7bfde69bee51ab676b852969d0cb03dc",
       "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e33db8_217e71ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-28T17:49:51Z",
+      "side": 1,
+      "message": "I considered this but opted for this approach because I think it will be easier to safely roll out and test. ie: we can try fixing one or two Vlans first, then if there are no issues, we can later write a script to find all of the Vlans that need to be upgraded then run this endpoint against our findings. \n\nLet me know your thoughts. I don\u0027t have a lot of experience with doing data migrations or fixes for UFS, so I\u0027m trying to be fairly conservative and safe in how I approach things here.",
+      "parentUuid": "7143593d_3ee6b920",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
