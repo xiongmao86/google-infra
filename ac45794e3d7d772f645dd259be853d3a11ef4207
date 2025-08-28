@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab133fa8_3fa03d8b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-08-28T00:31:32Z",
+      "side": 1,
+      "message": "that seems to be the existing way which is causing some issues",
+      "parentUuid": "46fa9553_a303a38f",
+      "range": {
+        "startLine": 492,
+        "startChar": 5,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "ac45794e3d7d772f645dd259be853d3a11ef4207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de75c2f4_79d63e37",
         "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
         "patchSetId": 2
