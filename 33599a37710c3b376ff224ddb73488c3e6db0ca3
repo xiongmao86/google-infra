@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af76c22_58884d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-28T22:04:52Z",
+      "side": 1,
+      "message": "Since it is provisioning related, I think it is better to have Julio to take a look. Remove myself from the reviewer list and add Julio to the reviewer list.",
+      "revId": "33599a37710c3b376ff224ddb73488c3e6db0ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
