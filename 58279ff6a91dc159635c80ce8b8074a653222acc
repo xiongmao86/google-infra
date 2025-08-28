@@ -70,6 +70,24 @@
       "parentUuid": "c53855cf_fe12d0e7",
       "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaacbdc5_fc414e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-28T19:01:49Z",
+      "side": 1,
+      "message": "Ok. Thanks for clarifying that we need to update particular vlans first. I was thinking more in terms of rolling out batch updates. In that case this approach lgtm. If we go with this lets document that this endpoint is temporary. Also are you planning to restrict the ACLs for this API to only include our team?",
+      "parentUuid": "8c35f3dd_134978a5",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
