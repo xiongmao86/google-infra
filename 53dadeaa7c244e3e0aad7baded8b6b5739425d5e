@@ -33,6 +33,24 @@
       "message": "There\u0027s currently a way to provide the cts-branch/flavor/build by using execution metadata and `extractTestInfoFromExecutionMetadata` method. Why can\u0027t you use it rather than adding another set of arguments?",
       "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130b7ce1_49df2382",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-08-28T23:58:32Z",
+      "side": 1,
+      "message": "See b/441634848#comment1. `extractTestInfoFromExecutionMetadata` retrieves those fields from the extra build. The primary build and extra/secondary builds cannot be on different branches.",
+      "parentUuid": "0b40da89_d0ffef3d",
+      "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
