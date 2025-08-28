@@ -5,12 +5,15 @@
 package frontend
 
 import (
+	"context"
+
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
+	"go.chromium.org/infra/unifiedfleet/app/controller"
 	"go.chromium.org/infra/unifiedfleet/app/model/datastore"
 )
 
@@ -37,6 +40,11 @@ func (fs *FleetServerImpl) getImportPageSize() int {
 		return importPageSize
 	}
 	return fs.importPageSize
+}
+
+// FixVlan fixes a vlan with incorrect IP address allocations.
+func (fs *FleetServerImpl) FixVlan(ctx context.Context, req *ufspb.FixVlanRequest) (*ufspb.FixVlanResponse, error) {
+	return controller.FixVlan(ctx, req)
 }
 
 // Error messages for data import
