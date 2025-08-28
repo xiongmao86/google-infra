@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d042cd_16a5a5e7",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-28T21:53:32Z",
+      "side": 1,
+      "message": "FindDolosUart",
+      "range": {
+        "startLine": 222,
+        "startChar": 23,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "86816282a0682e96e0078c10a86027d194ff334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1905fa7b_e1fb7c20",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-28T21:53:32Z",
+      "side": 1,
+      "message": "Will this be used for other dolos related APIs? If so probably move this const outside of this function and put on top?",
+      "revId": "86816282a0682e96e0078c10a86027d194ff334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca6d1fa_c2e3677a",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-28T21:53:32Z",
+      "side": 1,
+      "message": "I think serialCable is necessary here in term of communicate with a specific dolos to get uart?",
+      "revId": "86816282a0682e96e0078c10a86027d194ff334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
