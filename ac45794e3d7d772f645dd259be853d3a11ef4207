@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2b35b3_6cc545b1",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-08-28T00:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e60d97_5797a8b7",
+      "range": {
+        "startLine": 492,
+        "startChar": 5,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "ac45794e3d7d772f645dd259be853d3a11ef4207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de75c2f4_79d63e37",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-27T23:28:30Z",
       "side": 1,
       "message": "can we use default in switch statement?",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 11
+      },
+      "revId": "ac45794e3d7d772f645dd259be853d3a11ef4207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f33251_84297b80",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-08-28T00:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de75c2f4_79d63e37",
       "range": {
         "startLine": 566,
         "startChar": 4,
