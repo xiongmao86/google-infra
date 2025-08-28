@@ -699,8 +699,30 @@ func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRe
 }
 
 // GetDolosStatus read the status of the Dolos.
-func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
+func (s *service) GetDolosStatus(ctx context.Context, req *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
+	s.logger.Println("Receive GetDolosStatus Request")
+	if err := validateGetDolosStatusRequest(req); err != nil {
+		return nil, s.logAndReturnErr(err)
+	}
+	uartname := req.GetDolosId().GetDolosUartName()
+	serial := req.GetStationId().GetServoSerial()
+	status, err := s.bolsExecutor.GetDolosStatus(ctx, uartname, serial)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to get dolos status: %w", err))
+	}
+	s.logger.Println("Served GetDolosStatus Request Successfully")
+	return status, nil
+}
+
+// validateGetDolosStatusRequest validates the incoming request for GetDolosStatus.
+func validateGetDolosStatusRequest(req *bols.GetDolosStatusRequest) error {
+	if req.GetDolosId() == nil && req.GetStationId() == nil {
+		return errors.New("get dolos status: either dolos id or station should be non-empty")
+	}
+	if req.GetDolosId().GetDolosUartName() == "" && req.GetStationId().GetServoSerial() == "" {
+		return errors.New("get dolos status: either dolos_uartname or station_serial should be non-empty")
+	}
+	return nil
 }
 
 // FindDolosUART finds the UART of the Dolos.
