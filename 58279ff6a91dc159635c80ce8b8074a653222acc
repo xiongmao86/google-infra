@@ -52,6 +52,24 @@
       "parentUuid": "a7e33db8_217e71ff",
       "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c35f3dd_134978a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-28T18:49:37Z",
+      "side": 1,
+      "message": "Thanks for the feedback - I\u0027m still leaning towards sticking with the initial approach of using a new temporary RPC for this here. I\u0027ve explained my rationale in more detail in responses below. If you feel that this needs more discussion outside of this CL thread, let me know. \n\n\u003e My one concern is do we need a temporary API endpoint for this? And will we add a corresponding shivas command to this? If we add a shivas command it will cause confusion to the users if we eventually remove it.\n\nI didn\u0027t plan to add a temporary shivas command for this. We can directly call this RPC without shivas using tools like `prpc` or even just `curl`. \n\nCreating an RPC was just to make it easy for us to trigger this work for specific VLANs - if there\u0027s a better approach for doing something like that than making an RPC, I\u0027m open to it. \n\nOptions like creating a job that\u0027s triggered automatically are less flexible. An RPC provides a lot of flexibility in how we rollout this change, including making it easy to run this fix for new VLANs that need fixing without having to make significant production changes and/or deploy new versions of UFS. \n\nAlso, even if we did something like setting up Cloud Tasks to run this command, we would still have to configure a new endpoint to be called by Cloud Task anyways. \n\n\u003e If the long term goal is to write a script, one option we have here is to write a dumper job that will first only print what vlans will be updated and we can potentially do this for a logical subset like \"Zone\".\n\nI don\u0027t think this really helps with the immediate problem - right now, we already know which vlans we want to fix first from the users\u0027 bug report. My intent was to fix Vlans that need to be fixed immediately, then later address the issue for all Vlans that might need fixing. \n\n\u003e Another option is to use the existing UpdateVlan API to also fix the Vlan. We can again add a condition that limits it to one or more ZONEs as well as a flag in SHIVAS to enable Vlan update as needed.\n\nI considered this option as well, but I think it\u0027s a messier option overall because it ends up updating existing code that\u0027s already being heavily used by users and requires us to expose things like a flag for whether users want this update to happen or not. \n\nIt would be easier to delete a temporary RPC once it\u0027s no longer needed than to revert changes to the UpdateVlan script, especially if we needed to update this existing RPC to support a new option to configure whether to handle this fix or not.",
+      "parentUuid": "c53855cf_fe12d0e7",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
