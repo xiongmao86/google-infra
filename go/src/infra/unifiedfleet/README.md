@@ -14,9 +14,61 @@ for any questions with regards to UFS*
 Run UFS locally on your workstation (provided you have permissions). Makefile
 has a few builds that help you with this.
 
+### Connecting to the Dev Datastore
+
+To run UFS with a coneectioon to [the dev UFS datastore](https://pantheon.corp.google.com/datastore/databases?referrer=search&hl=en&project=unified-fleet-system-dev), run the following command:
+
 ```sh
 make dev
 ```
+
+### Connecting to a Local Datastore Emulator
+
+To connect to a local datastore emulator, run the following command:
+
+```sh
+make dev-local-db
+```
+
+This will start a local datastore emulator and a UFS instance that is configured to connect to it.
+
+#### Pre-requisites
+
+The local Datastore emulator requires a Java 8+ JRE to be installed and on your system `PATH`.
+
+**Mac OS:**
+
+```sh
+brew install openjdk@11
+export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
+```
+
+#### Populating the Local Datastore with Production Data
+
+To populate the local datastore with data from the production environment, follow these steps:
+
+1. **Export the production Datastore data to a GCS bucket:**
+
+    ```sh
+    gcloud datastore export --project="unified-fleet-system" gs://unified-fleet-system-backup/$(date +%Y%m%d_%H%M%S)
+    ```
+
+2. **Download the snapshot to your local machine:**
+
+    ```sh
+    mkdir /tmp/ufs_snapshot
+    gsutil -m cp -r gs://unified-fleet-system-backup/<SNAPSHOT_NAME> /tmp/ufs_snapshot
+    ```
+
+3. **Import the data into the local Datastore emulator:**
+
+    ```sh
+    curl -X POST localhost:8081/v1/projects/test-project:import \
+    -H 'Content-Type: application/json' \
+    -d '{"input_url":"/tmp/ufs_snapshot/<SNAPSHOT_NAME>/<SNAPSHOT_NAME>.overall_export_metadata"}'
+    ```
+
+### Authentication
 
 You might need to run
 
