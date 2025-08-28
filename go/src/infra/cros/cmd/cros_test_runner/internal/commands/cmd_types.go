@@ -90,6 +90,8 @@ const (
 
 	FetchCrashesCmdType interfaces.CommandType = "FetchCrashesCmd"
 
+	FetchCoverageDataCmdType interfaces.CommandType = "FetchCoverageDataCmd"
+
 	// Ufs related commands
 	UpdateDutStateCmdType interfaces.CommandType = "UpdateDutState"
 
