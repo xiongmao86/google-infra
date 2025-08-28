@@ -67,6 +67,11 @@ build-dumper:
 dev: build
 	./ufs-service --cloud-project="unified-fleet-system-dev" --auth-service-host="chrome-infra-auth-dev.appspot.com"
 
+.PHONY: dev-local-db
+dev-local-db: build
+	gcloud beta emulators datastore start --project=test-project --host-port="localhost:8081" &
+	DATASTORE_EMULATOR_HOST=localhost:8081 ./ufs-service --cloud-project="test-project" --auth-service-host="chrome-infra-auth-dev.appspot.com"
+
 .PHONY: dev-dumper
 dev-dumper: build-dumper
 	./dumper --cloud-project="unified-fleet-system-dev" -http-addr="127.0.0.1:8800" -admin-addr="127.0.0.1:8889"
