@@ -212,6 +212,30 @@
       },
       "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0392901c_0bcffad4",
+        "filename": "go/src/infra/cros/karte/internal/frontend/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-28T00:55:48Z",
+      "side": 1,
+      "message": "oh that needed for test. then please add comment at the code as that confusing.\n\nthere is an alternative to create a local method like \n```\n//use onlty for testing. please assign client for testing.\nvar testingBQClient CLient\nfunc getBQClient() {\n  if testingBQClient !\u003d nil {\n    return testingBQClient\n  }\n  return externalclients.GetBQ(ctx)\n}\n\n```\nthat can help you with testing.",
+      "parentUuid": "364704a1_e53b9f0f",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 188,
+        "endChar": 51
+      },
+      "revId": "2547d945ae13733b4aef0c8fdd6cfe9c8859e04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
