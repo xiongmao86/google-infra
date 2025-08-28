@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7143593d_3ee6b920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-28T17:43:58Z",
+      "side": 1,
+      "message": "Instead of this approach, did we consider using a dumper job to automatically fix all the vlans in one go? For ex: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/dep/infra.git/go/src/infra/unifiedfleet/app/dumper/indexer.go;l\u003d158;drc\u003d5cb6677b7bfde69bee51ab676b852969d0cb03dc",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
