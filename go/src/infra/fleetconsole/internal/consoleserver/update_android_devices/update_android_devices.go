@@ -76,7 +76,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 	labName := ""
 	for _, res := range labResource.HostEntry.Attribute {
 		if res.Name == "status" {
-			hostState = res.Value // TODO: double check if this is right
+			hostState = res.Value
 		}
 		if res.Name == "lab_location" {
 			labName = res.Value
@@ -99,9 +99,8 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 				runTarget = attr.Value
 			}
 			if attr.Name == "status" {
-				state = attr.Value // TODO: double check if this is right
+				state = attr.Value
 			}
-
 		}
 
 		if id := d.Identifier["device_id"]; id != "" && runTarget != "" {

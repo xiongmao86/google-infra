@@ -23,7 +23,7 @@ func UpdateAndroidRepairMetricsTable(
 	ctx context.Context,
 	tx *sql.Tx,
 	runTargetLabNameHostGroup RunTargetsLabNamesHostGroups,
-	priority fleetconsolerpc.RepairMetric_Priority, minimumRepairs int, devicesOffline int, totalDevices int,
+	priority fleetconsolerpc.RepairMetric_Priority, minimumRepairs int, devicesOffline int, totalDevices int, maxDevicesAllocatedIn24Hours int,
 ) error {
 	q, err := queryutils.NewInsertBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).
 		AllColumns().
@@ -35,6 +35,7 @@ func UpdateAndroidRepairMetricsTable(
 			strconv.Itoa(minimumRepairs),
 			strconv.Itoa(devicesOffline),
 			strconv.Itoa(totalDevices),
+			strconv.Itoa(maxDevicesAllocatedIn24Hours),
 		).
 		OnConflict(
 			queryutils.ConflictOn(
@@ -52,7 +53,7 @@ func UpdateAndroidRepairMetricsTable(
 	return errors.WrapIf(err, "failed to update android repair metrics")
 }
 
-func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int) {
+func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int, int) {
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidDevicesTable).
 		WithCustomSelectClause(
 			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"),
@@ -65,13 +66,13 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 		), nil)
 	if err != nil {
 		logging.Errorf(ctx, "failed to create query builder for android devices: %v", err)
-		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1, -1
 	}
 
 	q, err := qBuilder.Build(nil)
 	if err != nil {
 		logging.Errorf(ctx, "failed to build query for android devices: %v", err)
-		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1, -1
 	}
 
 	var offlineDb, totalDb sql.NullFloat64
@@ -79,7 +80,7 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 		Scan(&offlineDb, &totalDb)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get android devices: %v", err)
-		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1, -1
 	}
 	// Map any NULL value to 0
 	offline := offlineDb.Float64
@@ -99,7 +100,7 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 	).Scan(&maxDevicesAllocatedIn24Hours)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get 14 days android_daily_max_devices: %v", err)
-		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
+		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1, -1
 	}
 
 	priority := calculatePriority(offline, total, maxDevicesAllocatedIn24Hours)
@@ -110,7 +111,7 @@ func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup Run
 		minimumRepairs = 0
 	}
 
-	return priority, minimumRepairs, int(offline), int(total)
+	return priority, minimumRepairs, int(offline), int(total), int(maxDevicesAllocatedIn24Hours)
 }
 
 // Calculates the priority level used by flops to decide what should be fixed first.

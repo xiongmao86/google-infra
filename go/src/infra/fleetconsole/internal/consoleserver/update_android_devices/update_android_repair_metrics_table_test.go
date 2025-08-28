@@ -70,12 +70,13 @@ func TestCalculateSlo(t *testing.T) {
 		tx, err := db.BeginTx(ctx, nil)
 		assert.NoErr(t, err)
 
-		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total, maxDevicesAllocatedIn24Hours := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
 		assert.Loosely(t, offline, should.Equal(0))
 		assert.Loosely(t, total, should.Equal(100))
+		assert.Loosely(t, maxDevicesAllocatedIn24Hours, should.Equal(10))
 		assert.Loosely(t, mock.ExpectationsWereMet(), should.BeNil)
 	})
 
@@ -109,12 +110,13 @@ func TestCalculateSlo(t *testing.T) {
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(25))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total, maxDevicesAllocatedIn24Hours := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_WATCH))
 		assert.Loosely(t, minRepairs, should.Equal(3))
 		assert.Loosely(t, offline, should.Equal(11))
 		assert.Loosely(t, total, should.Equal(100))
+		assert.Loosely(t, maxDevicesAllocatedIn24Hours, should.Equal(25))
 		assert.Loosely(t, mock.ExpectationsWereMet(), should.BeNil)
 	})
 
@@ -148,12 +150,13 @@ func TestCalculateSlo(t *testing.T) {
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(80))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total, maxDevicesAllocatedIn24Hours := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_BREACHED))
 		assert.Loosely(t, minRepairs, should.Equal(3))
 		assert.Loosely(t, offline, should.Equal(11))
 		assert.Loosely(t, total, should.Equal(100))
+		assert.Loosely(t, maxDevicesAllocatedIn24Hours, should.Equal(80))
 		assert.Loosely(t, mock.ExpectationsWereMet(), should.BeNil)
 	})
 
@@ -186,12 +189,13 @@ func TestCalculateSlo(t *testing.T) {
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(0))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total, maxDevicesAllocatedIn24Hours := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
 		assert.Loosely(t, offline, should.Equal(0))
 		assert.Loosely(t, total, should.Equal(0))
+		assert.Loosely(t, maxDevicesAllocatedIn24Hours, should.Equal(0))
 		assert.Loosely(t, mock.ExpectationsWereMet(), should.BeNil)
 	})
 }
@@ -217,6 +221,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		expectedMinimumRepairs := 0
 		expectedDevicesOffline := 10
 		expectedTotalDevices := 100
+		peakUsage := 10
 
 		mock.ExpectExec(regexp.QuoteMeta(`
 			INSERT INTO "android_repair_metrics" (
@@ -226,8 +231,9 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 				run_target,
 				minimum_repairs,
 				devices_offline,
-				total_devices
-			) VALUES ($1, $2, $3, $4, $5, $6, $7)
+				total_devices,
+				peak_usage
+			) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 			ON CONFLICT (lab_name, host_group, run_target) DO UPDATE SET
 				priority = EXCLUDED.priority,
 				lab_name = EXCLUDED.lab_name,
@@ -235,7 +241,8 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 				run_target = EXCLUDED.run_target,
 				minimum_repairs = EXCLUDED.minimum_repairs,
 				devices_offline = EXCLUDED.devices_offline,
-				total_devices = EXCLUDED.total_devices;
+				total_devices = EXCLUDED.total_devices,
+				peak_usage = EXCLUDED.peak_usage;
 			`)).WithArgs(
 			expectedSLO.String(),
 			mockTarget.LabName,
@@ -244,6 +251,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 			strconv.Itoa(expectedMinimumRepairs),
 			strconv.Itoa(expectedDevicesOffline),
 			strconv.Itoa(expectedTotalDevices),
+			strconv.Itoa(peakUsage),
 		).WillReturnResult(sqlmock.NewResult(1, 1))
 
 		tx, err := db.BeginTx(ctx, nil)
@@ -254,6 +262,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 			expectedMinimumRepairs,
 			expectedDevicesOffline,
 			expectedTotalDevices,
+			peakUsage,
 		)
 		assert.NoErr(t, err)
 
