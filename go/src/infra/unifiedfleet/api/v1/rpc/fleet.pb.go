@@ -85,7 +85,7 @@ func (x UpdateDeviceRecoveryDataRequest_ResourceType) Number() protoreflect.Enum
 
 // Deprecated: Use UpdateDeviceRecoveryDataRequest_ResourceType.Descriptor instead.
 func (UpdateDeviceRecoveryDataRequest_ResourceType) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{119, 0}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{122, 0}
 }
 
 type GetDeviceDataResponse_ResourceType int32
@@ -140,7 +140,7 @@ func (x GetDeviceDataResponse_ResourceType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GetDeviceDataResponse_ResourceType.Descriptor instead.
 func (GetDeviceDataResponse_ResourceType) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{176, 0}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{179, 0}
 }
 
 type TestStatus_Code int32
@@ -201,7 +201,7 @@ func (x TestStatus_Code) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TestStatus_Code.Descriptor instead.
 func (TestStatus_Code) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{180, 0}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{183, 0}
 }
 
 type SendHeartbeatRequest struct {
@@ -6556,6 +6556,150 @@ func (*ImportOSVlansRequest_MachineDbSource) isImportOSVlansRequest_Source() {}
 
 func (*ImportOSVlansRequest_ConfigSource) isImportOSVlansRequest_Source() {}
 
+type FixVlanRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The names of the vlans to fix.
+	Names         []string `protobuf:"bytes,1,rep,name=names,proto3" json:"names,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FixVlanRequest) Reset() {
+	*x = FixVlanRequest{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FixVlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FixVlanRequest) ProtoMessage() {}
+
+func (x *FixVlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FixVlanRequest.ProtoReflect.Descriptor instead.
+func (*FixVlanRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *FixVlanRequest) GetNames() []string {
+	if x != nil {
+		return x.Names
+	}
+	return nil
+}
+
+type FixVlanResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The results of the fix operation for each vlan.
+	Results       []*VlanFixResult `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FixVlanResponse) Reset() {
+	*x = FixVlanResponse{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FixVlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FixVlanResponse) ProtoMessage() {}
+
+func (x *FixVlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FixVlanResponse.ProtoReflect.Descriptor instead.
+func (*FixVlanResponse) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *FixVlanResponse) GetResults() []*VlanFixResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+type VlanFixResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The name of the vlan.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The status of the fix operation.
+	Status        *status.Status `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VlanFixResult) Reset() {
+	*x = VlanFixResult{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VlanFixResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VlanFixResult) ProtoMessage() {}
+
+func (x *VlanFixResult) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VlanFixResult.ProtoReflect.Descriptor instead.
+func (*VlanFixResult) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *VlanFixResult) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *VlanFixResult) GetStatus() *status.Status {
+	if x != nil {
+		return x.Status
+	}
+	return nil
+}
+
 type GetStateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The name of the resource to retrieve the state.
@@ -6566,7 +6710,7 @@ type GetStateRequest struct {
 
 func (x *GetStateRequest) Reset() {
 	*x = GetStateRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[112]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6578,7 +6722,7 @@ func (x *GetStateRequest) String() string {
 func (*GetStateRequest) ProtoMessage() {}
 
 func (x *GetStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[112]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6591,7 +6735,7 @@ func (x *GetStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStateRequest.ProtoReflect.Descriptor instead.
 func (*GetStateRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{112}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetStateRequest) GetResourceName() string {
@@ -6613,7 +6757,7 @@ type GetDutStateRequest struct {
 
 func (x *GetDutStateRequest) Reset() {
 	*x = GetDutStateRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[113]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6625,7 +6769,7 @@ func (x *GetDutStateRequest) String() string {
 func (*GetDutStateRequest) ProtoMessage() {}
 
 func (x *GetDutStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[113]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6638,7 +6782,7 @@ func (x *GetDutStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDutStateRequest.ProtoReflect.Descriptor instead.
 func (*GetDutStateRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{113}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *GetDutStateRequest) GetChromeosDeviceId() string {
@@ -6679,7 +6823,7 @@ type ListDutStatesRequest struct {
 
 func (x *ListDutStatesRequest) Reset() {
 	*x = ListDutStatesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[114]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6691,7 +6835,7 @@ func (x *ListDutStatesRequest) String() string {
 func (*ListDutStatesRequest) ProtoMessage() {}
 
 func (x *ListDutStatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[114]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6704,7 +6848,7 @@ func (x *ListDutStatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDutStatesRequest.ProtoReflect.Descriptor instead.
 func (*ListDutStatesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{114}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ListDutStatesRequest) GetPageSize() int32 {
@@ -6748,7 +6892,7 @@ type ListDutStatesResponse struct {
 
 func (x *ListDutStatesResponse) Reset() {
 	*x = ListDutStatesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[115]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6760,7 +6904,7 @@ func (x *ListDutStatesResponse) String() string {
 func (*ListDutStatesResponse) ProtoMessage() {}
 
 func (x *ListDutStatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[115]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6773,7 +6917,7 @@ func (x *ListDutStatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDutStatesResponse.ProtoReflect.Descriptor instead.
 func (*ListDutStatesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{115}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ListDutStatesResponse) GetDutStates() []*lab.DutState {
@@ -6802,7 +6946,7 @@ type UpdateStateRequest struct {
 
 func (x *UpdateStateRequest) Reset() {
 	*x = UpdateStateRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[116]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6814,7 +6958,7 @@ func (x *UpdateStateRequest) String() string {
 func (*UpdateStateRequest) ProtoMessage() {}
 
 func (x *UpdateStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[116]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6827,7 +6971,7 @@ func (x *UpdateStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateStateRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{116}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *UpdateStateRequest) GetState() *models.StateRecord {
@@ -6862,7 +7006,7 @@ type UpdateDutStateRequest struct {
 
 func (x *UpdateDutStateRequest) Reset() {
 	*x = UpdateDutStateRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[117]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6874,7 +7018,7 @@ func (x *UpdateDutStateRequest) String() string {
 func (*UpdateDutStateRequest) ProtoMessage() {}
 
 func (x *UpdateDutStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[117]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6887,7 +7031,7 @@ func (x *UpdateDutStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDutStateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDutStateRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{117}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{120}
 }
 
 // Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/rpc/fleet.proto.
@@ -6939,7 +7083,7 @@ type ChromeOsRecoveryData struct {
 
 func (x *ChromeOsRecoveryData) Reset() {
 	*x = ChromeOsRecoveryData{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[118]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6951,7 +7095,7 @@ func (x *ChromeOsRecoveryData) String() string {
 func (*ChromeOsRecoveryData) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[118]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6964,7 +7108,7 @@ func (x *ChromeOsRecoveryData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *ChromeOsRecoveryData) GetDutState() *lab.DutState {
@@ -7010,7 +7154,7 @@ type UpdateDeviceRecoveryDataRequest struct {
 
 func (x *UpdateDeviceRecoveryDataRequest) Reset() {
 	*x = UpdateDeviceRecoveryDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[119]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7022,7 +7166,7 @@ func (x *UpdateDeviceRecoveryDataRequest) String() string {
 func (*UpdateDeviceRecoveryDataRequest) ProtoMessage() {}
 
 func (x *UpdateDeviceRecoveryDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[119]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7035,7 +7179,7 @@ func (x *UpdateDeviceRecoveryDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceRecoveryDataRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceRecoveryDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{119}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *UpdateDeviceRecoveryDataRequest) GetDeviceId() string {
@@ -7101,7 +7245,7 @@ type UpdateDeviceRecoveryDataResponse struct {
 
 func (x *UpdateDeviceRecoveryDataResponse) Reset() {
 	*x = UpdateDeviceRecoveryDataResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[120]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7113,7 +7257,7 @@ func (x *UpdateDeviceRecoveryDataResponse) String() string {
 func (*UpdateDeviceRecoveryDataResponse) ProtoMessage() {}
 
 func (x *UpdateDeviceRecoveryDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[120]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7126,7 +7270,7 @@ func (x *UpdateDeviceRecoveryDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceRecoveryDataResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceRecoveryDataResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{120}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{123}
 }
 
 type UpdateTestDataRequest struct {
@@ -7149,7 +7293,7 @@ type UpdateTestDataRequest struct {
 
 func (x *UpdateTestDataRequest) Reset() {
 	*x = UpdateTestDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[121]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7161,7 +7305,7 @@ func (x *UpdateTestDataRequest) String() string {
 func (*UpdateTestDataRequest) ProtoMessage() {}
 
 func (x *UpdateTestDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[121]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7174,7 +7318,7 @@ func (x *UpdateTestDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTestDataRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTestDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *UpdateTestDataRequest) GetDeviceId() string {
@@ -7254,7 +7398,7 @@ type UpdateTestDataResponse struct {
 
 func (x *UpdateTestDataResponse) Reset() {
 	*x = UpdateTestDataResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[122]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7266,7 +7410,7 @@ func (x *UpdateTestDataResponse) String() string {
 func (*UpdateTestDataResponse) ProtoMessage() {}
 
 func (x *UpdateTestDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[122]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7279,7 +7423,7 @@ func (x *UpdateTestDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTestDataResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTestDataResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{122}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{125}
 }
 
 type RackRegistrationRequest struct {
@@ -7292,7 +7436,7 @@ type RackRegistrationRequest struct {
 
 func (x *RackRegistrationRequest) Reset() {
 	*x = RackRegistrationRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[123]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7304,7 +7448,7 @@ func (x *RackRegistrationRequest) String() string {
 func (*RackRegistrationRequest) ProtoMessage() {}
 
 func (x *RackRegistrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[123]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7317,7 +7461,7 @@ func (x *RackRegistrationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RackRegistrationRequest.ProtoReflect.Descriptor instead.
 func (*RackRegistrationRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{123}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *RackRegistrationRequest) GetRack() *models.Rack {
@@ -7343,7 +7487,7 @@ type NetworkOption struct {
 
 func (x *NetworkOption) Reset() {
 	*x = NetworkOption{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[124]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7355,7 +7499,7 @@ func (x *NetworkOption) String() string {
 func (*NetworkOption) ProtoMessage() {}
 
 func (x *NetworkOption) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[124]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7368,7 +7512,7 @@ func (x *NetworkOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetworkOption.ProtoReflect.Descriptor instead.
 func (*NetworkOption) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{124}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *NetworkOption) GetVlan() string {
@@ -7409,7 +7553,7 @@ type CreateAssetRequest struct {
 
 func (x *CreateAssetRequest) Reset() {
 	*x = CreateAssetRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[125]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7421,7 +7565,7 @@ func (x *CreateAssetRequest) String() string {
 func (*CreateAssetRequest) ProtoMessage() {}
 
 func (x *CreateAssetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[125]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7434,7 +7578,7 @@ func (x *CreateAssetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAssetRequest.ProtoReflect.Descriptor instead.
 func (*CreateAssetRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{125}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *CreateAssetRequest) GetAsset() *models.Asset {
@@ -7456,7 +7600,7 @@ type UpdateAssetRequest struct {
 
 func (x *UpdateAssetRequest) Reset() {
 	*x = UpdateAssetRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[126]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7468,7 +7612,7 @@ func (x *UpdateAssetRequest) String() string {
 func (*UpdateAssetRequest) ProtoMessage() {}
 
 func (x *UpdateAssetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[126]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7481,7 +7625,7 @@ func (x *UpdateAssetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAssetRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAssetRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{126}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *UpdateAssetRequest) GetAsset() *models.Asset {
@@ -7508,7 +7652,7 @@ type GetAssetRequest struct {
 
 func (x *GetAssetRequest) Reset() {
 	*x = GetAssetRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[127]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7520,7 +7664,7 @@ func (x *GetAssetRequest) String() string {
 func (*GetAssetRequest) ProtoMessage() {}
 
 func (x *GetAssetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[127]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7533,7 +7677,7 @@ func (x *GetAssetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAssetRequest.ProtoReflect.Descriptor instead.
 func (*GetAssetRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{127}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetAssetRequest) GetName() string {
@@ -7567,7 +7711,7 @@ type ListAssetsRequest struct {
 
 func (x *ListAssetsRequest) Reset() {
 	*x = ListAssetsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[128]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7579,7 +7723,7 @@ func (x *ListAssetsRequest) String() string {
 func (*ListAssetsRequest) ProtoMessage() {}
 
 func (x *ListAssetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[128]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7592,7 +7736,7 @@ func (x *ListAssetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAssetsRequest.ProtoReflect.Descriptor instead.
 func (*ListAssetsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{128}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ListAssetsRequest) GetPageSize() int32 {
@@ -7636,7 +7780,7 @@ type ListAssetsResponse struct {
 
 func (x *ListAssetsResponse) Reset() {
 	*x = ListAssetsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[129]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7648,7 +7792,7 @@ func (x *ListAssetsResponse) String() string {
 func (*ListAssetsResponse) ProtoMessage() {}
 
 func (x *ListAssetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[129]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7661,7 +7805,7 @@ func (x *ListAssetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAssetsResponse.ProtoReflect.Descriptor instead.
 func (*ListAssetsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{129}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *ListAssetsResponse) GetAssets() []*models.Asset {
@@ -7688,7 +7832,7 @@ type DeleteAssetRequest struct {
 
 func (x *DeleteAssetRequest) Reset() {
 	*x = DeleteAssetRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[130]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7700,7 +7844,7 @@ func (x *DeleteAssetRequest) String() string {
 func (*DeleteAssetRequest) ProtoMessage() {}
 
 func (x *DeleteAssetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[130]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7713,7 +7857,7 @@ func (x *DeleteAssetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAssetRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAssetRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{130}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *DeleteAssetRequest) GetName() string {
@@ -7735,7 +7879,7 @@ type RenameAssetRequest struct {
 
 func (x *RenameAssetRequest) Reset() {
 	*x = RenameAssetRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[131]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7747,7 +7891,7 @@ func (x *RenameAssetRequest) String() string {
 func (*RenameAssetRequest) ProtoMessage() {}
 
 func (x *RenameAssetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[131]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7760,7 +7904,7 @@ func (x *RenameAssetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameAssetRequest.ProtoReflect.Descriptor instead.
 func (*RenameAssetRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{131}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *RenameAssetRequest) GetName() string {
@@ -7790,7 +7934,7 @@ type BatchGetKVMsRequest struct {
 
 func (x *BatchGetKVMsRequest) Reset() {
 	*x = BatchGetKVMsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[132]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7802,7 +7946,7 @@ func (x *BatchGetKVMsRequest) String() string {
 func (*BatchGetKVMsRequest) ProtoMessage() {}
 
 func (x *BatchGetKVMsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[132]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7815,7 +7959,7 @@ func (x *BatchGetKVMsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetKVMsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetKVMsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{132}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *BatchGetKVMsRequest) GetParent() string {
@@ -7842,7 +7986,7 @@ type BatchGetKVMsResponse struct {
 
 func (x *BatchGetKVMsResponse) Reset() {
 	*x = BatchGetKVMsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[133]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7854,7 +7998,7 @@ func (x *BatchGetKVMsResponse) String() string {
 func (*BatchGetKVMsResponse) ProtoMessage() {}
 
 func (x *BatchGetKVMsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[133]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7867,7 +8011,7 @@ func (x *BatchGetKVMsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetKVMsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetKVMsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{133}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *BatchGetKVMsResponse) GetKVMs() []*models.KVM {
@@ -7889,7 +8033,7 @@ type BatchGetDHCPConfigsRequest struct {
 
 func (x *BatchGetDHCPConfigsRequest) Reset() {
 	*x = BatchGetDHCPConfigsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[134]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7901,7 +8045,7 @@ func (x *BatchGetDHCPConfigsRequest) String() string {
 func (*BatchGetDHCPConfigsRequest) ProtoMessage() {}
 
 func (x *BatchGetDHCPConfigsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[134]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7914,7 +8058,7 @@ func (x *BatchGetDHCPConfigsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetDHCPConfigsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetDHCPConfigsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{134}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *BatchGetDHCPConfigsRequest) GetParent() string {
@@ -7941,7 +8085,7 @@ type BatchGetDHCPConfigsResponse struct {
 
 func (x *BatchGetDHCPConfigsResponse) Reset() {
 	*x = BatchGetDHCPConfigsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[135]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7953,7 +8097,7 @@ func (x *BatchGetDHCPConfigsResponse) String() string {
 func (*BatchGetDHCPConfigsResponse) ProtoMessage() {}
 
 func (x *BatchGetDHCPConfigsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[135]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7966,7 +8110,7 @@ func (x *BatchGetDHCPConfigsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetDHCPConfigsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetDHCPConfigsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{135}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *BatchGetDHCPConfigsResponse) GetDhcpConfigs() []*models.DHCPConfig {
@@ -7989,7 +8133,7 @@ type BatchGetMachineLSEsRequest struct {
 
 func (x *BatchGetMachineLSEsRequest) Reset() {
 	*x = BatchGetMachineLSEsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[136]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8001,7 +8145,7 @@ func (x *BatchGetMachineLSEsRequest) String() string {
 func (*BatchGetMachineLSEsRequest) ProtoMessage() {}
 
 func (x *BatchGetMachineLSEsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[136]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8014,7 +8158,7 @@ func (x *BatchGetMachineLSEsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetMachineLSEsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetMachineLSEsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{136}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *BatchGetMachineLSEsRequest) GetParent() string {
@@ -8041,7 +8185,7 @@ type BatchGetMachineLSEsResponse struct {
 
 func (x *BatchGetMachineLSEsResponse) Reset() {
 	*x = BatchGetMachineLSEsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[137]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8053,7 +8197,7 @@ func (x *BatchGetMachineLSEsResponse) String() string {
 func (*BatchGetMachineLSEsResponse) ProtoMessage() {}
 
 func (x *BatchGetMachineLSEsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[137]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8066,7 +8210,7 @@ func (x *BatchGetMachineLSEsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetMachineLSEsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetMachineLSEsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{137}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *BatchGetMachineLSEsResponse) GetMachineLses() []*models.MachineLSE {
@@ -8089,7 +8233,7 @@ type BatchGetMachinesRequest struct {
 
 func (x *BatchGetMachinesRequest) Reset() {
 	*x = BatchGetMachinesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[138]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8101,7 +8245,7 @@ func (x *BatchGetMachinesRequest) String() string {
 func (*BatchGetMachinesRequest) ProtoMessage() {}
 
 func (x *BatchGetMachinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[138]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8114,7 +8258,7 @@ func (x *BatchGetMachinesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetMachinesRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetMachinesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{138}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *BatchGetMachinesRequest) GetParent() string {
@@ -8141,7 +8285,7 @@ type BatchGetMachinesResponse struct {
 
 func (x *BatchGetMachinesResponse) Reset() {
 	*x = BatchGetMachinesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[139]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8153,7 +8297,7 @@ func (x *BatchGetMachinesResponse) String() string {
 func (*BatchGetMachinesResponse) ProtoMessage() {}
 
 func (x *BatchGetMachinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[139]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8166,7 +8310,7 @@ func (x *BatchGetMachinesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetMachinesResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetMachinesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{139}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *BatchGetMachinesResponse) GetMachines() []*models.Machine {
@@ -8189,7 +8333,7 @@ type BatchGetSwitchesRequest struct {
 
 func (x *BatchGetSwitchesRequest) Reset() {
 	*x = BatchGetSwitchesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[140]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8201,7 +8345,7 @@ func (x *BatchGetSwitchesRequest) String() string {
 func (*BatchGetSwitchesRequest) ProtoMessage() {}
 
 func (x *BatchGetSwitchesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[140]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8214,7 +8358,7 @@ func (x *BatchGetSwitchesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetSwitchesRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetSwitchesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{140}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *BatchGetSwitchesRequest) GetParent() string {
@@ -8241,7 +8385,7 @@ type BatchGetSwitchesResponse struct {
 
 func (x *BatchGetSwitchesResponse) Reset() {
 	*x = BatchGetSwitchesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[141]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8253,7 +8397,7 @@ func (x *BatchGetSwitchesResponse) String() string {
 func (*BatchGetSwitchesResponse) ProtoMessage() {}
 
 func (x *BatchGetSwitchesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[141]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8266,7 +8410,7 @@ func (x *BatchGetSwitchesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetSwitchesResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetSwitchesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{141}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *BatchGetSwitchesResponse) GetSwitches() []*models.Switch {
@@ -8289,7 +8433,7 @@ type BatchGetRPMsRequest struct {
 
 func (x *BatchGetRPMsRequest) Reset() {
 	*x = BatchGetRPMsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[142]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8301,7 +8445,7 @@ func (x *BatchGetRPMsRequest) String() string {
 func (*BatchGetRPMsRequest) ProtoMessage() {}
 
 func (x *BatchGetRPMsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[142]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8314,7 +8458,7 @@ func (x *BatchGetRPMsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRPMsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetRPMsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{142}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *BatchGetRPMsRequest) GetParent() string {
@@ -8341,7 +8485,7 @@ type BatchGetRPMsResponse struct {
 
 func (x *BatchGetRPMsResponse) Reset() {
 	*x = BatchGetRPMsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[143]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8353,7 +8497,7 @@ func (x *BatchGetRPMsResponse) String() string {
 func (*BatchGetRPMsResponse) ProtoMessage() {}
 
 func (x *BatchGetRPMsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[143]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8366,7 +8510,7 @@ func (x *BatchGetRPMsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRPMsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetRPMsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{143}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *BatchGetRPMsResponse) GetRpms() []*models.RPM {
@@ -8389,7 +8533,7 @@ type BatchGetDracsRequest struct {
 
 func (x *BatchGetDracsRequest) Reset() {
 	*x = BatchGetDracsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[144]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8401,7 +8545,7 @@ func (x *BatchGetDracsRequest) String() string {
 func (*BatchGetDracsRequest) ProtoMessage() {}
 
 func (x *BatchGetDracsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[144]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8414,7 +8558,7 @@ func (x *BatchGetDracsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetDracsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetDracsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{144}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *BatchGetDracsRequest) GetParent() string {
@@ -8441,7 +8585,7 @@ type BatchGetDracsResponse struct {
 
 func (x *BatchGetDracsResponse) Reset() {
 	*x = BatchGetDracsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[145]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8453,7 +8597,7 @@ func (x *BatchGetDracsResponse) String() string {
 func (*BatchGetDracsResponse) ProtoMessage() {}
 
 func (x *BatchGetDracsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[145]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8466,7 +8610,7 @@ func (x *BatchGetDracsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetDracsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetDracsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{145}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *BatchGetDracsResponse) GetDracs() []*models.Drac {
@@ -8489,7 +8633,7 @@ type BatchGetNicsRequest struct {
 
 func (x *BatchGetNicsRequest) Reset() {
 	*x = BatchGetNicsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[146]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8501,7 +8645,7 @@ func (x *BatchGetNicsRequest) String() string {
 func (*BatchGetNicsRequest) ProtoMessage() {}
 
 func (x *BatchGetNicsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[146]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8514,7 +8658,7 @@ func (x *BatchGetNicsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetNicsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetNicsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{146}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *BatchGetNicsRequest) GetParent() string {
@@ -8541,7 +8685,7 @@ type BatchGetNicsResponse struct {
 
 func (x *BatchGetNicsResponse) Reset() {
 	*x = BatchGetNicsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[147]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8553,7 +8697,7 @@ func (x *BatchGetNicsResponse) String() string {
 func (*BatchGetNicsResponse) ProtoMessage() {}
 
 func (x *BatchGetNicsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[147]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8566,7 +8710,7 @@ func (x *BatchGetNicsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetNicsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetNicsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{147}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *BatchGetNicsResponse) GetNics() []*models.Nic {
@@ -8589,7 +8733,7 @@ type BatchGetVMsRequest struct {
 
 func (x *BatchGetVMsRequest) Reset() {
 	*x = BatchGetVMsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[148]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8601,7 +8745,7 @@ func (x *BatchGetVMsRequest) String() string {
 func (*BatchGetVMsRequest) ProtoMessage() {}
 
 func (x *BatchGetVMsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[148]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8614,7 +8758,7 @@ func (x *BatchGetVMsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetVMsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetVMsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{148}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *BatchGetVMsRequest) GetParent() string {
@@ -8641,7 +8785,7 @@ type BatchGetVMsResponse struct {
 
 func (x *BatchGetVMsResponse) Reset() {
 	*x = BatchGetVMsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[149]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8653,7 +8797,7 @@ func (x *BatchGetVMsResponse) String() string {
 func (*BatchGetVMsResponse) ProtoMessage() {}
 
 func (x *BatchGetVMsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[149]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8666,7 +8810,7 @@ func (x *BatchGetVMsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetVMsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetVMsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{149}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *BatchGetVMsResponse) GetVms() []*models.VM {
@@ -8689,7 +8833,7 @@ type BatchGetVlansRequest struct {
 
 func (x *BatchGetVlansRequest) Reset() {
 	*x = BatchGetVlansRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[150]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8701,7 +8845,7 @@ func (x *BatchGetVlansRequest) String() string {
 func (*BatchGetVlansRequest) ProtoMessage() {}
 
 func (x *BatchGetVlansRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[150]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8714,7 +8858,7 @@ func (x *BatchGetVlansRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetVlansRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetVlansRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{150}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *BatchGetVlansRequest) GetParent() string {
@@ -8741,7 +8885,7 @@ type BatchGetVlansResponse struct {
 
 func (x *BatchGetVlansResponse) Reset() {
 	*x = BatchGetVlansResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[151]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8753,7 +8897,7 @@ func (x *BatchGetVlansResponse) String() string {
 func (*BatchGetVlansResponse) ProtoMessage() {}
 
 func (x *BatchGetVlansResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[151]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8766,7 +8910,7 @@ func (x *BatchGetVlansResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetVlansResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetVlansResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{151}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *BatchGetVlansResponse) GetVlans() []*models.Vlan {
@@ -8789,7 +8933,7 @@ type BatchGetRacksRequest struct {
 
 func (x *BatchGetRacksRequest) Reset() {
 	*x = BatchGetRacksRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[152]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8801,7 +8945,7 @@ func (x *BatchGetRacksRequest) String() string {
 func (*BatchGetRacksRequest) ProtoMessage() {}
 
 func (x *BatchGetRacksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[152]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8814,7 +8958,7 @@ func (x *BatchGetRacksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRacksRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetRacksRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{152}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *BatchGetRacksRequest) GetParent() string {
@@ -8841,7 +8985,7 @@ type BatchGetRacksResponse struct {
 
 func (x *BatchGetRacksResponse) Reset() {
 	*x = BatchGetRacksResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[153]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8853,7 +8997,7 @@ func (x *BatchGetRacksResponse) String() string {
 func (*BatchGetRacksResponse) ProtoMessage() {}
 
 func (x *BatchGetRacksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[153]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8866,7 +9010,7 @@ func (x *BatchGetRacksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRacksResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetRacksResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{153}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *BatchGetRacksResponse) GetRacks() []*models.Rack {
@@ -8889,7 +9033,7 @@ type BatchGetChromePlatformsRequest struct {
 
 func (x *BatchGetChromePlatformsRequest) Reset() {
 	*x = BatchGetChromePlatformsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[154]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8901,7 +9045,7 @@ func (x *BatchGetChromePlatformsRequest) String() string {
 func (*BatchGetChromePlatformsRequest) ProtoMessage() {}
 
 func (x *BatchGetChromePlatformsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[154]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8914,7 +9058,7 @@ func (x *BatchGetChromePlatformsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetChromePlatformsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetChromePlatformsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{154}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *BatchGetChromePlatformsRequest) GetParent() string {
@@ -8941,7 +9085,7 @@ type BatchGetChromePlatformsResponse struct {
 
 func (x *BatchGetChromePlatformsResponse) Reset() {
 	*x = BatchGetChromePlatformsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[155]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8953,7 +9097,7 @@ func (x *BatchGetChromePlatformsResponse) String() string {
 func (*BatchGetChromePlatformsResponse) ProtoMessage() {}
 
 func (x *BatchGetChromePlatformsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[155]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8966,7 +9110,7 @@ func (x *BatchGetChromePlatformsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetChromePlatformsResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetChromePlatformsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{155}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *BatchGetChromePlatformsResponse) GetChromePlatforms() []*models.ChromePlatform {
@@ -8989,7 +9133,7 @@ type BatchGetMachineLSEPrototypesRequest struct {
 
 func (x *BatchGetMachineLSEPrototypesRequest) Reset() {
 	*x = BatchGetMachineLSEPrototypesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[156]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9001,7 +9145,7 @@ func (x *BatchGetMachineLSEPrototypesRequest) String() string {
 func (*BatchGetMachineLSEPrototypesRequest) ProtoMessage() {}
 
 func (x *BatchGetMachineLSEPrototypesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[156]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9014,7 +9158,7 @@ func (x *BatchGetMachineLSEPrototypesRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BatchGetMachineLSEPrototypesRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetMachineLSEPrototypesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{156}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *BatchGetMachineLSEPrototypesRequest) GetParent() string {
@@ -9041,7 +9185,7 @@ type BatchGetMachineLSEPrototypesResponse struct {
 
 func (x *BatchGetMachineLSEPrototypesResponse) Reset() {
 	*x = BatchGetMachineLSEPrototypesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[157]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9053,7 +9197,7 @@ func (x *BatchGetMachineLSEPrototypesResponse) String() string {
 func (*BatchGetMachineLSEPrototypesResponse) ProtoMessage() {}
 
 func (x *BatchGetMachineLSEPrototypesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[157]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9066,7 +9210,7 @@ func (x *BatchGetMachineLSEPrototypesResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use BatchGetMachineLSEPrototypesResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetMachineLSEPrototypesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{157}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *BatchGetMachineLSEPrototypesResponse) GetMachineLsePrototypes() []*models.MachineLSEPrototype {
@@ -9089,7 +9233,7 @@ type BatchGetRackLSEPrototypesRequest struct {
 
 func (x *BatchGetRackLSEPrototypesRequest) Reset() {
 	*x = BatchGetRackLSEPrototypesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[158]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9101,7 +9245,7 @@ func (x *BatchGetRackLSEPrototypesRequest) String() string {
 func (*BatchGetRackLSEPrototypesRequest) ProtoMessage() {}
 
 func (x *BatchGetRackLSEPrototypesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[158]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9114,7 +9258,7 @@ func (x *BatchGetRackLSEPrototypesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetRackLSEPrototypesRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetRackLSEPrototypesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{158}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *BatchGetRackLSEPrototypesRequest) GetParent() string {
@@ -9141,7 +9285,7 @@ type BatchGetRackLSEPrototypesResponse struct {
 
 func (x *BatchGetRackLSEPrototypesResponse) Reset() {
 	*x = BatchGetRackLSEPrototypesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[159]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9153,7 +9297,7 @@ func (x *BatchGetRackLSEPrototypesResponse) String() string {
 func (*BatchGetRackLSEPrototypesResponse) ProtoMessage() {}
 
 func (x *BatchGetRackLSEPrototypesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[159]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9166,7 +9310,7 @@ func (x *BatchGetRackLSEPrototypesResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchGetRackLSEPrototypesResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetRackLSEPrototypesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{159}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *BatchGetRackLSEPrototypesResponse) GetRackLsePrototypes() []*models.RackLSEPrototype {
@@ -9188,7 +9332,7 @@ type GetChromeOSDeviceDataRequest struct {
 
 func (x *GetChromeOSDeviceDataRequest) Reset() {
 	*x = GetChromeOSDeviceDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[160]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9200,7 +9344,7 @@ func (x *GetChromeOSDeviceDataRequest) String() string {
 func (*GetChromeOSDeviceDataRequest) ProtoMessage() {}
 
 func (x *GetChromeOSDeviceDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[160]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9213,7 +9357,7 @@ func (x *GetChromeOSDeviceDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChromeOSDeviceDataRequest.ProtoReflect.Descriptor instead.
 func (*GetChromeOSDeviceDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{160}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *GetChromeOSDeviceDataRequest) GetChromeosDeviceId() string {
@@ -9247,7 +9391,7 @@ type CreateCachingServiceRequest struct {
 
 func (x *CreateCachingServiceRequest) Reset() {
 	*x = CreateCachingServiceRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[161]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9259,7 +9403,7 @@ func (x *CreateCachingServiceRequest) String() string {
 func (*CreateCachingServiceRequest) ProtoMessage() {}
 
 func (x *CreateCachingServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[161]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9272,7 +9416,7 @@ func (x *CreateCachingServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCachingServiceRequest.ProtoReflect.Descriptor instead.
 func (*CreateCachingServiceRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{161}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *CreateCachingServiceRequest) GetCachingService() *models.CachingService {
@@ -9301,7 +9445,7 @@ type UpdateCachingServiceRequest struct {
 
 func (x *UpdateCachingServiceRequest) Reset() {
 	*x = UpdateCachingServiceRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[162]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9313,7 +9457,7 @@ func (x *UpdateCachingServiceRequest) String() string {
 func (*UpdateCachingServiceRequest) ProtoMessage() {}
 
 func (x *UpdateCachingServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[162]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9326,7 +9470,7 @@ func (x *UpdateCachingServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCachingServiceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCachingServiceRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{162}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *UpdateCachingServiceRequest) GetCachingService() *models.CachingService {
@@ -9354,7 +9498,7 @@ type GetCachingServiceRequest struct {
 
 func (x *GetCachingServiceRequest) Reset() {
 	*x = GetCachingServiceRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[163]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9366,7 +9510,7 @@ func (x *GetCachingServiceRequest) String() string {
 func (*GetCachingServiceRequest) ProtoMessage() {}
 
 func (x *GetCachingServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[163]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9379,7 +9523,7 @@ func (x *GetCachingServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCachingServiceRequest.ProtoReflect.Descriptor instead.
 func (*GetCachingServiceRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{163}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *GetCachingServiceRequest) GetName() string {
@@ -9413,7 +9557,7 @@ type ListCachingServicesRequest struct {
 
 func (x *ListCachingServicesRequest) Reset() {
 	*x = ListCachingServicesRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[164]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9425,7 +9569,7 @@ func (x *ListCachingServicesRequest) String() string {
 func (*ListCachingServicesRequest) ProtoMessage() {}
 
 func (x *ListCachingServicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[164]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9438,7 +9582,7 @@ func (x *ListCachingServicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCachingServicesRequest.ProtoReflect.Descriptor instead.
 func (*ListCachingServicesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{164}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *ListCachingServicesRequest) GetPageSize() int32 {
@@ -9482,7 +9626,7 @@ type ListCachingServicesResponse struct {
 
 func (x *ListCachingServicesResponse) Reset() {
 	*x = ListCachingServicesResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[165]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9494,7 +9638,7 @@ func (x *ListCachingServicesResponse) String() string {
 func (*ListCachingServicesResponse) ProtoMessage() {}
 
 func (x *ListCachingServicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[165]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9507,7 +9651,7 @@ func (x *ListCachingServicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCachingServicesResponse.ProtoReflect.Descriptor instead.
 func (*ListCachingServicesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{165}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *ListCachingServicesResponse) GetCachingServices() []*models.CachingService {
@@ -9535,7 +9679,7 @@ type DeleteCachingServiceRequest struct {
 
 func (x *DeleteCachingServiceRequest) Reset() {
 	*x = DeleteCachingServiceRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[166]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9547,7 +9691,7 @@ func (x *DeleteCachingServiceRequest) String() string {
 func (*DeleteCachingServiceRequest) ProtoMessage() {}
 
 func (x *DeleteCachingServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[166]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9560,7 +9704,7 @@ func (x *DeleteCachingServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCachingServiceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCachingServiceRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{166}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *DeleteCachingServiceRequest) GetName() string {
@@ -9588,7 +9732,7 @@ type CreateSchedulingUnitRequest struct {
 
 func (x *CreateSchedulingUnitRequest) Reset() {
 	*x = CreateSchedulingUnitRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[167]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9600,7 +9744,7 @@ func (x *CreateSchedulingUnitRequest) String() string {
 func (*CreateSchedulingUnitRequest) ProtoMessage() {}
 
 func (x *CreateSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[167]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9613,7 +9757,7 @@ func (x *CreateSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateSchedulingUnitRequest.ProtoReflect.Descriptor instead.
 func (*CreateSchedulingUnitRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{167}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *CreateSchedulingUnitRequest) GetSchedulingUnit() *models.SchedulingUnit {
@@ -9642,7 +9786,7 @@ type UpdateSchedulingUnitRequest struct {
 
 func (x *UpdateSchedulingUnitRequest) Reset() {
 	*x = UpdateSchedulingUnitRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[168]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9654,7 +9798,7 @@ func (x *UpdateSchedulingUnitRequest) String() string {
 func (*UpdateSchedulingUnitRequest) ProtoMessage() {}
 
 func (x *UpdateSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[168]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9667,7 +9811,7 @@ func (x *UpdateSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateSchedulingUnitRequest.ProtoReflect.Descriptor instead.
 func (*UpdateSchedulingUnitRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{168}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *UpdateSchedulingUnitRequest) GetSchedulingUnit() *models.SchedulingUnit {
@@ -9695,7 +9839,7 @@ type GetSchedulingUnitRequest struct {
 
 func (x *GetSchedulingUnitRequest) Reset() {
 	*x = GetSchedulingUnitRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[169]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9707,7 +9851,7 @@ func (x *GetSchedulingUnitRequest) String() string {
 func (*GetSchedulingUnitRequest) ProtoMessage() {}
 
 func (x *GetSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[169]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9720,7 +9864,7 @@ func (x *GetSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSchedulingUnitRequest.ProtoReflect.Descriptor instead.
 func (*GetSchedulingUnitRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{169}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *GetSchedulingUnitRequest) GetName() string {
@@ -9754,7 +9898,7 @@ type ListSchedulingUnitsRequest struct {
 
 func (x *ListSchedulingUnitsRequest) Reset() {
 	*x = ListSchedulingUnitsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[170]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9766,7 +9910,7 @@ func (x *ListSchedulingUnitsRequest) String() string {
 func (*ListSchedulingUnitsRequest) ProtoMessage() {}
 
 func (x *ListSchedulingUnitsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[170]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9779,7 +9923,7 @@ func (x *ListSchedulingUnitsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSchedulingUnitsRequest.ProtoReflect.Descriptor instead.
 func (*ListSchedulingUnitsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{170}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *ListSchedulingUnitsRequest) GetPageSize() int32 {
@@ -9823,7 +9967,7 @@ type ListSchedulingUnitsResponse struct {
 
 func (x *ListSchedulingUnitsResponse) Reset() {
 	*x = ListSchedulingUnitsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[171]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9835,7 +9979,7 @@ func (x *ListSchedulingUnitsResponse) String() string {
 func (*ListSchedulingUnitsResponse) ProtoMessage() {}
 
 func (x *ListSchedulingUnitsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[171]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9848,7 +9992,7 @@ func (x *ListSchedulingUnitsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSchedulingUnitsResponse.ProtoReflect.Descriptor instead.
 func (*ListSchedulingUnitsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{171}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ListSchedulingUnitsResponse) GetSchedulingUnits() []*models.SchedulingUnit {
@@ -9876,7 +10020,7 @@ type DeleteSchedulingUnitRequest struct {
 
 func (x *DeleteSchedulingUnitRequest) Reset() {
 	*x = DeleteSchedulingUnitRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[172]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9888,7 +10032,7 @@ func (x *DeleteSchedulingUnitRequest) String() string {
 func (*DeleteSchedulingUnitRequest) ProtoMessage() {}
 
 func (x *DeleteSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[172]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9901,7 +10045,7 @@ func (x *DeleteSchedulingUnitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSchedulingUnitRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSchedulingUnitRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{172}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *DeleteSchedulingUnitRequest) GetName() string {
@@ -9932,7 +10076,7 @@ type UpdateConfigBundleRequest struct {
 
 func (x *UpdateConfigBundleRequest) Reset() {
 	*x = UpdateConfigBundleRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[173]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9944,7 +10088,7 @@ func (x *UpdateConfigBundleRequest) String() string {
 func (*UpdateConfigBundleRequest) ProtoMessage() {}
 
 func (x *UpdateConfigBundleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[173]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9957,7 +10101,7 @@ func (x *UpdateConfigBundleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConfigBundleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConfigBundleRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{173}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *UpdateConfigBundleRequest) GetConfigBundle() []byte {
@@ -9995,7 +10139,7 @@ type UpdateConfigBundleResponse struct {
 
 func (x *UpdateConfigBundleResponse) Reset() {
 	*x = UpdateConfigBundleResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[174]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10007,7 +10151,7 @@ func (x *UpdateConfigBundleResponse) String() string {
 func (*UpdateConfigBundleResponse) ProtoMessage() {}
 
 func (x *UpdateConfigBundleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[174]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10020,7 +10164,7 @@ func (x *UpdateConfigBundleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateConfigBundleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConfigBundleResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{174}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *UpdateConfigBundleResponse) GetConfigBundle() []byte {
@@ -10042,7 +10186,7 @@ type GetDeviceDataRequest struct {
 
 func (x *GetDeviceDataRequest) Reset() {
 	*x = GetDeviceDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[175]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10054,7 +10198,7 @@ func (x *GetDeviceDataRequest) String() string {
 func (*GetDeviceDataRequest) ProtoMessage() {}
 
 func (x *GetDeviceDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[175]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10067,7 +10211,7 @@ func (x *GetDeviceDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceDataRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{175}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *GetDeviceDataRequest) GetDeviceId() string {
@@ -10100,7 +10244,7 @@ type GetDeviceDataResponse struct {
 
 func (x *GetDeviceDataResponse) Reset() {
 	*x = GetDeviceDataResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[176]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10112,7 +10256,7 @@ func (x *GetDeviceDataResponse) String() string {
 func (*GetDeviceDataResponse) ProtoMessage() {}
 
 func (x *GetDeviceDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[176]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10125,7 +10269,7 @@ func (x *GetDeviceDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceDataResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceDataResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{176}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *GetDeviceDataResponse) GetResource() isGetDeviceDataResponse_Resource {
@@ -10218,7 +10362,7 @@ type AttachedDeviceData struct {
 
 func (x *AttachedDeviceData) Reset() {
 	*x = AttachedDeviceData{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[177]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10230,7 +10374,7 @@ func (x *AttachedDeviceData) String() string {
 func (*AttachedDeviceData) ProtoMessage() {}
 
 func (x *AttachedDeviceData) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[177]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10243,7 +10387,7 @@ func (x *AttachedDeviceData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachedDeviceData.ProtoReflect.Descriptor instead.
 func (*AttachedDeviceData) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{177}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *AttachedDeviceData) GetLabConfig() *models.MachineLSE {
@@ -10279,7 +10423,7 @@ type BrowserDeviceData struct {
 
 func (x *BrowserDeviceData) Reset() {
 	*x = BrowserDeviceData{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[178]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10291,7 +10435,7 @@ func (x *BrowserDeviceData) String() string {
 func (*BrowserDeviceData) ProtoMessage() {}
 
 func (x *BrowserDeviceData) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[178]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10304,7 +10448,7 @@ func (x *BrowserDeviceData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrowserDeviceData.ProtoReflect.Descriptor instead.
 func (*BrowserDeviceData) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{178}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *BrowserDeviceData) GetHost() *models.MachineLSE {
@@ -10346,7 +10490,7 @@ type CheckFleetTestsPolicyRequest struct {
 
 func (x *CheckFleetTestsPolicyRequest) Reset() {
 	*x = CheckFleetTestsPolicyRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[179]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10358,7 +10502,7 @@ func (x *CheckFleetTestsPolicyRequest) String() string {
 func (*CheckFleetTestsPolicyRequest) ProtoMessage() {}
 
 func (x *CheckFleetTestsPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[179]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10371,7 +10515,7 @@ func (x *CheckFleetTestsPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckFleetTestsPolicyRequest.ProtoReflect.Descriptor instead.
 func (*CheckFleetTestsPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{179}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *CheckFleetTestsPolicyRequest) GetTestName() string {
@@ -10428,7 +10572,7 @@ type TestStatus struct {
 
 func (x *TestStatus) Reset() {
 	*x = TestStatus{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[180]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10440,7 +10584,7 @@ func (x *TestStatus) String() string {
 func (*TestStatus) ProtoMessage() {}
 
 func (x *TestStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[180]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10453,7 +10597,7 @@ func (x *TestStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestStatus.ProtoReflect.Descriptor instead.
 func (*TestStatus) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{180}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *TestStatus) GetCode() TestStatus_Code {
@@ -10484,7 +10628,7 @@ type CheckFleetTestsPolicyResponse struct {
 
 func (x *CheckFleetTestsPolicyResponse) Reset() {
 	*x = CheckFleetTestsPolicyResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[181]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10496,7 +10640,7 @@ func (x *CheckFleetTestsPolicyResponse) String() string {
 func (*CheckFleetTestsPolicyResponse) ProtoMessage() {}
 
 func (x *CheckFleetTestsPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[181]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10509,7 +10653,7 @@ func (x *CheckFleetTestsPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckFleetTestsPolicyResponse.ProtoReflect.Descriptor instead.
 func (*CheckFleetTestsPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{181}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{184}
 }
 
 // Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/rpc/fleet.proto.
@@ -10538,7 +10682,7 @@ type GetOwnershipDataRequest struct {
 
 func (x *GetOwnershipDataRequest) Reset() {
 	*x = GetOwnershipDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[182]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10550,7 +10694,7 @@ func (x *GetOwnershipDataRequest) String() string {
 func (*GetOwnershipDataRequest) ProtoMessage() {}
 
 func (x *GetOwnershipDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[182]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10563,7 +10707,7 @@ func (x *GetOwnershipDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOwnershipDataRequest.ProtoReflect.Descriptor instead.
 func (*GetOwnershipDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{182}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *GetOwnershipDataRequest) GetHostname() string {
@@ -10598,7 +10742,7 @@ type ListOwnershipDataRequest struct {
 
 func (x *ListOwnershipDataRequest) Reset() {
 	*x = ListOwnershipDataRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[183]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10610,7 +10754,7 @@ func (x *ListOwnershipDataRequest) String() string {
 func (*ListOwnershipDataRequest) ProtoMessage() {}
 
 func (x *ListOwnershipDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[183]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10623,7 +10767,7 @@ func (x *ListOwnershipDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOwnershipDataRequest.ProtoReflect.Descriptor instead.
 func (*ListOwnershipDataRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{183}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *ListOwnershipDataRequest) GetPageSize() int32 {
@@ -10667,7 +10811,7 @@ type OwnershipByHost struct {
 
 func (x *OwnershipByHost) Reset() {
 	*x = OwnershipByHost{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[184]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10679,7 +10823,7 @@ func (x *OwnershipByHost) String() string {
 func (*OwnershipByHost) ProtoMessage() {}
 
 func (x *OwnershipByHost) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[184]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10692,7 +10836,7 @@ func (x *OwnershipByHost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OwnershipByHost.ProtoReflect.Descriptor instead.
 func (*OwnershipByHost) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{184}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *OwnershipByHost) GetHostname() string {
@@ -10723,7 +10867,7 @@ type ListOwnershipDataResponse struct {
 
 func (x *ListOwnershipDataResponse) Reset() {
 	*x = ListOwnershipDataResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[185]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10735,7 +10879,7 @@ func (x *ListOwnershipDataResponse) String() string {
 func (*ListOwnershipDataResponse) ProtoMessage() {}
 
 func (x *ListOwnershipDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[185]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10748,7 +10892,7 @@ func (x *ListOwnershipDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOwnershipDataResponse.ProtoReflect.Descriptor instead.
 func (*ListOwnershipDataResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{185}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *ListOwnershipDataResponse) GetOwnershipData() []*OwnershipByHost {
@@ -10776,7 +10920,7 @@ type GetDefaultWifiRequest struct {
 
 func (x *GetDefaultWifiRequest) Reset() {
 	*x = GetDefaultWifiRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[186]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10788,7 +10932,7 @@ func (x *GetDefaultWifiRequest) String() string {
 func (*GetDefaultWifiRequest) ProtoMessage() {}
 
 func (x *GetDefaultWifiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[186]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10801,7 +10945,7 @@ func (x *GetDefaultWifiRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDefaultWifiRequest.ProtoReflect.Descriptor instead.
 func (*GetDefaultWifiRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{186}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *GetDefaultWifiRequest) GetName() string {
@@ -10835,7 +10979,7 @@ type ListDefaultWifisRequest struct {
 
 func (x *ListDefaultWifisRequest) Reset() {
 	*x = ListDefaultWifisRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[187]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10847,7 +10991,7 @@ func (x *ListDefaultWifisRequest) String() string {
 func (*ListDefaultWifisRequest) ProtoMessage() {}
 
 func (x *ListDefaultWifisRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[187]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10860,7 +11004,7 @@ func (x *ListDefaultWifisRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDefaultWifisRequest.ProtoReflect.Descriptor instead.
 func (*ListDefaultWifisRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{187}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *ListDefaultWifisRequest) GetPageSize() int32 {
@@ -10904,7 +11048,7 @@ type ListDefaultWifisResponse struct {
 
 func (x *ListDefaultWifisResponse) Reset() {
 	*x = ListDefaultWifisResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[188]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10916,7 +11060,7 @@ func (x *ListDefaultWifisResponse) String() string {
 func (*ListDefaultWifisResponse) ProtoMessage() {}
 
 func (x *ListDefaultWifisResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[188]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10929,7 +11073,7 @@ func (x *ListDefaultWifisResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDefaultWifisResponse.ProtoReflect.Descriptor instead.
 func (*ListDefaultWifisResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{188}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *ListDefaultWifisResponse) GetDefaultWifis() []*models.DefaultWifi {
@@ -10962,7 +11106,7 @@ type CreateDefaultWifiRequest struct {
 
 func (x *CreateDefaultWifiRequest) Reset() {
 	*x = CreateDefaultWifiRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[189]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10974,7 +11118,7 @@ func (x *CreateDefaultWifiRequest) String() string {
 func (*CreateDefaultWifiRequest) ProtoMessage() {}
 
 func (x *CreateDefaultWifiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[189]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10987,7 +11131,7 @@ func (x *CreateDefaultWifiRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDefaultWifiRequest.ProtoReflect.Descriptor instead.
 func (*CreateDefaultWifiRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{189}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *CreateDefaultWifiRequest) GetDefaultWifiId() string {
@@ -11019,7 +11163,7 @@ type UpdateDefaultWifiRequest struct {
 
 func (x *UpdateDefaultWifiRequest) Reset() {
 	*x = UpdateDefaultWifiRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[190]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11031,7 +11175,7 @@ func (x *UpdateDefaultWifiRequest) String() string {
 func (*UpdateDefaultWifiRequest) ProtoMessage() {}
 
 func (x *UpdateDefaultWifiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[190]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11044,7 +11188,7 @@ func (x *UpdateDefaultWifiRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDefaultWifiRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDefaultWifiRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{190}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *UpdateDefaultWifiRequest) GetDefaultWifi() *models.DefaultWifi {
@@ -11072,7 +11216,7 @@ type DeleteDefaultWifiRequest struct {
 
 func (x *DeleteDefaultWifiRequest) Reset() {
 	*x = DeleteDefaultWifiRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[191]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11084,7 +11228,7 @@ func (x *DeleteDefaultWifiRequest) String() string {
 func (*DeleteDefaultWifiRequest) ProtoMessage() {}
 
 func (x *DeleteDefaultWifiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[191]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11097,7 +11241,7 @@ func (x *DeleteDefaultWifiRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDefaultWifiRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDefaultWifiRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{191}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *DeleteDefaultWifiRequest) GetName() string {
@@ -11118,7 +11262,7 @@ type GetDeviceLabelsRequest struct {
 
 func (x *GetDeviceLabelsRequest) Reset() {
 	*x = GetDeviceLabelsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[192]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11130,7 +11274,7 @@ func (x *GetDeviceLabelsRequest) String() string {
 func (*GetDeviceLabelsRequest) ProtoMessage() {}
 
 func (x *GetDeviceLabelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[192]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11143,7 +11287,7 @@ func (x *GetDeviceLabelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceLabelsRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceLabelsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{192}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *GetDeviceLabelsRequest) GetHostname() string {
@@ -11165,7 +11309,7 @@ type GetDeviceLabelsResponse struct {
 
 func (x *GetDeviceLabelsResponse) Reset() {
 	*x = GetDeviceLabelsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[193]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11177,7 +11321,7 @@ func (x *GetDeviceLabelsResponse) String() string {
 func (*GetDeviceLabelsResponse) ProtoMessage() {}
 
 func (x *GetDeviceLabelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[193]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11190,7 +11334,7 @@ func (x *GetDeviceLabelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceLabelsResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceLabelsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{193}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *GetDeviceLabelsResponse) GetDeviceLabels() *DeviceLabels {
@@ -11229,7 +11373,7 @@ type ListDeviceLabelsRequest struct {
 
 func (x *ListDeviceLabelsRequest) Reset() {
 	*x = ListDeviceLabelsRequest{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[194]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11241,7 +11385,7 @@ func (x *ListDeviceLabelsRequest) String() string {
 func (*ListDeviceLabelsRequest) ProtoMessage() {}
 
 func (x *ListDeviceLabelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[194]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11254,7 +11398,7 @@ func (x *ListDeviceLabelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceLabelsRequest.ProtoReflect.Descriptor instead.
 func (*ListDeviceLabelsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{194}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *ListDeviceLabelsRequest) GetPageSize() int32 {
@@ -11293,7 +11437,7 @@ type ListDeviceLabelsResponse struct {
 
 func (x *ListDeviceLabelsResponse) Reset() {
 	*x = ListDeviceLabelsResponse{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[195]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11305,7 +11449,7 @@ func (x *ListDeviceLabelsResponse) String() string {
 func (*ListDeviceLabelsResponse) ProtoMessage() {}
 
 func (x *ListDeviceLabelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[195]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11318,7 +11462,7 @@ func (x *ListDeviceLabelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceLabelsResponse.ProtoReflect.Descriptor instead.
 func (*ListDeviceLabelsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{195}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *ListDeviceLabelsResponse) GetDevicesLabels() []*DeviceLabels {
@@ -11353,7 +11497,7 @@ type DeviceLabels struct {
 
 func (x *DeviceLabels) Reset() {
 	*x = DeviceLabels{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[196]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11365,7 +11509,7 @@ func (x *DeviceLabels) String() string {
 func (*DeviceLabels) ProtoMessage() {}
 
 func (x *DeviceLabels) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[196]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11378,7 +11522,7 @@ func (x *DeviceLabels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceLabels.ProtoReflect.Descriptor instead.
 func (*DeviceLabels) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{196}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *DeviceLabels) GetHostname() string {
@@ -11405,7 +11549,7 @@ type LabelValues struct {
 
 func (x *LabelValues) Reset() {
 	*x = LabelValues{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[197]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11417,7 +11561,7 @@ func (x *LabelValues) String() string {
 func (*LabelValues) ProtoMessage() {}
 
 func (x *LabelValues) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[197]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11430,7 +11574,7 @@ func (x *LabelValues) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LabelValues.ProtoReflect.Descriptor instead.
 func (*LabelValues) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{197}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *LabelValues) GetValue() []string {
@@ -11453,7 +11597,7 @@ type GetDUTsForLabstationResponse_LabstationMapping struct {
 
 func (x *GetDUTsForLabstationResponse_LabstationMapping) Reset() {
 	*x = GetDUTsForLabstationResponse_LabstationMapping{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[198]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11465,7 +11609,7 @@ func (x *GetDUTsForLabstationResponse_LabstationMapping) String() string {
 func (*GetDUTsForLabstationResponse_LabstationMapping) ProtoMessage() {}
 
 func (x *GetDUTsForLabstationResponse_LabstationMapping) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[198]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11508,7 +11652,7 @@ type ChromeOsRecoveryData_DutData struct {
 
 func (x *ChromeOsRecoveryData_DutData) Reset() {
 	*x = ChromeOsRecoveryData_DutData{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[200]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11520,7 +11664,7 @@ func (x *ChromeOsRecoveryData_DutData) String() string {
 func (*ChromeOsRecoveryData_DutData) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_DutData) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[200]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11533,7 +11677,7 @@ func (x *ChromeOsRecoveryData_DutData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData_DutData.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_DutData) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 0}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 0}
 }
 
 func (x *ChromeOsRecoveryData_DutData) GetSerialNumber() string {
@@ -11587,7 +11731,7 @@ type ChromeOsRecoveryData_WifiRouter struct {
 
 func (x *ChromeOsRecoveryData_WifiRouter) Reset() {
 	*x = ChromeOsRecoveryData_WifiRouter{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[201]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11599,7 +11743,7 @@ func (x *ChromeOsRecoveryData_WifiRouter) String() string {
 func (*ChromeOsRecoveryData_WifiRouter) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_WifiRouter) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[201]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11612,7 +11756,7 @@ func (x *ChromeOsRecoveryData_WifiRouter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData_WifiRouter.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_WifiRouter) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 1}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 1}
 }
 
 func (x *ChromeOsRecoveryData_WifiRouter) GetHostname() string {
@@ -11660,7 +11804,7 @@ type ChromeOsRecoveryData_BluetoothPeer struct {
 
 func (x *ChromeOsRecoveryData_BluetoothPeer) Reset() {
 	*x = ChromeOsRecoveryData_BluetoothPeer{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[202]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11672,7 +11816,7 @@ func (x *ChromeOsRecoveryData_BluetoothPeer) String() string {
 func (*ChromeOsRecoveryData_BluetoothPeer) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_BluetoothPeer) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[202]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11685,7 +11829,7 @@ func (x *ChromeOsRecoveryData_BluetoothPeer) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ChromeOsRecoveryData_BluetoothPeer.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_BluetoothPeer) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 2}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 2}
 }
 
 func (x *ChromeOsRecoveryData_BluetoothPeer) GetHostname() string {
@@ -11712,7 +11856,7 @@ type ChromeOsRecoveryData_Dolos struct {
 
 func (x *ChromeOsRecoveryData_Dolos) Reset() {
 	*x = ChromeOsRecoveryData_Dolos{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[203]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11724,7 +11868,7 @@ func (x *ChromeOsRecoveryData_Dolos) String() string {
 func (*ChromeOsRecoveryData_Dolos) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_Dolos) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[203]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11737,7 +11881,7 @@ func (x *ChromeOsRecoveryData_Dolos) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData_Dolos.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_Dolos) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 3}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 3}
 }
 
 func (x *ChromeOsRecoveryData_Dolos) GetSerialUsb() string {
@@ -11768,7 +11912,7 @@ type ChromeOsRecoveryData_ModemInfo struct {
 
 func (x *ChromeOsRecoveryData_ModemInfo) Reset() {
 	*x = ChromeOsRecoveryData_ModemInfo{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[204]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11780,7 +11924,7 @@ func (x *ChromeOsRecoveryData_ModemInfo) String() string {
 func (*ChromeOsRecoveryData_ModemInfo) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_ModemInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[204]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11793,7 +11937,7 @@ func (x *ChromeOsRecoveryData_ModemInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData_ModemInfo.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_ModemInfo) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 4}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 4}
 }
 
 func (x *ChromeOsRecoveryData_ModemInfo) GetModelVariant() string {
@@ -11847,7 +11991,7 @@ type ChromeOsRecoveryData_LabData struct {
 
 func (x *ChromeOsRecoveryData_LabData) Reset() {
 	*x = ChromeOsRecoveryData_LabData{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[205]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11859,7 +12003,7 @@ func (x *ChromeOsRecoveryData_LabData) String() string {
 func (*ChromeOsRecoveryData_LabData) ProtoMessage() {}
 
 func (x *ChromeOsRecoveryData_LabData) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[205]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11872,7 +12016,7 @@ func (x *ChromeOsRecoveryData_LabData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOsRecoveryData_LabData.ProtoReflect.Descriptor instead.
 func (*ChromeOsRecoveryData_LabData) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{118, 5}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 5}
 }
 
 func (x *ChromeOsRecoveryData_LabData) GetServoType() string {
@@ -11991,7 +12135,7 @@ type UpdateTestDataRequest_ChromeOs struct {
 
 func (x *UpdateTestDataRequest_ChromeOs) Reset() {
 	*x = UpdateTestDataRequest_ChromeOs{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[207]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12003,7 +12147,7 @@ func (x *UpdateTestDataRequest_ChromeOs) String() string {
 func (*UpdateTestDataRequest_ChromeOs) ProtoMessage() {}
 
 func (x *UpdateTestDataRequest_ChromeOs) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[207]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12016,7 +12160,7 @@ func (x *UpdateTestDataRequest_ChromeOs) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTestDataRequest_ChromeOs.ProtoReflect.Descriptor instead.
 func (*UpdateTestDataRequest_ChromeOs) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 0}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{124, 0}
 }
 
 func (x *UpdateTestDataRequest_ChromeOs) GetDutState() *lab.DutState {
@@ -12034,7 +12178,7 @@ type UpdateTestDataRequest_Android struct {
 
 func (x *UpdateTestDataRequest_Android) Reset() {
 	*x = UpdateTestDataRequest_Android{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[208]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12046,7 +12190,7 @@ func (x *UpdateTestDataRequest_Android) String() string {
 func (*UpdateTestDataRequest_Android) ProtoMessage() {}
 
 func (x *UpdateTestDataRequest_Android) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[208]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12059,7 +12203,7 @@ func (x *UpdateTestDataRequest_Android) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateTestDataRequest_Android.ProtoReflect.Descriptor instead.
 func (*UpdateTestDataRequest_Android) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{121, 1}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(), []int{124, 1}
 }
 
 var File_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto protoreflect.FileDescriptor
@@ -12492,7 +12636,14 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDesc = "
 	"\x14ImportOSVlansRequest\x12V\n" +
 	"\x11machine_db_source\x18\x01 \x01(\v2(.unifiedfleet.api.v1.rpc.MachineDBSourceH\x00R\x0fmachineDbSource\x12L\n" +
 	"\rconfig_source\x18\x02 \x01(\v2%.unifiedfleet.api.v1.rpc.ConfigSourceH\x00R\fconfigSourceB\b\n" +
-	"\x06source\";\n" +
+	"\x06source\"&\n" +
+	"\x0eFixVlanRequest\x12\x14\n" +
+	"\x05names\x18\x01 \x03(\tR\x05names\"S\n" +
+	"\x0fFixVlanResponse\x12@\n" +
+	"\aresults\x18\x01 \x03(\v2&.unifiedfleet.api.v1.rpc.VlanFixResultR\aresults\"O\n" +
+	"\rVlanFixResult\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12*\n" +
+	"\x06status\x18\x02 \x01(\v2\x12.google.rpc.StatusR\x06status\";\n" +
 	"\x0fGetStateRequest\x12(\n" +
 	"\rresource_name\x18\x01 \x01(\tB\x03\xe0A\x02R\fresourceName\"^\n" +
 	"\x12GetDutStateRequest\x12,\n" +
@@ -12865,7 +13016,7 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDesc = "
 	"\x03key\x18\x01 \x01(\tR\x03key\x12:\n" +
 	"\x05value\x18\x02 \x01(\v2$.unifiedfleet.api.v1.rpc.LabelValuesR\x05value:\x028\x01\"#\n" +
 	"\vLabelValues\x12\x14\n" +
-	"\x05value\x18\x01 \x03(\tR\x05value2\xb8t\n" +
+	"\x05value\x18\x01 \x03(\tR\x05value2\x96u\n" +
 	"\x05Fleet\x12x\n" +
 	"\x14CreateChromePlatform\x124.unifiedfleet.api.v1.rpc.CreateChromePlatformRequest\x1a*.unifiedfleet.api.v1.models.ChromePlatform\x12x\n" +
 	"\x14UpdateChromePlatform\x124.unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest\x1a*.unifiedfleet.api.v1.models.ChromePlatform\x12r\n" +
@@ -12952,7 +13103,8 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDesc = "
 	"\tListVlans\x12).unifiedfleet.api.v1.rpc.ListVlansRequest\x1a*.unifiedfleet.api.v1.rpc.ListVlansResponse\x12P\n" +
 	"\n" +
 	"DeleteVlan\x12*.unifiedfleet.api.v1.rpc.DeleteVlanRequest\x1a\x16.google.protobuf.Empty\x12R\n" +
-	"\rImportOSVlans\x12-.unifiedfleet.api.v1.rpc.ImportOSVlansRequest\x1a\x12.google.rpc.Status\x12c\n" +
+	"\rImportOSVlans\x12-.unifiedfleet.api.v1.rpc.ImportOSVlansRequest\x1a\x12.google.rpc.Status\x12\\\n" +
+	"\aFixVlan\x12'.unifiedfleet.api.v1.rpc.FixVlanRequest\x1a(.unifiedfleet.api.v1.rpc.FixVlanResponse\x12c\n" +
 	"\vUpdateState\x12+.unifiedfleet.api.v1.rpc.UpdateStateRequest\x1a'.unifiedfleet.api.v1.models.StateRecord\x12]\n" +
 	"\bGetState\x12(.unifiedfleet.api.v1.rpc.GetStateRequest\x1a'.unifiedfleet.api.v1.models.StateRecord\x12m\n" +
 	"\vGetDutState\x12+.unifiedfleet.api.v1.rpc.GetDutStateRequest\x1a1.unifiedfleet.api.v1.models.chromeos.lab.DutState\x12n\n" +
@@ -13031,7 +13183,7 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes = make([]protoimpl.MessageInfo, 210)
+var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes = make([]protoimpl.MessageInfo, 213)
 var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_goTypes = []any{
 	(UpdateDeviceRecoveryDataRequest_ResourceType)(0),      // 0: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.ResourceType
 	(GetDeviceDataResponse_ResourceType)(0),                // 1: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.ResourceType
@@ -13148,598 +13300,605 @@ var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_goTypes = []a
 	(*ListVlansResponse)(nil),                              // 112: unifiedfleet.api.v1.rpc.ListVlansResponse
 	(*DeleteVlanRequest)(nil),                              // 113: unifiedfleet.api.v1.rpc.DeleteVlanRequest
 	(*ImportOSVlansRequest)(nil),                           // 114: unifiedfleet.api.v1.rpc.ImportOSVlansRequest
-	(*GetStateRequest)(nil),                                // 115: unifiedfleet.api.v1.rpc.GetStateRequest
-	(*GetDutStateRequest)(nil),                             // 116: unifiedfleet.api.v1.rpc.GetDutStateRequest
-	(*ListDutStatesRequest)(nil),                           // 117: unifiedfleet.api.v1.rpc.ListDutStatesRequest
-	(*ListDutStatesResponse)(nil),                          // 118: unifiedfleet.api.v1.rpc.ListDutStatesResponse
-	(*UpdateStateRequest)(nil),                             // 119: unifiedfleet.api.v1.rpc.UpdateStateRequest
-	(*UpdateDutStateRequest)(nil),                          // 120: unifiedfleet.api.v1.rpc.UpdateDutStateRequest
-	(*ChromeOsRecoveryData)(nil),                           // 121: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData
-	(*UpdateDeviceRecoveryDataRequest)(nil),                // 122: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest
-	(*UpdateDeviceRecoveryDataResponse)(nil),               // 123: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataResponse
-	(*UpdateTestDataRequest)(nil),                          // 124: unifiedfleet.api.v1.rpc.UpdateTestDataRequest
-	(*UpdateTestDataResponse)(nil),                         // 125: unifiedfleet.api.v1.rpc.UpdateTestDataResponse
-	(*RackRegistrationRequest)(nil),                        // 126: unifiedfleet.api.v1.rpc.RackRegistrationRequest
-	(*NetworkOption)(nil),                                  // 127: unifiedfleet.api.v1.rpc.NetworkOption
-	(*CreateAssetRequest)(nil),                             // 128: unifiedfleet.api.v1.rpc.CreateAssetRequest
-	(*UpdateAssetRequest)(nil),                             // 129: unifiedfleet.api.v1.rpc.UpdateAssetRequest
-	(*GetAssetRequest)(nil),                                // 130: unifiedfleet.api.v1.rpc.GetAssetRequest
-	(*ListAssetsRequest)(nil),                              // 131: unifiedfleet.api.v1.rpc.ListAssetsRequest
-	(*ListAssetsResponse)(nil),                             // 132: unifiedfleet.api.v1.rpc.ListAssetsResponse
-	(*DeleteAssetRequest)(nil),                             // 133: unifiedfleet.api.v1.rpc.DeleteAssetRequest
-	(*RenameAssetRequest)(nil),                             // 134: unifiedfleet.api.v1.rpc.RenameAssetRequest
-	(*BatchGetKVMsRequest)(nil),                            // 135: unifiedfleet.api.v1.rpc.BatchGetKVMsRequest
-	(*BatchGetKVMsResponse)(nil),                           // 136: unifiedfleet.api.v1.rpc.BatchGetKVMsResponse
-	(*BatchGetDHCPConfigsRequest)(nil),                     // 137: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsRequest
-	(*BatchGetDHCPConfigsResponse)(nil),                    // 138: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse
-	(*BatchGetMachineLSEsRequest)(nil),                     // 139: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsRequest
-	(*BatchGetMachineLSEsResponse)(nil),                    // 140: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse
-	(*BatchGetMachinesRequest)(nil),                        // 141: unifiedfleet.api.v1.rpc.BatchGetMachinesRequest
-	(*BatchGetMachinesResponse)(nil),                       // 142: unifiedfleet.api.v1.rpc.BatchGetMachinesResponse
-	(*BatchGetSwitchesRequest)(nil),                        // 143: unifiedfleet.api.v1.rpc.BatchGetSwitchesRequest
-	(*BatchGetSwitchesResponse)(nil),                       // 144: unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse
-	(*BatchGetRPMsRequest)(nil),                            // 145: unifiedfleet.api.v1.rpc.BatchGetRPMsRequest
-	(*BatchGetRPMsResponse)(nil),                           // 146: unifiedfleet.api.v1.rpc.BatchGetRPMsResponse
-	(*BatchGetDracsRequest)(nil),                           // 147: unifiedfleet.api.v1.rpc.BatchGetDracsRequest
-	(*BatchGetDracsResponse)(nil),                          // 148: unifiedfleet.api.v1.rpc.BatchGetDracsResponse
-	(*BatchGetNicsRequest)(nil),                            // 149: unifiedfleet.api.v1.rpc.BatchGetNicsRequest
-	(*BatchGetNicsResponse)(nil),                           // 150: unifiedfleet.api.v1.rpc.BatchGetNicsResponse
-	(*BatchGetVMsRequest)(nil),                             // 151: unifiedfleet.api.v1.rpc.BatchGetVMsRequest
-	(*BatchGetVMsResponse)(nil),                            // 152: unifiedfleet.api.v1.rpc.BatchGetVMsResponse
-	(*BatchGetVlansRequest)(nil),                           // 153: unifiedfleet.api.v1.rpc.BatchGetVlansRequest
-	(*BatchGetVlansResponse)(nil),                          // 154: unifiedfleet.api.v1.rpc.BatchGetVlansResponse
-	(*BatchGetRacksRequest)(nil),                           // 155: unifiedfleet.api.v1.rpc.BatchGetRacksRequest
-	(*BatchGetRacksResponse)(nil),                          // 156: unifiedfleet.api.v1.rpc.BatchGetRacksResponse
-	(*BatchGetChromePlatformsRequest)(nil),                 // 157: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsRequest
-	(*BatchGetChromePlatformsResponse)(nil),                // 158: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse
-	(*BatchGetMachineLSEPrototypesRequest)(nil),            // 159: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesRequest
-	(*BatchGetMachineLSEPrototypesResponse)(nil),           // 160: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse
-	(*BatchGetRackLSEPrototypesRequest)(nil),               // 161: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesRequest
-	(*BatchGetRackLSEPrototypesResponse)(nil),              // 162: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse
-	(*GetChromeOSDeviceDataRequest)(nil),                   // 163: unifiedfleet.api.v1.rpc.GetChromeOSDeviceDataRequest
-	(*CreateCachingServiceRequest)(nil),                    // 164: unifiedfleet.api.v1.rpc.CreateCachingServiceRequest
-	(*UpdateCachingServiceRequest)(nil),                    // 165: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest
-	(*GetCachingServiceRequest)(nil),                       // 166: unifiedfleet.api.v1.rpc.GetCachingServiceRequest
-	(*ListCachingServicesRequest)(nil),                     // 167: unifiedfleet.api.v1.rpc.ListCachingServicesRequest
-	(*ListCachingServicesResponse)(nil),                    // 168: unifiedfleet.api.v1.rpc.ListCachingServicesResponse
-	(*DeleteCachingServiceRequest)(nil),                    // 169: unifiedfleet.api.v1.rpc.DeleteCachingServiceRequest
-	(*CreateSchedulingUnitRequest)(nil),                    // 170: unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest
-	(*UpdateSchedulingUnitRequest)(nil),                    // 171: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest
-	(*GetSchedulingUnitRequest)(nil),                       // 172: unifiedfleet.api.v1.rpc.GetSchedulingUnitRequest
-	(*ListSchedulingUnitsRequest)(nil),                     // 173: unifiedfleet.api.v1.rpc.ListSchedulingUnitsRequest
-	(*ListSchedulingUnitsResponse)(nil),                    // 174: unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse
-	(*DeleteSchedulingUnitRequest)(nil),                    // 175: unifiedfleet.api.v1.rpc.DeleteSchedulingUnitRequest
-	(*UpdateConfigBundleRequest)(nil),                      // 176: unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest
-	(*UpdateConfigBundleResponse)(nil),                     // 177: unifiedfleet.api.v1.rpc.UpdateConfigBundleResponse
-	(*GetDeviceDataRequest)(nil),                           // 178: unifiedfleet.api.v1.rpc.GetDeviceDataRequest
-	(*GetDeviceDataResponse)(nil),                          // 179: unifiedfleet.api.v1.rpc.GetDeviceDataResponse
-	(*AttachedDeviceData)(nil),                             // 180: unifiedfleet.api.v1.rpc.AttachedDeviceData
-	(*BrowserDeviceData)(nil),                              // 181: unifiedfleet.api.v1.rpc.BrowserDeviceData
-	(*CheckFleetTestsPolicyRequest)(nil),                   // 182: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyRequest
-	(*TestStatus)(nil),                                     // 183: unifiedfleet.api.v1.rpc.TestStatus
-	(*CheckFleetTestsPolicyResponse)(nil),                  // 184: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse
-	(*GetOwnershipDataRequest)(nil),                        // 185: unifiedfleet.api.v1.rpc.GetOwnershipDataRequest
-	(*ListOwnershipDataRequest)(nil),                       // 186: unifiedfleet.api.v1.rpc.ListOwnershipDataRequest
-	(*OwnershipByHost)(nil),                                // 187: unifiedfleet.api.v1.rpc.OwnershipByHost
-	(*ListOwnershipDataResponse)(nil),                      // 188: unifiedfleet.api.v1.rpc.ListOwnershipDataResponse
-	(*GetDefaultWifiRequest)(nil),                          // 189: unifiedfleet.api.v1.rpc.GetDefaultWifiRequest
-	(*ListDefaultWifisRequest)(nil),                        // 190: unifiedfleet.api.v1.rpc.ListDefaultWifisRequest
-	(*ListDefaultWifisResponse)(nil),                       // 191: unifiedfleet.api.v1.rpc.ListDefaultWifisResponse
-	(*CreateDefaultWifiRequest)(nil),                       // 192: unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest
-	(*UpdateDefaultWifiRequest)(nil),                       // 193: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest
-	(*DeleteDefaultWifiRequest)(nil),                       // 194: unifiedfleet.api.v1.rpc.DeleteDefaultWifiRequest
-	(*GetDeviceLabelsRequest)(nil),                         // 195: unifiedfleet.api.v1.rpc.GetDeviceLabelsRequest
-	(*GetDeviceLabelsResponse)(nil),                        // 196: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse
-	(*ListDeviceLabelsRequest)(nil),                        // 197: unifiedfleet.api.v1.rpc.ListDeviceLabelsRequest
-	(*ListDeviceLabelsResponse)(nil),                       // 198: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse
-	(*DeviceLabels)(nil),                                   // 199: unifiedfleet.api.v1.rpc.DeviceLabels
-	(*LabelValues)(nil),                                    // 200: unifiedfleet.api.v1.rpc.LabelValues
-	(*GetDUTsForLabstationResponse_LabstationMapping)(nil), // 201: unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.LabstationMapping
-	nil,                                     // 202: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry
-	(*ChromeOsRecoveryData_DutData)(nil),    // 203: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData
-	(*ChromeOsRecoveryData_WifiRouter)(nil), // 204: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter
-	(*ChromeOsRecoveryData_BluetoothPeer)(nil), // 205: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer
-	(*ChromeOsRecoveryData_Dolos)(nil),         // 206: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.Dolos
-	(*ChromeOsRecoveryData_ModemInfo)(nil),     // 207: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo
-	(*ChromeOsRecoveryData_LabData)(nil),       // 208: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData
-	nil,                                        // 209: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.RoVpdMapEntry
-	(*UpdateTestDataRequest_ChromeOs)(nil),     // 210: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs
-	(*UpdateTestDataRequest_Android)(nil),      // 211: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.Android
-	nil,                                        // 212: unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry
-	(*models.MachineLSEDeployment)(nil),        // 213: unifiedfleet.api.v1.models.MachineLSEDeployment
-	(*fieldmaskpb.FieldMask)(nil),              // 214: google.protobuf.FieldMask
-	(*models.VM)(nil),                          // 215: unifiedfleet.api.v1.models.VM
-	(*models.ChromePlatform)(nil),              // 216: unifiedfleet.api.v1.models.ChromePlatform
-	(*models.OSVersion)(nil),                   // 217: unifiedfleet.api.v1.models.OSVersion
-	(*models.MachineLSEPrototype)(nil),         // 218: unifiedfleet.api.v1.models.MachineLSEPrototype
-	(*models.RackLSEPrototype)(nil),            // 219: unifiedfleet.api.v1.models.RackLSEPrototype
-	(*models.Machine)(nil),                     // 220: unifiedfleet.api.v1.models.Machine
-	(*models.Rack)(nil),                        // 221: unifiedfleet.api.v1.models.Rack
-	(*models.MachineLSE)(nil),                  // 222: unifiedfleet.api.v1.models.MachineLSE
-	(*models.RackLSE)(nil),                     // 223: unifiedfleet.api.v1.models.RackLSE
-	(*models.Nic)(nil),                         // 224: unifiedfleet.api.v1.models.Nic
-	(*models.KVM)(nil),                         // 225: unifiedfleet.api.v1.models.KVM
-	(*models.RPM)(nil),                         // 226: unifiedfleet.api.v1.models.RPM
-	(*models.Drac)(nil),                        // 227: unifiedfleet.api.v1.models.Drac
-	(*models.Switch)(nil),                      // 228: unifiedfleet.api.v1.models.Switch
-	(*models.Vlan)(nil),                        // 229: unifiedfleet.api.v1.models.Vlan
-	(*models.IP)(nil),                          // 230: unifiedfleet.api.v1.models.IP
-	(*lab.DutState)(nil),                       // 231: unifiedfleet.api.v1.models.chromeos.lab.DutState
-	(*models.StateRecord)(nil),                 // 232: unifiedfleet.api.v1.models.StateRecord
-	(*models.DutMeta)(nil),                     // 233: unifiedfleet.api.v1.models.DutMeta
-	(*models.LabMeta)(nil),                     // 234: unifiedfleet.api.v1.models.LabMeta
-	(models.State)(0),                          // 235: unifiedfleet.api.v1.models.State
-	(*models.Asset)(nil),                       // 236: unifiedfleet.api.v1.models.asset
-	(*models.DHCPConfig)(nil),                  // 237: unifiedfleet.api.v1.models.DHCPConfig
-	(*models.CachingService)(nil),              // 238: unifiedfleet.api.v1.models.CachingService
-	(*models.SchedulingUnit)(nil),              // 239: unifiedfleet.api.v1.models.SchedulingUnit
-	(*models.ChromeOSDeviceData)(nil),          // 240: unifiedfleet.api.v1.models.ChromeOSDeviceData
-	(*models.OwnershipData)(nil),               // 241: unifiedfleet.api.v1.models.OwnershipData
-	(*models.DefaultWifi)(nil),                 // 242: unifiedfleet.api.v1.models.DefaultWifi
-	(*models.DeviceLabels)(nil),                // 243: unifiedfleet.api.v1.models.DeviceLabels
-	(api.StorageType)(0),                       // 244: chromiumos.test.lab.api.StorageType
-	(lab.PeripheralState)(0),                   // 245: unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
-	(api.WifiRouterFeature)(0),                 // 246: chromiumos.test.lab.api.WifiRouterFeature
-	(api.WifiRouterDeviceType)(0),              // 247: chromiumos.test.lab.api.WifiRouterDeviceType
-	(lab.ModemType)(0),                         // 248: unifiedfleet.api.v1.models.chromeos.lab.ModemType
-	(*lab.ServoTopology)(nil),                  // 249: unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
-	(*api.UsbDrive)(nil),                       // 250: chromiumos.test.lab.api.UsbDrive
-	(*api.Cbi)(nil),                            // 251: chromiumos.test.lab.api.Cbi
-	(lab.Chameleon_AudioBoxJackPlugger)(0),     // 252: unifiedfleet.api.v1.models.chromeos.lab.Chameleon.AudioBoxJackPlugger
-	(*lab.SIMInfo)(nil),                        // 253: unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
-	(*emptypb.Empty)(nil),                      // 254: google.protobuf.Empty
-	(*status.Status)(nil),                      // 255: google.rpc.Status
-	(*models.Heartbeat)(nil),                   // 256: unifiedfleet.api.v1.models.Heartbeat
+	(*FixVlanRequest)(nil),                                 // 115: unifiedfleet.api.v1.rpc.FixVlanRequest
+	(*FixVlanResponse)(nil),                                // 116: unifiedfleet.api.v1.rpc.FixVlanResponse
+	(*VlanFixResult)(nil),                                  // 117: unifiedfleet.api.v1.rpc.VlanFixResult
+	(*GetStateRequest)(nil),                                // 118: unifiedfleet.api.v1.rpc.GetStateRequest
+	(*GetDutStateRequest)(nil),                             // 119: unifiedfleet.api.v1.rpc.GetDutStateRequest
+	(*ListDutStatesRequest)(nil),                           // 120: unifiedfleet.api.v1.rpc.ListDutStatesRequest
+	(*ListDutStatesResponse)(nil),                          // 121: unifiedfleet.api.v1.rpc.ListDutStatesResponse
+	(*UpdateStateRequest)(nil),                             // 122: unifiedfleet.api.v1.rpc.UpdateStateRequest
+	(*UpdateDutStateRequest)(nil),                          // 123: unifiedfleet.api.v1.rpc.UpdateDutStateRequest
+	(*ChromeOsRecoveryData)(nil),                           // 124: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData
+	(*UpdateDeviceRecoveryDataRequest)(nil),                // 125: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest
+	(*UpdateDeviceRecoveryDataResponse)(nil),               // 126: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataResponse
+	(*UpdateTestDataRequest)(nil),                          // 127: unifiedfleet.api.v1.rpc.UpdateTestDataRequest
+	(*UpdateTestDataResponse)(nil),                         // 128: unifiedfleet.api.v1.rpc.UpdateTestDataResponse
+	(*RackRegistrationRequest)(nil),                        // 129: unifiedfleet.api.v1.rpc.RackRegistrationRequest
+	(*NetworkOption)(nil),                                  // 130: unifiedfleet.api.v1.rpc.NetworkOption
+	(*CreateAssetRequest)(nil),                             // 131: unifiedfleet.api.v1.rpc.CreateAssetRequest
+	(*UpdateAssetRequest)(nil),                             // 132: unifiedfleet.api.v1.rpc.UpdateAssetRequest
+	(*GetAssetRequest)(nil),                                // 133: unifiedfleet.api.v1.rpc.GetAssetRequest
+	(*ListAssetsRequest)(nil),                              // 134: unifiedfleet.api.v1.rpc.ListAssetsRequest
+	(*ListAssetsResponse)(nil),                             // 135: unifiedfleet.api.v1.rpc.ListAssetsResponse
+	(*DeleteAssetRequest)(nil),                             // 136: unifiedfleet.api.v1.rpc.DeleteAssetRequest
+	(*RenameAssetRequest)(nil),                             // 137: unifiedfleet.api.v1.rpc.RenameAssetRequest
+	(*BatchGetKVMsRequest)(nil),                            // 138: unifiedfleet.api.v1.rpc.BatchGetKVMsRequest
+	(*BatchGetKVMsResponse)(nil),                           // 139: unifiedfleet.api.v1.rpc.BatchGetKVMsResponse
+	(*BatchGetDHCPConfigsRequest)(nil),                     // 140: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsRequest
+	(*BatchGetDHCPConfigsResponse)(nil),                    // 141: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse
+	(*BatchGetMachineLSEsRequest)(nil),                     // 142: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsRequest
+	(*BatchGetMachineLSEsResponse)(nil),                    // 143: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse
+	(*BatchGetMachinesRequest)(nil),                        // 144: unifiedfleet.api.v1.rpc.BatchGetMachinesRequest
+	(*BatchGetMachinesResponse)(nil),                       // 145: unifiedfleet.api.v1.rpc.BatchGetMachinesResponse
+	(*BatchGetSwitchesRequest)(nil),                        // 146: unifiedfleet.api.v1.rpc.BatchGetSwitchesRequest
+	(*BatchGetSwitchesResponse)(nil),                       // 147: unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse
+	(*BatchGetRPMsRequest)(nil),                            // 148: unifiedfleet.api.v1.rpc.BatchGetRPMsRequest
+	(*BatchGetRPMsResponse)(nil),                           // 149: unifiedfleet.api.v1.rpc.BatchGetRPMsResponse
+	(*BatchGetDracsRequest)(nil),                           // 150: unifiedfleet.api.v1.rpc.BatchGetDracsRequest
+	(*BatchGetDracsResponse)(nil),                          // 151: unifiedfleet.api.v1.rpc.BatchGetDracsResponse
+	(*BatchGetNicsRequest)(nil),                            // 152: unifiedfleet.api.v1.rpc.BatchGetNicsRequest
+	(*BatchGetNicsResponse)(nil),                           // 153: unifiedfleet.api.v1.rpc.BatchGetNicsResponse
+	(*BatchGetVMsRequest)(nil),                             // 154: unifiedfleet.api.v1.rpc.BatchGetVMsRequest
+	(*BatchGetVMsResponse)(nil),                            // 155: unifiedfleet.api.v1.rpc.BatchGetVMsResponse
+	(*BatchGetVlansRequest)(nil),                           // 156: unifiedfleet.api.v1.rpc.BatchGetVlansRequest
+	(*BatchGetVlansResponse)(nil),                          // 157: unifiedfleet.api.v1.rpc.BatchGetVlansResponse
+	(*BatchGetRacksRequest)(nil),                           // 158: unifiedfleet.api.v1.rpc.BatchGetRacksRequest
+	(*BatchGetRacksResponse)(nil),                          // 159: unifiedfleet.api.v1.rpc.BatchGetRacksResponse
+	(*BatchGetChromePlatformsRequest)(nil),                 // 160: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsRequest
+	(*BatchGetChromePlatformsResponse)(nil),                // 161: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse
+	(*BatchGetMachineLSEPrototypesRequest)(nil),            // 162: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesRequest
+	(*BatchGetMachineLSEPrototypesResponse)(nil),           // 163: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse
+	(*BatchGetRackLSEPrototypesRequest)(nil),               // 164: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesRequest
+	(*BatchGetRackLSEPrototypesResponse)(nil),              // 165: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse
+	(*GetChromeOSDeviceDataRequest)(nil),                   // 166: unifiedfleet.api.v1.rpc.GetChromeOSDeviceDataRequest
+	(*CreateCachingServiceRequest)(nil),                    // 167: unifiedfleet.api.v1.rpc.CreateCachingServiceRequest
+	(*UpdateCachingServiceRequest)(nil),                    // 168: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest
+	(*GetCachingServiceRequest)(nil),                       // 169: unifiedfleet.api.v1.rpc.GetCachingServiceRequest
+	(*ListCachingServicesRequest)(nil),                     // 170: unifiedfleet.api.v1.rpc.ListCachingServicesRequest
+	(*ListCachingServicesResponse)(nil),                    // 171: unifiedfleet.api.v1.rpc.ListCachingServicesResponse
+	(*DeleteCachingServiceRequest)(nil),                    // 172: unifiedfleet.api.v1.rpc.DeleteCachingServiceRequest
+	(*CreateSchedulingUnitRequest)(nil),                    // 173: unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest
+	(*UpdateSchedulingUnitRequest)(nil),                    // 174: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest
+	(*GetSchedulingUnitRequest)(nil),                       // 175: unifiedfleet.api.v1.rpc.GetSchedulingUnitRequest
+	(*ListSchedulingUnitsRequest)(nil),                     // 176: unifiedfleet.api.v1.rpc.ListSchedulingUnitsRequest
+	(*ListSchedulingUnitsResponse)(nil),                    // 177: unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse
+	(*DeleteSchedulingUnitRequest)(nil),                    // 178: unifiedfleet.api.v1.rpc.DeleteSchedulingUnitRequest
+	(*UpdateConfigBundleRequest)(nil),                      // 179: unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest
+	(*UpdateConfigBundleResponse)(nil),                     // 180: unifiedfleet.api.v1.rpc.UpdateConfigBundleResponse
+	(*GetDeviceDataRequest)(nil),                           // 181: unifiedfleet.api.v1.rpc.GetDeviceDataRequest
+	(*GetDeviceDataResponse)(nil),                          // 182: unifiedfleet.api.v1.rpc.GetDeviceDataResponse
+	(*AttachedDeviceData)(nil),                             // 183: unifiedfleet.api.v1.rpc.AttachedDeviceData
+	(*BrowserDeviceData)(nil),                              // 184: unifiedfleet.api.v1.rpc.BrowserDeviceData
+	(*CheckFleetTestsPolicyRequest)(nil),                   // 185: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyRequest
+	(*TestStatus)(nil),                                     // 186: unifiedfleet.api.v1.rpc.TestStatus
+	(*CheckFleetTestsPolicyResponse)(nil),                  // 187: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse
+	(*GetOwnershipDataRequest)(nil),                        // 188: unifiedfleet.api.v1.rpc.GetOwnershipDataRequest
+	(*ListOwnershipDataRequest)(nil),                       // 189: unifiedfleet.api.v1.rpc.ListOwnershipDataRequest
+	(*OwnershipByHost)(nil),                                // 190: unifiedfleet.api.v1.rpc.OwnershipByHost
+	(*ListOwnershipDataResponse)(nil),                      // 191: unifiedfleet.api.v1.rpc.ListOwnershipDataResponse
+	(*GetDefaultWifiRequest)(nil),                          // 192: unifiedfleet.api.v1.rpc.GetDefaultWifiRequest
+	(*ListDefaultWifisRequest)(nil),                        // 193: unifiedfleet.api.v1.rpc.ListDefaultWifisRequest
+	(*ListDefaultWifisResponse)(nil),                       // 194: unifiedfleet.api.v1.rpc.ListDefaultWifisResponse
+	(*CreateDefaultWifiRequest)(nil),                       // 195: unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest
+	(*UpdateDefaultWifiRequest)(nil),                       // 196: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest
+	(*DeleteDefaultWifiRequest)(nil),                       // 197: unifiedfleet.api.v1.rpc.DeleteDefaultWifiRequest
+	(*GetDeviceLabelsRequest)(nil),                         // 198: unifiedfleet.api.v1.rpc.GetDeviceLabelsRequest
+	(*GetDeviceLabelsResponse)(nil),                        // 199: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse
+	(*ListDeviceLabelsRequest)(nil),                        // 200: unifiedfleet.api.v1.rpc.ListDeviceLabelsRequest
+	(*ListDeviceLabelsResponse)(nil),                       // 201: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse
+	(*DeviceLabels)(nil),                                   // 202: unifiedfleet.api.v1.rpc.DeviceLabels
+	(*LabelValues)(nil),                                    // 203: unifiedfleet.api.v1.rpc.LabelValues
+	(*GetDUTsForLabstationResponse_LabstationMapping)(nil), // 204: unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.LabstationMapping
+	nil,                                     // 205: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry
+	(*ChromeOsRecoveryData_DutData)(nil),    // 206: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData
+	(*ChromeOsRecoveryData_WifiRouter)(nil), // 207: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter
+	(*ChromeOsRecoveryData_BluetoothPeer)(nil), // 208: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer
+	(*ChromeOsRecoveryData_Dolos)(nil),         // 209: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.Dolos
+	(*ChromeOsRecoveryData_ModemInfo)(nil),     // 210: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo
+	(*ChromeOsRecoveryData_LabData)(nil),       // 211: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData
+	nil,                                        // 212: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.RoVpdMapEntry
+	(*UpdateTestDataRequest_ChromeOs)(nil),     // 213: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs
+	(*UpdateTestDataRequest_Android)(nil),      // 214: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.Android
+	nil,                                        // 215: unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry
+	(*models.MachineLSEDeployment)(nil),        // 216: unifiedfleet.api.v1.models.MachineLSEDeployment
+	(*fieldmaskpb.FieldMask)(nil),              // 217: google.protobuf.FieldMask
+	(*models.VM)(nil),                          // 218: unifiedfleet.api.v1.models.VM
+	(*models.ChromePlatform)(nil),              // 219: unifiedfleet.api.v1.models.ChromePlatform
+	(*models.OSVersion)(nil),                   // 220: unifiedfleet.api.v1.models.OSVersion
+	(*models.MachineLSEPrototype)(nil),         // 221: unifiedfleet.api.v1.models.MachineLSEPrototype
+	(*models.RackLSEPrototype)(nil),            // 222: unifiedfleet.api.v1.models.RackLSEPrototype
+	(*models.Machine)(nil),                     // 223: unifiedfleet.api.v1.models.Machine
+	(*models.Rack)(nil),                        // 224: unifiedfleet.api.v1.models.Rack
+	(*models.MachineLSE)(nil),                  // 225: unifiedfleet.api.v1.models.MachineLSE
+	(*models.RackLSE)(nil),                     // 226: unifiedfleet.api.v1.models.RackLSE
+	(*models.Nic)(nil),                         // 227: unifiedfleet.api.v1.models.Nic
+	(*models.KVM)(nil),                         // 228: unifiedfleet.api.v1.models.KVM
+	(*models.RPM)(nil),                         // 229: unifiedfleet.api.v1.models.RPM
+	(*models.Drac)(nil),                        // 230: unifiedfleet.api.v1.models.Drac
+	(*models.Switch)(nil),                      // 231: unifiedfleet.api.v1.models.Switch
+	(*models.Vlan)(nil),                        // 232: unifiedfleet.api.v1.models.Vlan
+	(*models.IP)(nil),                          // 233: unifiedfleet.api.v1.models.IP
+	(*status.Status)(nil),                      // 234: google.rpc.Status
+	(*lab.DutState)(nil),                       // 235: unifiedfleet.api.v1.models.chromeos.lab.DutState
+	(*models.StateRecord)(nil),                 // 236: unifiedfleet.api.v1.models.StateRecord
+	(*models.DutMeta)(nil),                     // 237: unifiedfleet.api.v1.models.DutMeta
+	(*models.LabMeta)(nil),                     // 238: unifiedfleet.api.v1.models.LabMeta
+	(models.State)(0),                          // 239: unifiedfleet.api.v1.models.State
+	(*models.Asset)(nil),                       // 240: unifiedfleet.api.v1.models.asset
+	(*models.DHCPConfig)(nil),                  // 241: unifiedfleet.api.v1.models.DHCPConfig
+	(*models.CachingService)(nil),              // 242: unifiedfleet.api.v1.models.CachingService
+	(*models.SchedulingUnit)(nil),              // 243: unifiedfleet.api.v1.models.SchedulingUnit
+	(*models.ChromeOSDeviceData)(nil),          // 244: unifiedfleet.api.v1.models.ChromeOSDeviceData
+	(*models.OwnershipData)(nil),               // 245: unifiedfleet.api.v1.models.OwnershipData
+	(*models.DefaultWifi)(nil),                 // 246: unifiedfleet.api.v1.models.DefaultWifi
+	(*models.DeviceLabels)(nil),                // 247: unifiedfleet.api.v1.models.DeviceLabels
+	(api.StorageType)(0),                       // 248: chromiumos.test.lab.api.StorageType
+	(lab.PeripheralState)(0),                   // 249: unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
+	(api.WifiRouterFeature)(0),                 // 250: chromiumos.test.lab.api.WifiRouterFeature
+	(api.WifiRouterDeviceType)(0),              // 251: chromiumos.test.lab.api.WifiRouterDeviceType
+	(lab.ModemType)(0),                         // 252: unifiedfleet.api.v1.models.chromeos.lab.ModemType
+	(*lab.ServoTopology)(nil),                  // 253: unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
+	(*api.UsbDrive)(nil),                       // 254: chromiumos.test.lab.api.UsbDrive
+	(*api.Cbi)(nil),                            // 255: chromiumos.test.lab.api.Cbi
+	(lab.Chameleon_AudioBoxJackPlugger)(0),     // 256: unifiedfleet.api.v1.models.chromeos.lab.Chameleon.AudioBoxJackPlugger
+	(*lab.SIMInfo)(nil),                        // 257: unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
+	(*emptypb.Empty)(nil),                      // 258: google.protobuf.Empty
+	(*models.Heartbeat)(nil),                   // 259: unifiedfleet.api.v1.models.Heartbeat
 }
 var file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_depIdxs = []int32{
-	201, // 0: unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.items:type_name -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.LabstationMapping
-	213, // 1: unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest.machine_lse_deployment:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	214, // 2: unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest.update_mask:type_name -> google.protobuf.FieldMask
+	204, // 0: unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.items:type_name -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse.LabstationMapping
+	216, // 1: unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest.machine_lse_deployment:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	217, // 2: unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest.update_mask:type_name -> google.protobuf.FieldMask
 	6,   // 3: unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentRequest.requests:type_name -> unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest
-	213, // 4: unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	213, // 5: unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	213, // 6: unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	215, // 7: unifiedfleet.api.v1.rpc.CreateVMRequest.vm:type_name -> unifiedfleet.api.v1.models.VM
-	127, // 8: unifiedfleet.api.v1.rpc.CreateVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	215, // 9: unifiedfleet.api.v1.rpc.UpdateVMRequest.vm:type_name -> unifiedfleet.api.v1.models.VM
-	214, // 10: unifiedfleet.api.v1.rpc.UpdateVMRequest.update_mask:type_name -> google.protobuf.FieldMask
-	127, // 11: unifiedfleet.api.v1.rpc.UpdateVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	215, // 12: unifiedfleet.api.v1.rpc.ListVMsResponse.vms:type_name -> unifiedfleet.api.v1.models.VM
-	216, // 13: unifiedfleet.api.v1.rpc.CreateChromePlatformRequest.chromePlatform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
-	216, // 14: unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest.chromePlatform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
-	214, // 15: unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest.update_mask:type_name -> google.protobuf.FieldMask
-	216, // 16: unifiedfleet.api.v1.rpc.ListChromePlatformsResponse.chromePlatforms:type_name -> unifiedfleet.api.v1.models.ChromePlatform
-	216, // 17: unifiedfleet.api.v1.rpc.ChromePlatformResult.platform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
-	217, // 18: unifiedfleet.api.v1.rpc.ListOSVersionsResponse.os_version:type_name -> unifiedfleet.api.v1.models.OSVersion
-	218, // 19: unifiedfleet.api.v1.rpc.CreateMachineLSEPrototypeRequest.machineLSEPrototype:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	218, // 20: unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest.machineLSEPrototype:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	214, // 21: unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest.update_mask:type_name -> google.protobuf.FieldMask
-	218, // 22: unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesResponse.machineLSEPrototypes:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	219, // 23: unifiedfleet.api.v1.rpc.CreateRackLSEPrototypeRequest.rackLSEPrototype:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
-	219, // 24: unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest.rackLSEPrototype:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
-	214, // 25: unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest.update_mask:type_name -> google.protobuf.FieldMask
-	219, // 26: unifiedfleet.api.v1.rpc.ListRackLSEPrototypesResponse.rackLSEPrototypes:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
-	220, // 27: unifiedfleet.api.v1.rpc.MachineRegistrationRequest.machine:type_name -> unifiedfleet.api.v1.models.Machine
-	220, // 28: unifiedfleet.api.v1.rpc.UpdateMachineRequest.machine:type_name -> unifiedfleet.api.v1.models.Machine
-	214, // 29: unifiedfleet.api.v1.rpc.UpdateMachineRequest.update_mask:type_name -> google.protobuf.FieldMask
-	220, // 30: unifiedfleet.api.v1.rpc.ListMachinesResponse.machines:type_name -> unifiedfleet.api.v1.models.Machine
-	221, // 31: unifiedfleet.api.v1.rpc.CreateRackRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
-	221, // 32: unifiedfleet.api.v1.rpc.UpdateRackRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
-	214, // 33: unifiedfleet.api.v1.rpc.UpdateRackRequest.update_mask:type_name -> google.protobuf.FieldMask
-	221, // 34: unifiedfleet.api.v1.rpc.ListRacksResponse.racks:type_name -> unifiedfleet.api.v1.models.Rack
-	222, // 35: unifiedfleet.api.v1.rpc.CreateMachineLSERequest.machineLSE:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	127, // 36: unifiedfleet.api.v1.rpc.CreateMachineLSERequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	222, // 37: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.machineLSE:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	214, // 38: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.update_mask:type_name -> google.protobuf.FieldMask
-	202, // 39: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.network_options:type_name -> unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry
-	222, // 40: unifiedfleet.api.v1.rpc.GetHostDataResponse.host:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	220, // 41: unifiedfleet.api.v1.rpc.GetHostDataResponse.machine:type_name -> unifiedfleet.api.v1.models.Machine
-	222, // 42: unifiedfleet.api.v1.rpc.ListMachineLSEsResponse.machineLSEs:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	223, // 43: unifiedfleet.api.v1.rpc.CreateRackLSERequest.rackLSE:type_name -> unifiedfleet.api.v1.models.RackLSE
-	223, // 44: unifiedfleet.api.v1.rpc.UpdateRackLSERequest.rackLSE:type_name -> unifiedfleet.api.v1.models.RackLSE
-	214, // 45: unifiedfleet.api.v1.rpc.UpdateRackLSERequest.update_mask:type_name -> google.protobuf.FieldMask
-	223, // 46: unifiedfleet.api.v1.rpc.ListRackLSEsResponse.rackLSEs:type_name -> unifiedfleet.api.v1.models.RackLSE
-	224, // 47: unifiedfleet.api.v1.rpc.CreateNicRequest.nic:type_name -> unifiedfleet.api.v1.models.Nic
-	224, // 48: unifiedfleet.api.v1.rpc.UpdateNicRequest.nic:type_name -> unifiedfleet.api.v1.models.Nic
-	214, // 49: unifiedfleet.api.v1.rpc.UpdateNicRequest.update_mask:type_name -> google.protobuf.FieldMask
-	224, // 50: unifiedfleet.api.v1.rpc.ListNicsResponse.nics:type_name -> unifiedfleet.api.v1.models.Nic
-	225, // 51: unifiedfleet.api.v1.rpc.CreateKVMRequest.KVM:type_name -> unifiedfleet.api.v1.models.KVM
-	225, // 52: unifiedfleet.api.v1.rpc.UpdateKVMRequest.KVM:type_name -> unifiedfleet.api.v1.models.KVM
-	214, // 53: unifiedfleet.api.v1.rpc.UpdateKVMRequest.update_mask:type_name -> google.protobuf.FieldMask
-	127, // 54: unifiedfleet.api.v1.rpc.UpdateKVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	225, // 55: unifiedfleet.api.v1.rpc.ListKVMsResponse.KVMs:type_name -> unifiedfleet.api.v1.models.KVM
-	226, // 56: unifiedfleet.api.v1.rpc.CreateRPMRequest.RPM:type_name -> unifiedfleet.api.v1.models.RPM
-	226, // 57: unifiedfleet.api.v1.rpc.UpdateRPMRequest.RPM:type_name -> unifiedfleet.api.v1.models.RPM
-	214, // 58: unifiedfleet.api.v1.rpc.UpdateRPMRequest.update_mask:type_name -> google.protobuf.FieldMask
-	127, // 59: unifiedfleet.api.v1.rpc.UpdateRPMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	226, // 60: unifiedfleet.api.v1.rpc.ListRPMsResponse.RPMs:type_name -> unifiedfleet.api.v1.models.RPM
-	227, // 61: unifiedfleet.api.v1.rpc.CreateDracRequest.drac:type_name -> unifiedfleet.api.v1.models.Drac
-	127, // 62: unifiedfleet.api.v1.rpc.CreateDracRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	227, // 63: unifiedfleet.api.v1.rpc.UpdateDracRequest.drac:type_name -> unifiedfleet.api.v1.models.Drac
-	214, // 64: unifiedfleet.api.v1.rpc.UpdateDracRequest.update_mask:type_name -> google.protobuf.FieldMask
-	127, // 65: unifiedfleet.api.v1.rpc.UpdateDracRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	227, // 66: unifiedfleet.api.v1.rpc.ListDracsResponse.dracs:type_name -> unifiedfleet.api.v1.models.Drac
-	228, // 67: unifiedfleet.api.v1.rpc.CreateSwitchRequest.switch:type_name -> unifiedfleet.api.v1.models.Switch
-	228, // 68: unifiedfleet.api.v1.rpc.UpdateSwitchRequest.switch:type_name -> unifiedfleet.api.v1.models.Switch
-	214, // 69: unifiedfleet.api.v1.rpc.UpdateSwitchRequest.update_mask:type_name -> google.protobuf.FieldMask
-	228, // 70: unifiedfleet.api.v1.rpc.ListSwitchesResponse.switches:type_name -> unifiedfleet.api.v1.models.Switch
-	229, // 71: unifiedfleet.api.v1.rpc.CreateVlanRequest.vlan:type_name -> unifiedfleet.api.v1.models.Vlan
-	229, // 72: unifiedfleet.api.v1.rpc.UpdateVlanRequest.vlan:type_name -> unifiedfleet.api.v1.models.Vlan
-	214, // 73: unifiedfleet.api.v1.rpc.UpdateVlanRequest.update_mask:type_name -> google.protobuf.FieldMask
-	230, // 74: unifiedfleet.api.v1.rpc.ListIPsResponse.ips:type_name -> unifiedfleet.api.v1.models.IP
-	229, // 75: unifiedfleet.api.v1.rpc.ListVlansResponse.vlans:type_name -> unifiedfleet.api.v1.models.Vlan
+	216, // 4: unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	216, // 5: unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	216, // 6: unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsResponse.machine_lse_deployments:type_name -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	218, // 7: unifiedfleet.api.v1.rpc.CreateVMRequest.vm:type_name -> unifiedfleet.api.v1.models.VM
+	130, // 8: unifiedfleet.api.v1.rpc.CreateVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	218, // 9: unifiedfleet.api.v1.rpc.UpdateVMRequest.vm:type_name -> unifiedfleet.api.v1.models.VM
+	217, // 10: unifiedfleet.api.v1.rpc.UpdateVMRequest.update_mask:type_name -> google.protobuf.FieldMask
+	130, // 11: unifiedfleet.api.v1.rpc.UpdateVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	218, // 12: unifiedfleet.api.v1.rpc.ListVMsResponse.vms:type_name -> unifiedfleet.api.v1.models.VM
+	219, // 13: unifiedfleet.api.v1.rpc.CreateChromePlatformRequest.chromePlatform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
+	219, // 14: unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest.chromePlatform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
+	217, // 15: unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest.update_mask:type_name -> google.protobuf.FieldMask
+	219, // 16: unifiedfleet.api.v1.rpc.ListChromePlatformsResponse.chromePlatforms:type_name -> unifiedfleet.api.v1.models.ChromePlatform
+	219, // 17: unifiedfleet.api.v1.rpc.ChromePlatformResult.platform:type_name -> unifiedfleet.api.v1.models.ChromePlatform
+	220, // 18: unifiedfleet.api.v1.rpc.ListOSVersionsResponse.os_version:type_name -> unifiedfleet.api.v1.models.OSVersion
+	221, // 19: unifiedfleet.api.v1.rpc.CreateMachineLSEPrototypeRequest.machineLSEPrototype:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	221, // 20: unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest.machineLSEPrototype:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	217, // 21: unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest.update_mask:type_name -> google.protobuf.FieldMask
+	221, // 22: unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesResponse.machineLSEPrototypes:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	222, // 23: unifiedfleet.api.v1.rpc.CreateRackLSEPrototypeRequest.rackLSEPrototype:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
+	222, // 24: unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest.rackLSEPrototype:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
+	217, // 25: unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest.update_mask:type_name -> google.protobuf.FieldMask
+	222, // 26: unifiedfleet.api.v1.rpc.ListRackLSEPrototypesResponse.rackLSEPrototypes:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
+	223, // 27: unifiedfleet.api.v1.rpc.MachineRegistrationRequest.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	223, // 28: unifiedfleet.api.v1.rpc.UpdateMachineRequest.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	217, // 29: unifiedfleet.api.v1.rpc.UpdateMachineRequest.update_mask:type_name -> google.protobuf.FieldMask
+	223, // 30: unifiedfleet.api.v1.rpc.ListMachinesResponse.machines:type_name -> unifiedfleet.api.v1.models.Machine
+	224, // 31: unifiedfleet.api.v1.rpc.CreateRackRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
+	224, // 32: unifiedfleet.api.v1.rpc.UpdateRackRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
+	217, // 33: unifiedfleet.api.v1.rpc.UpdateRackRequest.update_mask:type_name -> google.protobuf.FieldMask
+	224, // 34: unifiedfleet.api.v1.rpc.ListRacksResponse.racks:type_name -> unifiedfleet.api.v1.models.Rack
+	225, // 35: unifiedfleet.api.v1.rpc.CreateMachineLSERequest.machineLSE:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	130, // 36: unifiedfleet.api.v1.rpc.CreateMachineLSERequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	225, // 37: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.machineLSE:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	217, // 38: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.update_mask:type_name -> google.protobuf.FieldMask
+	205, // 39: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.network_options:type_name -> unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry
+	225, // 40: unifiedfleet.api.v1.rpc.GetHostDataResponse.host:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	223, // 41: unifiedfleet.api.v1.rpc.GetHostDataResponse.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	225, // 42: unifiedfleet.api.v1.rpc.ListMachineLSEsResponse.machineLSEs:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	226, // 43: unifiedfleet.api.v1.rpc.CreateRackLSERequest.rackLSE:type_name -> unifiedfleet.api.v1.models.RackLSE
+	226, // 44: unifiedfleet.api.v1.rpc.UpdateRackLSERequest.rackLSE:type_name -> unifiedfleet.api.v1.models.RackLSE
+	217, // 45: unifiedfleet.api.v1.rpc.UpdateRackLSERequest.update_mask:type_name -> google.protobuf.FieldMask
+	226, // 46: unifiedfleet.api.v1.rpc.ListRackLSEsResponse.rackLSEs:type_name -> unifiedfleet.api.v1.models.RackLSE
+	227, // 47: unifiedfleet.api.v1.rpc.CreateNicRequest.nic:type_name -> unifiedfleet.api.v1.models.Nic
+	227, // 48: unifiedfleet.api.v1.rpc.UpdateNicRequest.nic:type_name -> unifiedfleet.api.v1.models.Nic
+	217, // 49: unifiedfleet.api.v1.rpc.UpdateNicRequest.update_mask:type_name -> google.protobuf.FieldMask
+	227, // 50: unifiedfleet.api.v1.rpc.ListNicsResponse.nics:type_name -> unifiedfleet.api.v1.models.Nic
+	228, // 51: unifiedfleet.api.v1.rpc.CreateKVMRequest.KVM:type_name -> unifiedfleet.api.v1.models.KVM
+	228, // 52: unifiedfleet.api.v1.rpc.UpdateKVMRequest.KVM:type_name -> unifiedfleet.api.v1.models.KVM
+	217, // 53: unifiedfleet.api.v1.rpc.UpdateKVMRequest.update_mask:type_name -> google.protobuf.FieldMask
+	130, // 54: unifiedfleet.api.v1.rpc.UpdateKVMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	228, // 55: unifiedfleet.api.v1.rpc.ListKVMsResponse.KVMs:type_name -> unifiedfleet.api.v1.models.KVM
+	229, // 56: unifiedfleet.api.v1.rpc.CreateRPMRequest.RPM:type_name -> unifiedfleet.api.v1.models.RPM
+	229, // 57: unifiedfleet.api.v1.rpc.UpdateRPMRequest.RPM:type_name -> unifiedfleet.api.v1.models.RPM
+	217, // 58: unifiedfleet.api.v1.rpc.UpdateRPMRequest.update_mask:type_name -> google.protobuf.FieldMask
+	130, // 59: unifiedfleet.api.v1.rpc.UpdateRPMRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	229, // 60: unifiedfleet.api.v1.rpc.ListRPMsResponse.RPMs:type_name -> unifiedfleet.api.v1.models.RPM
+	230, // 61: unifiedfleet.api.v1.rpc.CreateDracRequest.drac:type_name -> unifiedfleet.api.v1.models.Drac
+	130, // 62: unifiedfleet.api.v1.rpc.CreateDracRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	230, // 63: unifiedfleet.api.v1.rpc.UpdateDracRequest.drac:type_name -> unifiedfleet.api.v1.models.Drac
+	217, // 64: unifiedfleet.api.v1.rpc.UpdateDracRequest.update_mask:type_name -> google.protobuf.FieldMask
+	130, // 65: unifiedfleet.api.v1.rpc.UpdateDracRequest.network_option:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	230, // 66: unifiedfleet.api.v1.rpc.ListDracsResponse.dracs:type_name -> unifiedfleet.api.v1.models.Drac
+	231, // 67: unifiedfleet.api.v1.rpc.CreateSwitchRequest.switch:type_name -> unifiedfleet.api.v1.models.Switch
+	231, // 68: unifiedfleet.api.v1.rpc.UpdateSwitchRequest.switch:type_name -> unifiedfleet.api.v1.models.Switch
+	217, // 69: unifiedfleet.api.v1.rpc.UpdateSwitchRequest.update_mask:type_name -> google.protobuf.FieldMask
+	231, // 70: unifiedfleet.api.v1.rpc.ListSwitchesResponse.switches:type_name -> unifiedfleet.api.v1.models.Switch
+	232, // 71: unifiedfleet.api.v1.rpc.CreateVlanRequest.vlan:type_name -> unifiedfleet.api.v1.models.Vlan
+	232, // 72: unifiedfleet.api.v1.rpc.UpdateVlanRequest.vlan:type_name -> unifiedfleet.api.v1.models.Vlan
+	217, // 73: unifiedfleet.api.v1.rpc.UpdateVlanRequest.update_mask:type_name -> google.protobuf.FieldMask
+	233, // 74: unifiedfleet.api.v1.rpc.ListIPsResponse.ips:type_name -> unifiedfleet.api.v1.models.IP
+	232, // 75: unifiedfleet.api.v1.rpc.ListVlansResponse.vlans:type_name -> unifiedfleet.api.v1.models.Vlan
 	49,  // 76: unifiedfleet.api.v1.rpc.ImportOSVlansRequest.machine_db_source:type_name -> unifiedfleet.api.v1.rpc.MachineDBSource
 	50,  // 77: unifiedfleet.api.v1.rpc.ImportOSVlansRequest.config_source:type_name -> unifiedfleet.api.v1.rpc.ConfigSource
-	231, // 78: unifiedfleet.api.v1.rpc.ListDutStatesResponse.dut_states:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	232, // 79: unifiedfleet.api.v1.rpc.UpdateStateRequest.state:type_name -> unifiedfleet.api.v1.models.StateRecord
-	214, // 80: unifiedfleet.api.v1.rpc.UpdateStateRequest.update_mask:type_name -> google.protobuf.FieldMask
-	231, // 81: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	214, // 82: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.update_mask:type_name -> google.protobuf.FieldMask
-	233, // 83: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.dut_meta:type_name -> unifiedfleet.api.v1.models.DutMeta
-	234, // 84: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.lab_meta:type_name -> unifiedfleet.api.v1.models.LabMeta
-	231, // 85: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	203, // 86: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.dut_data:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData
-	208, // 87: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.lab_data:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData
-	0,   // 88: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.resource_type:type_name -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.ResourceType
-	235, // 89: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.resource_state:type_name -> unifiedfleet.api.v1.models.State
-	121, // 90: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.chromeos:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData
-	235, // 91: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.resource_state:type_name -> unifiedfleet.api.v1.models.State
-	210, // 92: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.chromeos_data:type_name -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs
-	211, // 93: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.android_data:type_name -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest.Android
-	214, // 94: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.update_mask:type_name -> google.protobuf.FieldMask
-	221, // 95: unifiedfleet.api.v1.rpc.RackRegistrationRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
-	236, // 96: unifiedfleet.api.v1.rpc.CreateAssetRequest.asset:type_name -> unifiedfleet.api.v1.models.asset
-	236, // 97: unifiedfleet.api.v1.rpc.UpdateAssetRequest.asset:type_name -> unifiedfleet.api.v1.models.asset
-	214, // 98: unifiedfleet.api.v1.rpc.UpdateAssetRequest.update_mask:type_name -> google.protobuf.FieldMask
-	236, // 99: unifiedfleet.api.v1.rpc.ListAssetsResponse.assets:type_name -> unifiedfleet.api.v1.models.asset
-	225, // 100: unifiedfleet.api.v1.rpc.BatchGetKVMsResponse.KVMs:type_name -> unifiedfleet.api.v1.models.KVM
-	237, // 101: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse.dhcp_configs:type_name -> unifiedfleet.api.v1.models.DHCPConfig
-	222, // 102: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse.machine_lses:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	220, // 103: unifiedfleet.api.v1.rpc.BatchGetMachinesResponse.machines:type_name -> unifiedfleet.api.v1.models.Machine
-	228, // 104: unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse.switches:type_name -> unifiedfleet.api.v1.models.Switch
-	226, // 105: unifiedfleet.api.v1.rpc.BatchGetRPMsResponse.rpms:type_name -> unifiedfleet.api.v1.models.RPM
-	227, // 106: unifiedfleet.api.v1.rpc.BatchGetDracsResponse.dracs:type_name -> unifiedfleet.api.v1.models.Drac
-	224, // 107: unifiedfleet.api.v1.rpc.BatchGetNicsResponse.nics:type_name -> unifiedfleet.api.v1.models.Nic
-	215, // 108: unifiedfleet.api.v1.rpc.BatchGetVMsResponse.vms:type_name -> unifiedfleet.api.v1.models.VM
-	229, // 109: unifiedfleet.api.v1.rpc.BatchGetVlansResponse.vlans:type_name -> unifiedfleet.api.v1.models.Vlan
-	221, // 110: unifiedfleet.api.v1.rpc.BatchGetRacksResponse.racks:type_name -> unifiedfleet.api.v1.models.Rack
-	216, // 111: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse.chrome_platforms:type_name -> unifiedfleet.api.v1.models.ChromePlatform
-	218, // 112: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse.machine_lse_prototypes:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	219, // 113: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse.rack_lse_prototypes:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
-	238, // 114: unifiedfleet.api.v1.rpc.CreateCachingServiceRequest.cachingService:type_name -> unifiedfleet.api.v1.models.CachingService
-	238, // 115: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest.cachingService:type_name -> unifiedfleet.api.v1.models.CachingService
-	214, // 116: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest.update_mask:type_name -> google.protobuf.FieldMask
-	238, // 117: unifiedfleet.api.v1.rpc.ListCachingServicesResponse.cachingServices:type_name -> unifiedfleet.api.v1.models.CachingService
-	239, // 118: unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
-	239, // 119: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
-	214, // 120: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest.update_mask:type_name -> google.protobuf.FieldMask
-	239, // 121: unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse.scheduling_units:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
-	214, // 122: unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest.update_mask:type_name -> google.protobuf.FieldMask
-	239, // 123: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
-	240, // 124: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.chrome_os_device_data:type_name -> unifiedfleet.api.v1.models.ChromeOSDeviceData
-	180, // 125: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.attached_device_data:type_name -> unifiedfleet.api.v1.rpc.AttachedDeviceData
-	181, // 126: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.browser_device_data:type_name -> unifiedfleet.api.v1.rpc.BrowserDeviceData
-	1,   // 127: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.resource_type:type_name -> unifiedfleet.api.v1.rpc.GetDeviceDataResponse.ResourceType
-	222, // 128: unifiedfleet.api.v1.rpc.AttachedDeviceData.lab_config:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	220, // 129: unifiedfleet.api.v1.rpc.AttachedDeviceData.machine:type_name -> unifiedfleet.api.v1.models.Machine
-	231, // 130: unifiedfleet.api.v1.rpc.AttachedDeviceData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	222, // 131: unifiedfleet.api.v1.rpc.BrowserDeviceData.host:type_name -> unifiedfleet.api.v1.models.MachineLSE
-	215, // 132: unifiedfleet.api.v1.rpc.BrowserDeviceData.vm:type_name -> unifiedfleet.api.v1.models.VM
-	232, // 133: unifiedfleet.api.v1.rpc.BrowserDeviceData.state_record:type_name -> unifiedfleet.api.v1.models.StateRecord
-	2,   // 134: unifiedfleet.api.v1.rpc.TestStatus.code:type_name -> unifiedfleet.api.v1.rpc.TestStatus.Code
-	183, // 135: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse.testStatus:type_name -> unifiedfleet.api.v1.rpc.TestStatus
-	241, // 136: unifiedfleet.api.v1.rpc.OwnershipByHost.ownership:type_name -> unifiedfleet.api.v1.models.OwnershipData
-	187, // 137: unifiedfleet.api.v1.rpc.ListOwnershipDataResponse.ownershipData:type_name -> unifiedfleet.api.v1.rpc.OwnershipByHost
-	242, // 138: unifiedfleet.api.v1.rpc.ListDefaultWifisResponse.default_wifis:type_name -> unifiedfleet.api.v1.models.DefaultWifi
-	242, // 139: unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest.default_wifi:type_name -> unifiedfleet.api.v1.models.DefaultWifi
-	242, // 140: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest.default_wifi:type_name -> unifiedfleet.api.v1.models.DefaultWifi
-	214, // 141: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest.update_mask:type_name -> google.protobuf.FieldMask
-	199, // 142: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse.device_labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels
-	243, // 143: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse.labels:type_name -> unifiedfleet.api.v1.models.DeviceLabels
-	199, // 144: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse.devices_labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels
-	243, // 145: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse.labels:type_name -> unifiedfleet.api.v1.models.DeviceLabels
-	212, // 146: unifiedfleet.api.v1.rpc.DeviceLabels.labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry
-	127, // 147: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry.value:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
-	244, // 148: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData.storage_type:type_name -> chromiumos.test.lab.api.StorageType
-	245, // 149: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
-	246, // 150: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.supported_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	247, // 151: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
-	245, // 152: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer.state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
-	248, // 153: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo.type:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ModemType
-	249, // 154: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.servo_topology:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
-	204, // 155: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.wifi_routers:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter
-	205, // 156: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.bluetooth_peers:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer
-	250, // 157: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.servo_usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
-	209, // 158: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.ro_vpd_map:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.RoVpdMapEntry
-	251, // 159: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.cbi:type_name -> chromiumos.test.lab.api.Cbi
-	252, // 160: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.audiobox_jackplugger_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Chameleon.AudioBoxJackPlugger
-	246, // 161: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	207, // 162: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.modem_info:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo
-	253, // 163: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.sim_infos:type_name -> unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
-	206, // 164: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.dolos:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.Dolos
-	231, // 165: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	200, // 166: unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry.value:type_name -> unifiedfleet.api.v1.rpc.LabelValues
-	21,  // 167: unifiedfleet.api.v1.rpc.Fleet.CreateChromePlatform:input_type -> unifiedfleet.api.v1.rpc.CreateChromePlatformRequest
-	22,  // 168: unifiedfleet.api.v1.rpc.Fleet.UpdateChromePlatform:input_type -> unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest
-	23,  // 169: unifiedfleet.api.v1.rpc.Fleet.GetChromePlatform:input_type -> unifiedfleet.api.v1.rpc.GetChromePlatformRequest
-	24,  // 170: unifiedfleet.api.v1.rpc.Fleet.ListChromePlatforms:input_type -> unifiedfleet.api.v1.rpc.ListChromePlatformsRequest
-	26,  // 171: unifiedfleet.api.v1.rpc.Fleet.DeleteChromePlatform:input_type -> unifiedfleet.api.v1.rpc.DeleteChromePlatformRequest
-	28,  // 172: unifiedfleet.api.v1.rpc.Fleet.ListOSVersions:input_type -> unifiedfleet.api.v1.rpc.ListOSVersionsRequest
-	30,  // 173: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.CreateMachineLSEPrototypeRequest
-	31,  // 174: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest
-	32,  // 175: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEPrototypeRequest
-	33,  // 176: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesRequest
-	35,  // 177: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineLSEPrototypeRequest
-	36,  // 178: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.CreateRackLSEPrototypeRequest
-	37,  // 179: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest
-	38,  // 180: unifiedfleet.api.v1.rpc.Fleet.GetRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.GetRackLSEPrototypeRequest
-	39,  // 181: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.ListRackLSEPrototypesRequest
-	41,  // 182: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.DeleteRackLSEPrototypeRequest
-	42,  // 183: unifiedfleet.api.v1.rpc.Fleet.MachineRegistration:input_type -> unifiedfleet.api.v1.rpc.MachineRegistrationRequest
-	43,  // 184: unifiedfleet.api.v1.rpc.Fleet.UpdateMachine:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineRequest
-	44,  // 185: unifiedfleet.api.v1.rpc.Fleet.GetMachine:input_type -> unifiedfleet.api.v1.rpc.GetMachineRequest
-	45,  // 186: unifiedfleet.api.v1.rpc.Fleet.ListMachines:input_type -> unifiedfleet.api.v1.rpc.ListMachinesRequest
-	47,  // 187: unifiedfleet.api.v1.rpc.Fleet.DeleteMachine:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineRequest
-	48,  // 188: unifiedfleet.api.v1.rpc.Fleet.RenameMachine:input_type -> unifiedfleet.api.v1.rpc.RenameMachineRequest
-	126, // 189: unifiedfleet.api.v1.rpc.Fleet.RackRegistration:input_type -> unifiedfleet.api.v1.rpc.RackRegistrationRequest
-	52,  // 190: unifiedfleet.api.v1.rpc.Fleet.UpdateRack:input_type -> unifiedfleet.api.v1.rpc.UpdateRackRequest
-	53,  // 191: unifiedfleet.api.v1.rpc.Fleet.GetRack:input_type -> unifiedfleet.api.v1.rpc.GetRackRequest
-	54,  // 192: unifiedfleet.api.v1.rpc.Fleet.ListRacks:input_type -> unifiedfleet.api.v1.rpc.ListRacksRequest
-	56,  // 193: unifiedfleet.api.v1.rpc.Fleet.DeleteRack:input_type -> unifiedfleet.api.v1.rpc.DeleteRackRequest
-	57,  // 194: unifiedfleet.api.v1.rpc.Fleet.RenameRack:input_type -> unifiedfleet.api.v1.rpc.RenameRackRequest
-	58,  // 195: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSE:input_type -> unifiedfleet.api.v1.rpc.CreateMachineLSERequest
-	59,  // 196: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSE:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSERequest
-	60,  // 197: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSERequest
-	61,  // 198: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEBySerial:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEBySerialRequest
-	62,  // 199: unifiedfleet.api.v1.rpc.Fleet.GetHostData:input_type -> unifiedfleet.api.v1.rpc.GetHostDataRequest
-	64,  // 200: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEs:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEsRequest
-	66,  // 201: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSE:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineLSERequest
-	67,  // 202: unifiedfleet.api.v1.rpc.Fleet.RenameMachineLSE:input_type -> unifiedfleet.api.v1.rpc.RenameMachineLSERequest
-	68,  // 203: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSE:input_type -> unifiedfleet.api.v1.rpc.CreateRackLSERequest
-	69,  // 204: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSE:input_type -> unifiedfleet.api.v1.rpc.UpdateRackLSERequest
-	70,  // 205: unifiedfleet.api.v1.rpc.Fleet.GetRackLSE:input_type -> unifiedfleet.api.v1.rpc.GetRackLSERequest
-	71,  // 206: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEs:input_type -> unifiedfleet.api.v1.rpc.ListRackLSEsRequest
-	73,  // 207: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSE:input_type -> unifiedfleet.api.v1.rpc.DeleteRackLSERequest
-	74,  // 208: unifiedfleet.api.v1.rpc.Fleet.CreateNic:input_type -> unifiedfleet.api.v1.rpc.CreateNicRequest
-	75,  // 209: unifiedfleet.api.v1.rpc.Fleet.UpdateNic:input_type -> unifiedfleet.api.v1.rpc.UpdateNicRequest
-	76,  // 210: unifiedfleet.api.v1.rpc.Fleet.GetNic:input_type -> unifiedfleet.api.v1.rpc.GetNicRequest
-	77,  // 211: unifiedfleet.api.v1.rpc.Fleet.ListNics:input_type -> unifiedfleet.api.v1.rpc.ListNicsRequest
-	79,  // 212: unifiedfleet.api.v1.rpc.Fleet.DeleteNic:input_type -> unifiedfleet.api.v1.rpc.DeleteNicRequest
-	80,  // 213: unifiedfleet.api.v1.rpc.Fleet.RenameNic:input_type -> unifiedfleet.api.v1.rpc.RenameNicRequest
-	82,  // 214: unifiedfleet.api.v1.rpc.Fleet.CreateKVM:input_type -> unifiedfleet.api.v1.rpc.CreateKVMRequest
-	83,  // 215: unifiedfleet.api.v1.rpc.Fleet.UpdateKVM:input_type -> unifiedfleet.api.v1.rpc.UpdateKVMRequest
-	84,  // 216: unifiedfleet.api.v1.rpc.Fleet.GetKVM:input_type -> unifiedfleet.api.v1.rpc.GetKVMRequest
-	85,  // 217: unifiedfleet.api.v1.rpc.Fleet.ListKVMs:input_type -> unifiedfleet.api.v1.rpc.ListKVMsRequest
-	87,  // 218: unifiedfleet.api.v1.rpc.Fleet.DeleteKVM:input_type -> unifiedfleet.api.v1.rpc.DeleteKVMRequest
-	88,  // 219: unifiedfleet.api.v1.rpc.Fleet.CreateRPM:input_type -> unifiedfleet.api.v1.rpc.CreateRPMRequest
-	89,  // 220: unifiedfleet.api.v1.rpc.Fleet.UpdateRPM:input_type -> unifiedfleet.api.v1.rpc.UpdateRPMRequest
-	90,  // 221: unifiedfleet.api.v1.rpc.Fleet.GetRPM:input_type -> unifiedfleet.api.v1.rpc.GetRPMRequest
-	91,  // 222: unifiedfleet.api.v1.rpc.Fleet.ListRPMs:input_type -> unifiedfleet.api.v1.rpc.ListRPMsRequest
-	93,  // 223: unifiedfleet.api.v1.rpc.Fleet.DeleteRPM:input_type -> unifiedfleet.api.v1.rpc.DeleteRPMRequest
-	94,  // 224: unifiedfleet.api.v1.rpc.Fleet.CreateDrac:input_type -> unifiedfleet.api.v1.rpc.CreateDracRequest
-	95,  // 225: unifiedfleet.api.v1.rpc.Fleet.UpdateDrac:input_type -> unifiedfleet.api.v1.rpc.UpdateDracRequest
-	96,  // 226: unifiedfleet.api.v1.rpc.Fleet.GetDrac:input_type -> unifiedfleet.api.v1.rpc.GetDracRequest
-	97,  // 227: unifiedfleet.api.v1.rpc.Fleet.ListDracs:input_type -> unifiedfleet.api.v1.rpc.ListDracsRequest
-	99,  // 228: unifiedfleet.api.v1.rpc.Fleet.DeleteDrac:input_type -> unifiedfleet.api.v1.rpc.DeleteDracRequest
-	100, // 229: unifiedfleet.api.v1.rpc.Fleet.CreateSwitch:input_type -> unifiedfleet.api.v1.rpc.CreateSwitchRequest
-	101, // 230: unifiedfleet.api.v1.rpc.Fleet.UpdateSwitch:input_type -> unifiedfleet.api.v1.rpc.UpdateSwitchRequest
-	102, // 231: unifiedfleet.api.v1.rpc.Fleet.GetSwitch:input_type -> unifiedfleet.api.v1.rpc.GetSwitchRequest
-	103, // 232: unifiedfleet.api.v1.rpc.Fleet.ListSwitches:input_type -> unifiedfleet.api.v1.rpc.ListSwitchesRequest
-	105, // 233: unifiedfleet.api.v1.rpc.Fleet.DeleteSwitch:input_type -> unifiedfleet.api.v1.rpc.DeleteSwitchRequest
-	81,  // 234: unifiedfleet.api.v1.rpc.Fleet.RenameSwitch:input_type -> unifiedfleet.api.v1.rpc.RenameSwitchRequest
-	106, // 235: unifiedfleet.api.v1.rpc.Fleet.CreateVlan:input_type -> unifiedfleet.api.v1.rpc.CreateVlanRequest
-	107, // 236: unifiedfleet.api.v1.rpc.Fleet.UpdateVlan:input_type -> unifiedfleet.api.v1.rpc.UpdateVlanRequest
-	108, // 237: unifiedfleet.api.v1.rpc.Fleet.GetVlan:input_type -> unifiedfleet.api.v1.rpc.GetVlanRequest
-	109, // 238: unifiedfleet.api.v1.rpc.Fleet.ListIPs:input_type -> unifiedfleet.api.v1.rpc.ListIPsRequest
-	110, // 239: unifiedfleet.api.v1.rpc.Fleet.ListVlans:input_type -> unifiedfleet.api.v1.rpc.ListVlansRequest
-	113, // 240: unifiedfleet.api.v1.rpc.Fleet.DeleteVlan:input_type -> unifiedfleet.api.v1.rpc.DeleteVlanRequest
-	114, // 241: unifiedfleet.api.v1.rpc.Fleet.ImportOSVlans:input_type -> unifiedfleet.api.v1.rpc.ImportOSVlansRequest
-	119, // 242: unifiedfleet.api.v1.rpc.Fleet.UpdateState:input_type -> unifiedfleet.api.v1.rpc.UpdateStateRequest
-	115, // 243: unifiedfleet.api.v1.rpc.Fleet.GetState:input_type -> unifiedfleet.api.v1.rpc.GetStateRequest
-	116, // 244: unifiedfleet.api.v1.rpc.Fleet.GetDutState:input_type -> unifiedfleet.api.v1.rpc.GetDutStateRequest
-	117, // 245: unifiedfleet.api.v1.rpc.Fleet.ListDutStates:input_type -> unifiedfleet.api.v1.rpc.ListDutStatesRequest
-	120, // 246: unifiedfleet.api.v1.rpc.Fleet.UpdateDutState:input_type -> unifiedfleet.api.v1.rpc.UpdateDutStateRequest
-	122, // 247: unifiedfleet.api.v1.rpc.Fleet.UpdateDeviceRecoveryData:input_type -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest
-	124, // 248: unifiedfleet.api.v1.rpc.Fleet.UpdateTestData:input_type -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest
-	20,  // 249: unifiedfleet.api.v1.rpc.Fleet.GetDHCPConfig:input_type -> unifiedfleet.api.v1.rpc.GetDHCPConfigRequest
-	14,  // 250: unifiedfleet.api.v1.rpc.Fleet.CreateVM:input_type -> unifiedfleet.api.v1.rpc.CreateVMRequest
-	15,  // 251: unifiedfleet.api.v1.rpc.Fleet.UpdateVM:input_type -> unifiedfleet.api.v1.rpc.UpdateVMRequest
-	17,  // 252: unifiedfleet.api.v1.rpc.Fleet.DeleteVM:input_type -> unifiedfleet.api.v1.rpc.DeleteVMRequest
-	16,  // 253: unifiedfleet.api.v1.rpc.Fleet.GetVM:input_type -> unifiedfleet.api.v1.rpc.GetVMRequest
-	18,  // 254: unifiedfleet.api.v1.rpc.Fleet.ListVMs:input_type -> unifiedfleet.api.v1.rpc.ListVMsRequest
-	128, // 255: unifiedfleet.api.v1.rpc.Fleet.CreateAsset:input_type -> unifiedfleet.api.v1.rpc.CreateAssetRequest
-	129, // 256: unifiedfleet.api.v1.rpc.Fleet.UpdateAsset:input_type -> unifiedfleet.api.v1.rpc.UpdateAssetRequest
-	130, // 257: unifiedfleet.api.v1.rpc.Fleet.GetAsset:input_type -> unifiedfleet.api.v1.rpc.GetAssetRequest
-	131, // 258: unifiedfleet.api.v1.rpc.Fleet.ListAssets:input_type -> unifiedfleet.api.v1.rpc.ListAssetsRequest
-	133, // 259: unifiedfleet.api.v1.rpc.Fleet.DeleteAsset:input_type -> unifiedfleet.api.v1.rpc.DeleteAssetRequest
-	134, // 260: unifiedfleet.api.v1.rpc.Fleet.RenameAsset:input_type -> unifiedfleet.api.v1.rpc.RenameAssetRequest
-	135, // 261: unifiedfleet.api.v1.rpc.Fleet.BatchGetKVMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetKVMsRequest
-	137, // 262: unifiedfleet.api.v1.rpc.Fleet.BatchGetDHCPConfigs:input_type -> unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsRequest
-	139, // 263: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEs:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEsRequest
-	141, // 264: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachines:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachinesRequest
-	143, // 265: unifiedfleet.api.v1.rpc.Fleet.BatchGetSwitches:input_type -> unifiedfleet.api.v1.rpc.BatchGetSwitchesRequest
-	145, // 266: unifiedfleet.api.v1.rpc.Fleet.BatchGetRPMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetRPMsRequest
-	147, // 267: unifiedfleet.api.v1.rpc.Fleet.BatchGetDracs:input_type -> unifiedfleet.api.v1.rpc.BatchGetDracsRequest
-	149, // 268: unifiedfleet.api.v1.rpc.Fleet.BatchGetNics:input_type -> unifiedfleet.api.v1.rpc.BatchGetNicsRequest
-	151, // 269: unifiedfleet.api.v1.rpc.Fleet.BatchGetVMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetVMsRequest
-	153, // 270: unifiedfleet.api.v1.rpc.Fleet.BatchGetVlans:input_type -> unifiedfleet.api.v1.rpc.BatchGetVlansRequest
-	155, // 271: unifiedfleet.api.v1.rpc.Fleet.BatchGetRacks:input_type -> unifiedfleet.api.v1.rpc.BatchGetRacksRequest
-	157, // 272: unifiedfleet.api.v1.rpc.Fleet.BatchGetChromePlatforms:input_type -> unifiedfleet.api.v1.rpc.BatchGetChromePlatformsRequest
-	159, // 273: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesRequest
-	161, // 274: unifiedfleet.api.v1.rpc.Fleet.BatchGetRackLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesRequest
-	163, // 275: unifiedfleet.api.v1.rpc.Fleet.GetChromeOSDeviceData:input_type -> unifiedfleet.api.v1.rpc.GetChromeOSDeviceDataRequest
-	164, // 276: unifiedfleet.api.v1.rpc.Fleet.CreateCachingService:input_type -> unifiedfleet.api.v1.rpc.CreateCachingServiceRequest
-	165, // 277: unifiedfleet.api.v1.rpc.Fleet.UpdateCachingService:input_type -> unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest
-	166, // 278: unifiedfleet.api.v1.rpc.Fleet.GetCachingService:input_type -> unifiedfleet.api.v1.rpc.GetCachingServiceRequest
-	167, // 279: unifiedfleet.api.v1.rpc.Fleet.ListCachingServices:input_type -> unifiedfleet.api.v1.rpc.ListCachingServicesRequest
-	169, // 280: unifiedfleet.api.v1.rpc.Fleet.DeleteCachingService:input_type -> unifiedfleet.api.v1.rpc.DeleteCachingServiceRequest
-	6,   // 281: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest
-	7,   // 282: unifiedfleet.api.v1.rpc.Fleet.BatchUpdateMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentRequest
-	9,   // 283: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEDeploymentRequest
-	10,  // 284: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEDeployments:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsRequest
-	12,  // 285: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEDeployments:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsRequest
-	170, // 286: unifiedfleet.api.v1.rpc.Fleet.CreateSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest
-	171, // 287: unifiedfleet.api.v1.rpc.Fleet.UpdateSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest
-	172, // 288: unifiedfleet.api.v1.rpc.Fleet.GetSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.GetSchedulingUnitRequest
-	173, // 289: unifiedfleet.api.v1.rpc.Fleet.ListSchedulingUnits:input_type -> unifiedfleet.api.v1.rpc.ListSchedulingUnitsRequest
-	175, // 290: unifiedfleet.api.v1.rpc.Fleet.DeleteSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.DeleteSchedulingUnitRequest
-	176, // 291: unifiedfleet.api.v1.rpc.Fleet.UpdateConfigBundle:input_type -> unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest
-	178, // 292: unifiedfleet.api.v1.rpc.Fleet.GetDeviceData:input_type -> unifiedfleet.api.v1.rpc.GetDeviceDataRequest
-	182, // 293: unifiedfleet.api.v1.rpc.Fleet.CheckFleetTestsPolicy:input_type -> unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyRequest
-	185, // 294: unifiedfleet.api.v1.rpc.Fleet.GetOwnershipData:input_type -> unifiedfleet.api.v1.rpc.GetOwnershipDataRequest
-	186, // 295: unifiedfleet.api.v1.rpc.Fleet.ListOwnershipData:input_type -> unifiedfleet.api.v1.rpc.ListOwnershipDataRequest
-	4,   // 296: unifiedfleet.api.v1.rpc.Fleet.GetDUTsForLabstation:input_type -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationRequest
-	189, // 297: unifiedfleet.api.v1.rpc.Fleet.GetDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.GetDefaultWifiRequest
-	190, // 298: unifiedfleet.api.v1.rpc.Fleet.ListDefaultWifis:input_type -> unifiedfleet.api.v1.rpc.ListDefaultWifisRequest
-	192, // 299: unifiedfleet.api.v1.rpc.Fleet.CreateDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest
-	193, // 300: unifiedfleet.api.v1.rpc.Fleet.UpdateDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest
-	194, // 301: unifiedfleet.api.v1.rpc.Fleet.DeleteDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.DeleteDefaultWifiRequest
-	195, // 302: unifiedfleet.api.v1.rpc.Fleet.GetDeviceLabels:input_type -> unifiedfleet.api.v1.rpc.GetDeviceLabelsRequest
-	197, // 303: unifiedfleet.api.v1.rpc.Fleet.ListDeviceLabels:input_type -> unifiedfleet.api.v1.rpc.ListDeviceLabelsRequest
-	3,   // 304: unifiedfleet.api.v1.rpc.Fleet.SendHeartbeat:input_type -> unifiedfleet.api.v1.rpc.SendHeartbeatRequest
-	216, // 305: unifiedfleet.api.v1.rpc.Fleet.CreateChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
-	216, // 306: unifiedfleet.api.v1.rpc.Fleet.UpdateChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
-	216, // 307: unifiedfleet.api.v1.rpc.Fleet.GetChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
-	25,  // 308: unifiedfleet.api.v1.rpc.Fleet.ListChromePlatforms:output_type -> unifiedfleet.api.v1.rpc.ListChromePlatformsResponse
-	254, // 309: unifiedfleet.api.v1.rpc.Fleet.DeleteChromePlatform:output_type -> google.protobuf.Empty
-	29,  // 310: unifiedfleet.api.v1.rpc.Fleet.ListOSVersions:output_type -> unifiedfleet.api.v1.rpc.ListOSVersionsResponse
-	218, // 311: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	218, // 312: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	218, // 313: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
-	34,  // 314: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesResponse
-	254, // 315: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSEPrototype:output_type -> google.protobuf.Empty
-	219, // 316: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
-	219, // 317: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
-	219, // 318: unifiedfleet.api.v1.rpc.Fleet.GetRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
-	40,  // 319: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.ListRackLSEPrototypesResponse
-	254, // 320: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSEPrototype:output_type -> google.protobuf.Empty
-	220, // 321: unifiedfleet.api.v1.rpc.Fleet.MachineRegistration:output_type -> unifiedfleet.api.v1.models.Machine
-	220, // 322: unifiedfleet.api.v1.rpc.Fleet.UpdateMachine:output_type -> unifiedfleet.api.v1.models.Machine
-	220, // 323: unifiedfleet.api.v1.rpc.Fleet.GetMachine:output_type -> unifiedfleet.api.v1.models.Machine
-	46,  // 324: unifiedfleet.api.v1.rpc.Fleet.ListMachines:output_type -> unifiedfleet.api.v1.rpc.ListMachinesResponse
-	254, // 325: unifiedfleet.api.v1.rpc.Fleet.DeleteMachine:output_type -> google.protobuf.Empty
-	220, // 326: unifiedfleet.api.v1.rpc.Fleet.RenameMachine:output_type -> unifiedfleet.api.v1.models.Machine
-	221, // 327: unifiedfleet.api.v1.rpc.Fleet.RackRegistration:output_type -> unifiedfleet.api.v1.models.Rack
-	221, // 328: unifiedfleet.api.v1.rpc.Fleet.UpdateRack:output_type -> unifiedfleet.api.v1.models.Rack
-	221, // 329: unifiedfleet.api.v1.rpc.Fleet.GetRack:output_type -> unifiedfleet.api.v1.models.Rack
-	55,  // 330: unifiedfleet.api.v1.rpc.Fleet.ListRacks:output_type -> unifiedfleet.api.v1.rpc.ListRacksResponse
-	254, // 331: unifiedfleet.api.v1.rpc.Fleet.DeleteRack:output_type -> google.protobuf.Empty
-	221, // 332: unifiedfleet.api.v1.rpc.Fleet.RenameRack:output_type -> unifiedfleet.api.v1.models.Rack
-	222, // 333: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
-	222, // 334: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
-	222, // 335: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
-	222, // 336: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEBySerial:output_type -> unifiedfleet.api.v1.models.MachineLSE
-	63,  // 337: unifiedfleet.api.v1.rpc.Fleet.GetHostData:output_type -> unifiedfleet.api.v1.rpc.GetHostDataResponse
-	65,  // 338: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEs:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEsResponse
-	254, // 339: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSE:output_type -> google.protobuf.Empty
-	222, // 340: unifiedfleet.api.v1.rpc.Fleet.RenameMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
-	223, // 341: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
-	223, // 342: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
-	223, // 343: unifiedfleet.api.v1.rpc.Fleet.GetRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
-	72,  // 344: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEs:output_type -> unifiedfleet.api.v1.rpc.ListRackLSEsResponse
-	254, // 345: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSE:output_type -> google.protobuf.Empty
-	224, // 346: unifiedfleet.api.v1.rpc.Fleet.CreateNic:output_type -> unifiedfleet.api.v1.models.Nic
-	224, // 347: unifiedfleet.api.v1.rpc.Fleet.UpdateNic:output_type -> unifiedfleet.api.v1.models.Nic
-	224, // 348: unifiedfleet.api.v1.rpc.Fleet.GetNic:output_type -> unifiedfleet.api.v1.models.Nic
-	78,  // 349: unifiedfleet.api.v1.rpc.Fleet.ListNics:output_type -> unifiedfleet.api.v1.rpc.ListNicsResponse
-	254, // 350: unifiedfleet.api.v1.rpc.Fleet.DeleteNic:output_type -> google.protobuf.Empty
-	224, // 351: unifiedfleet.api.v1.rpc.Fleet.RenameNic:output_type -> unifiedfleet.api.v1.models.Nic
-	225, // 352: unifiedfleet.api.v1.rpc.Fleet.CreateKVM:output_type -> unifiedfleet.api.v1.models.KVM
-	225, // 353: unifiedfleet.api.v1.rpc.Fleet.UpdateKVM:output_type -> unifiedfleet.api.v1.models.KVM
-	225, // 354: unifiedfleet.api.v1.rpc.Fleet.GetKVM:output_type -> unifiedfleet.api.v1.models.KVM
-	86,  // 355: unifiedfleet.api.v1.rpc.Fleet.ListKVMs:output_type -> unifiedfleet.api.v1.rpc.ListKVMsResponse
-	254, // 356: unifiedfleet.api.v1.rpc.Fleet.DeleteKVM:output_type -> google.protobuf.Empty
-	226, // 357: unifiedfleet.api.v1.rpc.Fleet.CreateRPM:output_type -> unifiedfleet.api.v1.models.RPM
-	226, // 358: unifiedfleet.api.v1.rpc.Fleet.UpdateRPM:output_type -> unifiedfleet.api.v1.models.RPM
-	226, // 359: unifiedfleet.api.v1.rpc.Fleet.GetRPM:output_type -> unifiedfleet.api.v1.models.RPM
-	92,  // 360: unifiedfleet.api.v1.rpc.Fleet.ListRPMs:output_type -> unifiedfleet.api.v1.rpc.ListRPMsResponse
-	254, // 361: unifiedfleet.api.v1.rpc.Fleet.DeleteRPM:output_type -> google.protobuf.Empty
-	227, // 362: unifiedfleet.api.v1.rpc.Fleet.CreateDrac:output_type -> unifiedfleet.api.v1.models.Drac
-	227, // 363: unifiedfleet.api.v1.rpc.Fleet.UpdateDrac:output_type -> unifiedfleet.api.v1.models.Drac
-	227, // 364: unifiedfleet.api.v1.rpc.Fleet.GetDrac:output_type -> unifiedfleet.api.v1.models.Drac
-	98,  // 365: unifiedfleet.api.v1.rpc.Fleet.ListDracs:output_type -> unifiedfleet.api.v1.rpc.ListDracsResponse
-	254, // 366: unifiedfleet.api.v1.rpc.Fleet.DeleteDrac:output_type -> google.protobuf.Empty
-	228, // 367: unifiedfleet.api.v1.rpc.Fleet.CreateSwitch:output_type -> unifiedfleet.api.v1.models.Switch
-	228, // 368: unifiedfleet.api.v1.rpc.Fleet.UpdateSwitch:output_type -> unifiedfleet.api.v1.models.Switch
-	228, // 369: unifiedfleet.api.v1.rpc.Fleet.GetSwitch:output_type -> unifiedfleet.api.v1.models.Switch
-	104, // 370: unifiedfleet.api.v1.rpc.Fleet.ListSwitches:output_type -> unifiedfleet.api.v1.rpc.ListSwitchesResponse
-	254, // 371: unifiedfleet.api.v1.rpc.Fleet.DeleteSwitch:output_type -> google.protobuf.Empty
-	228, // 372: unifiedfleet.api.v1.rpc.Fleet.RenameSwitch:output_type -> unifiedfleet.api.v1.models.Switch
-	229, // 373: unifiedfleet.api.v1.rpc.Fleet.CreateVlan:output_type -> unifiedfleet.api.v1.models.Vlan
-	229, // 374: unifiedfleet.api.v1.rpc.Fleet.UpdateVlan:output_type -> unifiedfleet.api.v1.models.Vlan
-	229, // 375: unifiedfleet.api.v1.rpc.Fleet.GetVlan:output_type -> unifiedfleet.api.v1.models.Vlan
-	111, // 376: unifiedfleet.api.v1.rpc.Fleet.ListIPs:output_type -> unifiedfleet.api.v1.rpc.ListIPsResponse
-	112, // 377: unifiedfleet.api.v1.rpc.Fleet.ListVlans:output_type -> unifiedfleet.api.v1.rpc.ListVlansResponse
-	254, // 378: unifiedfleet.api.v1.rpc.Fleet.DeleteVlan:output_type -> google.protobuf.Empty
-	255, // 379: unifiedfleet.api.v1.rpc.Fleet.ImportOSVlans:output_type -> google.rpc.Status
-	232, // 380: unifiedfleet.api.v1.rpc.Fleet.UpdateState:output_type -> unifiedfleet.api.v1.models.StateRecord
-	232, // 381: unifiedfleet.api.v1.rpc.Fleet.GetState:output_type -> unifiedfleet.api.v1.models.StateRecord
-	231, // 382: unifiedfleet.api.v1.rpc.Fleet.GetDutState:output_type -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	118, // 383: unifiedfleet.api.v1.rpc.Fleet.ListDutStates:output_type -> unifiedfleet.api.v1.rpc.ListDutStatesResponse
-	231, // 384: unifiedfleet.api.v1.rpc.Fleet.UpdateDutState:output_type -> unifiedfleet.api.v1.models.chromeos.lab.DutState
-	123, // 385: unifiedfleet.api.v1.rpc.Fleet.UpdateDeviceRecoveryData:output_type -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataResponse
-	125, // 386: unifiedfleet.api.v1.rpc.Fleet.UpdateTestData:output_type -> unifiedfleet.api.v1.rpc.UpdateTestDataResponse
-	237, // 387: unifiedfleet.api.v1.rpc.Fleet.GetDHCPConfig:output_type -> unifiedfleet.api.v1.models.DHCPConfig
-	215, // 388: unifiedfleet.api.v1.rpc.Fleet.CreateVM:output_type -> unifiedfleet.api.v1.models.VM
-	215, // 389: unifiedfleet.api.v1.rpc.Fleet.UpdateVM:output_type -> unifiedfleet.api.v1.models.VM
-	254, // 390: unifiedfleet.api.v1.rpc.Fleet.DeleteVM:output_type -> google.protobuf.Empty
-	215, // 391: unifiedfleet.api.v1.rpc.Fleet.GetVM:output_type -> unifiedfleet.api.v1.models.VM
-	19,  // 392: unifiedfleet.api.v1.rpc.Fleet.ListVMs:output_type -> unifiedfleet.api.v1.rpc.ListVMsResponse
-	236, // 393: unifiedfleet.api.v1.rpc.Fleet.CreateAsset:output_type -> unifiedfleet.api.v1.models.asset
-	236, // 394: unifiedfleet.api.v1.rpc.Fleet.UpdateAsset:output_type -> unifiedfleet.api.v1.models.asset
-	236, // 395: unifiedfleet.api.v1.rpc.Fleet.GetAsset:output_type -> unifiedfleet.api.v1.models.asset
-	132, // 396: unifiedfleet.api.v1.rpc.Fleet.ListAssets:output_type -> unifiedfleet.api.v1.rpc.ListAssetsResponse
-	254, // 397: unifiedfleet.api.v1.rpc.Fleet.DeleteAsset:output_type -> google.protobuf.Empty
-	236, // 398: unifiedfleet.api.v1.rpc.Fleet.RenameAsset:output_type -> unifiedfleet.api.v1.models.asset
-	136, // 399: unifiedfleet.api.v1.rpc.Fleet.BatchGetKVMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetKVMsResponse
-	138, // 400: unifiedfleet.api.v1.rpc.Fleet.BatchGetDHCPConfigs:output_type -> unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse
-	140, // 401: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEs:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse
-	142, // 402: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachines:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachinesResponse
-	144, // 403: unifiedfleet.api.v1.rpc.Fleet.BatchGetSwitches:output_type -> unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse
-	146, // 404: unifiedfleet.api.v1.rpc.Fleet.BatchGetRPMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetRPMsResponse
-	148, // 405: unifiedfleet.api.v1.rpc.Fleet.BatchGetDracs:output_type -> unifiedfleet.api.v1.rpc.BatchGetDracsResponse
-	150, // 406: unifiedfleet.api.v1.rpc.Fleet.BatchGetNics:output_type -> unifiedfleet.api.v1.rpc.BatchGetNicsResponse
-	152, // 407: unifiedfleet.api.v1.rpc.Fleet.BatchGetVMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetVMsResponse
-	154, // 408: unifiedfleet.api.v1.rpc.Fleet.BatchGetVlans:output_type -> unifiedfleet.api.v1.rpc.BatchGetVlansResponse
-	156, // 409: unifiedfleet.api.v1.rpc.Fleet.BatchGetRacks:output_type -> unifiedfleet.api.v1.rpc.BatchGetRacksResponse
-	158, // 410: unifiedfleet.api.v1.rpc.Fleet.BatchGetChromePlatforms:output_type -> unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse
-	160, // 411: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse
-	162, // 412: unifiedfleet.api.v1.rpc.Fleet.BatchGetRackLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse
-	240, // 413: unifiedfleet.api.v1.rpc.Fleet.GetChromeOSDeviceData:output_type -> unifiedfleet.api.v1.models.ChromeOSDeviceData
-	238, // 414: unifiedfleet.api.v1.rpc.Fleet.CreateCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
-	238, // 415: unifiedfleet.api.v1.rpc.Fleet.UpdateCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
-	238, // 416: unifiedfleet.api.v1.rpc.Fleet.GetCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
-	168, // 417: unifiedfleet.api.v1.rpc.Fleet.ListCachingServices:output_type -> unifiedfleet.api.v1.rpc.ListCachingServicesResponse
-	254, // 418: unifiedfleet.api.v1.rpc.Fleet.DeleteCachingService:output_type -> google.protobuf.Empty
-	213, // 419: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEDeployment:output_type -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	8,   // 420: unifiedfleet.api.v1.rpc.Fleet.BatchUpdateMachineLSEDeployment:output_type -> unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentResponse
-	213, // 421: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEDeployment:output_type -> unifiedfleet.api.v1.models.MachineLSEDeployment
-	11,  // 422: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEDeployments:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsResponse
-	13,  // 423: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEDeployments:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsResponse
-	239, // 424: unifiedfleet.api.v1.rpc.Fleet.CreateSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
-	239, // 425: unifiedfleet.api.v1.rpc.Fleet.UpdateSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
-	239, // 426: unifiedfleet.api.v1.rpc.Fleet.GetSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
-	174, // 427: unifiedfleet.api.v1.rpc.Fleet.ListSchedulingUnits:output_type -> unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse
-	254, // 428: unifiedfleet.api.v1.rpc.Fleet.DeleteSchedulingUnit:output_type -> google.protobuf.Empty
-	177, // 429: unifiedfleet.api.v1.rpc.Fleet.UpdateConfigBundle:output_type -> unifiedfleet.api.v1.rpc.UpdateConfigBundleResponse
-	179, // 430: unifiedfleet.api.v1.rpc.Fleet.GetDeviceData:output_type -> unifiedfleet.api.v1.rpc.GetDeviceDataResponse
-	184, // 431: unifiedfleet.api.v1.rpc.Fleet.CheckFleetTestsPolicy:output_type -> unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse
-	241, // 432: unifiedfleet.api.v1.rpc.Fleet.GetOwnershipData:output_type -> unifiedfleet.api.v1.models.OwnershipData
-	188, // 433: unifiedfleet.api.v1.rpc.Fleet.ListOwnershipData:output_type -> unifiedfleet.api.v1.rpc.ListOwnershipDataResponse
-	5,   // 434: unifiedfleet.api.v1.rpc.Fleet.GetDUTsForLabstation:output_type -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse
-	242, // 435: unifiedfleet.api.v1.rpc.Fleet.GetDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
-	191, // 436: unifiedfleet.api.v1.rpc.Fleet.ListDefaultWifis:output_type -> unifiedfleet.api.v1.rpc.ListDefaultWifisResponse
-	242, // 437: unifiedfleet.api.v1.rpc.Fleet.CreateDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
-	242, // 438: unifiedfleet.api.v1.rpc.Fleet.UpdateDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
-	254, // 439: unifiedfleet.api.v1.rpc.Fleet.DeleteDefaultWifi:output_type -> google.protobuf.Empty
-	243, // 440: unifiedfleet.api.v1.rpc.Fleet.GetDeviceLabels:output_type -> unifiedfleet.api.v1.models.DeviceLabels
-	198, // 441: unifiedfleet.api.v1.rpc.Fleet.ListDeviceLabels:output_type -> unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse
-	256, // 442: unifiedfleet.api.v1.rpc.Fleet.SendHeartbeat:output_type -> unifiedfleet.api.v1.models.Heartbeat
-	305, // [305:443] is the sub-list for method output_type
-	167, // [167:305] is the sub-list for method input_type
-	167, // [167:167] is the sub-list for extension type_name
-	167, // [167:167] is the sub-list for extension extendee
-	0,   // [0:167] is the sub-list for field type_name
+	117, // 78: unifiedfleet.api.v1.rpc.FixVlanResponse.results:type_name -> unifiedfleet.api.v1.rpc.VlanFixResult
+	234, // 79: unifiedfleet.api.v1.rpc.VlanFixResult.status:type_name -> google.rpc.Status
+	235, // 80: unifiedfleet.api.v1.rpc.ListDutStatesResponse.dut_states:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	236, // 81: unifiedfleet.api.v1.rpc.UpdateStateRequest.state:type_name -> unifiedfleet.api.v1.models.StateRecord
+	217, // 82: unifiedfleet.api.v1.rpc.UpdateStateRequest.update_mask:type_name -> google.protobuf.FieldMask
+	235, // 83: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	217, // 84: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.update_mask:type_name -> google.protobuf.FieldMask
+	237, // 85: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.dut_meta:type_name -> unifiedfleet.api.v1.models.DutMeta
+	238, // 86: unifiedfleet.api.v1.rpc.UpdateDutStateRequest.lab_meta:type_name -> unifiedfleet.api.v1.models.LabMeta
+	235, // 87: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	206, // 88: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.dut_data:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData
+	211, // 89: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.lab_data:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData
+	0,   // 90: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.resource_type:type_name -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.ResourceType
+	239, // 91: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.resource_state:type_name -> unifiedfleet.api.v1.models.State
+	124, // 92: unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest.chromeos:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData
+	239, // 93: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.resource_state:type_name -> unifiedfleet.api.v1.models.State
+	213, // 94: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.chromeos_data:type_name -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs
+	214, // 95: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.android_data:type_name -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest.Android
+	217, // 96: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.update_mask:type_name -> google.protobuf.FieldMask
+	224, // 97: unifiedfleet.api.v1.rpc.RackRegistrationRequest.rack:type_name -> unifiedfleet.api.v1.models.Rack
+	240, // 98: unifiedfleet.api.v1.rpc.CreateAssetRequest.asset:type_name -> unifiedfleet.api.v1.models.asset
+	240, // 99: unifiedfleet.api.v1.rpc.UpdateAssetRequest.asset:type_name -> unifiedfleet.api.v1.models.asset
+	217, // 100: unifiedfleet.api.v1.rpc.UpdateAssetRequest.update_mask:type_name -> google.protobuf.FieldMask
+	240, // 101: unifiedfleet.api.v1.rpc.ListAssetsResponse.assets:type_name -> unifiedfleet.api.v1.models.asset
+	228, // 102: unifiedfleet.api.v1.rpc.BatchGetKVMsResponse.KVMs:type_name -> unifiedfleet.api.v1.models.KVM
+	241, // 103: unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse.dhcp_configs:type_name -> unifiedfleet.api.v1.models.DHCPConfig
+	225, // 104: unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse.machine_lses:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	223, // 105: unifiedfleet.api.v1.rpc.BatchGetMachinesResponse.machines:type_name -> unifiedfleet.api.v1.models.Machine
+	231, // 106: unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse.switches:type_name -> unifiedfleet.api.v1.models.Switch
+	229, // 107: unifiedfleet.api.v1.rpc.BatchGetRPMsResponse.rpms:type_name -> unifiedfleet.api.v1.models.RPM
+	230, // 108: unifiedfleet.api.v1.rpc.BatchGetDracsResponse.dracs:type_name -> unifiedfleet.api.v1.models.Drac
+	227, // 109: unifiedfleet.api.v1.rpc.BatchGetNicsResponse.nics:type_name -> unifiedfleet.api.v1.models.Nic
+	218, // 110: unifiedfleet.api.v1.rpc.BatchGetVMsResponse.vms:type_name -> unifiedfleet.api.v1.models.VM
+	232, // 111: unifiedfleet.api.v1.rpc.BatchGetVlansResponse.vlans:type_name -> unifiedfleet.api.v1.models.Vlan
+	224, // 112: unifiedfleet.api.v1.rpc.BatchGetRacksResponse.racks:type_name -> unifiedfleet.api.v1.models.Rack
+	219, // 113: unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse.chrome_platforms:type_name -> unifiedfleet.api.v1.models.ChromePlatform
+	221, // 114: unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse.machine_lse_prototypes:type_name -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	222, // 115: unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse.rack_lse_prototypes:type_name -> unifiedfleet.api.v1.models.RackLSEPrototype
+	242, // 116: unifiedfleet.api.v1.rpc.CreateCachingServiceRequest.cachingService:type_name -> unifiedfleet.api.v1.models.CachingService
+	242, // 117: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest.cachingService:type_name -> unifiedfleet.api.v1.models.CachingService
+	217, // 118: unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest.update_mask:type_name -> google.protobuf.FieldMask
+	242, // 119: unifiedfleet.api.v1.rpc.ListCachingServicesResponse.cachingServices:type_name -> unifiedfleet.api.v1.models.CachingService
+	243, // 120: unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
+	243, // 121: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
+	217, // 122: unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest.update_mask:type_name -> google.protobuf.FieldMask
+	243, // 123: unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse.scheduling_units:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
+	217, // 124: unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest.update_mask:type_name -> google.protobuf.FieldMask
+	243, // 125: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.scheduling_unit:type_name -> unifiedfleet.api.v1.models.SchedulingUnit
+	244, // 126: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.chrome_os_device_data:type_name -> unifiedfleet.api.v1.models.ChromeOSDeviceData
+	183, // 127: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.attached_device_data:type_name -> unifiedfleet.api.v1.rpc.AttachedDeviceData
+	184, // 128: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.browser_device_data:type_name -> unifiedfleet.api.v1.rpc.BrowserDeviceData
+	1,   // 129: unifiedfleet.api.v1.rpc.GetDeviceDataResponse.resource_type:type_name -> unifiedfleet.api.v1.rpc.GetDeviceDataResponse.ResourceType
+	225, // 130: unifiedfleet.api.v1.rpc.AttachedDeviceData.lab_config:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	223, // 131: unifiedfleet.api.v1.rpc.AttachedDeviceData.machine:type_name -> unifiedfleet.api.v1.models.Machine
+	235, // 132: unifiedfleet.api.v1.rpc.AttachedDeviceData.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	225, // 133: unifiedfleet.api.v1.rpc.BrowserDeviceData.host:type_name -> unifiedfleet.api.v1.models.MachineLSE
+	218, // 134: unifiedfleet.api.v1.rpc.BrowserDeviceData.vm:type_name -> unifiedfleet.api.v1.models.VM
+	236, // 135: unifiedfleet.api.v1.rpc.BrowserDeviceData.state_record:type_name -> unifiedfleet.api.v1.models.StateRecord
+	2,   // 136: unifiedfleet.api.v1.rpc.TestStatus.code:type_name -> unifiedfleet.api.v1.rpc.TestStatus.Code
+	186, // 137: unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse.testStatus:type_name -> unifiedfleet.api.v1.rpc.TestStatus
+	245, // 138: unifiedfleet.api.v1.rpc.OwnershipByHost.ownership:type_name -> unifiedfleet.api.v1.models.OwnershipData
+	190, // 139: unifiedfleet.api.v1.rpc.ListOwnershipDataResponse.ownershipData:type_name -> unifiedfleet.api.v1.rpc.OwnershipByHost
+	246, // 140: unifiedfleet.api.v1.rpc.ListDefaultWifisResponse.default_wifis:type_name -> unifiedfleet.api.v1.models.DefaultWifi
+	246, // 141: unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest.default_wifi:type_name -> unifiedfleet.api.v1.models.DefaultWifi
+	246, // 142: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest.default_wifi:type_name -> unifiedfleet.api.v1.models.DefaultWifi
+	217, // 143: unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest.update_mask:type_name -> google.protobuf.FieldMask
+	202, // 144: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse.device_labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels
+	247, // 145: unifiedfleet.api.v1.rpc.GetDeviceLabelsResponse.labels:type_name -> unifiedfleet.api.v1.models.DeviceLabels
+	202, // 146: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse.devices_labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels
+	247, // 147: unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse.labels:type_name -> unifiedfleet.api.v1.models.DeviceLabels
+	215, // 148: unifiedfleet.api.v1.rpc.DeviceLabels.labels:type_name -> unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry
+	130, // 149: unifiedfleet.api.v1.rpc.UpdateMachineLSERequest.NetworkOptionsEntry.value:type_name -> unifiedfleet.api.v1.rpc.NetworkOption
+	248, // 150: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.DutData.storage_type:type_name -> chromiumos.test.lab.api.StorageType
+	249, // 151: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
+	250, // 152: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.supported_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	251, // 153: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
+	249, // 154: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer.state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.PeripheralState
+	252, // 155: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo.type:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ModemType
+	253, // 156: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.servo_topology:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ServoTopology
+	207, // 157: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.wifi_routers:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.WifiRouter
+	208, // 158: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.bluetooth_peers:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.BluetoothPeer
+	254, // 159: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.servo_usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
+	212, // 160: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.ro_vpd_map:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.RoVpdMapEntry
+	255, // 161: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.cbi:type_name -> chromiumos.test.lab.api.Cbi
+	256, // 162: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.audiobox_jackplugger_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Chameleon.AudioBoxJackPlugger
+	250, // 163: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	210, // 164: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.modem_info:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.ModemInfo
+	257, // 165: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.sim_infos:type_name -> unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
+	209, // 166: unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.LabData.dolos:type_name -> unifiedfleet.api.v1.rpc.ChromeOsRecoveryData.Dolos
+	235, // 167: unifiedfleet.api.v1.rpc.UpdateTestDataRequest.ChromeOs.dut_state:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	203, // 168: unifiedfleet.api.v1.rpc.DeviceLabels.LabelsEntry.value:type_name -> unifiedfleet.api.v1.rpc.LabelValues
+	21,  // 169: unifiedfleet.api.v1.rpc.Fleet.CreateChromePlatform:input_type -> unifiedfleet.api.v1.rpc.CreateChromePlatformRequest
+	22,  // 170: unifiedfleet.api.v1.rpc.Fleet.UpdateChromePlatform:input_type -> unifiedfleet.api.v1.rpc.UpdateChromePlatformRequest
+	23,  // 171: unifiedfleet.api.v1.rpc.Fleet.GetChromePlatform:input_type -> unifiedfleet.api.v1.rpc.GetChromePlatformRequest
+	24,  // 172: unifiedfleet.api.v1.rpc.Fleet.ListChromePlatforms:input_type -> unifiedfleet.api.v1.rpc.ListChromePlatformsRequest
+	26,  // 173: unifiedfleet.api.v1.rpc.Fleet.DeleteChromePlatform:input_type -> unifiedfleet.api.v1.rpc.DeleteChromePlatformRequest
+	28,  // 174: unifiedfleet.api.v1.rpc.Fleet.ListOSVersions:input_type -> unifiedfleet.api.v1.rpc.ListOSVersionsRequest
+	30,  // 175: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.CreateMachineLSEPrototypeRequest
+	31,  // 176: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSEPrototypeRequest
+	32,  // 177: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEPrototypeRequest
+	33,  // 178: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesRequest
+	35,  // 179: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineLSEPrototypeRequest
+	36,  // 180: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.CreateRackLSEPrototypeRequest
+	37,  // 181: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.UpdateRackLSEPrototypeRequest
+	38,  // 182: unifiedfleet.api.v1.rpc.Fleet.GetRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.GetRackLSEPrototypeRequest
+	39,  // 183: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.ListRackLSEPrototypesRequest
+	41,  // 184: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSEPrototype:input_type -> unifiedfleet.api.v1.rpc.DeleteRackLSEPrototypeRequest
+	42,  // 185: unifiedfleet.api.v1.rpc.Fleet.MachineRegistration:input_type -> unifiedfleet.api.v1.rpc.MachineRegistrationRequest
+	43,  // 186: unifiedfleet.api.v1.rpc.Fleet.UpdateMachine:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineRequest
+	44,  // 187: unifiedfleet.api.v1.rpc.Fleet.GetMachine:input_type -> unifiedfleet.api.v1.rpc.GetMachineRequest
+	45,  // 188: unifiedfleet.api.v1.rpc.Fleet.ListMachines:input_type -> unifiedfleet.api.v1.rpc.ListMachinesRequest
+	47,  // 189: unifiedfleet.api.v1.rpc.Fleet.DeleteMachine:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineRequest
+	48,  // 190: unifiedfleet.api.v1.rpc.Fleet.RenameMachine:input_type -> unifiedfleet.api.v1.rpc.RenameMachineRequest
+	129, // 191: unifiedfleet.api.v1.rpc.Fleet.RackRegistration:input_type -> unifiedfleet.api.v1.rpc.RackRegistrationRequest
+	52,  // 192: unifiedfleet.api.v1.rpc.Fleet.UpdateRack:input_type -> unifiedfleet.api.v1.rpc.UpdateRackRequest
+	53,  // 193: unifiedfleet.api.v1.rpc.Fleet.GetRack:input_type -> unifiedfleet.api.v1.rpc.GetRackRequest
+	54,  // 194: unifiedfleet.api.v1.rpc.Fleet.ListRacks:input_type -> unifiedfleet.api.v1.rpc.ListRacksRequest
+	56,  // 195: unifiedfleet.api.v1.rpc.Fleet.DeleteRack:input_type -> unifiedfleet.api.v1.rpc.DeleteRackRequest
+	57,  // 196: unifiedfleet.api.v1.rpc.Fleet.RenameRack:input_type -> unifiedfleet.api.v1.rpc.RenameRackRequest
+	58,  // 197: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSE:input_type -> unifiedfleet.api.v1.rpc.CreateMachineLSERequest
+	59,  // 198: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSE:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSERequest
+	60,  // 199: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSERequest
+	61,  // 200: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEBySerial:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEBySerialRequest
+	62,  // 201: unifiedfleet.api.v1.rpc.Fleet.GetHostData:input_type -> unifiedfleet.api.v1.rpc.GetHostDataRequest
+	64,  // 202: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEs:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEsRequest
+	66,  // 203: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSE:input_type -> unifiedfleet.api.v1.rpc.DeleteMachineLSERequest
+	67,  // 204: unifiedfleet.api.v1.rpc.Fleet.RenameMachineLSE:input_type -> unifiedfleet.api.v1.rpc.RenameMachineLSERequest
+	68,  // 205: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSE:input_type -> unifiedfleet.api.v1.rpc.CreateRackLSERequest
+	69,  // 206: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSE:input_type -> unifiedfleet.api.v1.rpc.UpdateRackLSERequest
+	70,  // 207: unifiedfleet.api.v1.rpc.Fleet.GetRackLSE:input_type -> unifiedfleet.api.v1.rpc.GetRackLSERequest
+	71,  // 208: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEs:input_type -> unifiedfleet.api.v1.rpc.ListRackLSEsRequest
+	73,  // 209: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSE:input_type -> unifiedfleet.api.v1.rpc.DeleteRackLSERequest
+	74,  // 210: unifiedfleet.api.v1.rpc.Fleet.CreateNic:input_type -> unifiedfleet.api.v1.rpc.CreateNicRequest
+	75,  // 211: unifiedfleet.api.v1.rpc.Fleet.UpdateNic:input_type -> unifiedfleet.api.v1.rpc.UpdateNicRequest
+	76,  // 212: unifiedfleet.api.v1.rpc.Fleet.GetNic:input_type -> unifiedfleet.api.v1.rpc.GetNicRequest
+	77,  // 213: unifiedfleet.api.v1.rpc.Fleet.ListNics:input_type -> unifiedfleet.api.v1.rpc.ListNicsRequest
+	79,  // 214: unifiedfleet.api.v1.rpc.Fleet.DeleteNic:input_type -> unifiedfleet.api.v1.rpc.DeleteNicRequest
+	80,  // 215: unifiedfleet.api.v1.rpc.Fleet.RenameNic:input_type -> unifiedfleet.api.v1.rpc.RenameNicRequest
+	82,  // 216: unifiedfleet.api.v1.rpc.Fleet.CreateKVM:input_type -> unifiedfleet.api.v1.rpc.CreateKVMRequest
+	83,  // 217: unifiedfleet.api.v1.rpc.Fleet.UpdateKVM:input_type -> unifiedfleet.api.v1.rpc.UpdateKVMRequest
+	84,  // 218: unifiedfleet.api.v1.rpc.Fleet.GetKVM:input_type -> unifiedfleet.api.v1.rpc.GetKVMRequest
+	85,  // 219: unifiedfleet.api.v1.rpc.Fleet.ListKVMs:input_type -> unifiedfleet.api.v1.rpc.ListKVMsRequest
+	87,  // 220: unifiedfleet.api.v1.rpc.Fleet.DeleteKVM:input_type -> unifiedfleet.api.v1.rpc.DeleteKVMRequest
+	88,  // 221: unifiedfleet.api.v1.rpc.Fleet.CreateRPM:input_type -> unifiedfleet.api.v1.rpc.CreateRPMRequest
+	89,  // 222: unifiedfleet.api.v1.rpc.Fleet.UpdateRPM:input_type -> unifiedfleet.api.v1.rpc.UpdateRPMRequest
+	90,  // 223: unifiedfleet.api.v1.rpc.Fleet.GetRPM:input_type -> unifiedfleet.api.v1.rpc.GetRPMRequest
+	91,  // 224: unifiedfleet.api.v1.rpc.Fleet.ListRPMs:input_type -> unifiedfleet.api.v1.rpc.ListRPMsRequest
+	93,  // 225: unifiedfleet.api.v1.rpc.Fleet.DeleteRPM:input_type -> unifiedfleet.api.v1.rpc.DeleteRPMRequest
+	94,  // 226: unifiedfleet.api.v1.rpc.Fleet.CreateDrac:input_type -> unifiedfleet.api.v1.rpc.CreateDracRequest
+	95,  // 227: unifiedfleet.api.v1.rpc.Fleet.UpdateDrac:input_type -> unifiedfleet.api.v1.rpc.UpdateDracRequest
+	96,  // 228: unifiedfleet.api.v1.rpc.Fleet.GetDrac:input_type -> unifiedfleet.api.v1.rpc.GetDracRequest
+	97,  // 229: unifiedfleet.api.v1.rpc.Fleet.ListDracs:input_type -> unifiedfleet.api.v1.rpc.ListDracsRequest
+	99,  // 230: unifiedfleet.api.v1.rpc.Fleet.DeleteDrac:input_type -> unifiedfleet.api.v1.rpc.DeleteDracRequest
+	100, // 231: unifiedfleet.api.v1.rpc.Fleet.CreateSwitch:input_type -> unifiedfleet.api.v1.rpc.CreateSwitchRequest
+	101, // 232: unifiedfleet.api.v1.rpc.Fleet.UpdateSwitch:input_type -> unifiedfleet.api.v1.rpc.UpdateSwitchRequest
+	102, // 233: unifiedfleet.api.v1.rpc.Fleet.GetSwitch:input_type -> unifiedfleet.api.v1.rpc.GetSwitchRequest
+	103, // 234: unifiedfleet.api.v1.rpc.Fleet.ListSwitches:input_type -> unifiedfleet.api.v1.rpc.ListSwitchesRequest
+	105, // 235: unifiedfleet.api.v1.rpc.Fleet.DeleteSwitch:input_type -> unifiedfleet.api.v1.rpc.DeleteSwitchRequest
+	81,  // 236: unifiedfleet.api.v1.rpc.Fleet.RenameSwitch:input_type -> unifiedfleet.api.v1.rpc.RenameSwitchRequest
+	106, // 237: unifiedfleet.api.v1.rpc.Fleet.CreateVlan:input_type -> unifiedfleet.api.v1.rpc.CreateVlanRequest
+	107, // 238: unifiedfleet.api.v1.rpc.Fleet.UpdateVlan:input_type -> unifiedfleet.api.v1.rpc.UpdateVlanRequest
+	108, // 239: unifiedfleet.api.v1.rpc.Fleet.GetVlan:input_type -> unifiedfleet.api.v1.rpc.GetVlanRequest
+	109, // 240: unifiedfleet.api.v1.rpc.Fleet.ListIPs:input_type -> unifiedfleet.api.v1.rpc.ListIPsRequest
+	110, // 241: unifiedfleet.api.v1.rpc.Fleet.ListVlans:input_type -> unifiedfleet.api.v1.rpc.ListVlansRequest
+	113, // 242: unifiedfleet.api.v1.rpc.Fleet.DeleteVlan:input_type -> unifiedfleet.api.v1.rpc.DeleteVlanRequest
+	114, // 243: unifiedfleet.api.v1.rpc.Fleet.ImportOSVlans:input_type -> unifiedfleet.api.v1.rpc.ImportOSVlansRequest
+	115, // 244: unifiedfleet.api.v1.rpc.Fleet.FixVlan:input_type -> unifiedfleet.api.v1.rpc.FixVlanRequest
+	122, // 245: unifiedfleet.api.v1.rpc.Fleet.UpdateState:input_type -> unifiedfleet.api.v1.rpc.UpdateStateRequest
+	118, // 246: unifiedfleet.api.v1.rpc.Fleet.GetState:input_type -> unifiedfleet.api.v1.rpc.GetStateRequest
+	119, // 247: unifiedfleet.api.v1.rpc.Fleet.GetDutState:input_type -> unifiedfleet.api.v1.rpc.GetDutStateRequest
+	120, // 248: unifiedfleet.api.v1.rpc.Fleet.ListDutStates:input_type -> unifiedfleet.api.v1.rpc.ListDutStatesRequest
+	123, // 249: unifiedfleet.api.v1.rpc.Fleet.UpdateDutState:input_type -> unifiedfleet.api.v1.rpc.UpdateDutStateRequest
+	125, // 250: unifiedfleet.api.v1.rpc.Fleet.UpdateDeviceRecoveryData:input_type -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataRequest
+	127, // 251: unifiedfleet.api.v1.rpc.Fleet.UpdateTestData:input_type -> unifiedfleet.api.v1.rpc.UpdateTestDataRequest
+	20,  // 252: unifiedfleet.api.v1.rpc.Fleet.GetDHCPConfig:input_type -> unifiedfleet.api.v1.rpc.GetDHCPConfigRequest
+	14,  // 253: unifiedfleet.api.v1.rpc.Fleet.CreateVM:input_type -> unifiedfleet.api.v1.rpc.CreateVMRequest
+	15,  // 254: unifiedfleet.api.v1.rpc.Fleet.UpdateVM:input_type -> unifiedfleet.api.v1.rpc.UpdateVMRequest
+	17,  // 255: unifiedfleet.api.v1.rpc.Fleet.DeleteVM:input_type -> unifiedfleet.api.v1.rpc.DeleteVMRequest
+	16,  // 256: unifiedfleet.api.v1.rpc.Fleet.GetVM:input_type -> unifiedfleet.api.v1.rpc.GetVMRequest
+	18,  // 257: unifiedfleet.api.v1.rpc.Fleet.ListVMs:input_type -> unifiedfleet.api.v1.rpc.ListVMsRequest
+	131, // 258: unifiedfleet.api.v1.rpc.Fleet.CreateAsset:input_type -> unifiedfleet.api.v1.rpc.CreateAssetRequest
+	132, // 259: unifiedfleet.api.v1.rpc.Fleet.UpdateAsset:input_type -> unifiedfleet.api.v1.rpc.UpdateAssetRequest
+	133, // 260: unifiedfleet.api.v1.rpc.Fleet.GetAsset:input_type -> unifiedfleet.api.v1.rpc.GetAssetRequest
+	134, // 261: unifiedfleet.api.v1.rpc.Fleet.ListAssets:input_type -> unifiedfleet.api.v1.rpc.ListAssetsRequest
+	136, // 262: unifiedfleet.api.v1.rpc.Fleet.DeleteAsset:input_type -> unifiedfleet.api.v1.rpc.DeleteAssetRequest
+	137, // 263: unifiedfleet.api.v1.rpc.Fleet.RenameAsset:input_type -> unifiedfleet.api.v1.rpc.RenameAssetRequest
+	138, // 264: unifiedfleet.api.v1.rpc.Fleet.BatchGetKVMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetKVMsRequest
+	140, // 265: unifiedfleet.api.v1.rpc.Fleet.BatchGetDHCPConfigs:input_type -> unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsRequest
+	142, // 266: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEs:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEsRequest
+	144, // 267: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachines:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachinesRequest
+	146, // 268: unifiedfleet.api.v1.rpc.Fleet.BatchGetSwitches:input_type -> unifiedfleet.api.v1.rpc.BatchGetSwitchesRequest
+	148, // 269: unifiedfleet.api.v1.rpc.Fleet.BatchGetRPMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetRPMsRequest
+	150, // 270: unifiedfleet.api.v1.rpc.Fleet.BatchGetDracs:input_type -> unifiedfleet.api.v1.rpc.BatchGetDracsRequest
+	152, // 271: unifiedfleet.api.v1.rpc.Fleet.BatchGetNics:input_type -> unifiedfleet.api.v1.rpc.BatchGetNicsRequest
+	154, // 272: unifiedfleet.api.v1.rpc.Fleet.BatchGetVMs:input_type -> unifiedfleet.api.v1.rpc.BatchGetVMsRequest
+	156, // 273: unifiedfleet.api.v1.rpc.Fleet.BatchGetVlans:input_type -> unifiedfleet.api.v1.rpc.BatchGetVlansRequest
+	158, // 274: unifiedfleet.api.v1.rpc.Fleet.BatchGetRacks:input_type -> unifiedfleet.api.v1.rpc.BatchGetRacksRequest
+	160, // 275: unifiedfleet.api.v1.rpc.Fleet.BatchGetChromePlatforms:input_type -> unifiedfleet.api.v1.rpc.BatchGetChromePlatformsRequest
+	162, // 276: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesRequest
+	164, // 277: unifiedfleet.api.v1.rpc.Fleet.BatchGetRackLSEPrototypes:input_type -> unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesRequest
+	166, // 278: unifiedfleet.api.v1.rpc.Fleet.GetChromeOSDeviceData:input_type -> unifiedfleet.api.v1.rpc.GetChromeOSDeviceDataRequest
+	167, // 279: unifiedfleet.api.v1.rpc.Fleet.CreateCachingService:input_type -> unifiedfleet.api.v1.rpc.CreateCachingServiceRequest
+	168, // 280: unifiedfleet.api.v1.rpc.Fleet.UpdateCachingService:input_type -> unifiedfleet.api.v1.rpc.UpdateCachingServiceRequest
+	169, // 281: unifiedfleet.api.v1.rpc.Fleet.GetCachingService:input_type -> unifiedfleet.api.v1.rpc.GetCachingServiceRequest
+	170, // 282: unifiedfleet.api.v1.rpc.Fleet.ListCachingServices:input_type -> unifiedfleet.api.v1.rpc.ListCachingServicesRequest
+	172, // 283: unifiedfleet.api.v1.rpc.Fleet.DeleteCachingService:input_type -> unifiedfleet.api.v1.rpc.DeleteCachingServiceRequest
+	6,   // 284: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.UpdateMachineLSEDeploymentRequest
+	7,   // 285: unifiedfleet.api.v1.rpc.Fleet.BatchUpdateMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentRequest
+	9,   // 286: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEDeployment:input_type -> unifiedfleet.api.v1.rpc.GetMachineLSEDeploymentRequest
+	10,  // 287: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEDeployments:input_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsRequest
+	12,  // 288: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEDeployments:input_type -> unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsRequest
+	173, // 289: unifiedfleet.api.v1.rpc.Fleet.CreateSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.CreateSchedulingUnitRequest
+	174, // 290: unifiedfleet.api.v1.rpc.Fleet.UpdateSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.UpdateSchedulingUnitRequest
+	175, // 291: unifiedfleet.api.v1.rpc.Fleet.GetSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.GetSchedulingUnitRequest
+	176, // 292: unifiedfleet.api.v1.rpc.Fleet.ListSchedulingUnits:input_type -> unifiedfleet.api.v1.rpc.ListSchedulingUnitsRequest
+	178, // 293: unifiedfleet.api.v1.rpc.Fleet.DeleteSchedulingUnit:input_type -> unifiedfleet.api.v1.rpc.DeleteSchedulingUnitRequest
+	179, // 294: unifiedfleet.api.v1.rpc.Fleet.UpdateConfigBundle:input_type -> unifiedfleet.api.v1.rpc.UpdateConfigBundleRequest
+	181, // 295: unifiedfleet.api.v1.rpc.Fleet.GetDeviceData:input_type -> unifiedfleet.api.v1.rpc.GetDeviceDataRequest
+	185, // 296: unifiedfleet.api.v1.rpc.Fleet.CheckFleetTestsPolicy:input_type -> unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyRequest
+	188, // 297: unifiedfleet.api.v1.rpc.Fleet.GetOwnershipData:input_type -> unifiedfleet.api.v1.rpc.GetOwnershipDataRequest
+	189, // 298: unifiedfleet.api.v1.rpc.Fleet.ListOwnershipData:input_type -> unifiedfleet.api.v1.rpc.ListOwnershipDataRequest
+	4,   // 299: unifiedfleet.api.v1.rpc.Fleet.GetDUTsForLabstation:input_type -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationRequest
+	192, // 300: unifiedfleet.api.v1.rpc.Fleet.GetDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.GetDefaultWifiRequest
+	193, // 301: unifiedfleet.api.v1.rpc.Fleet.ListDefaultWifis:input_type -> unifiedfleet.api.v1.rpc.ListDefaultWifisRequest
+	195, // 302: unifiedfleet.api.v1.rpc.Fleet.CreateDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.CreateDefaultWifiRequest
+	196, // 303: unifiedfleet.api.v1.rpc.Fleet.UpdateDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.UpdateDefaultWifiRequest
+	197, // 304: unifiedfleet.api.v1.rpc.Fleet.DeleteDefaultWifi:input_type -> unifiedfleet.api.v1.rpc.DeleteDefaultWifiRequest
+	198, // 305: unifiedfleet.api.v1.rpc.Fleet.GetDeviceLabels:input_type -> unifiedfleet.api.v1.rpc.GetDeviceLabelsRequest
+	200, // 306: unifiedfleet.api.v1.rpc.Fleet.ListDeviceLabels:input_type -> unifiedfleet.api.v1.rpc.ListDeviceLabelsRequest
+	3,   // 307: unifiedfleet.api.v1.rpc.Fleet.SendHeartbeat:input_type -> unifiedfleet.api.v1.rpc.SendHeartbeatRequest
+	219, // 308: unifiedfleet.api.v1.rpc.Fleet.CreateChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
+	219, // 309: unifiedfleet.api.v1.rpc.Fleet.UpdateChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
+	219, // 310: unifiedfleet.api.v1.rpc.Fleet.GetChromePlatform:output_type -> unifiedfleet.api.v1.models.ChromePlatform
+	25,  // 311: unifiedfleet.api.v1.rpc.Fleet.ListChromePlatforms:output_type -> unifiedfleet.api.v1.rpc.ListChromePlatformsResponse
+	258, // 312: unifiedfleet.api.v1.rpc.Fleet.DeleteChromePlatform:output_type -> google.protobuf.Empty
+	29,  // 313: unifiedfleet.api.v1.rpc.Fleet.ListOSVersions:output_type -> unifiedfleet.api.v1.rpc.ListOSVersionsResponse
+	221, // 314: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	221, // 315: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	221, // 316: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEPrototype:output_type -> unifiedfleet.api.v1.models.MachineLSEPrototype
+	34,  // 317: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEPrototypesResponse
+	258, // 318: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSEPrototype:output_type -> google.protobuf.Empty
+	222, // 319: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
+	222, // 320: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
+	222, // 321: unifiedfleet.api.v1.rpc.Fleet.GetRackLSEPrototype:output_type -> unifiedfleet.api.v1.models.RackLSEPrototype
+	40,  // 322: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.ListRackLSEPrototypesResponse
+	258, // 323: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSEPrototype:output_type -> google.protobuf.Empty
+	223, // 324: unifiedfleet.api.v1.rpc.Fleet.MachineRegistration:output_type -> unifiedfleet.api.v1.models.Machine
+	223, // 325: unifiedfleet.api.v1.rpc.Fleet.UpdateMachine:output_type -> unifiedfleet.api.v1.models.Machine
+	223, // 326: unifiedfleet.api.v1.rpc.Fleet.GetMachine:output_type -> unifiedfleet.api.v1.models.Machine
+	46,  // 327: unifiedfleet.api.v1.rpc.Fleet.ListMachines:output_type -> unifiedfleet.api.v1.rpc.ListMachinesResponse
+	258, // 328: unifiedfleet.api.v1.rpc.Fleet.DeleteMachine:output_type -> google.protobuf.Empty
+	223, // 329: unifiedfleet.api.v1.rpc.Fleet.RenameMachine:output_type -> unifiedfleet.api.v1.models.Machine
+	224, // 330: unifiedfleet.api.v1.rpc.Fleet.RackRegistration:output_type -> unifiedfleet.api.v1.models.Rack
+	224, // 331: unifiedfleet.api.v1.rpc.Fleet.UpdateRack:output_type -> unifiedfleet.api.v1.models.Rack
+	224, // 332: unifiedfleet.api.v1.rpc.Fleet.GetRack:output_type -> unifiedfleet.api.v1.models.Rack
+	55,  // 333: unifiedfleet.api.v1.rpc.Fleet.ListRacks:output_type -> unifiedfleet.api.v1.rpc.ListRacksResponse
+	258, // 334: unifiedfleet.api.v1.rpc.Fleet.DeleteRack:output_type -> google.protobuf.Empty
+	224, // 335: unifiedfleet.api.v1.rpc.Fleet.RenameRack:output_type -> unifiedfleet.api.v1.models.Rack
+	225, // 336: unifiedfleet.api.v1.rpc.Fleet.CreateMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
+	225, // 337: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
+	225, // 338: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
+	225, // 339: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEBySerial:output_type -> unifiedfleet.api.v1.models.MachineLSE
+	63,  // 340: unifiedfleet.api.v1.rpc.Fleet.GetHostData:output_type -> unifiedfleet.api.v1.rpc.GetHostDataResponse
+	65,  // 341: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEs:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEsResponse
+	258, // 342: unifiedfleet.api.v1.rpc.Fleet.DeleteMachineLSE:output_type -> google.protobuf.Empty
+	225, // 343: unifiedfleet.api.v1.rpc.Fleet.RenameMachineLSE:output_type -> unifiedfleet.api.v1.models.MachineLSE
+	226, // 344: unifiedfleet.api.v1.rpc.Fleet.CreateRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
+	226, // 345: unifiedfleet.api.v1.rpc.Fleet.UpdateRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
+	226, // 346: unifiedfleet.api.v1.rpc.Fleet.GetRackLSE:output_type -> unifiedfleet.api.v1.models.RackLSE
+	72,  // 347: unifiedfleet.api.v1.rpc.Fleet.ListRackLSEs:output_type -> unifiedfleet.api.v1.rpc.ListRackLSEsResponse
+	258, // 348: unifiedfleet.api.v1.rpc.Fleet.DeleteRackLSE:output_type -> google.protobuf.Empty
+	227, // 349: unifiedfleet.api.v1.rpc.Fleet.CreateNic:output_type -> unifiedfleet.api.v1.models.Nic
+	227, // 350: unifiedfleet.api.v1.rpc.Fleet.UpdateNic:output_type -> unifiedfleet.api.v1.models.Nic
+	227, // 351: unifiedfleet.api.v1.rpc.Fleet.GetNic:output_type -> unifiedfleet.api.v1.models.Nic
+	78,  // 352: unifiedfleet.api.v1.rpc.Fleet.ListNics:output_type -> unifiedfleet.api.v1.rpc.ListNicsResponse
+	258, // 353: unifiedfleet.api.v1.rpc.Fleet.DeleteNic:output_type -> google.protobuf.Empty
+	227, // 354: unifiedfleet.api.v1.rpc.Fleet.RenameNic:output_type -> unifiedfleet.api.v1.models.Nic
+	228, // 355: unifiedfleet.api.v1.rpc.Fleet.CreateKVM:output_type -> unifiedfleet.api.v1.models.KVM
+	228, // 356: unifiedfleet.api.v1.rpc.Fleet.UpdateKVM:output_type -> unifiedfleet.api.v1.models.KVM
+	228, // 357: unifiedfleet.api.v1.rpc.Fleet.GetKVM:output_type -> unifiedfleet.api.v1.models.KVM
+	86,  // 358: unifiedfleet.api.v1.rpc.Fleet.ListKVMs:output_type -> unifiedfleet.api.v1.rpc.ListKVMsResponse
+	258, // 359: unifiedfleet.api.v1.rpc.Fleet.DeleteKVM:output_type -> google.protobuf.Empty
+	229, // 360: unifiedfleet.api.v1.rpc.Fleet.CreateRPM:output_type -> unifiedfleet.api.v1.models.RPM
+	229, // 361: unifiedfleet.api.v1.rpc.Fleet.UpdateRPM:output_type -> unifiedfleet.api.v1.models.RPM
+	229, // 362: unifiedfleet.api.v1.rpc.Fleet.GetRPM:output_type -> unifiedfleet.api.v1.models.RPM
+	92,  // 363: unifiedfleet.api.v1.rpc.Fleet.ListRPMs:output_type -> unifiedfleet.api.v1.rpc.ListRPMsResponse
+	258, // 364: unifiedfleet.api.v1.rpc.Fleet.DeleteRPM:output_type -> google.protobuf.Empty
+	230, // 365: unifiedfleet.api.v1.rpc.Fleet.CreateDrac:output_type -> unifiedfleet.api.v1.models.Drac
+	230, // 366: unifiedfleet.api.v1.rpc.Fleet.UpdateDrac:output_type -> unifiedfleet.api.v1.models.Drac
+	230, // 367: unifiedfleet.api.v1.rpc.Fleet.GetDrac:output_type -> unifiedfleet.api.v1.models.Drac
+	98,  // 368: unifiedfleet.api.v1.rpc.Fleet.ListDracs:output_type -> unifiedfleet.api.v1.rpc.ListDracsResponse
+	258, // 369: unifiedfleet.api.v1.rpc.Fleet.DeleteDrac:output_type -> google.protobuf.Empty
+	231, // 370: unifiedfleet.api.v1.rpc.Fleet.CreateSwitch:output_type -> unifiedfleet.api.v1.models.Switch
+	231, // 371: unifiedfleet.api.v1.rpc.Fleet.UpdateSwitch:output_type -> unifiedfleet.api.v1.models.Switch
+	231, // 372: unifiedfleet.api.v1.rpc.Fleet.GetSwitch:output_type -> unifiedfleet.api.v1.models.Switch
+	104, // 373: unifiedfleet.api.v1.rpc.Fleet.ListSwitches:output_type -> unifiedfleet.api.v1.rpc.ListSwitchesResponse
+	258, // 374: unifiedfleet.api.v1.rpc.Fleet.DeleteSwitch:output_type -> google.protobuf.Empty
+	231, // 375: unifiedfleet.api.v1.rpc.Fleet.RenameSwitch:output_type -> unifiedfleet.api.v1.models.Switch
+	232, // 376: unifiedfleet.api.v1.rpc.Fleet.CreateVlan:output_type -> unifiedfleet.api.v1.models.Vlan
+	232, // 377: unifiedfleet.api.v1.rpc.Fleet.UpdateVlan:output_type -> unifiedfleet.api.v1.models.Vlan
+	232, // 378: unifiedfleet.api.v1.rpc.Fleet.GetVlan:output_type -> unifiedfleet.api.v1.models.Vlan
+	111, // 379: unifiedfleet.api.v1.rpc.Fleet.ListIPs:output_type -> unifiedfleet.api.v1.rpc.ListIPsResponse
+	112, // 380: unifiedfleet.api.v1.rpc.Fleet.ListVlans:output_type -> unifiedfleet.api.v1.rpc.ListVlansResponse
+	258, // 381: unifiedfleet.api.v1.rpc.Fleet.DeleteVlan:output_type -> google.protobuf.Empty
+	234, // 382: unifiedfleet.api.v1.rpc.Fleet.ImportOSVlans:output_type -> google.rpc.Status
+	116, // 383: unifiedfleet.api.v1.rpc.Fleet.FixVlan:output_type -> unifiedfleet.api.v1.rpc.FixVlanResponse
+	236, // 384: unifiedfleet.api.v1.rpc.Fleet.UpdateState:output_type -> unifiedfleet.api.v1.models.StateRecord
+	236, // 385: unifiedfleet.api.v1.rpc.Fleet.GetState:output_type -> unifiedfleet.api.v1.models.StateRecord
+	235, // 386: unifiedfleet.api.v1.rpc.Fleet.GetDutState:output_type -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	121, // 387: unifiedfleet.api.v1.rpc.Fleet.ListDutStates:output_type -> unifiedfleet.api.v1.rpc.ListDutStatesResponse
+	235, // 388: unifiedfleet.api.v1.rpc.Fleet.UpdateDutState:output_type -> unifiedfleet.api.v1.models.chromeos.lab.DutState
+	126, // 389: unifiedfleet.api.v1.rpc.Fleet.UpdateDeviceRecoveryData:output_type -> unifiedfleet.api.v1.rpc.UpdateDeviceRecoveryDataResponse
+	128, // 390: unifiedfleet.api.v1.rpc.Fleet.UpdateTestData:output_type -> unifiedfleet.api.v1.rpc.UpdateTestDataResponse
+	241, // 391: unifiedfleet.api.v1.rpc.Fleet.GetDHCPConfig:output_type -> unifiedfleet.api.v1.models.DHCPConfig
+	218, // 392: unifiedfleet.api.v1.rpc.Fleet.CreateVM:output_type -> unifiedfleet.api.v1.models.VM
+	218, // 393: unifiedfleet.api.v1.rpc.Fleet.UpdateVM:output_type -> unifiedfleet.api.v1.models.VM
+	258, // 394: unifiedfleet.api.v1.rpc.Fleet.DeleteVM:output_type -> google.protobuf.Empty
+	218, // 395: unifiedfleet.api.v1.rpc.Fleet.GetVM:output_type -> unifiedfleet.api.v1.models.VM
+	19,  // 396: unifiedfleet.api.v1.rpc.Fleet.ListVMs:output_type -> unifiedfleet.api.v1.rpc.ListVMsResponse
+	240, // 397: unifiedfleet.api.v1.rpc.Fleet.CreateAsset:output_type -> unifiedfleet.api.v1.models.asset
+	240, // 398: unifiedfleet.api.v1.rpc.Fleet.UpdateAsset:output_type -> unifiedfleet.api.v1.models.asset
+	240, // 399: unifiedfleet.api.v1.rpc.Fleet.GetAsset:output_type -> unifiedfleet.api.v1.models.asset
+	135, // 400: unifiedfleet.api.v1.rpc.Fleet.ListAssets:output_type -> unifiedfleet.api.v1.rpc.ListAssetsResponse
+	258, // 401: unifiedfleet.api.v1.rpc.Fleet.DeleteAsset:output_type -> google.protobuf.Empty
+	240, // 402: unifiedfleet.api.v1.rpc.Fleet.RenameAsset:output_type -> unifiedfleet.api.v1.models.asset
+	139, // 403: unifiedfleet.api.v1.rpc.Fleet.BatchGetKVMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetKVMsResponse
+	141, // 404: unifiedfleet.api.v1.rpc.Fleet.BatchGetDHCPConfigs:output_type -> unifiedfleet.api.v1.rpc.BatchGetDHCPConfigsResponse
+	143, // 405: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEs:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEsResponse
+	145, // 406: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachines:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachinesResponse
+	147, // 407: unifiedfleet.api.v1.rpc.Fleet.BatchGetSwitches:output_type -> unifiedfleet.api.v1.rpc.BatchGetSwitchesResponse
+	149, // 408: unifiedfleet.api.v1.rpc.Fleet.BatchGetRPMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetRPMsResponse
+	151, // 409: unifiedfleet.api.v1.rpc.Fleet.BatchGetDracs:output_type -> unifiedfleet.api.v1.rpc.BatchGetDracsResponse
+	153, // 410: unifiedfleet.api.v1.rpc.Fleet.BatchGetNics:output_type -> unifiedfleet.api.v1.rpc.BatchGetNicsResponse
+	155, // 411: unifiedfleet.api.v1.rpc.Fleet.BatchGetVMs:output_type -> unifiedfleet.api.v1.rpc.BatchGetVMsResponse
+	157, // 412: unifiedfleet.api.v1.rpc.Fleet.BatchGetVlans:output_type -> unifiedfleet.api.v1.rpc.BatchGetVlansResponse
+	159, // 413: unifiedfleet.api.v1.rpc.Fleet.BatchGetRacks:output_type -> unifiedfleet.api.v1.rpc.BatchGetRacksResponse
+	161, // 414: unifiedfleet.api.v1.rpc.Fleet.BatchGetChromePlatforms:output_type -> unifiedfleet.api.v1.rpc.BatchGetChromePlatformsResponse
+	163, // 415: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEPrototypesResponse
+	165, // 416: unifiedfleet.api.v1.rpc.Fleet.BatchGetRackLSEPrototypes:output_type -> unifiedfleet.api.v1.rpc.BatchGetRackLSEPrototypesResponse
+	244, // 417: unifiedfleet.api.v1.rpc.Fleet.GetChromeOSDeviceData:output_type -> unifiedfleet.api.v1.models.ChromeOSDeviceData
+	242, // 418: unifiedfleet.api.v1.rpc.Fleet.CreateCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
+	242, // 419: unifiedfleet.api.v1.rpc.Fleet.UpdateCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
+	242, // 420: unifiedfleet.api.v1.rpc.Fleet.GetCachingService:output_type -> unifiedfleet.api.v1.models.CachingService
+	171, // 421: unifiedfleet.api.v1.rpc.Fleet.ListCachingServices:output_type -> unifiedfleet.api.v1.rpc.ListCachingServicesResponse
+	258, // 422: unifiedfleet.api.v1.rpc.Fleet.DeleteCachingService:output_type -> google.protobuf.Empty
+	216, // 423: unifiedfleet.api.v1.rpc.Fleet.UpdateMachineLSEDeployment:output_type -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	8,   // 424: unifiedfleet.api.v1.rpc.Fleet.BatchUpdateMachineLSEDeployment:output_type -> unifiedfleet.api.v1.rpc.BatchUpdateMachineLSEDeploymentResponse
+	216, // 425: unifiedfleet.api.v1.rpc.Fleet.GetMachineLSEDeployment:output_type -> unifiedfleet.api.v1.models.MachineLSEDeployment
+	11,  // 426: unifiedfleet.api.v1.rpc.Fleet.BatchGetMachineLSEDeployments:output_type -> unifiedfleet.api.v1.rpc.BatchGetMachineLSEDeploymentsResponse
+	13,  // 427: unifiedfleet.api.v1.rpc.Fleet.ListMachineLSEDeployments:output_type -> unifiedfleet.api.v1.rpc.ListMachineLSEDeploymentsResponse
+	243, // 428: unifiedfleet.api.v1.rpc.Fleet.CreateSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
+	243, // 429: unifiedfleet.api.v1.rpc.Fleet.UpdateSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
+	243, // 430: unifiedfleet.api.v1.rpc.Fleet.GetSchedulingUnit:output_type -> unifiedfleet.api.v1.models.SchedulingUnit
+	177, // 431: unifiedfleet.api.v1.rpc.Fleet.ListSchedulingUnits:output_type -> unifiedfleet.api.v1.rpc.ListSchedulingUnitsResponse
+	258, // 432: unifiedfleet.api.v1.rpc.Fleet.DeleteSchedulingUnit:output_type -> google.protobuf.Empty
+	180, // 433: unifiedfleet.api.v1.rpc.Fleet.UpdateConfigBundle:output_type -> unifiedfleet.api.v1.rpc.UpdateConfigBundleResponse
+	182, // 434: unifiedfleet.api.v1.rpc.Fleet.GetDeviceData:output_type -> unifiedfleet.api.v1.rpc.GetDeviceDataResponse
+	187, // 435: unifiedfleet.api.v1.rpc.Fleet.CheckFleetTestsPolicy:output_type -> unifiedfleet.api.v1.rpc.CheckFleetTestsPolicyResponse
+	245, // 436: unifiedfleet.api.v1.rpc.Fleet.GetOwnershipData:output_type -> unifiedfleet.api.v1.models.OwnershipData
+	191, // 437: unifiedfleet.api.v1.rpc.Fleet.ListOwnershipData:output_type -> unifiedfleet.api.v1.rpc.ListOwnershipDataResponse
+	5,   // 438: unifiedfleet.api.v1.rpc.Fleet.GetDUTsForLabstation:output_type -> unifiedfleet.api.v1.rpc.GetDUTsForLabstationResponse
+	246, // 439: unifiedfleet.api.v1.rpc.Fleet.GetDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
+	194, // 440: unifiedfleet.api.v1.rpc.Fleet.ListDefaultWifis:output_type -> unifiedfleet.api.v1.rpc.ListDefaultWifisResponse
+	246, // 441: unifiedfleet.api.v1.rpc.Fleet.CreateDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
+	246, // 442: unifiedfleet.api.v1.rpc.Fleet.UpdateDefaultWifi:output_type -> unifiedfleet.api.v1.models.DefaultWifi
+	258, // 443: unifiedfleet.api.v1.rpc.Fleet.DeleteDefaultWifi:output_type -> google.protobuf.Empty
+	247, // 444: unifiedfleet.api.v1.rpc.Fleet.GetDeviceLabels:output_type -> unifiedfleet.api.v1.models.DeviceLabels
+	201, // 445: unifiedfleet.api.v1.rpc.Fleet.ListDeviceLabels:output_type -> unifiedfleet.api.v1.rpc.ListDeviceLabelsResponse
+	259, // 446: unifiedfleet.api.v1.rpc.Fleet.SendHeartbeat:output_type -> unifiedfleet.api.v1.models.Heartbeat
+	308, // [308:447] is the sub-list for method output_type
+	169, // [169:308] is the sub-list for method input_type
+	169, // [169:169] is the sub-list for extension type_name
+	169, // [169:169] is the sub-list for extension extendee
+	0,   // [0:169] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_init() }
@@ -13751,14 +13910,14 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_init() {
 		(*ImportOSVlansRequest_MachineDbSource)(nil),
 		(*ImportOSVlansRequest_ConfigSource)(nil),
 	}
-	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[119].OneofWrappers = []any{
+	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[122].OneofWrappers = []any{
 		(*UpdateDeviceRecoveryDataRequest_Chromeos)(nil),
 	}
-	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[121].OneofWrappers = []any{
+	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[124].OneofWrappers = []any{
 		(*UpdateTestDataRequest_ChromeosData)(nil),
 		(*UpdateTestDataRequest_AndroidData)(nil),
 	}
-	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[176].OneofWrappers = []any{
+	file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_msgTypes[179].OneofWrappers = []any{
 		(*GetDeviceDataResponse_SchedulingUnit)(nil),
 		(*GetDeviceDataResponse_ChromeOsDeviceData)(nil),
 		(*GetDeviceDataResponse_AttachedDeviceData)(nil),
@@ -13770,7 +13929,7 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDesc), len(file_go_chromium_org_infra_unifiedfleet_api_v1_rpc_fleet_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   210,
+			NumMessages:   213,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -13946,6 +14105,8 @@ type FleetClient interface {
 	DeleteVlan(ctx context.Context, in *DeleteVlanRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// ImportOSVlans imports the ChromeOS vlans, ips, and dhcp configs.
 	ImportOSVlans(ctx context.Context, in *ImportOSVlansRequest, opts ...grpc.CallOption) (*status.Status, error)
+	// FixVlan fixes a vlan with incorrect IP address allocations.
+	FixVlan(ctx context.Context, in *FixVlanRequest, opts ...grpc.CallOption) (*FixVlanResponse, error)
 	// UpdateState updates the state for a resource.
 	// If the state doesn't exist before, it will create the state record for the resource.
 	UpdateState(ctx context.Context, in *UpdateStateRequest, opts ...grpc.CallOption) (*models.StateRecord, error)
@@ -14756,6 +14917,15 @@ func (c *fleetPRPCClient) DeleteVlan(ctx context.Context, in *DeleteVlanRequest,
 func (c *fleetPRPCClient) ImportOSVlans(ctx context.Context, in *ImportOSVlansRequest, opts ...grpc.CallOption) (*status.Status, error) {
 	out := new(status.Status)
 	err := c.client.Call(ctx, "unifiedfleet.api.v1.rpc.Fleet", "ImportOSVlans", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *fleetPRPCClient) FixVlan(ctx context.Context, in *FixVlanRequest, opts ...grpc.CallOption) (*FixVlanResponse, error) {
+	out := new(FixVlanResponse)
+	err := c.client.Call(ctx, "unifiedfleet.api.v1.rpc.Fleet", "FixVlan", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -16012,6 +16182,15 @@ func (c *fleetClient) ImportOSVlans(ctx context.Context, in *ImportOSVlansReques
 	return out, nil
 }
 
+func (c *fleetClient) FixVlan(ctx context.Context, in *FixVlanRequest, opts ...grpc.CallOption) (*FixVlanResponse, error) {
+	out := new(FixVlanResponse)
+	err := c.cc.Invoke(ctx, "/unifiedfleet.api.v1.rpc.Fleet/FixVlan", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *fleetClient) UpdateState(ctx context.Context, in *UpdateStateRequest, opts ...grpc.CallOption) (*models.StateRecord, error) {
 	out := new(models.StateRecord)
 	err := c.cc.Invoke(ctx, "/unifiedfleet.api.v1.rpc.Fleet/UpdateState", in, out, opts...)
@@ -16731,6 +16910,8 @@ type FleetServer interface {
 	DeleteVlan(context.Context, *DeleteVlanRequest) (*emptypb.Empty, error)
 	// ImportOSVlans imports the ChromeOS vlans, ips, and dhcp configs.
 	ImportOSVlans(context.Context, *ImportOSVlansRequest) (*status.Status, error)
+	// FixVlan fixes a vlan with incorrect IP address allocations.
+	FixVlan(context.Context, *FixVlanRequest) (*FixVlanResponse, error)
 	// UpdateState updates the state for a resource.
 	// If the state doesn't exist before, it will create the state record for the resource.
 	UpdateState(context.Context, *UpdateStateRequest) (*models.StateRecord, error)
@@ -17093,6 +17274,9 @@ func (*UnimplementedFleetServer) DeleteVlan(context.Context, *DeleteVlanRequest)
 }
 func (*UnimplementedFleetServer) ImportOSVlans(context.Context, *ImportOSVlansRequest) (*status.Status, error) {
 	return nil, status1.Errorf(codes.Unimplemented, "method ImportOSVlans not implemented")
+}
+func (*UnimplementedFleetServer) FixVlan(context.Context, *FixVlanRequest) (*FixVlanResponse, error) {
+	return nil, status1.Errorf(codes.Unimplemented, "method FixVlan not implemented")
 }
 func (*UnimplementedFleetServer) UpdateState(context.Context, *UpdateStateRequest) (*models.StateRecord, error) {
 	return nil, status1.Errorf(codes.Unimplemented, "method UpdateState not implemented")
@@ -18638,6 +18822,24 @@ func _Fleet_ImportOSVlans_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Fleet_FixVlan_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FixVlanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FleetServer).FixVlan(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/unifiedfleet.api.v1.rpc.Fleet/FixVlan",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FleetServer).FixVlan(ctx, req.(*FixVlanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Fleet_UpdateState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateStateRequest)
 	if err := dec(in); err != nil {
@@ -20075,6 +20277,10 @@ var _Fleet_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ImportOSVlans",
 			Handler:    _Fleet_ImportOSVlans_Handler,
+		},
+		{
+			MethodName: "FixVlan",
+			Handler:    _Fleet_FixVlan_Handler,
 		},
 		{
 			MethodName: "UpdateState",
