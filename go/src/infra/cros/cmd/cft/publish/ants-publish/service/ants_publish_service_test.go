@@ -194,7 +194,7 @@ func TestArtifactMetadata(t *testing.T) {
 			name:      "xml",
 			path:      "test/tf/result.xml",
 			wantPath:  "test/tf/result.xml",
-			wantTypes: []string{"application/xml", "text/xml"},
+			wantTypes: []string{"text/xml"},
 		},
 	}
 	aps := &AntsPublishService{
