@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa16309_0afb07d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-28T01:43:44Z",
+      "side": 1,
+      "message": "How did you run `go mod tidy`?\nThe presubmit says the current `go.sum` is correct.\nhttps://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8705345275037255105/+/u/presubmit/stdout#L644_14",
+      "revId": "eacdcc92878f4d7688fd1307ed98b46fb81a8883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
