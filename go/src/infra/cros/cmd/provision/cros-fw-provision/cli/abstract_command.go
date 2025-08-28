@@ -8,12 +8,13 @@ package cli
 import (
 	"errors"
 	"fmt"
-	"io"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"time"
+
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 // AbstractCommand represents a CLI grouping (e.g.: run as server, run as CLI, etc)
@@ -41,10 +42,7 @@ func SetUpLog(dir string) (*log.Logger, error) {
 	if err != nil {
 		return nil, fmt.Errorf("failed to create file %v: %w", lfp, err)
 	}
-	newLog := log.Default()
-	newLog.SetOutput(io.MultiWriter(lf, os.Stderr))
-	newLog.SetPrefix("<cros-fw-provision>")
-	newLog.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
+	newLog := common.NewLogger(lf)
 
 	// TODO(b/420710305): Remove this when we don't see Task bot died errors any more
 	// Periodically log the free memory on the system.

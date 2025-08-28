@@ -13,6 +13,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"time"
 
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
@@ -198,8 +199,19 @@ func CreateLogFile(fullPath string) (*os.File, error) {
 	return logFile, nil
 }
 
+type logWriter struct {
+	innerWriter io.Writer
+}
+
+func (writer logWriter) Write(bytes []byte) (int, error) {
+	return fmt.Print(time.Now().UTC().Format("2006-01-02T15:04:05.999Z") + " " + string(bytes))
+}
+
 // NewLogger creates a logger. Using go default logger for now.
 func NewLogger(logFile *os.File) *log.Logger {
 	mw := io.MultiWriter(logFile, os.Stderr)
-	return log.New(mw, "", log.LstdFlags|log.LUTC)
+	newLog := log.Default()
+	newLog.SetOutput(&logWriter{innerWriter: mw})
+	newLog.SetFlags(log.Lshortfile)
+	return newLog
 }
