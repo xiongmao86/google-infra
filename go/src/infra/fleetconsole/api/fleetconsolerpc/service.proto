@@ -13,16 +13,21 @@ import "google/protobuf/empty.proto";
 option go_package = "go.chromium.org/infra/fleetconsole/api/fleetconsolerpc;fleetconsolerpc";
 
 service FleetConsole {
-  // Ping does not send or receive any information. It just checks that the service is there.
+  // Ping does not send or receive any information. It just checks that the
+  // service is there.
   rpc Ping(PingRequest) returns (PingResponse);
 
-  // PingBigQuery attempts to contact BigQuery service through Fleet Console. Useful for debugging.
+  // PingBigQuery attempts to contact BigQuery service through Fleet Console.
+  // Useful for debugging.
   rpc PingBigQuery(PingBigQueryRequest) returns (PingBigQueryResponse);
 
-  // PingDeviceManager attempts to contact DeviceManager through Fleet Console. Useful for debugging.
-  rpc PingDeviceManager(PingDeviceManagerRequest) returns (PingDeviceManagerResponse);
+  // PingDeviceManager attempts to contact DeviceManager through Fleet Console.
+  // Useful for debugging.
+  rpc PingDeviceManager(PingDeviceManagerRequest)
+      returns (PingDeviceManagerResponse);
 
-  // PingUfs attempts to contact UFS through Fleet Console. Useful for debugging.
+  // PingUfs attempts to contact UFS through Fleet Console. Useful for
+  // debugging.
   rpc PingUfs(PingUfsRequest) returns (PingUfsResponse);
 
   // LogFrontend used to collect logs from the frontend
@@ -31,50 +36,65 @@ service FleetConsole {
   // ListDevices managed by Device Manager.
   rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse) {}
 
-  // GetDeviceDimensions provides overview of devices dimensions and their values
-  rpc GetDeviceDimensions(google.protobuf.Empty) returns (GetDeviceDimensionsResponse);
+  // GetDeviceDimensions provides overview of devices dimensions and their
+  // values
+  rpc GetDeviceDimensions(google.protobuf.Empty)
+      returns (GetDeviceDimensionsResponse);
 
   // CountDevices provides a count of the devices
   rpc CountDevices(CountDevicesRequest) returns (CountDevicesResponse) {}
 
   // RepopulateCache repopulates the cache, meant to be triggered by cron.
-  rpc RepopulateCache(RepopulateCacheRequest) returns (RepopulateCacheResponse) {}
+  rpc RepopulateCache(RepopulateCacheRequest)
+      returns (RepopulateCacheResponse) {}
 
-  // PingDB attempts to establish contact with the database and does nothing else.
+  // PingDB attempts to establish contact with the database and does nothing
+  // else.
   rpc PingDB(PingDBRequest) returns (PingDBResponse) {}
 
   // CleanExit just exits the current process.
   rpc CleanExit(CleanExitRequest) returns (CleanExitResponse) {}
 
   // ExportDevicesToCSV exports the devices in the csv format.
-  rpc ExportDevicesToCSV(ExportDevicesToCSVRequest) returns (ExportDevicesToCSVResponse) {}
+  rpc ExportDevicesToCSV(ExportDevicesToCSVRequest)
+      returns (ExportDevicesToCSVResponse) {}
 
   // ScheduleAutorepair schedules an autorepair for the specified devices.
-  rpc ScheduleAutorepair(ScheduleAutorepairRequest) returns (ScheduleAutorepairResponse) {}
+  rpc ScheduleAutorepair(ScheduleAutorepairRequest)
+      returns (ScheduleAutorepairResponse) {}
 
-  rpc UpdateAndroidMetrics(UpdateAndroidMetricsRequest) returns (UpdateAndroidMetricsResponse);
+  rpc UpdateAndroidMetrics(UpdateAndroidMetricsRequest)
+      returns (UpdateAndroidMetricsResponse);
 
   // ************** RESOURCE REQUEST INSIGHTS *********************
 
   // ListResourceRequests returns Resource Requests provided by BigQuery
-  rpc ListResourceRequests(ListResourceRequestsRequest) returns (ListResourceRequestsResponse) {}
+  rpc ListResourceRequests(ListResourceRequestsRequest)
+      returns (ListResourceRequestsResponse) {}
 
   // CountResourceRequests provides counts for RRI summary header
-  rpc CountResourceRequests(CountResourceRequestsRequest) returns (CountResourceRequestsResponse) {}
+  rpc CountResourceRequests(CountResourceRequestsRequest)
+      returns (CountResourceRequestsResponse) {}
 
   // CountResourceRequests provides counts for RRI summary header
-  rpc GetResourceRequestsMultiselectFilterValues(GetResourceRequestsMultiselectFilterValuesRequest) returns (GetResourceRequestsMultiselectFilterValuesResponse) {}
+  rpc GetResourceRequestsMultiselectFilterValues(
+      GetResourceRequestsMultiselectFilterValuesRequest)
+      returns (GetResourceRequestsMultiselectFilterValuesResponse) {}
 
   // ************** REPAIR METRICS *********************
   // UpdateAndroidDevices updates the android devices in the database.
   // Used to test the pubsub message.
-  rpc UpdateAndroidDevices(UpdateAndroidDevicesRequest) returns (UpdateAndroidDevicesResponse) {}
+  rpc UpdateAndroidDevices(UpdateAndroidDevicesRequest)
+      returns (UpdateAndroidDevicesResponse) {}
 
-  rpc ListRepairMetrics(ListRepairMetricsRequest) returns (ListRepairMetricsResponse) {}
+  rpc ListRepairMetrics(ListRepairMetricsRequest)
+      returns (ListRepairMetricsResponse) {}
 
-  rpc CountRepairMetrics(CountRepairMetricsRequest) returns (CountRepairMetricsResponse) {}
+  rpc CountRepairMetrics(CountRepairMetricsRequest)
+      returns (CountRepairMetricsResponse) {}
 
-  rpc GetRepairMetricsDimensions(GetRepairMetricsDimensionsRequest) returns (GetRepairMetricsDimensionsResponse);
+  rpc GetRepairMetricsDimensions(GetRepairMetricsDimensionsRequest)
+      returns (GetRepairMetricsDimensionsResponse);
 
   // ************** MISC ******
   rpc ScheduleBuild(ScheduleBuildRequest) returns (ScheduleBuildResponse) {}
@@ -112,19 +132,18 @@ message LogFrontendRequest {
   }
 
   string message = 1;
-	string source = 2;
-	int32 lineno  = 3;
-	int32 colno   = 4;
-	string stack   = 5;
+  string source = 2;
+  int32 lineno = 3;
+  int32 colno = 4;
+  string stack = 5;
   // Captures which react component contains the error
   string component_stack = 6;
-	string url     = 7;
+  string url = 7;
   Severity severity = 8;
 }
 
 // LogFrontendResponse intentionally contains nothing.
-message LogFrontendResponse {
-}
+message LogFrontendResponse {}
 
 message Device {
   // In the case of VMs, device id could be the GCE instance name. For physical
@@ -137,7 +156,8 @@ message Device {
   DeviceType type = 3;
   DeviceState state = 4;
 
-  // // This proto contains per-DUT hardware relevant information including labels.
+  // // This proto contains per-DUT hardware relevant information including
+  // labels.
   DeviceSpec device_spec = 5;
 }
 
@@ -291,7 +311,8 @@ message ScheduleAutorepairResponse {
   // The ID of the admin session.
   string session_id = 1;
   // The results for each device in the request
-  // The order of the results is the same as the order of the unit_names in the request.
+  // The order of the results is the same as the order of the unit_names in the
+  // request.
   repeated ScheduleAutorepairResult results = 2;
 }
 
@@ -302,15 +323,16 @@ message UpdateAndroidMetricsResponse {}
 // ************** RESOURCE REQUEST INSIGHTS *********************
 
 message ListResourceRequestsRequest {
-  // The maximum number of Resource Requests to return. The service may return fewer than
-  // this value. If unspecified, at most 50 Resource Requests will be returned.
+  // The maximum number of Resource Requests to return. The service may return
+  // fewer than this value. If unspecified, at most 50 Resource Requests will be
+  // returned.
   int32 page_size = 1;
 
-  // A page token, received from a previous `ListResourceRequests` call. Provide this to
-  // retrieve the subsequent page. Returns first page if omitted.
+  // A page token, received from a previous `ListResourceRequests` call. Provide
+  // this to retrieve the subsequent page. Returns first page if omitted.
   //
-  // When paginating, all other parameters provided to `ListResourceRequests` must match
-  // the call that provided the page token.
+  // When paginating, all other parameters provided to `ListResourceRequests`
+  // must match the call that provided the page token.
   string page_token = 2;
 
   string order_by = 3;
@@ -374,7 +396,7 @@ message ResourceRequest {
   optional DateOnly config_actual_delivery_date = 25;
 
   // Expected ETA for the resource request.
-  optional DateOnly expected_eta = 8; // DEPRECATED
+  optional DateOnly expected_eta = 8;  // DEPRECATED
 
   // Status of the Fulfillment bug for the resource request.
   optional Status fulfillment_status = 9;
@@ -432,8 +454,8 @@ message GetResourceRequestsMultiselectFilterValuesResponse {
   repeated string resource_pm = 12;
   repeated string fulfillment_channel = 13;
   repeated string execution_status = 14;
-  // Contains all unique string values from the 'resource_groups' (repeated) field
-  // across all resource requests.
+  // Contains all unique string values from the 'resource_groups' (repeated)
+  // field across all resource requests.
   repeated string resource_groups = 15;
   repeated string resource_request_bug_status = 16;
 }
@@ -477,6 +499,7 @@ message RepairMetric {
   int32 minimum_repairs = 5;
   int32 devices_offline = 6;
   int32 total_devices = 7;
+  int32 peak_usage = 8;
 }
 
 message ListRepairMetricsResponse {

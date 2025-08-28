@@ -52,25 +52,31 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FleetConsoleClient interface {
-	// Ping does not send or receive any information. It just checks that the service is there.
+	// Ping does not send or receive any information. It just checks that the
+	// service is there.
 	Ping(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*PingResponse, error)
-	// PingBigQuery attempts to contact BigQuery service through Fleet Console. Useful for debugging.
+	// PingBigQuery attempts to contact BigQuery service through Fleet Console.
+	// Useful for debugging.
 	PingBigQuery(ctx context.Context, in *PingBigQueryRequest, opts ...grpc.CallOption) (*PingBigQueryResponse, error)
-	// PingDeviceManager attempts to contact DeviceManager through Fleet Console. Useful for debugging.
+	// PingDeviceManager attempts to contact DeviceManager through Fleet Console.
+	// Useful for debugging.
 	PingDeviceManager(ctx context.Context, in *PingDeviceManagerRequest, opts ...grpc.CallOption) (*PingDeviceManagerResponse, error)
-	// PingUfs attempts to contact UFS through Fleet Console. Useful for debugging.
+	// PingUfs attempts to contact UFS through Fleet Console. Useful for
+	// debugging.
 	PingUfs(ctx context.Context, in *PingUfsRequest, opts ...grpc.CallOption) (*PingUfsResponse, error)
 	// LogFrontend used to collect logs from the frontend
 	LogFrontend(ctx context.Context, in *LogFrontendRequest, opts ...grpc.CallOption) (*LogFrontendResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
-	// GetDeviceDimensions provides overview of devices dimensions and their values
+	// GetDeviceDimensions provides overview of devices dimensions and their
+	// values
 	GetDeviceDimensions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetDeviceDimensionsResponse, error)
 	// CountDevices provides a count of the devices
 	CountDevices(ctx context.Context, in *CountDevicesRequest, opts ...grpc.CallOption) (*CountDevicesResponse, error)
 	// RepopulateCache repopulates the cache, meant to be triggered by cron.
 	RepopulateCache(ctx context.Context, in *RepopulateCacheRequest, opts ...grpc.CallOption) (*RepopulateCacheResponse, error)
-	// PingDB attempts to establish contact with the database and does nothing else.
+	// PingDB attempts to establish contact with the database and does nothing
+	// else.
 	PingDB(ctx context.Context, in *PingDBRequest, opts ...grpc.CallOption) (*PingDBResponse, error)
 	// CleanExit just exits the current process.
 	CleanExit(ctx context.Context, in *CleanExitRequest, opts ...grpc.CallOption) (*CleanExitResponse, error)
@@ -328,25 +334,31 @@ func (c *fleetConsoleClient) ScheduleBuild(ctx context.Context, in *ScheduleBuil
 // All implementations must embed UnimplementedFleetConsoleServer
 // for forward compatibility.
 type FleetConsoleServer interface {
-	// Ping does not send or receive any information. It just checks that the service is there.
+	// Ping does not send or receive any information. It just checks that the
+	// service is there.
 	Ping(context.Context, *PingRequest) (*PingResponse, error)
-	// PingBigQuery attempts to contact BigQuery service through Fleet Console. Useful for debugging.
+	// PingBigQuery attempts to contact BigQuery service through Fleet Console.
+	// Useful for debugging.
 	PingBigQuery(context.Context, *PingBigQueryRequest) (*PingBigQueryResponse, error)
-	// PingDeviceManager attempts to contact DeviceManager through Fleet Console. Useful for debugging.
+	// PingDeviceManager attempts to contact DeviceManager through Fleet Console.
+	// Useful for debugging.
 	PingDeviceManager(context.Context, *PingDeviceManagerRequest) (*PingDeviceManagerResponse, error)
-	// PingUfs attempts to contact UFS through Fleet Console. Useful for debugging.
+	// PingUfs attempts to contact UFS through Fleet Console. Useful for
+	// debugging.
 	PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error)
 	// LogFrontend used to collect logs from the frontend
 	LogFrontend(context.Context, *LogFrontendRequest) (*LogFrontendResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
-	// GetDeviceDimensions provides overview of devices dimensions and their values
+	// GetDeviceDimensions provides overview of devices dimensions and their
+	// values
 	GetDeviceDimensions(context.Context, *emptypb.Empty) (*GetDeviceDimensionsResponse, error)
 	// CountDevices provides a count of the devices
 	CountDevices(context.Context, *CountDevicesRequest) (*CountDevicesResponse, error)
 	// RepopulateCache repopulates the cache, meant to be triggered by cron.
 	RepopulateCache(context.Context, *RepopulateCacheRequest) (*RepopulateCacheResponse, error)
-	// PingDB attempts to establish contact with the database and does nothing else.
+	// PingDB attempts to establish contact with the database and does nothing
+	// else.
 	PingDB(context.Context, *PingDBRequest) (*PingDBResponse, error)
 	// CleanExit just exits the current process.
 	CleanExit(context.Context, *CleanExitRequest) (*CleanExitResponse, error)

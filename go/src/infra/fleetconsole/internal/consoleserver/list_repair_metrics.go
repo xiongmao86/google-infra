@@ -7,6 +7,7 @@ package consoleserver
 import (
 	"context"
 	"database/sql"
+	"fmt"
 
 	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/errors"
@@ -113,6 +114,7 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 			&rm.MinimumRepairs,
 			&rm.DevicesOffline,
 			&rm.TotalDevices,
+			&rm.PeakUsage,
 		)
 		if err != nil {
 			return nil, false, err
@@ -120,6 +122,7 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 
 		rm.Priority = fleetconsolerpc.RepairMetric_Priority(fleetconsolerpc.RepairMetric_Priority_value[priority])
 
+		fmt.Printf("adding row rm: %v\n", rm)
 		res = append(res, rm)
 	}
 
