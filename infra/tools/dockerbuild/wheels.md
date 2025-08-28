@@ -6360,6 +6360,18 @@ wheel: <
 
 * *universal*
 
+### 1.17.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/mypy-py3"
+  version: "version:1.17.1"
+>
+```
+
+
+* *universal*
+
 ## **mypy-extensions-py3**
 
 ### 0.4.3
