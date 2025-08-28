@@ -113,13 +113,13 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 			&rm.MinimumRepairs,
 			&rm.DevicesOffline,
 			&rm.TotalDevices,
+			&rm.PeakUsage,
 		)
 		if err != nil {
 			return nil, false, err
 		}
 
 		rm.Priority = fleetconsolerpc.RepairMetric_Priority(fleetconsolerpc.RepairMetric_Priority_value[priority])
-
 		res = append(res, rm)
 	}
 
