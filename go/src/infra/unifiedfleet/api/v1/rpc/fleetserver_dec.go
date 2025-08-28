@@ -1303,6 +1303,23 @@ func (s *DecoratedFleet) ImportOSVlans(ctx context.Context, req *ImportOSVlansRe
 	return
 }
 
+func (s *DecoratedFleet) FixVlan(ctx context.Context, req *FixVlanRequest) (rsp *FixVlanResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "FixVlan", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.FixVlan(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "FixVlan", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedFleet) UpdateState(ctx context.Context, req *UpdateStateRequest) (rsp *models.StateRecord, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
