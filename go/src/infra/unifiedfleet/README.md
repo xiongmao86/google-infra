@@ -2,7 +2,7 @@
 
 *This document is intended to be a reference for any developers looking to
 modify or add functionality to UFS. It provides necessary details for most of
-the use cases that we expect. Please contact chrome-fleet-automation@google.com
+the use cases that we expect. Please contact <chrome-fleet-automation@google.com>
 for any questions with regards to UFS*
 
 [TOC]
@@ -13,20 +13,88 @@ for any questions with regards to UFS*
 
 Run UFS locally on your workstation (provided you have permissions). Makefile
 has a few builds that help you with this.
-```
+
+### Connecting to the Dev Datastore
+
+To run UFS with a coneectioon to [the dev UFS datastore](https://pantheon.corp.google.com/datastore/databases?referrer=search&hl=en&project=unified-fleet-system-dev), run the following command:
+
+```sh
 make dev
 ```
-You might need to run
+
+### Connecting to a Local Datastore Emulator
+
+To connect to a local datastore emulator, run the following command:
+
+```sh
+make dev-local-db
 ```
+
+This will start a local datastore emulator and a UFS instance that is configured to connect to it.
+
+#### Pre-requisites
+
+The local Datastore emulator requires a Java 8+ JRE to be installed and on your system `PATH`.
+
+**Mac OS:**
+
+```sh
+brew install openjdk@11
+export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
+```
+
+#### Populating the Local Datastore with Production Data
+
+To populate the local datastore with data from the production environment, follow these steps:
+
+1. **Export the production Datastore data to a GCS bucket:**
+
+    ```sh
+    gcloud datastore export --project="unified-fleet-system" gs://unified-fleet-system-backup/$(date +%Y%m%d_%H%M%S)
+    ```
+
+2. **Download the snapshot to your local machine:**
+
+    ```sh
+    mkdir /tmp/ufs_snapshot
+    gsutil -m cp -r gs://unified-fleet-system-backup/<SNAPSHOT_NAME> /tmp/ufs_snapshot
+    ```
+
+3. **Import the data into the local Datastore emulator:**
+
+    ```sh
+    curl -X POST localhost:8081/v1/projects/test-project:import \
+    -H 'Content-Type: application/json' \
+    -d '{"input_url":"/tmp/ufs_snapshot/<SNAPSHOT_NAME>/<SNAPSHOT_NAME>.overall_export_metadata"}'
+    ```
+
+### Authentication
+
+You might need to run
+
+```sh
 luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
 ```
+
 to setup local auth for the service.
 
 You might need to run
-```
+
+```sh
 gcloud auth application-default login
 ```
+
 for PubSub permissions.
+
+### Local API testing
+
+You can make calls to your local version of the UFS service using `prpc` command line tool.
+
+```sh
+prpc call  -metadata "namespace:os" localhost:8800 unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE <<EOF
+{"name": "machineLSEs/<dut_name>"}
+EOF
+```
 
 ## Debugging UFS service using VSCode
 
@@ -38,21 +106,29 @@ settings and try again.
 
 ## Testing dumper service locally
 
+The UFS dumper is a job that syncs the UFS DataStore data into BigQuery for use for analysis.
+
 Run dumper locally on your workstation.
-```
+
+```sh
 make dev-dumper
 ```
+
 You might need to run
-```
+
+```sh
 gcloud auth application-default login
 ```
+
 for BigQuery permissions.
 
 ## Running cron jobs locally
+
 shivas can be used to trigger the cron jobs locally. The makefile in shivas
 source creates a local version `dev-shivas`. This can be used to trigger cron on
 the local instance of `dumper`.
-```
+
+```sh
 dev-shivas admin cron <cron-job-name>
 ```
 
@@ -93,8 +169,8 @@ be updated to expose the relevant field.
 If the new field is used to schedule tests, shivas does not need any updates.
 Instead, the skylab swarming library will need to be updated in two areas:
 
-*   [SchedulableLabels proto](../libs/skylab/inventory/device.proto)
-*   [A new converter/reverter for SchedulableLabels <-> swarming dimensions](../libs/skylab/inventory/swarming/)
+* [SchedulableLabels proto](../libs/skylab/inventory/device.proto)
+* [A new converter/reverter for SchedulableLabels <-> swarming dimensions](../libs/skylab/inventory/swarming/)
 
 In addition, another UFS util file,
 [app/util/osutil/exporting\_adapter.go](app/util/osutil/exporting_adapter.go),
