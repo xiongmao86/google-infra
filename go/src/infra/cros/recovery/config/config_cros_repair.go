@@ -5380,7 +5380,6 @@ func crosRepairActions() map[string]*Action {
 				"DUT is a Flex device with the AMT manager peripheral.",
 			},
 			Dependencies: []string{
-				"Is Flex device",
 				"Are AMT details known",
 			},
 			ExecName:      "sample_pass",
@@ -5391,7 +5390,6 @@ func crosRepairActions() map[string]*Action {
 				"DUT is Flex device without the AMT manager peripheral.",
 			},
 			Dependencies: []string{
-				"Is Flex device",
 				"Are AMT details known",
 			},
 			ExecName:      "sample_fail",
