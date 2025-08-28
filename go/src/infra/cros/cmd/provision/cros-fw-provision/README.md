@@ -79,17 +79,19 @@ Run the cros-dut server from infra repo (outside chroot). The cache address is
 required but never used.
 
 ```
-eval `~/infra/infra/go/env.py` && \
-(cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-dut) && \
-~/infra/infra/go/bin/cros-dut -cache_address 192.168.100.1:8082 -dut_address ${D?} -port 8123
+cd ~/infra && \
+eval `infra/go/env.py` && \
+(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-dut) && \
+infra/go/bin/cros-dut -cache_address 192.168.100.1:8082 -dut_address ${D?} -port 8123
 ```
 
 Run the servo-nexus server from infra repo (outside chroot)
 
 ```
-eval `~/infra/infra/go/env.py` && \
-(cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-servod) && \
-~/infra/infra/go/bin/cros-servod server -server_port 8124
+cd ~/infra && \
+eval `infra/go/env.py` && \
+(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-servod) && \
+infra/go/bin/cros-servod server -server_port 8124
 ```
 
 If you are running with a local dut, you will need a cache server. Then set the
@@ -185,9 +187,10 @@ cat >install.json <<INSTALL
         }
 }
 INSTALL
-eval `~/infra/infra/go/env.py` && \
-(cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
-~/infra/infra/go/bin/cros-fw-provision cli -startup startup.json -install install.json
+cd ~/infra && \
+eval `infra/go/env.py` && \
+(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
+infra/go/bin/cros-fw-provision cli -startup startup.json -install install.json
 ```
 
 If you want to test specific versions like a firmware qual would, this command
@@ -215,8 +218,9 @@ cros-fw-provision will need the cache server started.
 ## Lint and formatting
 
 ```
-eval `~/infra/infra/go/env.py` && \
-cd ~/infra/infra/go/src/infra && \
+cd ~/infra && \
+eval `infra/go/env.py` && \
+cd infra/go/src/infra && \
 go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
   go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/... && \
 golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... \
@@ -228,19 +232,21 @@ golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... \
 Run the test with go test:
 
 ```
-eval `~/infra/infra/go/env.py` && \
-(cd ~/infra/infra/go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
+cd ~/infra && \
+eval `infra/go/env.py` && \
+(cd infra/go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
 go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...)
 ```
 
 ## All in one command for local test and build
 
 ```
-eval `~/infra/infra/go/env.py` && \
-( cd ~/infra/infra/go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/... ) && \
-( cd ~/infra/infra/go/src/infra && golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... cros/cmd/provision/cros-fw-provision/... ) && \
-( cd ~/infra/infra/go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/... ) && \
-( cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...  && \
+golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... cros/cmd/provision/cros-fw-provision/...  && \
+go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...  && \
+go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
 echo SUCCESS
 ```
 
