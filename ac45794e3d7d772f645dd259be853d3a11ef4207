@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21392d88_6a5c9c41",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-08-28T00:34:04Z",
+      "side": 1,
+      "message": "yep, we were previously using this but this is setting the incorrect content type so that in ATI, users aren\u0027t able to open the file as it downloads by default. Tradefed sets the content type as per https://b.corp.google.com/issues/421004355#comment14, so we are copying their mapping so that files open in browser.\n\nThis is the LED test job: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8705357183831853473/infra\n\nNow, .DEBUG files for example are opened in browser:\nhttps://screenshot.googleplex.com/4f3vSqskfAzF8Mx\n\nWhereas previously they weren\u0027t: https://android-build.corp.google.com/test_investigate/invocation/I41200010437800098/test/TR15929867921073421/?itab\u003dtests\u0026status\u003dall",
+      "parentUuid": "46fa9553_a303a38f",
+      "range": {
+        "startLine": 492,
+        "startChar": 5,
+        "endLine": 492,
+        "endChar": 16
+      },
+      "revId": "ac45794e3d7d772f645dd259be853d3a11ef4207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de75c2f4_79d63e37",
         "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
         "patchSetId": 2
