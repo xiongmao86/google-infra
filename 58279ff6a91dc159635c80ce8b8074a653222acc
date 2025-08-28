@@ -34,6 +34,24 @@
       "parentUuid": "7143593d_3ee6b920",
       "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53855cf_fe12d0e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-28T18:25:02Z",
+      "side": 1,
+      "message": "I agree that having an API that we can trigger manually as needed is a safe approach. My one concern is do we need a temporary API endpoint for this? And will we add a corresponding shivas command to this? If we add a shivas command it will cause confusion to the users if we eventually remove it. \n\nIf the long term goal is to write a script, one option we have here is to write a dumper job that will first only print what vlans will be updated and we can potentially do this for a logical subset like \"Zone\". \n\nAnother option is to use the existing UpdateVlan API to also fix the Vlan. We can again add a condition that limits it to one or more ZONEs as well as a flag in SHIVAS to enable Vlan update as needed.",
+      "parentUuid": "a7e33db8_217e71ff",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
