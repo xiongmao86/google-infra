@@ -20,6 +20,7 @@ var (
 	TotalDevices   = queryutils.NewColumn("total_devices").Build()
 	Hostname       = queryutils.NewColumn("hostname").Build()
 	State          = queryutils.NewColumn("state").Build()
+	PeakUsage      = queryutils.NewColumn("peak_usage").Build()
 
 	// Table
 	AndroidRepairMetricsTable = queryutils.NewTableBuilder("android_repair_metrics").WithColumns(
@@ -30,6 +31,7 @@ var (
 		MinimumRepairs,
 		DevicesOffline,
 		TotalDevices,
+		PeakUsage,
 	).Build()
 
 	AndroidDevicesTable = queryutils.NewTableBuilder("android_devices").WithColumns(

@@ -45,10 +45,10 @@ func (frontend *FleetConsoleFrontend) UpdateAndroidMetrics(ctx context.Context, 
 			return nil, err
 		}
 
-		slo, minimumRepairs, devicesOffline, totalDevices := updateandroiddevices.CalculateSlo(ctx, tx, runTargetLabNameHostGroup)
+		slo, minimumRepairs, devicesOffline, totalDevices, maxDevicesAllocatedIn24Hours := updateandroiddevices.CalculateSlo(ctx, tx, runTargetLabNameHostGroup)
 		err = updateandroiddevices.UpdateAndroidRepairMetricsTable(ctx, tx,
 			runTargetLabNameHostGroup,
-			slo, minimumRepairs, devicesOffline, totalDevices,
+			slo, minimumRepairs, devicesOffline, totalDevices, maxDevicesAllocatedIn24Hours,
 		)
 		if err != nil {
 			return nil, err
