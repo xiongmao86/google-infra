@@ -92,6 +92,9 @@ const (
 	ProdFilterEndpointSuffix               = "-771356732494.us-central1.run.app"
 	PartnerFilterEndpointSuffix            = "-986313285412.us-central1.run.app"
 	PartnerTaggedFilterEndpointSuffix      = "-2nx7zyup7q-uc.a.run.app"
+	CTSBranchFlag                          = "cts-branch"
+	CTSBuildFlavorFlag                     = "cts-build-flavor"
+	CTSBuildIdFlag                         = "cts-build-id"
 	CTSParamsFlag                          = "cts-params"
 	EnableXTSResultArchiverFlag            = "enable-xts-result-archiver"
 	EnableXTSAPAArchiverFlag               = "enable-xts-apa-archiver"
@@ -437,6 +440,9 @@ var (
 	// Known test arg flags that will be added to execution metadata flags
 	KnownTestArgsToExecutionMetadata = []string{
 		InvocationDataFlag,
+		CTSBranchFlag,
+		CTSBuildFlavorFlag,
+		CTSBuildIdFlag,
 		CTSParamsFlag,
 		EnableXTSResultArchiverFlag,
 		EnableXTSAPAArchiverFlag,
