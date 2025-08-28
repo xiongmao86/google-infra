@@ -88,6 +88,24 @@
       "parentUuid": "8c35f3dd_134978a5",
       "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247ad090_939fa588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-28T19:30:02Z",
+      "side": 1,
+      "message": "Thanks for the discussion - I appreciate you sharing your thoughts. I added a bunch of comments to the RPC:\n\n  // TEMPORARY: FixVlan fixes a vlan with incorrect IP address allocations.\n  // This RPC is meant to be used only members of the Fleet SW team to help\n  // with fixing b/437885587.\n  // TODO: b/437885587 - Remove this RPC once b/437885587 is fully resolved.\n\nRe: \n\n\u003e Also are you planning to restrict the ACLs for this API to only include our team?\n\nI think it makes sense to do that. I don\u0027t think it will be unsafe for users to run this if they end up finding this endpoint for some reason - but it should also be simple to restrict this to only our team.",
+      "parentUuid": "eaacbdc5_fc414e53",
+      "revId": "58279ff6a91dc159635c80ce8b8074a653222acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
