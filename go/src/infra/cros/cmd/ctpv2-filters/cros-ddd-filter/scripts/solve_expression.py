@@ -125,6 +125,5 @@ if __name__ == "__main__":
   solved_results = cli.execute_solve_expression(
       variant_expression=variant_expression,
       # inventory_swarming_pool=pool,
-      # inventory_file_path="/usr/local/google/home/thandakas/chromiumos/src/config-internal/ttcp/scripts/mau_inventory.txt"
   )
   solved_results.print_eqc_targets()

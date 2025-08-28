@@ -15,8 +15,8 @@ shopt -s extglob
 go build -o local/expression_analyzer_bin ttcp/expression_analyzer/expression_analyzer.go
 
 ./local/expression_analyzer_bin "$@" \
-    --classesandcategoriespath datasets/**/*.@(json|zip) \
+    --classesandcategoriespath local/cros-ddd/datasets/**/*.@(json|zip) \
     --index local/chromeos-hwid/projects.yaml \
     --dbpaths local/chromeos-hwid/v3/*.internal \
-    --buildmetadatapath scripts/generated/build_metadata.jsonproto \
-    --dlmmetadatapath scripts/generated/dlm_devices.json
+    --buildmetadatapath local/cros-ddd/generated/build_metadata.jsonproto \
+    --dlmmetadatapath local/cros-ddd/generated/dlm_devices.json

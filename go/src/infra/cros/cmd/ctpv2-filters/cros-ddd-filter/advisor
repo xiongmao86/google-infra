@@ -15,4 +15,4 @@ go build -o local/advisor_bin ttcp/advisor/main.go
 ./local/advisor_bin "$@" \
     --index local/chromeos-hwid/projects.yaml \
     --dbpaths local/chromeos-hwid/v3/*.internal \
-    --buildmetadatapath scripts/generated/build_metadata.jsonproto
+    --buildmetadatapath local/cros-ddd/generated/build_metadata.jsonproto
