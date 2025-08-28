@@ -677,7 +677,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 				},
 				{
 					Name:  "status",
-					Value: "IDLE",
+					Value: "BUSY",
 				},
 				{
 					Name:  "device_type",
@@ -1268,7 +1268,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 				},
 				{
 					Name:  "status",
-					Value: "IDLE",
+					Value: "BUSY",
 				},
 				{
 					Name:  "device_type",
@@ -6008,7 +6008,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 				},
 				{
 					Name:  "status",
-					Value: "IDLE",
+					Value: "BUSY",
 				},
 				{
 					Name:  "device_type",
