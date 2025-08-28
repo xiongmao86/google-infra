@@ -469,9 +469,8 @@ func (aps *AntsPublishService) uploadArtifact(path string) (*atp.BuildArtifactMe
 }
 
 func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactMetadata {
-	// Mime type is of the form `text/plain; charset utf-8`
-	// Just use the content type from this.
-	contentType := strings.Split(mime.TypeByExtension(filepath.Ext(path)), ";")[0]
+	// Retrieve content type based on mapping in tradefed tests
+	contentType := contentType(path)
 	artName := strings.TrimPrefix(path, artifactsDir)
 
 	// For logs.txt, use the full name as the display name. Context: b/398954496
@@ -485,6 +484,54 @@ func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactM
 		WorkUnitId:   aps.metadata.ParentWorkUnitId,
 		ContentType:  contentType,
 		ArtifactType: artifactType(path),
+	}
+}
+
+// contentType gets the content type for the given file
+// This is as per https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:tools/tradefederation/core/common_util/com/android/tradefed/result/LogDataType.java
+func contentType(path string) string {
+	ext := filepath.Ext(path)
+	// Handle compound extensions first.
+	if strings.HasSuffix(path, ".tar.gz") {
+		return "application/gzip"
+	}
+	if strings.HasSuffix(path, ".perfetto-trace") {
+		return "application/octet-stream"
+	}
+	switch ext {
+	case ".txt", ".ec", ".profdata", ".textproto", ".atr", ".dat", ".INFO", ".DEBUG":
+		return "text/plain"
+	case ".yaml":
+		return "text/yaml"
+	case ".json":
+		return "application/json"
+	case ".uix", ".xml":
+		return "text/xml"
+	case ".html":
+		return "text/html"
+	case ".png":
+		return "image/png"
+	case ".ppm":
+		return "image/ppm"
+	case ".mp4":
+		return "video/mp4"
+	case ".ear", ".bits", ".hprof", ".pb", ".trace", ".exec", ".cfg", ".log", ".winscope":
+		return "application/octet-stream"
+	case ".zip":
+		return "application/zip"
+	case ".7z":
+		return "application/x-7z-compressed"
+	case ".jpeg":
+		return "image/jpeg"
+	case ".gz":
+		return "application/gzip"
+	case ".csv":
+		return "text/csv"
+	case ".bmp":
+		return "image/bmp"
+	default:
+		// Default to use mime type
+		return strings.Split(mime.TypeByExtension(filepath.Ext(path)), ";")[0]
 	}
 }
 
