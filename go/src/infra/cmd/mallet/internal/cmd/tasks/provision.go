@@ -154,6 +154,7 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 				InventoryService: e.UFSService,
 				NoMetrics:        false,
 				Configuration:    configuration,
+				EnableRecovery:   true,
 				// We do not update as this is just manual action.
 				UpdateInventory: false,
 				ExtraTags: []string{

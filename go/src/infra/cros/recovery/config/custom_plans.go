@@ -370,14 +370,18 @@ func AndroidOSProvisionConfig(provisionArgs []string) *Configuration {
 	actions["Provision AndroidOS from USB-key"] = provisionAction
 	return &Configuration{
 		PlanNames: []string{
+			PlanCrOSBase,
 			PlanServo,
 			PlanCrOS,
 		},
 		Plans: map[string]*Plan{
-			PlanServo: servoRepairPlan(),
+			PlanCrOSBase: crosBasePlan(basePlanTypeAudit),
+			PlanServo:    servoRepairPlan(),
 			PlanCrOS: {
 				CriticalActions: []string{
 					"Mark as Android based",
+					"Set CacheService address",
+					"ADB Connect DUT",
 					"Android is accessible",
 					"Detect CacheService address",
 					"Call servod to download provision image to USB-key",
