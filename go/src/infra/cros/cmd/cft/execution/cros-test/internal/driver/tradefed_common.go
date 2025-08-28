@@ -111,6 +111,20 @@ func extractTestInfoFromExecutionMetadata(metadata *api.ExecutionMetadata) (bran
 	return
 }
 
+func extractXtsTestInfoFromExecutionMetadata(metadata *api.ExecutionMetadata) (branch string, target string, build string) {
+	if branchFlag, err := extractMetadataFlag(metadata, "cts-branch"); err == nil {
+		branch = branchFlag
+	}
+	if targetFlag, err := extractMetadataFlag(metadata, "cts-build-flavor"); err == nil {
+		target = targetFlag
+	}
+	if buildIDFlag, err := extractMetadataFlag(metadata, "cts-build-id"); err == nil {
+		build = buildIDFlag
+	}
+
+	return
+}
+
 func isArmOnX86(metadata *api.ExecutionMetadata) bool {
 	if _, err := extractMetadataFlag(metadata, "arm_on_x86"); err == nil {
 		return true
