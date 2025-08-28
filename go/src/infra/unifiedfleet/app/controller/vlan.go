@@ -368,6 +368,46 @@ func ReplaceVlan(ctx context.Context, oldVlan *ufspb.Vlan, newVlan *ufspb.Vlan) 
 	return nil, nil
 }
 
+// FixVlan fixes a vlan with incomplete IP address allocations.
+func FixVlan(ctx context.Context, req *ufsAPI.FixVlanRequest) (*ufsAPI.FixVlanResponse, error) {
+	res := &ufsAPI.FixVlanResponse{}
+	for _, vlanName := range req.GetNames() {
+		var newIPs []*ufspb.IP
+		f := func(ctx context.Context) error {
+			vlan, err := configuration.GetVlan(ctx, vlanName)
+			if err != nil {
+				return errors.Annotate(err, "error getting vlan %s", vlanName).Err()
+			}
+			newIPs, _, _, _, _, err = util.ParseVlan(
+				vlan.GetName(),
+				vlan.GetVlanAddress(),
+				stringOr(vlan.GetFreeStartIp(), vlan.GetFreeStartIpv4Str()),
+				stringOr(vlan.GetFreeEndIp(), vlan.GetFreeEndIpv4Str()),
+			)
+			if err != nil {
+				return errors.Annotate(err, "error parsing vlan %s", vlanName).Err()
+			}
+			logging.Debugf(ctx, "Generated %d ips for vlan %s", len(newIPs), vlanName)
+			if _, err := configuration.BatchUpdateIPs(ctx, newIPs); err != nil {
+				return errors.Annotate(err, "error updating ips for vlan %s", vlanName).Err()
+			}
+			return nil
+		}
+		if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
+			logging.Errorf(ctx, "error fixing vlan %s: %s", vlanName, err)
+			res.Results = append(res.Results, &ufsAPI.VlanFixResult{
+				Name:   vlanName,
+				Status: status.Convert(err).Proto(),
+			})
+		} else {
+			res.Results = append(res.Results, &ufsAPI.VlanFixResult{
+				Name: vlanName,
+			})
+		}
+	}
+	return res, nil
+}
+
 // validateCreateVlan validates if a vlan can be created
 func validateCreateVlan(ctx context.Context, vlan *ufspb.Vlan) error {
 	if err := util.CheckPermission(ctx, util.NetworksCreate, vlan.GetRealm()); err != nil {

@@ -133,6 +133,9 @@ func namespaceInterceptor(ctx context.Context, req any, info *grpc.UnaryServerIn
 	}
 
 	namespace, ok := md[util.Namespace]
+	if !ok {
+		namespace, ok = md["namespace"]
+	}
 	if ok {
 		// TODO(eshwarn): this is to check http request from device ticketfiler
 		// remove this once verified. Used only for logging messages

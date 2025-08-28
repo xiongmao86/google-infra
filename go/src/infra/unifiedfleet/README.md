@@ -2,7 +2,7 @@
 
 *This document is intended to be a reference for any developers looking to
 modify or add functionality to UFS. It provides necessary details for most of
-the use cases that we expect. Please contact chrome-fleet-automation@google.com
+the use cases that we expect. Please contact <chrome-fleet-automation@google.com>
 for any questions with regards to UFS*
 
 [TOC]
@@ -13,20 +13,36 @@ for any questions with regards to UFS*
 
 Run UFS locally on your workstation (provided you have permissions). Makefile
 has a few builds that help you with this.
-```
+
+```sh
 make dev
 ```
+
 You might need to run
-```
+
+```sh
 luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
 ```
+
 to setup local auth for the service.
 
 You might need to run
-```
+
+```sh
 gcloud auth application-default login
 ```
+
 for PubSub permissions.
+
+### Local API testing
+
+You can make calls to your local version of the UFS service using `prpc` command line tool.
+
+```sh
+prpc call  -metadata "namespace:os" localhost:8800 unifiedfleet.api.v1.rpc.Fleet.GetMachineLSE <<EOF
+{"name": "machineLSEs/<dut_name>"}
+EOF
+```
 
 ## Debugging UFS service using VSCode
 
@@ -38,21 +54,29 @@ settings and try again.
 
 ## Testing dumper service locally
 
+The UFS dumper is a job that syncs the UFS DataStore data into BigQuery for use for analysis.
+
 Run dumper locally on your workstation.
-```
+
+```sh
 make dev-dumper
 ```
+
 You might need to run
-```
+
+```sh
 gcloud auth application-default login
 ```
+
 for BigQuery permissions.
 
 ## Running cron jobs locally
+
 shivas can be used to trigger the cron jobs locally. The makefile in shivas
 source creates a local version `dev-shivas`. This can be used to trigger cron on
 the local instance of `dumper`.
-```
+
+```sh
 dev-shivas admin cron <cron-job-name>
 ```
 
@@ -93,8 +117,8 @@ be updated to expose the relevant field.
 If the new field is used to schedule tests, shivas does not need any updates.
 Instead, the skylab swarming library will need to be updated in two areas:
 
-*   [SchedulableLabels proto](../libs/skylab/inventory/device.proto)
-*   [A new converter/reverter for SchedulableLabels <-> swarming dimensions](../libs/skylab/inventory/swarming/)
+* [SchedulableLabels proto](../libs/skylab/inventory/device.proto)
+* [A new converter/reverter for SchedulableLabels <-> swarming dimensions](../libs/skylab/inventory/swarming/)
 
 In addition, another UFS util file,
 [app/util/osutil/exporting\_adapter.go](app/util/osutil/exporting_adapter.go),

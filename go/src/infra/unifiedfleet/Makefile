@@ -65,7 +65,8 @@ build-dumper:
 # Run service locally
 .PHONY: dev
 dev: build
-	./ufs-service --cloud-project="unified-fleet-system-dev" --auth-service-host="chrome-infra-auth-dev.appspot.com"
+	env
+	export DATASTORE_EMULATOR_HOST=${DATASTORE_EMULATOR_HOST}; ./ufs-service --cloud-project="test-project" --auth-service-host="chrome-infra-auth-dev.appspot.com"
 
 .PHONY: dev-dumper
 dev-dumper: build-dumper
