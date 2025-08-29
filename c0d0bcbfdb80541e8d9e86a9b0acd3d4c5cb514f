@@ -16,6 +16,69 @@
       "message": "This CL enable developers to run bols_satlab on gLinux workstations. Please review. Thanks.",
       "revId": "c0d0bcbfdb80541e8d9e86a9b0acd3d4c5cb514f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7f8f7b_27f28d03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T21:45:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "c0d0bcbfdb80541e8d9e86a9b0acd3d4c5cb514f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872043d3_d0697553",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T21:45:28Z",
+      "side": 1,
+      "message": "nits: please rename to `args` for readability.",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "c0d0bcbfdb80541e8d9e86a9b0acd3d4c5cb514f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830f1644_90a20798",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T21:45:28Z",
+      "side": 1,
+      "message": "q: what is the reason to use it from recovery lib and not to have own for bols special?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "c0d0bcbfdb80541e8d9e86a9b0acd3d4c5cb514f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
