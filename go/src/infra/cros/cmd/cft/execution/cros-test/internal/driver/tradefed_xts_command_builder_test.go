@@ -112,7 +112,10 @@ func TestBuildXtsTestCommand_XtsTestInfoMissingBuildId(t *testing.T) {
 	got := BuildXtsTestCommand(log.Default(), "cts", fakeTests(),
 		[]string{"dut:5555"}, metadata, "brya", map[string][]string{},
 		"redrix", nil, nil)
-	want := []string{"--cts-branch", "cts-branch",
-		"--cts-build-flavor", "cts-build-flavor"}
+	want := []string{
+		"--cts-branch", "cts-branch",
+		"--cts-build-flavor", "cts-build-flavor",
+		"--cts-query-type", "QUERY_LATEST_BUILD",
+	}
 	checkCommandContainsArgs(t, got, want)
 }
