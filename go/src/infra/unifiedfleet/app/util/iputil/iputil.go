@@ -6,10 +6,11 @@ package iputil
 
 import (
 	"bytes"
-	"errors"
 	"fmt"
 	"math/big"
 	"net"
+
+	"go.chromium.org/luci/common/errors"
 )
 
 // IsCanonicalIP returns true if the underlying IP object is 16 bytes long.

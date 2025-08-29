@@ -6,7 +6,6 @@ package external
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"time"
 
@@ -14,6 +13,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/tq"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
