@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0bd2f6_32bfafda",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:30:10Z",
+      "side": 1,
+      "message": "same commen as in another cl \n```\nuartname :\u003d req.GetDolosId().GetDolosUartName()\nserial :\u003d req.GetStationId().GetServoSerial()\nif uartname \u003d\u003d \"\" \u0026\u0026 serial \u003d\u003d \"\" {\n   error\n}\n```",
+      "range": {
+        "startLine": 704,
+        "startChar": 1,
+        "endLine": 708,
+        "endChar": 46
+      },
+      "revId": "8bc41e582649a4ec6c8dacd6420353914f948b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70986dc_e9004ff2",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:30:10Z",
+      "side": 1,
+      "message": "i think it will create collision with https://crrev.com/c/6896308 probably better to rebase with that first.",
+      "revId": "8bc41e582649a4ec6c8dacd6420353914f948b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43c480a_3362a849",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:30:10Z",
+      "side": 1,
+      "message": "probably move to the same file created by https://crrev.com/c/6896308",
+      "revId": "8bc41e582649a4ec6c8dacd6420353914f948b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
