@@ -92,6 +92,30 @@
       },
       "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9090806_15c6cebe",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-08-29T04:23:53Z",
+      "side": 1,
+      "message": "Done. However I want to point out by using underscores we instead give up consistency with the cmdline flag (see diff of constants.go).",
+      "parentUuid": "77f2bd83_a313d197",
+      "range": {
+        "startLine": 115,
+        "startChar": 57,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
