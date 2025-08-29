@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741fe666_07cc0a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-08-29T10:21:43Z",
+      "side": 1,
+      "message": "PTAL. The equivalent is tested in https://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner-staging/b8705211716926100945/infra (via setting `driverArg:cts-query-type`)",
+      "revId": "e940100f69c90f808d3ed9785f8fec28a884a6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
