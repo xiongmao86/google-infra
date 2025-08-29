@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15ad8a0_641eb6a2",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-29T19:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e029f192_4b74ad6d",
+      "revId": "ede5b1a336c9631d520207ed5eecd7cae773b6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d5f3fce_9e1aa851",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4975b5_909d7c4a",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-29T19:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5f3fce_9e1aa851",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 4
+      },
+      "revId": "ede5b1a336c9631d520207ed5eecd7cae773b6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f1f24e3_138c3528",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-26T20:06:07Z",
       "side": 1,
       "message": "Nit: delete commented out code?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "ede5b1a336c9631d520207ed5eecd7cae773b6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23963020_2f3dedeb",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-29T19:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f1f24e3_138c3528",
       "range": {
         "startLine": 57,
         "startChar": 0,
