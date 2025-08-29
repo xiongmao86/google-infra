@@ -35,6 +35,7 @@ type service struct {
 	bols.Service
 	logPath string
 	port    int
+	devMode bool
 
 	// Initialized later.
 	logger    *log.Logger
@@ -43,10 +44,11 @@ type service struct {
 }
 
 // New creates new server to perform.
-func New(ctx context.Context, logPath string, port int) (Server, error) {
+func New(ctx context.Context, logPath string, port int, devMode bool) (Server, error) {
 	a := &service{
 		logPath:   logPath,
 		port:      port,
+		devMode:   devMode,
 		executors: make(map[string]bols.CommandExecutor),
 	}
 
