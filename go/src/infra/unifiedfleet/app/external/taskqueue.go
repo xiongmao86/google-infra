@@ -14,6 +14,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/tq"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
@@ -36,6 +37,10 @@ func publishChangeMessage(ctx context.Context, payload *ufspb.EntityUpdate) erro
 	task := &tq.Task{
 		Title:   title,
 		Payload: payload,
+	}
+	if _, err := topicPicker(ctx, task); err != nil {
+		logging.Infof(ctx, "Skipping pubsub publish: %w", err)
+		return nil
 	}
 	return tq.AddTask(ctx, task)
 }
@@ -85,7 +90,7 @@ func topicPicker(ctx context.Context, task *tq.Task) (string, error) {
 	case util.SatLabInternalUserRealm:
 		return config.Get(ctx).GetChangePubSub().GetSatLabInternalUserRealmTopic(), nil
 	default:
-		return "", errors.New("Cannot find pubsub topic for the realm")
+		return "", errors.Fmt("Cannot find pubsub topic for the realm %s", entityUpdate.GetRealm())
 	}
 }
 
