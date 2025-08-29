@@ -44,17 +44,19 @@ const (
 )
 
 // parseServer parses argsuments for the server mode.
-func parseServer(ctx context.Context, d []string) (Runner, error) {
+func parseServer(ctx context.Context, args []string) (Runner, error) {
 	var logPath string
 	var port int
+	var devMode bool
 	fs := flag.NewFlagSet("Start server", flag.ExitOnError)
 	fs.StringVar(&logPath, "log-path", defaultLogDir, fmt.Sprintf("Path to record execution logs. Default value is %s", defaultLogDir))
 	fs.IntVar(&port, "port", bols.DefaultBOLSPort,
 		fmt.Sprintf("Specify the port for the server. Default value %d.", bols.DefaultBOLSPort))
-	if err := fs.Parse(d); err != nil {
+	fs.BoolVar(&devMode, "devmode", false, "Enable development mode.")
+	if err := fs.Parse(args); err != nil {
 		return nil, errors.Fmt("parse server args: %w", err)
 	}
-	return server.New(ctx, logPath, port)
+	return server.New(ctx, logPath, port, devMode)
 }
 
 // parseRunMode extract run-mode for CLI.

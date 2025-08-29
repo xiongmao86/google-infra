@@ -26,12 +26,37 @@ import (
 	lib_bols "go.chromium.org/infra/cros/lib/bols"
 	"go.chromium.org/infra/cros/lib/bols/util"
 	"go.chromium.org/infra/cros/lib/bols/xmlrpc"
+	"go.chromium.org/infra/cros/recovery/dev"
 	"go.chromium.org/infra/cros/recovery/docker"
 	"go.chromium.org/infra/cros/satlab/common/utils/misc"
 	servod_xmlrpc "go.chromium.org/infra/cros/servo/xmlrpc"
 )
 
 const bufSize int = 1024 * 1024
+
+// localDevOptions implements the dev.ActiveLocalDevOption interface for development mode.
+type localDevOptions struct{}
+
+// PrintDUTProtos returns false to suppress DUT proto printing in dev mode.
+func (o *localDevOptions) PrintDUTProtos() bool {
+	return false
+}
+
+// IsActive returns true to indicate that local development options are active.
+func (o *localDevOptions) IsActive() bool {
+	return true
+}
+
+// newDockerClient creates a new Docker client, applying special development
+// options to the context if the service is in devMode.
+func (s *service) newDockerClient(ctx context.Context) (docker.Client, error) {
+	if s.devMode {
+		s.logger.Println("Running in dev mode, enabling local dev options for Docker client.")
+		// Create a new context with the dev options.
+		ctx = dev.WithDevOptions(ctx, &localDevOptions{})
+	}
+	return docker.NewClient(ctx)
+}
 
 func (s *service) GetFileStat(ctx context.Context, req *bols.GetFileStatRequest) (*bols.GetFileStatResponse, error) {
 	s.logger.Printf("Receive GetFileStat request for file %q in container %q", req.GetFilepath(), req.GetStationId().GetContainerName())
@@ -40,7 +65,7 @@ func (s *service) GetFileStat(ctx context.Context, req *bols.GetFileStatRequest)
 	if filePath == "" {
 		return nil, s.logAndReturnErrorf("filepath is required")
 	}
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -76,7 +101,7 @@ func (s *service) GetFile(req *bols.GetFileRequest, stream bols.BolsService_GetF
 	ctx := stream.Context()
 	args := []string{"realpath", req.GetFilename()}
 	containerName := req.StationId.GetContainerName()
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -152,7 +177,7 @@ func (s *service) PutFile(stream bols.BolsService_PutFileServer) error {
 				return s.logAndReturnErrorf("stream was closed prematurely")
 			}
 			f.Close()
-			c, err := dockerClient(ctx, containerName)
+			c, err := s.dockerClient(ctx, containerName)
 			if err != nil {
 				return s.logAndReturnErrorf("fail to create docker client: %w", err)
 			}
@@ -209,7 +234,7 @@ func (s *service) DownloadFile(ctx context.Context, req *bols.DownloadFileReques
 		return nil, s.logAndReturnErrorf("DownloadFile: destination directory, and URL are required")
 	}
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("DownloadFile: fail to create docker client: %w", err)
 	}
@@ -242,7 +267,7 @@ func (s *service) RemoveFile(ctx context.Context, req *bols.RemoveFileRequest) (
 	if filename == "" {
 		return nil, s.logAndReturnErrorf("RemoveFile: file name is required")
 	}
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("RemoveFile: fail to create docker client: %w", err)
 	}
@@ -263,7 +288,7 @@ func (s *service) GetDirInfo(ctx context.Context, req *bols.GetDirInfoRequest) (
 	if path == "" {
 		return nil, s.logAndReturnErrorf("GetDirInfo: path is required")
 	}
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("GetDirInfo: fail to create docker client: %w", err)
 	}
@@ -302,7 +327,7 @@ func (s *service) MakeDir(ctx context.Context, req *bols.MakeDirRequest) (*bols.
 		return nil, s.logAndReturnErrorf("MakeDir: container name and path are required")
 	}
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("MakeDir: fail to create docker client: %w", err)
 	}
@@ -320,7 +345,7 @@ func (s *service) MakeTempDir(ctx context.Context, req *bols.MakeTempDirRequest)
 	s.logger.Println("Receive MakeTempDir Request")
 	containerName := req.GetStationId().GetContainerName()
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("MakeTempDir: fail to create docker client: %w", err)
 	}
@@ -364,7 +389,7 @@ func (s *service) RemoveDir(ctx context.Context, req *bols.RemoveDirRequest) (*b
 	if containerName == "" || path == "" {
 		return nil, s.logAndReturnErrorf("RemoveDir: container name and path are required")
 	}
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("RemoveDir: fail to create docker client: %w", err)
 	}
@@ -380,7 +405,7 @@ func (s *service) DMesg(req *bols.DMesgRequest, stream bols.BolsService_DMesgSer
 	s.logger.Println("Receive DMesg Request")
 	ctx := stream.Context()
 	args := []string{"dmesg", "-H"}
-	c, err := dockerClient(ctx, req.StationId.GetContainerName())
+	c, err := s.dockerClient(ctx, req.StationId.GetContainerName())
 	if err != nil {
 		return s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -458,7 +483,7 @@ func (s *service) RunMount(ctx context.Context, req *bols.RunMountRequest) (*bol
 		return nil, s.logAndReturnErrorf("RunMount: container name, source, and destination are required")
 	}
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("RunMount: fail to create docker client: %w", err)
 	}
@@ -483,7 +508,7 @@ func (s *service) RunUMount(ctx context.Context, req *bols.RunUMountRequest) (*b
 		return nil, s.logAndReturnErrorf("RunUMount: container name and path are required")
 	}
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("RunUMount: fail to create docker client: %w", err)
 	}
@@ -503,7 +528,7 @@ func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest)
 	containerName := req.GetStationId().GetContainerName()
 	reuseExisting := req.GetReuseExisting()
 
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("StartServod: fail to create docker client: %w", err)
 	}
@@ -547,7 +572,7 @@ func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest)
 func (s *service) StopServod(ctx context.Context, req *bols.StopServodRequest) (*bols.StopServodResponse, error) {
 	s.logger.Println("Receive StopServod Request")
 	containerName := req.GetStationId().GetContainerName()
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("StopServod: fail to create docker client: %w", err)
 	}
@@ -571,11 +596,11 @@ func (s *service) StopServod(ctx context.Context, req *bols.StopServodRequest) (
 
 func (s *service) GetServodStatus(ctx context.Context, req *bols.GetServodStatusRequest) (*bols.GetServodStatusResponse, error) {
 	s.logger.Println("Receive GetServodStatus Request")
-	c, err := docker.NewClient(ctx) // Not using dockerClient helper here, direct call
+	c, err := s.newDockerClient(ctx)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
-	statusVal, err := servodStatus(ctx, c, req.GetStationId().GetContainerName(), req.GetStationId().GetServodPort())
+	statusVal, err := s.servodStatus(ctx, c, req.GetStationId().GetContainerName(), req.GetStationId().GetServodPort())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to get servod status: %w", err)
 	}
@@ -587,7 +612,7 @@ func (s *service) GetServodStatus(ctx context.Context, req *bols.GetServodStatus
 func (s *service) HWInitServod(ctx context.Context, req *bols.HWInitServodRequest) (*bols.HWInitServodResponse, error) {
 	s.logger.Println("Receive HWInitServod Request")
 
-	cl, err := xmlrpcClient(ctx, req.GetStationId())
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
 	}
@@ -604,7 +629,7 @@ func (s *service) DocServod(ctx context.Context, req *bols.DocServodRequest) (*b
 	s.logger.Printf("Receive DocServod Request for control %q", req.GetControl())
 	control := req.GetControl()
 
-	cl, err := xmlrpcClient(ctx, req.GetStationId())
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
 	}
@@ -622,7 +647,7 @@ func (s *service) DocServod(ctx context.Context, req *bols.DocServodRequest) (*b
 
 func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	s.logger.Println("Receive GetServod Request")
-	cl, err := xmlrpcClient(ctx, req.GetStationId())
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
@@ -637,7 +662,7 @@ func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*b
 
 func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
 	s.logger.Println("Receive SetServod Request")
-	cl, err := xmlrpcClient(ctx, req.GetStationId())
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
@@ -655,7 +680,7 @@ func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*b
 
 func (s *service) GetServodVersion(ctx context.Context, req *bols.GetServodVersionRequest) (*bols.GetServodVersionResponse, error) {
 	s.logger.Println("Receive GetServodVersion Request")
-	cl, err := xmlrpcClient(ctx, req.GetStationId())
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
 	}
@@ -673,7 +698,7 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 	containerName := req.GetStationId().GetContainerName()
 	port := req.GetStationId().GetServodPort()
 	echo := req.GetEcho()
-	c, err := dockerClient(ctx, containerName)
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create docker client: %w", err)
 	}
@@ -770,7 +795,7 @@ func (s *service) RunFutility(ctx context.Context, req *bols.RunFutilityRequest)
 		return nil, s.logAndReturnErrorf("failed to validate parameters: %w", err)
 	}
 	args := append([]string{"futility"}, req.GetParams()...)
-	c, err := docker.NewClient(ctx) // Not using dockerClient helper
+	c, err := s.newDockerClient(ctx)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -794,7 +819,7 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 		return nil, s.logAndReturnErrorf("failed to validate parameters: %w", err)
 	}
 	args := append([]string{"flash_ec"}, req.GetParams()...)
-	c, err := docker.NewClient(ctx) // Not using dockerClient helper
+	c, err := s.newDockerClient(ctx)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -816,7 +841,7 @@ func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (
 	s.logger.Println("Receive RunGSCTool Request")
 	// No special parameter validation is noted for gsctool.
 	args := append([]string{"gsctool"}, req.GetParams()...)
-	c, err := dockerClient(ctx, req.StationId.GetContainerName())
+	c, err := s.dockerClient(ctx, req.StationId.GetContainerName())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -839,7 +864,7 @@ func (s *service) RunGSCTool(ctx context.Context, req *bols.RunGSCToolRequest) (
 func (s *service) RunUARTStressTester(ctx context.Context, req *bols.RunUARTStressTesterRequest) (*bols.RunUARTStressTesterResponse, error) {
 	s.logger.Println("Receive RunUARTStressTester Request")
 	args := append([]string{"uart_stress_tester.py"}, req.GetParams()...)
-	c, err := dockerClient(ctx, req.StationId.GetContainerName())
+	c, err := s.dockerClient(ctx, req.StationId.GetContainerName())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("fail to create docker client: %w", err)
 	}
@@ -892,7 +917,7 @@ func (s *service) startServod(ctx context.Context, containerName, board, model, 
 		misc.GetEnv(servodRegistryUri, servodRegistryUriFallback),
 		misc.GetEnv(servodContainerlLabel, servodContainerlLabelFallback),
 	)
-	c, err := docker.NewClient(ctx)
+	c, err := s.newDockerClient(ctx)
 	if err != nil {
 		return fmt.Errorf("fail to create docker client: %w", err)
 	}
@@ -916,9 +941,14 @@ func (s *service) startServod(ctx context.Context, containerName, board, model, 
 		fmt.Sprintf("%s_log:/var/log/servod_%d/", serial, port),
 	}
 
+	networkName := "default_satlab"
+	if s.devMode {
+		networkName = ""
+	}
+
 	containerArgs := &docker.ContainerArgs{
 		Detached:   true,
-		Network:    "default_satlab",
+		Network:    networkName,
 		Privileged: true,
 		ImageName:  servodDockerImagePath,
 		EnvVar:     containerEnvVars,
@@ -929,7 +959,7 @@ func (s *service) startServod(ctx context.Context, containerName, board, model, 
 	if err != nil {
 		return fmt.Errorf("fail to start docker client: %w", err)
 	}
-	if err := verifyServodDaemonIsUp(ctx, c, containerName, port, 60); err != nil {
+	if err := s.verifyServodDaemonIsUp(ctx, c, containerName, port, 60); err != nil {
 		return fmt.Errorf("fail to verify docker client: %w", err)
 	}
 	return nil
@@ -944,7 +974,7 @@ func (s *service) stopContainer(ctx context.Context, c docker.Client, containerN
 	return nil
 }
 
-func verifyServodDaemonIsUp(ctx context.Context, dockerClient docker.Client,
+func (s *service) verifyServodDaemonIsUp(ctx context.Context, dockerClient docker.Client,
 	dockerContainerName string, servodPort int32, waitTime int) error {
 	args := []string{
 		"servodtool",
@@ -978,7 +1008,7 @@ func containerExecCmd(ctx context.Context, dockerClient docker.Client, dockerCon
 	return strings.TrimSpace(res.Stdout), strings.TrimSpace(res.Stderr), nil
 }
 
-func servodStatus(ctx context.Context, dockerClient docker.Client, dockerContainerName string,
+func (s *service) servodStatus(ctx context.Context, dockerClient docker.Client, dockerContainerName string,
 	port int32) (bols.ServodStatus, error) {
 	// Check if the docker client is up.
 	isUp, err := dockerClient.IsUp(ctx, dockerContainerName)
@@ -1004,13 +1034,11 @@ func getServodStatus(ctx context.Context, dockerClient docker.Client, dockerCont
 	return bols.ServodStatus_SERVOD_STOPPED
 }
 
-func dockerClient(ctx context.Context, containerName string) (docker.Client, error) {
+func (s *service) dockerClient(ctx context.Context, containerName string) (docker.Client, error) {
 	if containerName == "" {
-		// This error won't be logged by s.logAndReturnErrorf as it's a package-level helper potentially.
-		// However, callers (service methods) will use s.logAndReturnErrorf.
 		return nil, errors.New("servod docker container name is required")
 	}
-	c, err := docker.NewClient(ctx)
+	c, err := s.newDockerClient(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("fail to create docker client: %w", err)
 	}
@@ -1164,13 +1192,13 @@ func parseDirInfo(output string) ([]*bols.FileStat, error) {
 	return stats, nil
 }
 
-func xmlrpcClient(ctx context.Context, s *bols.StationIdentifier) (*servod_xmlrpc.XMLRpc, error) {
-	containerName := s.GetContainerName()
+func (s *service) xmlrpcClient(ctx context.Context, stationID *bols.StationIdentifier) (*servod_xmlrpc.XMLRpc, error) {
+	containerName := stationID.GetContainerName()
 	if containerName == "" {
 		return nil, errors.New("container name is required for servod host")
 	}
-	port := int(s.GetServodPort())
-	c, err := dockerClient(ctx, containerName)
+	port := int(stationID.GetServodPort())
+	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create docker client: %w", err)
 	}
