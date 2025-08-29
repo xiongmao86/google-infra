@@ -63,6 +63,30 @@
       },
       "revId": "09809a4aa5932af3096263843671b698a022e116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d6fc6c_1b7dfc31",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/update_avb_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-29T15:46:27Z",
+      "side": 1,
+      "message": "ooh yeah sorry. I was mentally tossing this as apart of the error above i think. LGTM",
+      "parentUuid": "91640951_8395b6ed",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 10
+      },
+      "revId": "09809a4aa5932af3096263843671b698a022e116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
