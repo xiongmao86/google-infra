@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac8564d_9c0dfbe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-29T21:34:25Z",
+      "side": 1,
+      "message": "This CL enable developers to run bols_satlab on gLinux workstations. Please review. Thanks.",
+      "revId": "c0d0bcbfdb80541e8d9e86a9b0acd3d4c5cb514f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
