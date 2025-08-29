@@ -184,8 +184,14 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 	for _, t := range tests {
 		testName := formatTestName(t.GetTestCase().GetId().GetValue())
 		if !buildInfoReported {
-			ctsBranch, ctsTarget, ctsBuild := extractTestInfoFromExecutionMetadata(metadata)
-			if len(ctsBranch) > 0 && len(ctsTarget) > 0 && len(ctsBuild) > 0 {
+			// Prefer cts_branch/cts_build_flavor/cts_build_id args if they exist; else fallback to use extra build target.
+			// cts_build_id is optional; empty means use latest build. This is only valid for internal TF runs.
+			ctsBranch, ctsTarget, ctsBuild := extractXtsTestInfoFromExecutionMetadata(metadata)
+			if ctsBranch == "" || ctsTarget == "" || (isAospTradefed() && ctsBuild == "") {
+				ctsBranch, ctsTarget, ctsBuild = extractTestInfoFromExecutionMetadata(metadata)
+			}
+
+			if len(ctsBranch) > 0 && len(ctsTarget) > 0 {
 				if !invocationInfoReported {
 					// if no build info is updated yet, then use test metadata build info to update them.
 					cmd = append(cmd, "--branch", ctsBranch, "--build-flavor", ctsTarget,
@@ -197,10 +203,15 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 				}
 
 				if !isAospTradefed() {
+					cmd = append(cmd, "--cts-branch", ctsBranch, "--cts-build-flavor", ctsTarget)
+					ctsBuildForLogging := ctsBuild
+					if ctsBuild != "" {
+						cmd = append(cmd, "--cts-build-id", ctsBuild)
+					} else {
+						ctsBuildForLogging = "(latest build)"
+					}
 					logger.Printf("Setting test info from execution metadata of test: %s, branch/target/build: %s/%s/%s",
-						testName, ctsBranch, ctsTarget, ctsBuild)
-					cmd = append(cmd, "--cts-branch", ctsBranch, "--cts-build-flavor", ctsTarget,
-						"--cts-build-id", ctsBuild)
+						testName, ctsBranch, ctsTarget, ctsBuildForLogging)
 				}
 			} else {
 				logger.Println("Missing test info in execution metadata of test: ", testName)
