@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aff61ff_d36bf695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:26:45Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3d1ae01ddf552fc9b923dc3f0e58bedc955e4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead25f66_eb2dd2ad",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:26:45Z",
+      "side": 1,
+      "message": "i do not think we need separate function for that as we can inline 2 checks like\n```\nuartname :\u003d req.GetDolosId().GetDolosUartName()\nserial :\u003d req.GetStationId().GetServoSerial()\nif uartname \u003d\u003d \"\" \u0026\u0026 serial \u003d\u003d \"\" {\n   error\n}\n```",
+      "range": {
+        "startLine": 693,
+        "startChar": 4,
+        "endLine": 693,
+        "endChar": 58
+      },
+      "revId": "3d1ae01ddf552fc9b923dc3f0e58bedc955e4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920670d7_b1925707",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-29T01:26:45Z",
+      "side": 1,
+      "message": "can we extract dolos functions to a separate file as this become big.",
+      "revId": "3d1ae01ddf552fc9b923dc3f0e58bedc955e4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
