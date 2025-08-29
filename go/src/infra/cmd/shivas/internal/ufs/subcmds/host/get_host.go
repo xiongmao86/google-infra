@@ -137,6 +137,8 @@ func (c *getHost) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TagFilterName, c.tags)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.VlanFilterName, c.vlans)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.StateFilterName, c.states)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TypeFilterName,
+		[]string{ufspb.MachineLSEType_MACHINE_LSE_TYPE_CHROME_BROWSER.String(), ufspb.MachineLSEType_MACHINE_LSE_TYPE_ANDROID_HOST.String()})...)
 	return filters
 }
 

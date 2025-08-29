@@ -1695,11 +1695,6 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 	if len(m.GetMachines()) > 1 {
 		machine = strSlicesToStr(m.GetMachines())
 	}
-	// TODO (justinsuen): Omit attached device results for now. Need to refactor
-	// and include attached device lses here as well.
-	if m.GetAttachedDeviceLse() != nil {
-		return nil
-	}
 	if m.GetChromeBrowserMachineLse() != nil {
 		return []string{
 			ufsUtil.RemovePrefix(m.GetName()),

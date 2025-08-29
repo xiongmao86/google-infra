@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
@@ -147,6 +148,8 @@ func (c *getAttachedDeviceMachine) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.DeviceTypeFilterName, c.devicetypes)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.ModelFilterName, c.models)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.BuildTargetFilterName, c.buildTargets)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TypeFilterName,
+		[]string{ufspb.MachineType_MACHINE_TYPE_ATTACHED_DEVICE.String()})...)
 	return filters
 }
 
@@ -179,11 +182,9 @@ func listAttachedDeviceMachines(ctx context.Context, ic ufsAPI.FleetClient, page
 	if err != nil {
 		return nil, "", err
 	}
-	protos := make([]proto.Message, 0)
-	for _, m := range res.GetMachines() {
-		if m.GetAttachedDevice() != nil {
-			protos = append(protos, m)
-		}
+	protos := make([]proto.Message, len(res.GetMachines()))
+	for i, m := range res.GetMachines() {
+		protos[i] = m
 	}
 	return protos, res.GetNextPageToken(), nil
 }

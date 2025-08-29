@@ -179,6 +179,8 @@ func (c *getMachine) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.ModelFilterName, c.models)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.BuildTargetFilterName, c.buildTargets)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.PhaseFilterName, c.phases)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TypeFilterName,
+		[]string{ufspb.MachineType_MACHINE_TYPE_CHROME_BROWSER.String(), ufspb.MachineType_MACHINE_TYPE_SERVER_MACHINE.String()})...)
 	return filters
 }
 
