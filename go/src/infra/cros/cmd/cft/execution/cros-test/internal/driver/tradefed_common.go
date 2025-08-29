@@ -14,6 +14,8 @@ import (
 	"strings"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+
+	commonlib "go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 const (
@@ -105,6 +107,20 @@ func extractTestInfoFromExecutionMetadata(metadata *api.ExecutionMetadata) (bran
 		target = targetFlag
 	}
 	if buildIDFlag, err := extractMetadataFlag(metadata, "extra_build"); err == nil {
+		build = buildIDFlag
+	}
+
+	return
+}
+
+func extractXtsTestInfoFromExecutionMetadata(metadata *api.ExecutionMetadata) (branch string, target string, build string) {
+	if branchFlag, err := extractMetadataFlag(metadata, commonlib.CTSBranchFlag); err == nil {
+		branch = branchFlag
+	}
+	if targetFlag, err := extractMetadataFlag(metadata, commonlib.CTSBuildFlavorFlag); err == nil {
+		target = targetFlag
+	}
+	if buildIDFlag, err := extractMetadataFlag(metadata, commonlib.CTSBuildIdFlag); err == nil {
 		build = buildIDFlag
 	}
 
