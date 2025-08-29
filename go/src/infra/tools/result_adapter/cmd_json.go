@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"os"
 
 	"github.com/maruel/subcommands"
@@ -27,6 +28,11 @@ func cmdJSON() *subcommands.Command {
 		CommandRun: func() subcommands.CommandRun {
 			r := &jsonRun{}
 			r.baseRun.RegisterGlobalFlags()
+			r.Flags.StringVar(&r.scheme, "scheme", "", text.Doc(`
+				The ResultDB Scheme to convert test identifiers into.
+				Currently, the old supported value is "gtest" which is suitable for
+				Google tests, or "" (which does not upload structured test IDs).
+			`))
 			r.Flags.BoolVar(&r.testLocations, "test-location", false, text.Doc(`
 				Flag for set testLocation in each TestResult.
 				If true, testIds will be used as testLocations.
@@ -41,6 +47,7 @@ func cmdJSON() *subcommands.Command {
 type jsonRun struct {
 	baseRun
 
+	scheme        string
 	testLocations bool
 }
 
@@ -55,7 +62,10 @@ func (r *jsonRun) Run(a subcommands.Application, args []string, env subcommands.
 
 func (r *jsonRun) validate() (err error) {
 	if r.artifactDir == "" {
-		return errors.Reason("-artifact-directory is required").Err()
+		return fmt.Errorf("-artifact-directory is required")
+	}
+	if r.scheme != "" && r.scheme != gtestScheme {
+		return fmt.Errorf("unsupported scheme for json subcommand: %q", r.scheme)
 	}
 	return r.baseRun.validate()
 }
@@ -81,7 +91,7 @@ func (r *jsonRun) generateTestResults(ctx context.Context, _ []byte) ([]*sinkpb.
 	}
 
 	// Convert the results to ResultSink native format.
-	trs, err := jsonFormat.ToProtos(ctx, normPathToFullPath, r.testLocations)
+	trs, err := jsonFormat.ToProtos(ctx, normPathToFullPath, r.testLocations, r.scheme)
 	if err != nil {
 		return nil, errors.Annotate(err, "converting as json results format").Err()
 	}

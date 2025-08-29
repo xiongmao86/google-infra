@@ -219,7 +219,8 @@ func TestJSONConversions(t *testing.T) {
 			"relative/path/to/diff.png": "/artifacts/relative/path/to/diff.png",
 		}
 
-		testResults, err := results.ToProtos(ctx, normPathToFullPath, true)
+		scheme := ""
+		testResults, err := results.ToProtos(ctx, normPathToFullPath, true, scheme)
 		assert.NoErr(t, err)
 
 		assertTestResultsResemble(t, testResults, []*sinkpb.TestResult{
@@ -523,6 +524,67 @@ func TestJSONConversions(t *testing.T) {
 						Repo:     chromiumSrcRepo,
 						FileName: "c2/t6.html",
 					},
+				},
+			},
+		})
+	})
+	ftt.Run(`ToProtos works for GTest scheme`, t, func(t *ftt.Test) {
+		results := &JSONTestResults{
+			Version: 3,
+			Tests: map[string]*TestFields{
+				"FooTest.DoesBar": {
+					Actual:   "PASS",
+					Expected: "PASS",
+					Time:     0.3,
+				},
+				"MyInstantiation/FooTest/1.DoesBar": {
+					Actual:   "FAIL",
+					Expected: "PASS",
+					Time:     0.2,
+				},
+			},
+		}
+
+		scheme := gtestScheme
+		testResults, err := results.ToProtos(ctx, nil, false, scheme)
+		assert.NoErr(t, err)
+
+		assertTestResultsResemble(t, testResults, []*sinkpb.TestResult{
+			// Test 1.
+			{
+				TestId: "FooTest.DoesBar",
+				TestIdStructured: &sinkpb.TestIdentifier{
+					FineName:           "FooTest",
+					CaseNameComponents: []string{"DoesBar"},
+				},
+				Status:   pb.TestStatus_PASS,
+				Expected: true,
+				Duration: &duration.Duration{Nanos: 3e8},
+				Tags: pbutil.StringPairs(
+					"json_format_status", "PASS",
+					"test_name", "FooTest.DoesBar",
+					originalFormatTagKey, formatJTR,
+				),
+				TestMetadata: &pb.TestMetadata{
+					Name: "FooTest.DoesBar",
+				},
+			},
+			{
+				TestId: "MyInstantiation/FooTest/1.DoesBar",
+				TestIdStructured: &sinkpb.TestIdentifier{
+					FineName:           "FooTest",
+					CaseNameComponents: []string{"DoesBar/MyInstantiation.1"},
+				},
+				Status:   pb.TestStatus_FAIL,
+				Expected: false,
+				Duration: &duration.Duration{Nanos: 2e8},
+				Tags: pbutil.StringPairs(
+					"json_format_status", "FAIL",
+					"test_name", "MyInstantiation/FooTest/1.DoesBar",
+					originalFormatTagKey, formatJTR,
+				),
+				TestMetadata: &pb.TestMetadata{
+					Name: "MyInstantiation/FooTest/1.DoesBar",
 				},
 			},
 		})

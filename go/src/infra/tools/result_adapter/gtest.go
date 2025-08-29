@@ -225,7 +225,7 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 	globalTags[len(r.GlobalTags)] = pbutil.StringPair(originalFormatTagKey, formatGTest)
 
 	for _, name := range r.DisabledTests {
-		testID, testIDStructured, err := extractGTestParameters(name)
+		testID, testIDStructured, err := rewriteGTestID(name)
 		switch {
 		case syntheticTestTag.In(err):
 			continue
@@ -262,7 +262,7 @@ func (r *GTestResults) ToProtos(ctx context.Context) ([]*sinkpb.TestResult, erro
 		sort.Strings(testNames)
 
 		for _, name := range testNames {
-			testID, testIDStructured, err := extractGTestParameters(name)
+			testID, testIDStructured, err := rewriteGTestID(name)
 			switch {
 			case syntheticTestTag.In(err):
 				continue
@@ -335,8 +335,9 @@ func failureKindFromGTestStatus(s string) (pb.FailureReason_Kind, error) {
 	}
 }
 
-// extractGTestParameters extracts parameters from a test id as a mapping with "param/" keys.
-func extractGTestParameters(testID string) (baseID string, structuredID *sinkpb.TestIdentifier, err error) {
+// rewriteGTestID extracts the test ID to be reported to ResultDB from a raw
+// GTest identifier.
+func rewriteGTestID(testID string) (baseID string, structuredID *sinkpb.TestIdentifier, err error) {
 	var suite, name, instantiation, id string
 
 	// Tests can be only one of type- or value-parametrized, if parametrized at all.
