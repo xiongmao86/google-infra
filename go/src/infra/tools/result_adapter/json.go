@@ -1,16 +1,6 @@
-// Copyright 2020 The LUCI Authors.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//      http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package main
 
@@ -34,6 +24,7 @@ import (
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )
 
+const gtestScheme = "gtest"
 const testNamePrefixKey = "test_name_prefix"
 
 var (
@@ -118,7 +109,7 @@ func (r *JSONTestResults) ConvertFromJSON(reader io.Reader) error {
 // ToProtos converts test results in r to []*sinkpb.TestResult.
 //
 // Does not populate TestResult.Name, TestResult.ResultId or TestResult.TestLocation.
-func (r *JSONTestResults) ToProtos(ctx context.Context, normPathToFullPath map[string]string, testLocations bool) ([]*sinkpb.TestResult, error) {
+func (r *JSONTestResults) ToProtos(ctx context.Context, normPathToFullPath map[string]string, testLocations bool, scheme string) ([]*sinkpb.TestResult, error) {
 	if r.Version != 3 {
 		return nil, errors.Reason("unknown JSON Test Results version %d", r.Version).Err()
 	}
@@ -151,7 +142,7 @@ func (r *JSONTestResults) ToProtos(ctx context.Context, normPathToFullPath map[s
 	buf := &bytes.Buffer{}
 	for _, name := range testNames {
 		// Populate protos.
-		if err := r.Tests[name].toProtos(ctx, &ret, buf, name, globalTags, normPathToFullPath, testLocations); err != nil {
+		if err := r.Tests[name].toProtos(ctx, &ret, buf, name, globalTags, normPathToFullPath, testLocations, scheme); err != nil {
 			return nil, errors.Annotate(err, "test %q failed to convert run fields", name).Err()
 		}
 	}
@@ -296,7 +287,7 @@ func fromJSONStatus(s string) (pb.TestStatus, error) {
 // appends them to dest.
 //
 // Logs unresolved artifacts.
-func (f *TestFields) toProtos(ctx context.Context, dest *[]*sinkpb.TestResult, buf *bytes.Buffer, testName string, globalTags []*pb.StringPair, normPathToFullPath map[string]string, testLocations bool) error {
+func (f *TestFields) toProtos(ctx context.Context, dest *[]*sinkpb.TestResult, buf *bytes.Buffer, testName string, globalTags []*pb.StringPair, normPathToFullPath map[string]string, testLocations bool, scheme string) error {
 	// Process statuses.
 	actualStatuses := strings.Split(f.Actual, " ")
 
@@ -336,6 +327,15 @@ func (f *TestFields) toProtos(ctx context.Context, dest *[]*sinkpb.TestResult, b
 			testName, len(actualStatuses), actualStatuses, len(arts))
 	}
 
+	var structuredTestID *sinkpb.TestIdentifier
+	if scheme == gtestScheme {
+		var err error
+		_, structuredTestID, err = rewriteGTestID(testName)
+		if err != nil {
+			return fmt.Errorf("rewriting GTest test name into structured ID: %s", err)
+		}
+	}
+
 	// Populate protos.
 	for i, runStatus := range actualStatuses {
 		status, err := fromJSONStatus(runStatus)
@@ -350,11 +350,12 @@ func (f *TestFields) toProtos(ctx context.Context, dest *[]*sinkpb.TestResult, b
 		tags = append(tags, globalTags...)
 
 		tr := &sinkpb.TestResult{
-			TestId:       testName,
-			Expected:     expectedSet.Has(runStatus),
-			Status:       status,
-			Tags:         tags,
-			TestMetadata: &pb.TestMetadata{Name: testName},
+			TestId:           testName,
+			TestIdStructured: structuredTestID,
+			Expected:         expectedSet.Has(runStatus),
+			Status:           status,
+			Tags:             tags,
+			TestMetadata:     &pb.TestMetadata{Name: testName},
 		}
 		if testLocations {
 			tr.TestMetadata.Location = &pb.TestLocation{

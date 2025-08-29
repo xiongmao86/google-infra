@@ -818,7 +818,7 @@ Backtrace:
 	ftt.Run(`extractGTestParameters`, t, func(t *ftt.Test) {
 		t.Run(`type parametrized`, func(t *ftt.Test) {
 			t.Run(`with instantiation`, func(t *ftt.Test) {
-				baseID, structuredID, err := extractGTestParameters("MyInstantiation/FooTest/1.DoesBar")
+				baseID, structuredID, err := rewriteGTestID("MyInstantiation/FooTest/1.DoesBar")
 				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/MyInstantiation.1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -828,7 +828,7 @@ Backtrace:
 			})
 
 			t.Run(`without instantiation`, func(t *ftt.Test) {
-				baseID, structuredID, err := extractGTestParameters("FooTest/1.DoesBar")
+				baseID, structuredID, err := rewriteGTestID("FooTest/1.DoesBar")
 				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -840,7 +840,7 @@ Backtrace:
 
 		t.Run(`value parametrized`, func(t *ftt.Test) {
 			t.Run(`with instantiation`, func(t *ftt.Test) {
-				baseID, structuredID, err := extractGTestParameters("MyInstantiation/FooTest.DoesBar/1")
+				baseID, structuredID, err := rewriteGTestID("MyInstantiation/FooTest.DoesBar/1")
 				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/MyInstantiation.1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -850,7 +850,7 @@ Backtrace:
 			})
 
 			t.Run(`without instantiation`, func(t *ftt.Test) {
-				baseID, structuredID, err := extractGTestParameters("FooTest.DoesBar/1")
+				baseID, structuredID, err := rewriteGTestID("FooTest.DoesBar/1")
 				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -861,7 +861,7 @@ Backtrace:
 		})
 
 		t.Run(`not parametrized`, func(t *ftt.Test) {
-			baseID, structuredID, err := extractGTestParameters("FooTest.DoesBar")
+			baseID, structuredID, err := rewriteGTestID("FooTest.DoesBar")
 			assert.NoErr(t, err)
 			assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar"))
 			assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -871,7 +871,7 @@ Backtrace:
 		})
 
 		t.Run(`with magic prefixes`, func(t *ftt.Test) {
-			baseID, structuredID, err := extractGTestParameters("FooTest.PRE_PRE_MANUAL_DoesBar")
+			baseID, structuredID, err := rewriteGTestID("FooTest.PRE_PRE_MANUAL_DoesBar")
 			assert.NoErr(t, err)
 			assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar"))
 			assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
@@ -881,19 +881,19 @@ Backtrace:
 		})
 
 		t.Run(`synthetic parameterized test`, func(t *ftt.Test) {
-			_, _, err := extractGTestParameters("GoogleTestVerification.UninstantiatedParamaterizedTestSuite<Suite>")
+			_, _, err := rewriteGTestID("GoogleTestVerification.UninstantiatedParamaterizedTestSuite<Suite>")
 			assert.Loosely(t, err, should.ErrLike("not a real test"))
 			assert.Loosely(t, syntheticTestTag.In(err), should.BeTrue)
 		})
 
 		t.Run(`synthetic type parameterized test`, func(t *ftt.Test) {
-			_, _, err := extractGTestParameters("GoogleTestVerification.UninstantiatedTypeParamaterizedTestSuite<Suite>")
+			_, _, err := rewriteGTestID("GoogleTestVerification.UninstantiatedTypeParamaterizedTestSuite<Suite>")
 			assert.Loosely(t, err, should.ErrLike("not a real test"))
 			assert.Loosely(t, syntheticTestTag.In(err), should.BeTrue)
 		})
 
 		t.Run(`with unrecognized format`, func(t *ftt.Test) {
-			_, _, err := extractGTestParameters("not_gtest_test")
+			_, _, err := rewriteGTestID("not_gtest_test")
 			assert.Loosely(t, err, should.ErrLike("test id of unknown format"))
 		})
 	})
