@@ -69,6 +69,29 @@
       "parentUuid": "130b7ce1_49df2382",
       "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f2bd83_a313d197",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-08-29T03:00:36Z",
+      "side": 1,
+      "message": "Can you please use underscores (_) for consistency with other parameters?",
+      "range": {
+        "startLine": 115,
+        "startChar": 57,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "53dadeaa7c244e3e0aad7baded8b6b5739425d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
