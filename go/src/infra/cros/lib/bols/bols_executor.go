@@ -48,6 +48,7 @@ const (
 	servoHubFileName      = "devpath"
 	productFileName       = "product"
 	configurationFileName = "configuration"
+	dolosCmd              = "/usr/bin/doloscmd"
 )
 
 // vidPidServoTypes is a mapping of various VID:PID values to servo types.
@@ -216,6 +217,17 @@ func convertVidPidToServoType(vidPid string) (string, error) {
 		return "", errors.Reason("convert vid pid to servo type: servo type for vidPid %q does not exist", vidPid).Err()
 	}
 	return deviceType, nil
+}
+
+// FindDolosUART finds the UART of the Dolos.
+func (r *BolsExecutor) FindDolosUart(ctx context.Context, serialCable string) (string, error) {
+	const dolosSubCmdFindUart = "find-uartname"
+	args := []string{dolosSubCmdFindUart, "--serial", serialCable}
+	out, err := r.Executor.RunCommand(ctx, 20*time.Second, dolosCmd, args...)
+	if err != nil {
+		return "", errors.Annotate(err, "find dolos uart: failed to run %s with args %v: %s", dolosCmd, args, string(out)).Err()
+	}
+	return string(out), nil
 }
 
 // UpdateServoFirmware updates the firmware of a servo device.

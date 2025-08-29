@@ -704,8 +704,28 @@ func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (
 }
 
 // FindDolosUART finds the UART of the Dolos.
-func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
+func (s *service) FindDolosUART(ctx context.Context, req *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
+	s.logger.Println("Receive FindDolosUART Request")
+	if err := validateFindDolosUartRequest(req); err != nil {
+		return nil, s.logAndReturnErr(err)
+	}
+	serialCable := req.GetDolosCableSerial()
+	uart, err := s.bolsExecutor.FindDolosUart(ctx, serialCable)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to find dolos uart: %w", err))
+	}
+	s.logger.Println("Served FindDolosUART Request Successfully")
+	return &bols.FindDolosUARTResponse{
+		DolosUartName: uart,
+	}, nil
+}
+
+// validateFindDolosUARTRequest validates the incoming request for FindDolosUART.
+func validateFindDolosUartRequest(req *bols.FindDolosUARTRequest) error {
+	if req.GetDolosCableSerial() == "" {
+		return errors.New("find dolos uart: dolos_cable_serial must be provided")
+	}
+	return nil
 }
 
 // FindDolosUART finds the UART of the Dolos.

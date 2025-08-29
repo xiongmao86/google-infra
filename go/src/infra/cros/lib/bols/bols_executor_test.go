@@ -270,3 +270,23 @@ func TestUpdateServoFirmware_UpdaterError(t *testing.T) {
 		t.Errorf("Expected error to contain 'failed to update devices', but got: %v", err)
 	}
 }
+
+func TestFindDolosUART_SuccessSerialCable(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	mockExec := newMockCommandExecutor(t)
+	logger := log.New(ioutil.Discard, "", 0)
+	executor := NewBolsExecutor(mockExec, logger)
+
+	expectedUART := "/dev/ttyUSB0"
+	mockExec.addResponse("/usr/bin/doloscmd", []string{"find-uartname", "--serial", "DOLOS456"}, []byte(expectedUART))
+
+	uart, err := executor.FindDolosUart(ctx, "DOLOS456")
+	if err != nil {
+		t.Fatalf("FindDolosUART failed: %v", err)
+	}
+
+	if uart != expectedUART {
+		t.Errorf("Expected UART %q, but got %q", expectedUART, uart)
+	}
+}
