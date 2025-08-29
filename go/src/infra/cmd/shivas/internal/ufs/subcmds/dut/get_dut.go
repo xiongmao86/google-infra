@@ -164,6 +164,8 @@ func (c *getDut) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.PoolsFilterName, c.pools)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.LogicalZoneFilterName, c.logicalzones)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.HiveFilterName, c.hive)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TypeFilterName,
+		[]string{ufspb.MachineLSEType_MACHINE_LSE_TYPE_CHROME_OS.String()})...)
 	return filters
 }
 

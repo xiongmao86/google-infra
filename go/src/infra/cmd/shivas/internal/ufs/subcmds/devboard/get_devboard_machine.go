@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
@@ -119,6 +120,8 @@ func (c *getDevboardMachine) formatFilters() []string {
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.RackFilterName, c.racks)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TagFilterName, c.tags)...)
 	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.DeviceTypeFilterName, c.boardTypes)...)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.TypeFilterName,
+		[]string{ufspb.MachineType_MACHINE_TYPE_DEVBOARD.String()})...)
 	return filters
 }
 
@@ -151,11 +154,9 @@ func listDevboardMachines(ctx context.Context, ic ufsAPI.FleetClient, pageSize i
 	if err != nil {
 		return nil, "", err
 	}
-	protos := make([]proto.Message, 0)
-	for _, m := range res.GetMachines() {
-		if m.GetDevboard() != nil {
-			protos = append(protos, m)
-		}
+	protos := make([]proto.Message, len(res.GetMachines()))
+	for i, m := range res.GetMachines() {
+		protos[i] = m
 	}
 	return protos, res.GetNextPageToken(), nil
 }
