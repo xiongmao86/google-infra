@@ -688,8 +688,34 @@ func (s *service) RunUARTStressTester(ctx context.Context, req *bols.RunUARTStre
 }
 
 // GetDolosVersion returns the current dolos version.
-func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
+func (s *service) GetDolosVersion(ctx context.Context, req *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
+	s.logger.Println("Received GetDolosVersion request")
+	if err := validateGetDolosVersionRequest(req); err != nil {
+		return nil, s.logAndReturnErr(err)
+	}
+	uartname := req.GetDolosId().GetDolosUartName()
+	serial := req.GetStationId().GetServoSerial()
+	version, err := s.bolsExecutor.GetDolosVersion(ctx, uartname, serial)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "get dolos version: %s", err)
+	}
+
+	s.logger.Println("Served GetDolosVersion request successfully")
+	return &bols.GetDolosVersionResponse{Version: version}, nil
+}
+
+// validateGetDolosVersionRequest validates the incoming request for GetDolosVersion.
+func validateGetDolosVersionRequest(req *bols.GetDolosVersionRequest) error {
+	if req == nil {
+		return errors.New("validate get dolos version: request cannot be nil")
+	}
+	if req.GetDolosId() == nil && req.GetStationId() == nil {
+		return errors.New("validate get dolos version: either dolos_id or should not be empty")
+	}
+	if req.GetDolosId().GetDolosUartName() == "" && req.GetStationId().GetServoSerial() == "" {
+		return errors.New("validate get dolos version: either dolos_id or should not be empty")
+	}
+	return nil
 }
 
 // UpdateDolosVersion will update the Dolos version if version does
