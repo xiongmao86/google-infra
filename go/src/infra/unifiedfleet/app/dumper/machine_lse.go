@@ -1,8 +1,13 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package dumper
 
 import (
 	"context"
-	"errors"
+
+	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/unifiedfleet/app/controller"
 	"go.chromium.org/infra/unifiedfleet/app/util"
