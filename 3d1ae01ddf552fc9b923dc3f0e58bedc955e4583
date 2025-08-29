@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69da852_6fea78b1",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-29T19:28:56Z",
+      "side": 1,
+      "message": "will do this once crrev.com/c/6897624 is merged.",
+      "parentUuid": "540fd333_e70cd833",
+      "range": {
+        "startLine": 693,
+        "startChar": 4,
+        "endLine": 693,
+        "endChar": 58
+      },
+      "revId": "3d1ae01ddf552fc9b923dc3f0e58bedc955e4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "920670d7_b1925707",
