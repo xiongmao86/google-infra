@@ -232,6 +232,28 @@ func TestUpdateServoFirmware_Filtered(t *testing.T) {
 	}
 }
 
+func TestGetDolosVersion(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	mockExec := newMockCommandExecutor(t)
+	logger := log.New(ioutil.Discard, "", 0)
+	executor := NewBolsExecutor(mockExec, logger)
+
+	serial := "DOLOS1234"
+	expectedVersion := "1.0.0"
+	mockResponse := []byte(`{"version": "1.0.0"}`)
+	mockExec.addResponse("/usr/bin/doloscmd", []string{"version", "--serial", serial}, mockResponse)
+
+	version, err := executor.GetDolosVersion(ctx, "", serial)
+	if err != nil {
+		t.Fatalf("GetDolosVersion failed: %v", err)
+	}
+
+	if version != expectedVersion {
+		t.Errorf("Expected version %q, but got %q", expectedVersion, version)
+	}
+}
+
 func TestUpdateServoFirmware_UpdaterError(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()

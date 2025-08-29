@@ -688,8 +688,20 @@ func (s *service) RunUARTStressTester(ctx context.Context, req *bols.RunUARTStre
 }
 
 // GetDolosVersion returns the current dolos version.
-func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
+func (s *service) GetDolosVersion(ctx context.Context, req *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
+	s.logger.Println("Received GetDolosVersion request")
+	uartname := req.GetDolosId().GetDolosUartName()
+	serial := req.GetStationId().GetServoSerial()
+	if uartname == "" && serial == "" {
+		return nil, errors.New("validate get dolos version: either dolos_id or should not be empty")
+	}
+	version, err := s.bolsExecutor.GetDolosVersion(ctx, uartname, serial)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "get dolos version: %s", err)
+	}
+
+	s.logger.Println("Served GetDolosVersion request successfully")
+	return &bols.GetDolosVersionResponse{Version: version}, nil
 }
 
 // UpdateDolosVersion will update the Dolos version if version does
