@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"path/filepath"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
@@ -26,8 +27,11 @@ func verify(ctx context.Context, logger *log.Logger, a *args) error {
 	// If no address is provided, start a local test server.
 	if a.lsNexusAddr == "" {
 		var stopLsNexusTestServer func()
+
+		// Create a dedicated directory for the LSNexus server artifacts.
+		lsnexusDir := filepath.Join(a.workingDir, "lsnexus")
 		lsnexusTestServerAddr, stopLsNexusTestServer, err = lsnexusTesting.StartServer(
-			a.workingDir,
+			lsnexusDir,
 			a.board,
 			a.model,
 			nil,
@@ -41,7 +45,7 @@ func verify(ctx context.Context, logger *log.Logger, a *args) error {
 			return fmt.Errorf("failed to start LSNexus test server: %w", err)
 		}
 		defer stopLsNexusTestServer() // Ensure the locally started server is stopped.
-		logger.Printf("LSNexus test server started at: %s for verification", lsnexusTestServerAddr)
+		logger.Printf("LSNexus test server started at: %s for verification (artifacts in %s)", lsnexusTestServerAddr, lsnexusDir)
 	} else {
 		// Use the provided server address.
 		lsnexusTestServerAddr = a.lsNexusAddr
