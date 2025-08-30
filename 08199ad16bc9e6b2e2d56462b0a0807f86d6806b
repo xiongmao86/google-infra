@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f7b45c_23041b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-08-30T03:52:22Z",
+      "side": 1,
+      "message": "This CL add a new option to lsnexus_testing so that lsnexus_testing can start a local bols_satlab for workstations that are connected to servo.",
+      "revId": "08199ad16bc9e6b2e2d56462b0a0807f86d6806b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
