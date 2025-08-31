@@ -11,7 +11,6 @@ import (
 	"net"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"syscall"
 
 	"google.golang.org/grpc"
@@ -147,13 +146,14 @@ func StartServerForTesting(
 	bolsAddr string,
 	port int) (addr string, stopFunc func(), err error) {
 
-	logFile, err := common.CreateLogFile(filepath.Join(artifactDir, "lsnexus_test_server_log.txt"))
+	logFile, err := common.CreateLogFile(artifactDir)
 	if err != nil {
 		return "", nil, fmt.Errorf("failed to create log file: %w", err)
 	}
 	// stopFunc will be responsible for closing logFile
 
 	logger := common.NewLogger(logFile)
+	log.SetOutput(logger.Writer())
 
 	if bolsAddr == "" {
 		logFile.Close() // Clean up log file on early exit
