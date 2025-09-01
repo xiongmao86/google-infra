@@ -208,6 +208,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 					if ctsBuild != "" {
 						cmd = append(cmd, "--cts-build-id", ctsBuild)
 					} else {
+						cmd = append(cmd, "--cts-query-type", "QUERY_LATEST_BUILD")
 						ctsBuildForLogging = "(latest build)"
 					}
 					logger.Printf("Setting test info from execution metadata of test: %s, branch/target/build: %s/%s/%s",
