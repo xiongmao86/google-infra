@@ -16,6 +16,24 @@
       "message": "nit: LabelsColumn is missing.",
       "revId": "f6c03590044fa2082f2679f3d4708771039a407b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a490ab_a3f7e32d",
+        "filename": "go/src/infra/fleetconsole/internal/database/android_devicedb/table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-01T13:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320af3a8_f971e9f5",
+      "revId": "f6c03590044fa2082f2679f3d4708771039a407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
