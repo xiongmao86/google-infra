@@ -13,13 +13,26 @@ import (
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
+	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
 func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fleetconsolerpc.CountDevicesRequest) (_ *fleetconsolerpc.CountDevicesResponse, err error) {
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
+	switch req.Platform {
+	case fleetconsolerpc.Platform_UNSPECIFIED, fleetconsolerpc.Platform_CHROMEOS:
+		return countDevicesChromeOS(ctx, frontend.cloudProject, req)
+	case fleetconsolerpc.Platform_ANDROID:
+		return countDevicesAndroid(ctx, req)
+	default:
+		return nil, errors.Fmt("Invalid platform: %s", req.Platform.String())
+	}
+}
 
-	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
+func countDevicesChromeOS(ctx context.Context, cloudProject string, req *fleetconsolerpc.CountDevicesRequest) (_ *fleetconsolerpc.CountDevicesResponse, err error) {
+	realms, err := devicesdb.GetUserRealms(ctx, cloudProject)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch user realms: %w", err))
@@ -40,5 +53,46 @@ func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fle
 	}
 
 	return result, nil
+}
 
+func countDevicesAndroid(ctx context.Context, req *fleetconsolerpc.CountDevicesRequest) (_ *fleetconsolerpc.CountDevicesResponse, err error) {
+	qBuilder, err := queryutils.NewQueryBuilder(androiddevicedb.AndroidDevicesTable).
+		WithCustomSelectClause(
+			queryutils.CountAll(nil),
+
+			queryutils.CountIf("LOWER(state)", nil).Equals("idle"),
+			queryutils.CountIf("LOWER(state)", nil).Equals("busy"),
+			queryutils.CountIf("LOWER(state)", nil).Equals("dying"),
+			queryutils.CountIf("LOWER(state)", nil).Equals("prepping"),
+			queryutils.CountIf("LOWER(state)", nil).Equals("missing"),
+		).WithFromClause().WithWhereClause(req.Filter, nil)
+	if err != nil {
+		return nil, utils.InvalidFilterError(err)
+	}
+
+	q, err := qBuilder.Build(nil)
+	if err != nil {
+		logging.Errorf(ctx, "failed to construct the query: %s", err)
+		return nil, err
+	}
+
+	var result fleetconsolerpc.AndroidCount
+	err = sqldb.MustGetDB(ctx).QueryRowContext(ctx, q.Statement, q.Parameters...).Scan(
+		&result.TotalDevices,
+		&result.IdleDevices,
+		&result.BusyDevices,
+		&result.DyingDevices,
+		&result.PreppingDevices,
+		&result.MissingDevices,
+	)
+	if err != nil {
+		logging.Errorf(ctx, "failed to execute the query: %s", err)
+		return nil, err
+	}
+
+	return &fleetconsolerpc.CountDevicesResponse{
+		Count: &fleetconsolerpc.CountDevicesResponse_AndroidCount{
+			AndroidCount: &result,
+		},
+	}, nil
 }
