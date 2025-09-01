@@ -70,5 +70,22 @@ func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []s
 			NeedsDeploy:      results.NeedsDeploy,
 			NeedsReplacement: results.NeedsReplacement,
 		},
+		Count: &fleetconsolerpc.CountDevicesResponse_ChromeosCount{
+			ChromeosCount: &fleetconsolerpc.ChromeOSCount{
+				Total: results.Total,
+				TaskState: &fleetconsolerpc.TaskStateCounts{
+					Busy: results.Leased,
+					Idle: results.Available,
+				},
+				DeviceState: &fleetconsolerpc.DeviceStateCounts{
+					Ready:            results.Ready,
+					NeedManualRepair: results.NeedManualRepair,
+					NeedRepair:       results.NeedRepair,
+					RepairFailed:     results.RepairFailed,
+					NeedsDeploy:      results.NeedsDeploy,
+					NeedsReplacement: results.NeedsReplacement,
+				},
+			},
+		},
 	}, nil
 }

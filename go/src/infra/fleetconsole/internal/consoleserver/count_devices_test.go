@@ -76,6 +76,23 @@ func TestCountDevices(t *testing.T) {
 				NeedsDeploy:      20,
 				NeedsReplacement: 10,
 			},
+			Count: &fleetconsolerpc.CountDevicesResponse_ChromeosCount{
+				ChromeosCount: &fleetconsolerpc.ChromeOSCount{
+					Total: 190,
+					TaskState: &fleetconsolerpc.TaskStateCounts{
+						Busy: 90,
+						Idle: 100,
+					},
+					DeviceState: &fleetconsolerpc.DeviceStateCounts{
+						Ready:            60,
+						NeedManualRepair: 50,
+						NeedRepair:       40,
+						RepairFailed:     30,
+						NeedsDeploy:      20,
+						NeedsReplacement: 10,
+					},
+				},
+			},
 		}))
 	})
 }
