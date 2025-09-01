@@ -229,6 +229,7 @@ message CountDevicesRequest {
   // See: AIP-160 (https://google.aip.dev/160) for the syntax
   // Same filter format as ListDevicesRequest
   string filter = 1;
+  Platform platform = 2;
 }
 
 message CountDevicesResponse {
@@ -236,6 +237,26 @@ message CountDevicesResponse {
 
   TaskStateCounts task_state = 2;
   DeviceStateCounts device_state = 3;
+
+  oneof count {
+    ChromeOSCount chromeos_count = 4;
+    AndroidCount android_count = 5;
+  }
+}
+
+message ChromeOSCount {
+  TaskStateCounts task_state = 1;
+  DeviceStateCounts device_state = 2;
+}
+
+message AndroidCount {
+  int32 total_devices = 1;
+
+  int32 idle_devices = 2;
+  int32 busy_devices = 3;
+  int32 dying_devices = 4;
+  int32 prepping_devices = 5;
+  int32 missing_devices = 6;
 }
 
 message TaskStateCounts {
@@ -468,9 +489,10 @@ message UpdateAndroidDevicesRequest {
 message UpdateAndroidDevicesResponse {}
 
 enum Platform {
-  ANDROID = 0;
-  CHROMEOS = 1;
-  CHROMIUM = 2;
+  UNSPECIFIED = 0;
+  ANDROID = 1;
+  CHROMEOS = 2;
+  CHROMIUM = 3;
 }
 
 message ListRepairMetricsRequest {

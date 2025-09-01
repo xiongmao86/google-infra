@@ -29,5 +29,10 @@ func TestSelectClauseBuilder(t *testing.T) {
 			fieldClauseBuilder := CountIf("field", &field).Equals("1")
 			assert.Loosely(t, fieldClauseBuilder.fieldSelectClause, should.Equal("SUM(CASE WHEN field = \"1\" THEN 1 ELSE 0 END)"))
 		})
+		t.Run("CountUnique", func(t *ftt.Test) {
+			var field any
+			fieldClauseBuilder := CountUnique("field", &field)
+			assert.Loosely(t, fieldClauseBuilder.fieldSelectClause, should.Equal("COUNT(DISTINCT field)"))
+		})
 	})
 }

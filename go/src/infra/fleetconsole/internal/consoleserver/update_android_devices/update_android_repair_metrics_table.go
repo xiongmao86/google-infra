@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
 	androidrepairmetricsdb "go.chromium.org/infra/fleetconsole/internal/database/android_repair_metrics_db"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
@@ -54,10 +55,11 @@ func UpdateAndroidRepairMetricsTable(
 }
 
 func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int, int) {
-	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidDevicesTable).
+	qBuilder, err := queryutils.NewQueryBuilder(androiddevicedb.AndroidDevicesTable).
 		WithCustomSelectClause(
-			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"),
-			queryutils.CountAll(nil),
+			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"), //offline
+			queryutils.CountIf("LOWER(state)", nil).In("init", "idle"),               //online
+			queryutils.CountAll(nil), //total
 		).
 		WithWhereClause(fmt.Sprintf(`lab_name = "%s" host_group : "%s" run_target = "%s"`,
 			runTargetLabNameHostGroup.LabName,
