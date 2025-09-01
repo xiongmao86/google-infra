@@ -184,10 +184,14 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 	for _, t := range tests {
 		testName := formatTestName(t.GetTestCase().GetId().GetValue())
 		if !buildInfoReported {
-			// Prefer cts_branch/cts_build_flavor/cts_build_id args if they exist; else fallback to use extra build target.
-			// cts_build_id is optional; empty means use latest build. This is only valid for internal TF runs.
-			ctsBranch, ctsTarget, ctsBuild := extractXtsTestInfoFromExecutionMetadata(metadata)
-			if ctsBranch == "" || ctsTarget == "" || (isAospTradefed() && ctsBuild == "") {
+			var ctsBranch, ctsTarget, ctsBuild string
+			// For internal TF, prefer cts_branch/cts_build_flavor/cts_build_id args if they exist.
+			// cts_build_id is optional; empty means use latest build.
+			if !isAospTradefed() {
+				ctsBranch, ctsTarget, ctsBuild = extractXtsTestInfoFromExecutionMetadata(metadata)
+			}
+			// For AOSP/missing CTS-specific args, use/fallback to extra build target.
+			if ctsBranch == "" || ctsTarget == "" {
 				ctsBranch, ctsTarget, ctsBuild = extractTestInfoFromExecutionMetadata(metadata)
 			}
 
