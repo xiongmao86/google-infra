@@ -1,7 +1,7 @@
 # Silence the false positive vuln report.
 # TODO: Remove this file after we can update to 9.1.0.
 third_party {
-  version: 9.0.4"
+  version: "9.0.4"
   security {
     tag: "NVD-CPE2.3:cpe:/a:qemu:qemu:9.0.4"
     mitigated_security_patch: "CVE-2024-7730"
