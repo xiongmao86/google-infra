@@ -39,3 +39,23 @@ func TestCreateActionWithClock(t *testing.T) {
 		}))
 	})
 }
+
+// TestCreateFailureWithClock tests creating a failure with the testing clock set to 10 seconds after
+// the beginning of time (UTC midnight on 1970-01-01).
+func TestCreateFailureWithClock(t *testing.T) {
+	ftt.Run("test create failure with clock", t, func(t *ftt.Test) {
+		ctx := testsupport.NewTestingContext(context.Background())
+		ctx = identifiers.Use(ctx, identifiers.NewDefault())
+		k := NewKarteFrontend("")
+
+		failure, err := k.CreateFailure(ctx, &kartepb.CreateFailureRequest{
+			Failure: &kartepb.Failure{},
+		})
+		assert.NoErr(t, err)
+		assert.Loosely(t, failure.Name[0:10], should.Match("zzzzUzzzzz"))
+		failure.Name = ""
+		assert.Loosely(t, failure, should.Match(&kartepb.Failure{
+			CreatedTime: scalars.ConvertTimeToTimestampPtr(time.Unix(10, 0)),
+		}))
+	})
+}
