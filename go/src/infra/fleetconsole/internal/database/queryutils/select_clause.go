@@ -33,6 +33,12 @@ func CountAll(binding *any) *FieldSelectClause {
 		binding:           binding,
 	}
 }
+func CountUnique(field string, binding *any) *FieldSelectClause {
+	return &FieldSelectClause{
+		fieldSelectClause: fmt.Sprintf("COUNT(DISTINCT %s)", field),
+		binding:           binding,
+	}
+}
 
 type ConditionalCountClause struct {
 	field   string
@@ -60,7 +66,7 @@ func (c *ConditionalCountClause) LessThan(value string) *FieldSelectClause {
 
 func (c *ConditionalCountClause) toFieldSelectClause(operator string, value string) *FieldSelectClause {
 	return &FieldSelectClause{
-		fieldSelectClause: fmt.Sprintf("SUM(CASE WHEN %s %s \"%s\" THEN 1 ELSE 0 END)", c.field, operator, value),
+		fieldSelectClause: fmt.Sprintf("SUM(CASE WHEN %s %s '%s' THEN 1 ELSE 0 END)", c.field, operator, value),
 		binding:           c.binding,
 	}
 }
