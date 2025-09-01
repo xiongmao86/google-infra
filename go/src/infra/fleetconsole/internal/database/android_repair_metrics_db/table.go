@@ -34,14 +34,6 @@ var (
 		PeakUsage,
 	).Build()
 
-	AndroidDevicesTable = queryutils.NewTableBuilder("android_devices").WithColumns(
-		Id,
-		LabName,
-		HostGroup,
-		RunTarget,
-		State,
-	).Build()
-
 	// AndroidHostsTable
 	AndroidHostsTable = queryutils.NewTableBuilder("android_hosts").WithColumns(
 		Hostname,
