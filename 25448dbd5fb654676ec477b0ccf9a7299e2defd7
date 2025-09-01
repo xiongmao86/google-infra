@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d1349d_4f5fcdd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2025-09-01T13:18:51Z",
+      "side": 1,
+      "message": "LGTM, but I am not familiar with this codebase. Maybe add an additional reviewer if you want.",
+      "revId": "25448dbd5fb654676ec477b0ccf9a7299e2defd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
