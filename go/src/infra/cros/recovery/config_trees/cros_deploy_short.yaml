@@ -2959,6 +2959,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -3527,6 +3534,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -4814,6 +4828,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -5276,6 +5297,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -5757,6 +5785,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -6193,6 +6228,13 @@ plans:
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                  conditions:
+                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Device has Intel AMT ('sample_pass')
+                      dependencies:
+                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -6989,6 +7031,13 @@ plans:
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                  conditions:
+                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: Device has Intel AMT ('sample_pass')
+                      dependencies:
+                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -7481,6 +7530,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -7930,6 +7986,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -8379,6 +8442,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -8828,6 +8898,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -9295,6 +9372,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -9757,6 +9841,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -10405,6 +10496,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -11629,6 +11727,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -12274,6 +12379,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -13076,6 +13188,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -13539,6 +13658,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -14094,6 +14220,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -14768,6 +14901,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -15552,6 +15692,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -16841,6 +16988,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -17676,6 +17830,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -18685,6 +18846,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -19153,6 +19321,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -19621,6 +19796,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -20099,6 +20281,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -20577,6 +20766,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -21058,6 +21254,13 @@ plans:
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Device has Intel AMT ('sample_pass')
+                                          dependencies:
+                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                              conditions:
+                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -21537,6 +21740,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -22014,6 +22224,13 @@ plans:
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Device has Intel AMT ('sample_pass')
+                                          dependencies:
+                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                              conditions:
+                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -22490,6 +22707,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -22943,6 +23167,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -23414,6 +23645,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -23867,6 +24105,13 @@ plans:
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: Device has Intel AMT ('sample_pass')
+                                          dependencies:
+                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                              conditions:
+                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -24341,6 +24586,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -24798,6 +25050,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -25247,6 +25506,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -25700,6 +25966,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -26170,6 +26443,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -26917,6 +27197,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -27727,6 +28014,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -28205,6 +28499,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -29208,6 +29509,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -29667,6 +29975,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -30590,6 +30905,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -31095,6 +31417,13 @@ plans:
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                          conditions:
+                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: Device has Intel AMT ('sample_pass')
+                              dependencies:
+                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -31662,6 +31991,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -32119,6 +32455,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -32568,6 +32911,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -33017,6 +33367,13 @@ plans:
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: Device has Intel AMT ('sample_pass')
+                                  dependencies:
+                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                      conditions:
+                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -33466,6 +33823,13 @@ plans:
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                                  conditions:
+                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: Device has Intel AMT ('sample_pass')
+                                      dependencies:
+                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                                          conditions:
+                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
@@ -33804,6 +34168,14 @@ plans:
                             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+            - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+              conditions:
+                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                - name: Device has Intel AMT ('sample_pass')
+                  dependencies:
+                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
         - name: Android OS checks ('sample_pass')
           conditions:
             - name: Is Android based? ('cros_is_android_based') (ALWAYS_RUN)
@@ -34814,6 +35186,13 @@ plans:
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
+                      conditions:
+                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: Device has Intel AMT ('sample_pass')
+                          dependencies:
+                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
+                              conditions:
+                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')

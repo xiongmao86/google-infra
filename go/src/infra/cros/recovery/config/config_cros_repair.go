@@ -149,6 +149,7 @@ func crosRepairActions() map[string]*Action {
 				"Collect dmesg logs from DUT",
 				"Disable verbose network logging for cellular DUTs",
 				"Verify bootId and compare",
+				"Flex: Is BIOS version supported",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
@@ -5398,6 +5399,10 @@ func crosRepairActions() map[string]*Action {
 		"Flex: Is BIOS version supported": {
 			Docs: []string{
 				"Make sure that AMT auto-repair has been tested with this BIOS.",
+			},
+			Conditions: []string{
+				"Is Flex device",
+				"Device has Intel AMT",
 			},
 			ExecName:      "cros_flex_check_bios_version",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},

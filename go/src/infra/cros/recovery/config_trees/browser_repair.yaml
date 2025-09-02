@@ -7101,6 +7101,32 @@ plans:
                   exec_name: cros_flex_check_bios_version
                   docs:
                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                  conditions:
+                    - name: Is Flex device (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
+                      docs:
+                        - Check that DUT is a Flex board
+                    - name: Device has Intel AMT
+                      exec_name: sample_pass
+                      docs:
+                        - DUT is a Flex device with the AMT manager peripheral.
+                      dependencies:
+                        - name: Are AMT details known (ALWAYS_RUN)
+                          exec_name: cros_flex_amt_known
+                          docs:
+                            - Check if the DUT has the AMT manager peripheral.
+                            - Does not verify the health of AMT itself.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -9750,6 +9776,32 @@ plans:
                   exec_name: cros_flex_check_bios_version
                   docs:
                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                  conditions:
+                    - name: Is Flex device (RUN_ONCE)
+                      exec_name: dut_check_board
+                      exec_args:
+                        - string_values:aurora,reven
+                        - invert_result:false
+                      docs:
+                        - Check that DUT is a Flex board
+                    - name: Device has Intel AMT
+                      exec_name: sample_pass
+                      docs:
+                        - DUT is a Flex device with the AMT manager peripheral.
+                      dependencies:
+                        - name: Are AMT details known (ALWAYS_RUN)
+                          exec_name: cros_flex_amt_known
+                          docs:
+                            - Check if the DUT has the AMT manager peripheral.
+                            - Does not verify the health of AMT itself.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -11438,6 +11490,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -12971,6 +13049,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -14504,6 +14608,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -16037,6 +16167,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -17667,6 +17823,32 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
+                        - name: Device has Intel AMT
+                          exec_name: sample_pass
+                          docs:
+                            - DUT is a Flex device with the AMT manager peripheral.
+                          dependencies:
+                            - name: Are AMT details known (ALWAYS_RUN)
+                              exec_name: cros_flex_amt_known
+                              docs:
+                                - Check if the DUT has the AMT manager peripheral.
+                                - Does not verify the health of AMT itself.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -19253,6 +19435,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -21473,6 +21681,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -25723,6 +25957,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -27924,6 +28184,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -30652,6 +30938,32 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
+                        - name: Device has Intel AMT
+                          exec_name: sample_pass
+                          docs:
+                            - DUT is a Flex device with the AMT manager peripheral.
+                          dependencies:
+                            - name: Are AMT details known (ALWAYS_RUN)
+                              exec_name: cros_flex_amt_known
+                              docs:
+                                - Check if the DUT has the AMT manager peripheral.
+                                - Does not verify the health of AMT itself.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -32225,6 +32537,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -34130,6 +34468,32 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
+                        - name: Device has Intel AMT
+                          exec_name: sample_pass
+                          docs:
+                            - DUT is a Flex device with the AMT manager peripheral.
+                          dependencies:
+                            - name: Are AMT details known (ALWAYS_RUN)
+                              exec_name: cros_flex_amt_known
+                              docs:
+                                - Check if the DUT has the AMT manager peripheral.
+                                - Does not verify the health of AMT itself.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -36428,6 +36792,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -39114,6 +39504,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -43565,6 +43981,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -46452,6 +46894,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -49950,6 +50418,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -51531,6 +52025,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -53113,6 +53633,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -54724,6 +55270,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -56333,6 +56905,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -57955,6 +58553,32 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
+                                        - name: Device has Intel AMT
+                                          exec_name: sample_pass
+                                          docs:
+                                            - DUT is a Flex device with the AMT manager peripheral.
+                                          dependencies:
+                                            - name: Are AMT details known (ALWAYS_RUN)
+                                              exec_name: cros_flex_amt_known
+                                              docs:
+                                                - Check if the DUT has the AMT manager peripheral.
+                                                - Does not verify the health of AMT itself.
+                                              conditions:
+                                                - name: Is Flex device (RUN_ONCE)
+                                                  exec_name: dut_check_board
+                                                  exec_args:
+                                                    - string_values:aurora,reven
+                                                    - invert_result:false
+                                                  docs:
+                                                    - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -59566,6 +60190,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -61173,6 +61823,32 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
+                                        - name: Device has Intel AMT
+                                          exec_name: sample_pass
+                                          docs:
+                                            - DUT is a Flex device with the AMT manager peripheral.
+                                          dependencies:
+                                            - name: Are AMT details known (ALWAYS_RUN)
+                                              exec_name: cros_flex_amt_known
+                                              docs:
+                                                - Check if the DUT has the AMT manager peripheral.
+                                                - Does not verify the health of AMT itself.
+                                              conditions:
+                                                - name: Is Flex device (RUN_ONCE)
+                                                  exec_name: dut_check_board
+                                                  exec_args:
+                                                    - string_values:aurora,reven
+                                                    - invert_result:false
+                                                  docs:
+                                                    - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -62781,6 +63457,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -64326,6 +65028,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -65920,6 +66648,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -67465,6 +68219,32 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
+                                        - name: Device has Intel AMT
+                                          exec_name: sample_pass
+                                          docs:
+                                            - DUT is a Flex device with the AMT manager peripheral.
+                                          dependencies:
+                                            - name: Are AMT details known (ALWAYS_RUN)
+                                              exec_name: cros_flex_amt_known
+                                              docs:
+                                                - Check if the DUT has the AMT manager peripheral.
+                                                - Does not verify the health of AMT itself.
+                                              conditions:
+                                                - name: Is Flex device (RUN_ONCE)
+                                                  exec_name: dut_check_board
+                                                  exec_args:
+                                                    - string_values:aurora,reven
+                                                    - invert_result:false
+                                                  docs:
+                                                    - Check that DUT is a Flex board
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -69066,6 +69846,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -70634,6 +71440,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -72172,6 +73004,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -73720,6 +74578,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -75356,6 +76240,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -77918,6 +78828,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -80702,6 +81638,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -82314,6 +83276,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -85799,6 +86787,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -87364,6 +88378,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -90617,6 +91657,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -92358,6 +93424,32 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                          conditions:
+                            - name: Is Flex device (RUN_ONCE)
+                              exec_name: dut_check_board
+                              exec_args:
+                                - string_values:aurora,reven
+                                - invert_result:false
+                              docs:
+                                - Check that DUT is a Flex board
+                            - name: Device has Intel AMT
+                              exec_name: sample_pass
+                              docs:
+                                - DUT is a Flex device with the AMT manager peripheral.
+                              dependencies:
+                                - name: Are AMT details known (ALWAYS_RUN)
+                                  exec_name: cros_flex_amt_known
+                                  docs:
+                                    - Check if the DUT has the AMT manager peripheral.
+                                    - Does not verify the health of AMT itself.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -94309,6 +95401,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -95872,6 +96990,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -97405,6 +98549,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -98938,6 +100108,32 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
+                                - name: Device has Intel AMT
+                                  exec_name: sample_pass
+                                  docs:
+                                    - DUT is a Flex device with the AMT manager peripheral.
+                                  dependencies:
+                                    - name: Are AMT details known (ALWAYS_RUN)
+                                      exec_name: cros_flex_amt_known
+                                      docs:
+                                        - Check if the DUT has the AMT manager peripheral.
+                                        - Does not verify the health of AMT itself.
+                                      conditions:
+                                        - name: Is Flex device (RUN_ONCE)
+                                          exec_name: dut_check_board
+                                          exec_args:
+                                            - string_values:aurora,reven
+                                            - invert_result:false
+                                          docs:
+                                            - Check that DUT is a Flex board
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -100471,6 +101667,32 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                  conditions:
+                                    - name: Is Flex device (RUN_ONCE)
+                                      exec_name: dut_check_board
+                                      exec_args:
+                                        - string_values:aurora,reven
+                                        - invert_result:false
+                                      docs:
+                                        - Check that DUT is a Flex board
+                                    - name: Device has Intel AMT
+                                      exec_name: sample_pass
+                                      docs:
+                                        - DUT is a Flex device with the AMT manager peripheral.
+                                      dependencies:
+                                        - name: Are AMT details known (ALWAYS_RUN)
+                                          exec_name: cros_flex_amt_known
+                                          docs:
+                                            - Check if the DUT has the AMT manager peripheral.
+                                            - Does not verify the health of AMT itself.
+                                          conditions:
+                                            - name: Is Flex device (RUN_ONCE)
+                                              exec_name: dut_check_board
+                                              exec_args:
+                                                - string_values:aurora,reven
+                                                - invert_result:false
+                                              docs:
+                                                - Check that DUT is a Flex board
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -101608,6 +102830,36 @@ plans:
                             - requests:PROVISION,REIMAGE_BY_USBKEY
                           docs:
                             - Remove REIMAGE_BY_USBKEY and PROVISION repair-requests.
+            - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+              exec_name: cros_flex_check_bios_version
+              docs:
+                - Make sure that AMT auto-repair has been tested with this BIOS.
+              conditions:
+                - name: Is Flex device (RUN_ONCE)
+                  exec_name: dut_check_board
+                  exec_args:
+                    - string_values:aurora,reven
+                    - invert_result:false
+                  docs:
+                    - Check that DUT is a Flex board
+                - name: Device has Intel AMT
+                  exec_name: sample_pass
+                  docs:
+                    - DUT is a Flex device with the AMT manager peripheral.
+                  dependencies:
+                    - name: Are AMT details known (ALWAYS_RUN)
+                      exec_name: cros_flex_amt_known
+                      docs:
+                        - Check if the DUT has the AMT manager peripheral.
+                        - Does not verify the health of AMT itself.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
         - name: Android OS checks
           exec_name: sample_pass
           docs:
@@ -105060,6 +106312,32 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                      conditions:
+                        - name: Is Flex device (RUN_ONCE)
+                          exec_name: dut_check_board
+                          exec_args:
+                            - string_values:aurora,reven
+                            - invert_result:false
+                          docs:
+                            - Check that DUT is a Flex board
+                        - name: Device has Intel AMT
+                          exec_name: sample_pass
+                          docs:
+                            - DUT is a Flex device with the AMT manager peripheral.
+                          dependencies:
+                            - name: Are AMT details known (ALWAYS_RUN)
+                              exec_name: cros_flex_amt_known
+                              docs:
+                                - Check if the DUT has the AMT manager peripheral.
+                                - Does not verify the health of AMT itself.
+                              conditions:
+                                - name: Is Flex device (RUN_ONCE)
+                                  exec_name: dut_check_board
+                                  exec_args:
+                                    - string_values:aurora,reven
+                                    - invert_result:false
+                                  docs:
+                                    - Check that DUT is a Flex board
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
