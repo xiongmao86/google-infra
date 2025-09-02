@@ -37,6 +37,7 @@ const (
 	ChromeOSDeviceType_DEVICE_CHROMEBOOK                 ChromeOSDeviceType = 1
 	ChromeOSDeviceType_DEVICE_LABSTATION                 ChromeOSDeviceType = 2
 	ChromeOSDeviceType_DEVICE_SERVO                      ChromeOSDeviceType = 3
+	ChromeOSDeviceType_DEVICE_DEVBOARD                   ChromeOSDeviceType = 4
 )
 
 // Enum value maps for ChromeOSDeviceType.
@@ -46,12 +47,14 @@ var (
 		1: "DEVICE_CHROMEBOOK",
 		2: "DEVICE_LABSTATION",
 		3: "DEVICE_SERVO",
+		4: "DEVICE_DEVBOARD",
 	}
 	ChromeOSDeviceType_value = map[string]int32{
 		"CHROME_OS_DEVICE_TYPE_UNSPECIFIED": 0,
 		"DEVICE_CHROMEBOOK":                 1,
 		"DEVICE_LABSTATION":                 2,
 		"DEVICE_SERVO":                      3,
+		"DEVICE_DEVBOARD":                   4,
 	}
 )
 
@@ -1000,7 +1003,7 @@ func (x *AttachedDevice) GetSim() *AttachedDevice_SIM {
 
 // Devboard refers to development boards for component firmware testing.
 //
-// Next Tag: 2
+// Next Tag: 7
 type Devboard struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Board:
@@ -1008,6 +1011,9 @@ type Devboard struct {
 	//	*Devboard_Andreiboard
 	//	*Devboard_Icetower
 	//	*Devboard_Dragonclaw
+	//	*Devboard_Dt
+	//	*Devboard_Nt
+	//	*Devboard_H1
 	Board         isDevboard_Board `protobuf_oneof:"board"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1077,6 +1083,33 @@ func (x *Devboard) GetDragonclaw() *Dragonclaw {
 	return nil
 }
 
+func (x *Devboard) GetDt() *Dt {
+	if x != nil {
+		if x, ok := x.Board.(*Devboard_Dt); ok {
+			return x.Dt
+		}
+	}
+	return nil
+}
+
+func (x *Devboard) GetNt() *Nt {
+	if x != nil {
+		if x, ok := x.Board.(*Devboard_Nt); ok {
+			return x.Nt
+		}
+	}
+	return nil
+}
+
+func (x *Devboard) GetH1() *H1 {
+	if x != nil {
+		if x, ok := x.Board.(*Devboard_H1); ok {
+			return x.H1
+		}
+	}
+	return nil
+}
+
 type isDevboard_Board interface {
 	isDevboard_Board()
 }
@@ -1093,11 +1126,29 @@ type Devboard_Dragonclaw struct {
 	Dragonclaw *Dragonclaw `protobuf:"bytes,3,opt,name=dragonclaw,proto3,oneof"`
 }
 
+type Devboard_Dt struct {
+	Dt *Dt `protobuf:"bytes,4,opt,name=dt,proto3,oneof"`
+}
+
+type Devboard_Nt struct {
+	Nt *Nt `protobuf:"bytes,5,opt,name=nt,proto3,oneof"`
+}
+
+type Devboard_H1 struct {
+	H1 *H1 `protobuf:"bytes,6,opt,name=h1,proto3,oneof"`
+}
+
 func (*Devboard_Andreiboard) isDevboard_Board() {}
 
 func (*Devboard_Icetower) isDevboard_Board() {}
 
 func (*Devboard_Dragonclaw) isDevboard_Board() {}
+
+func (*Devboard_Dt) isDevboard_Board() {}
+
+func (*Devboard_Nt) isDevboard_Board() {}
+
+func (*Devboard_H1) isDevboard_Board() {}
 
 // Andreiboard refers to andreiboard type development boards.
 //
@@ -1244,6 +1295,168 @@ func (x *Dragonclaw) GetFingerprintId() string {
 	return ""
 }
 
+// GSC dt devboard
+// Next Tag: 3
+type Dt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Debugger      string                 `protobuf:"bytes,1,opt,name=debugger,proto3" json:"debugger,omitempty"`
+	Gsc           string                 `protobuf:"bytes,2,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Dt) Reset() {
+	*x = Dt{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Dt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Dt) ProtoMessage() {}
+
+func (x *Dt) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Dt.ProtoReflect.Descriptor instead.
+func (*Dt) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *Dt) GetDebugger() string {
+	if x != nil {
+		return x.Debugger
+	}
+	return ""
+}
+
+func (x *Dt) GetGsc() string {
+	if x != nil {
+		return x.Gsc
+	}
+	return ""
+}
+
+// GSC nt devboard
+// Next Tag: 3
+type Nt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Debugger      string                 `protobuf:"bytes,1,opt,name=debugger,proto3" json:"debugger,omitempty"`
+	Gsc           string                 `protobuf:"bytes,2,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Nt) Reset() {
+	*x = Nt{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Nt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Nt) ProtoMessage() {}
+
+func (x *Nt) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Nt.ProtoReflect.Descriptor instead.
+func (*Nt) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *Nt) GetDebugger() string {
+	if x != nil {
+		return x.Debugger
+	}
+	return ""
+}
+
+func (x *Nt) GetGsc() string {
+	if x != nil {
+		return x.Gsc
+	}
+	return ""
+}
+
+// GSC h1 devboard
+// Next Tag: 3
+type H1 struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Debugger      string                 `protobuf:"bytes,1,opt,name=debugger,proto3" json:"debugger,omitempty"`
+	Gsc           string                 `protobuf:"bytes,2,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *H1) Reset() {
+	*x = H1{}
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *H1) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*H1) ProtoMessage() {}
+
+func (x *H1) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use H1.ProtoReflect.Descriptor instead.
+func (*H1) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *H1) GetDebugger() string {
+	if x != nil {
+		return x.Debugger
+	}
+	return ""
+}
+
+func (x *H1) GetGsc() string {
+	if x != nil {
+		return x.Gsc
+	}
+	return ""
+}
+
 // ServerMachine refers to a host device that connects to many testing devices.
 // For now, this only applies to Android lab which connects to many
 // AttachedDevice's
@@ -1269,7 +1482,7 @@ type ServerMachine struct {
 
 func (x *ServerMachine) Reset() {
 	*x = ServerMachine{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[8]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1494,7 @@ func (x *ServerMachine) String() string {
 func (*ServerMachine) ProtoMessage() {}
 
 func (x *ServerMachine) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[8]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1507,7 @@ func (x *ServerMachine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerMachine.ProtoReflect.Descriptor instead.
 func (*ServerMachine) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{8}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ServerMachine) GetModel() string {
@@ -1381,7 +1594,7 @@ type AndroidHostMachine struct {
 
 func (x *AndroidHostMachine) Reset() {
 	*x = AndroidHostMachine{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[9]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1393,7 +1606,7 @@ func (x *AndroidHostMachine) String() string {
 func (*AndroidHostMachine) ProtoMessage() {}
 
 func (x *AndroidHostMachine) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[9]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1406,7 +1619,7 @@ func (x *AndroidHostMachine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AndroidHostMachine.ProtoReflect.Descriptor instead.
 func (*AndroidHostMachine) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{9}
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDescGZIP(), []int{12}
 }
 
 // Storage info for the device
@@ -1421,7 +1634,7 @@ type AttachedDevice_Storage struct {
 
 func (x *AttachedDevice_Storage) Reset() {
 	*x = AttachedDevice_Storage{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1433,7 +1646,7 @@ func (x *AttachedDevice_Storage) String() string {
 func (*AttachedDevice_Storage) ProtoMessage() {}
 
 func (x *AttachedDevice_Storage) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1474,7 +1687,7 @@ type AttachedDevice_SIM struct {
 
 func (x *AttachedDevice_SIM) Reset() {
 	*x = AttachedDevice_SIM{}
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1699,7 @@ func (x *AttachedDevice_SIM) String() string {
 func (*AttachedDevice_SIM) ProtoMessage() {}
 
 func (x *AttachedDevice_SIM) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1609,13 +1822,16 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDes
 	"\rBatteryStatus\x12\x1c\n" +
 	"\x18BATTERY_STATUS_UNDEFINED\x10\x00\x12\x1b\n" +
 	"\x17BATTERY_STATUS_PHYSICAL\x10\x01\x12\x17\n" +
-	"\x13BATTERY_STATUS_FAKE\x10\x02\"\xee\x01\n" +
+	"\x13BATTERY_STATUS_FAKE\x10\x02\"\x84\x03\n" +
 	"\bDevboard\x12K\n" +
 	"\vandreiboard\x18\x01 \x01(\v2'.unifiedfleet.api.v1.models.AndreiboardH\x00R\vandreiboard\x12B\n" +
 	"\bicetower\x18\x02 \x01(\v2$.unifiedfleet.api.v1.models.IcetowerH\x00R\bicetower\x12H\n" +
 	"\n" +
 	"dragonclaw\x18\x03 \x01(\v2&.unifiedfleet.api.v1.models.DragonclawH\x00R\n" +
-	"dragonclawB\a\n" +
+	"dragonclaw\x120\n" +
+	"\x02dt\x18\x04 \x01(\v2\x1e.unifiedfleet.api.v1.models.DtH\x00R\x02dt\x120\n" +
+	"\x02nt\x18\x05 \x01(\v2\x1e.unifiedfleet.api.v1.models.NtH\x00R\x02nt\x120\n" +
+	"\x02h1\x18\x06 \x01(\v2\x1e.unifiedfleet.api.v1.models.H1H\x00R\x02h1B\a\n" +
 	"\x05board\":\n" +
 	"\vAndreiboard\x12+\n" +
 	"\x11ultradebug_serial\x18\x01 \x01(\tR\x10ultradebugSerial\"1\n" +
@@ -1623,7 +1839,16 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDes
 	"\x0efingerprint_id\x18\x01 \x01(\tR\rfingerprintId\"3\n" +
 	"\n" +
 	"Dragonclaw\x12%\n" +
-	"\x0efingerprint_id\x18\x01 \x01(\tR\rfingerprintId\"\xeb\x02\n" +
+	"\x0efingerprint_id\x18\x01 \x01(\tR\rfingerprintId\"2\n" +
+	"\x02Dt\x12\x1a\n" +
+	"\bdebugger\x18\x01 \x01(\tR\bdebugger\x12\x10\n" +
+	"\x03gsc\x18\x02 \x01(\tR\x03gsc\"2\n" +
+	"\x02Nt\x12\x1a\n" +
+	"\bdebugger\x18\x01 \x01(\tR\bdebugger\x12\x10\n" +
+	"\x03gsc\x18\x02 \x01(\tR\x03gsc\"2\n" +
+	"\x02H1\x12\x1a\n" +
+	"\bdebugger\x18\x01 \x01(\tR\bdebugger\x12\x10\n" +
+	"\x03gsc\x18\x02 \x01(\tR\x03gsc\"\xeb\x02\n" +
 	"\rServerMachine\x12\x14\n" +
 	"\x05model\x18\x01 \x01(\tR\x05model\x12\x18\n" +
 	"\astorage\x18\x02 \x01(\x03R\astorage\x12\x16\n" +
@@ -1634,12 +1859,13 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDes
 	"\x16chrome_browser_machine\x18\x06 \x01(\v20.unifiedfleet.api.v1.models.ChromeBrowserMachineH\x00R\x14chromeBrowserMachine\x12b\n" +
 	"\x14android_host_machine\x18\a \x01(\v2..unifiedfleet.api.v1.models.AndroidHostMachineH\x00R\x12androidHostMachineB\b\n" +
 	"\x06device\"\x14\n" +
-	"\x12AndroidHostMachine*{\n" +
+	"\x12AndroidHostMachine*\x90\x01\n" +
 	"\x12ChromeOSDeviceType\x12%\n" +
 	"!CHROME_OS_DEVICE_TYPE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11DEVICE_CHROMEBOOK\x10\x01\x12\x15\n" +
 	"\x11DEVICE_LABSTATION\x10\x02\x12\x10\n" +
-	"\fDEVICE_SERVO\x10\x03*\x9f\x02\n" +
+	"\fDEVICE_SERVO\x10\x03\x12\x13\n" +
+	"\x0fDEVICE_DEVBOARD\x10\x04*\x9f\x02\n" +
 	"\x12AttachedDeviceType\x12$\n" +
 	" ATTACHED_DEVICE_TYPE_UNSPECIFIED\x10\x00\x12$\n" +
 	" ATTACHED_DEVICE_TYPE_APPLE_PHONE\x10\x01\x12&\n" +
@@ -1669,7 +1895,7 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDesc
 }
 
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_goTypes = []any{
 	(ChromeOSDeviceType)(0),           // 0: unifiedfleet.api.v1.models.ChromeOSDeviceType
 	(AttachedDeviceType)(0),           // 1: unifiedfleet.api.v1.models.AttachedDeviceType
@@ -1684,53 +1910,59 @@ var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_goTypes 
 	(*Andreiboard)(nil),               // 10: unifiedfleet.api.v1.models.Andreiboard
 	(*Icetower)(nil),                  // 11: unifiedfleet.api.v1.models.Icetower
 	(*Dragonclaw)(nil),                // 12: unifiedfleet.api.v1.models.Dragonclaw
-	(*ServerMachine)(nil),             // 13: unifiedfleet.api.v1.models.ServerMachine
-	(*AndroidHostMachine)(nil),        // 14: unifiedfleet.api.v1.models.AndroidHostMachine
-	(*AttachedDevice_Storage)(nil),    // 15: unifiedfleet.api.v1.models.AttachedDevice.Storage
-	(*AttachedDevice_SIM)(nil),        // 16: unifiedfleet.api.v1.models.AttachedDevice.SIM
-	(*Location)(nil),                  // 17: unifiedfleet.api.v1.models.Location
-	(*timestamppb.Timestamp)(nil),     // 18: google.protobuf.Timestamp
-	(State)(0),                        // 19: unifiedfleet.api.v1.models.State
-	(*OwnershipData)(nil),             // 20: unifiedfleet.api.v1.models.OwnershipData
-	(*KVMInterface)(nil),              // 21: unifiedfleet.api.v1.models.KVMInterface
-	(*RPMInterface)(nil),              // 22: unifiedfleet.api.v1.models.RPMInterface
-	(*Nic)(nil),                       // 23: unifiedfleet.api.v1.models.Nic
-	(*Drac)(nil),                      // 24: unifiedfleet.api.v1.models.Drac
-	(ChassisXBrandType)(0),            // 25: unifiedfleet.api.v1.models.ChassisXBrandType
-	(api.StorageType)(0),              // 26: chromiumos.test.lab.api.StorageType
+	(*Dt)(nil),                        // 13: unifiedfleet.api.v1.models.Dt
+	(*Nt)(nil),                        // 14: unifiedfleet.api.v1.models.Nt
+	(*H1)(nil),                        // 15: unifiedfleet.api.v1.models.H1
+	(*ServerMachine)(nil),             // 16: unifiedfleet.api.v1.models.ServerMachine
+	(*AndroidHostMachine)(nil),        // 17: unifiedfleet.api.v1.models.AndroidHostMachine
+	(*AttachedDevice_Storage)(nil),    // 18: unifiedfleet.api.v1.models.AttachedDevice.Storage
+	(*AttachedDevice_SIM)(nil),        // 19: unifiedfleet.api.v1.models.AttachedDevice.SIM
+	(*Location)(nil),                  // 20: unifiedfleet.api.v1.models.Location
+	(*timestamppb.Timestamp)(nil),     // 21: google.protobuf.Timestamp
+	(State)(0),                        // 22: unifiedfleet.api.v1.models.State
+	(*OwnershipData)(nil),             // 23: unifiedfleet.api.v1.models.OwnershipData
+	(*KVMInterface)(nil),              // 24: unifiedfleet.api.v1.models.KVMInterface
+	(*RPMInterface)(nil),              // 25: unifiedfleet.api.v1.models.RPMInterface
+	(*Nic)(nil),                       // 26: unifiedfleet.api.v1.models.Nic
+	(*Drac)(nil),                      // 27: unifiedfleet.api.v1.models.Drac
+	(ChassisXBrandType)(0),            // 28: unifiedfleet.api.v1.models.ChassisXBrandType
+	(api.StorageType)(0),              // 29: chromiumos.test.lab.api.StorageType
 }
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_depIdxs = []int32{
-	17, // 0: unifiedfleet.api.v1.models.Machine.location:type_name -> unifiedfleet.api.v1.models.Location
+	20, // 0: unifiedfleet.api.v1.models.Machine.location:type_name -> unifiedfleet.api.v1.models.Location
 	6,  // 1: unifiedfleet.api.v1.models.Machine.chrome_browser_machine:type_name -> unifiedfleet.api.v1.models.ChromeBrowserMachine
 	7,  // 2: unifiedfleet.api.v1.models.Machine.chromeos_machine:type_name -> unifiedfleet.api.v1.models.ChromeOSMachine
 	8,  // 3: unifiedfleet.api.v1.models.Machine.attached_device:type_name -> unifiedfleet.api.v1.models.AttachedDevice
 	9,  // 4: unifiedfleet.api.v1.models.Machine.devboard:type_name -> unifiedfleet.api.v1.models.Devboard
-	13, // 5: unifiedfleet.api.v1.models.Machine.server_machine:type_name -> unifiedfleet.api.v1.models.ServerMachine
-	18, // 6: unifiedfleet.api.v1.models.Machine.update_time:type_name -> google.protobuf.Timestamp
-	19, // 7: unifiedfleet.api.v1.models.Machine.resource_state:type_name -> unifiedfleet.api.v1.models.State
-	20, // 8: unifiedfleet.api.v1.models.Machine.ownership:type_name -> unifiedfleet.api.v1.models.OwnershipData
-	21, // 9: unifiedfleet.api.v1.models.ChromeBrowserMachine.kvm_interface:type_name -> unifiedfleet.api.v1.models.KVMInterface
-	22, // 10: unifiedfleet.api.v1.models.ChromeBrowserMachine.rpm_interface:type_name -> unifiedfleet.api.v1.models.RPMInterface
-	23, // 11: unifiedfleet.api.v1.models.ChromeBrowserMachine.nic_objects:type_name -> unifiedfleet.api.v1.models.Nic
-	24, // 12: unifiedfleet.api.v1.models.ChromeBrowserMachine.drac_object:type_name -> unifiedfleet.api.v1.models.Drac
+	16, // 5: unifiedfleet.api.v1.models.Machine.server_machine:type_name -> unifiedfleet.api.v1.models.ServerMachine
+	21, // 6: unifiedfleet.api.v1.models.Machine.update_time:type_name -> google.protobuf.Timestamp
+	22, // 7: unifiedfleet.api.v1.models.Machine.resource_state:type_name -> unifiedfleet.api.v1.models.State
+	23, // 8: unifiedfleet.api.v1.models.Machine.ownership:type_name -> unifiedfleet.api.v1.models.OwnershipData
+	24, // 9: unifiedfleet.api.v1.models.ChromeBrowserMachine.kvm_interface:type_name -> unifiedfleet.api.v1.models.KVMInterface
+	25, // 10: unifiedfleet.api.v1.models.ChromeBrowserMachine.rpm_interface:type_name -> unifiedfleet.api.v1.models.RPMInterface
+	26, // 11: unifiedfleet.api.v1.models.ChromeBrowserMachine.nic_objects:type_name -> unifiedfleet.api.v1.models.Nic
+	27, // 12: unifiedfleet.api.v1.models.ChromeBrowserMachine.drac_object:type_name -> unifiedfleet.api.v1.models.Drac
 	0,  // 13: unifiedfleet.api.v1.models.ChromeOSMachine.device_type:type_name -> unifiedfleet.api.v1.models.ChromeOSDeviceType
-	25, // 14: unifiedfleet.api.v1.models.ChromeOSMachine.cbx_feature_type:type_name -> unifiedfleet.api.v1.models.ChassisXBrandType
-	26, // 15: unifiedfleet.api.v1.models.ChromeOSMachine.storage_type:type_name -> chromiumos.test.lab.api.StorageType
+	28, // 14: unifiedfleet.api.v1.models.ChromeOSMachine.cbx_feature_type:type_name -> unifiedfleet.api.v1.models.ChassisXBrandType
+	29, // 15: unifiedfleet.api.v1.models.ChromeOSMachine.storage_type:type_name -> chromiumos.test.lab.api.StorageType
 	1,  // 16: unifiedfleet.api.v1.models.AttachedDevice.device_type:type_name -> unifiedfleet.api.v1.models.AttachedDeviceType
 	3,  // 17: unifiedfleet.api.v1.models.AttachedDevice.battery_status:type_name -> unifiedfleet.api.v1.models.AttachedDevice.BatteryStatus
-	15, // 18: unifiedfleet.api.v1.models.AttachedDevice.storage:type_name -> unifiedfleet.api.v1.models.AttachedDevice.Storage
-	16, // 19: unifiedfleet.api.v1.models.AttachedDevice.sim:type_name -> unifiedfleet.api.v1.models.AttachedDevice.SIM
+	18, // 18: unifiedfleet.api.v1.models.AttachedDevice.storage:type_name -> unifiedfleet.api.v1.models.AttachedDevice.Storage
+	19, // 19: unifiedfleet.api.v1.models.AttachedDevice.sim:type_name -> unifiedfleet.api.v1.models.AttachedDevice.SIM
 	10, // 20: unifiedfleet.api.v1.models.Devboard.andreiboard:type_name -> unifiedfleet.api.v1.models.Andreiboard
 	11, // 21: unifiedfleet.api.v1.models.Devboard.icetower:type_name -> unifiedfleet.api.v1.models.Icetower
 	12, // 22: unifiedfleet.api.v1.models.Devboard.dragonclaw:type_name -> unifiedfleet.api.v1.models.Dragonclaw
-	6,  // 23: unifiedfleet.api.v1.models.ServerMachine.chrome_browser_machine:type_name -> unifiedfleet.api.v1.models.ChromeBrowserMachine
-	14, // 24: unifiedfleet.api.v1.models.ServerMachine.android_host_machine:type_name -> unifiedfleet.api.v1.models.AndroidHostMachine
-	4,  // 25: unifiedfleet.api.v1.models.AttachedDevice.SIM.types:type_name -> unifiedfleet.api.v1.models.AttachedDevice.SIM.SIMType
-	26, // [26:26] is the sub-list for method output_type
-	26, // [26:26] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	13, // 23: unifiedfleet.api.v1.models.Devboard.dt:type_name -> unifiedfleet.api.v1.models.Dt
+	14, // 24: unifiedfleet.api.v1.models.Devboard.nt:type_name -> unifiedfleet.api.v1.models.Nt
+	15, // 25: unifiedfleet.api.v1.models.Devboard.h1:type_name -> unifiedfleet.api.v1.models.H1
+	6,  // 26: unifiedfleet.api.v1.models.ServerMachine.chrome_browser_machine:type_name -> unifiedfleet.api.v1.models.ChromeBrowserMachine
+	17, // 27: unifiedfleet.api.v1.models.ServerMachine.android_host_machine:type_name -> unifiedfleet.api.v1.models.AndroidHostMachine
+	4,  // 28: unifiedfleet.api.v1.models.AttachedDevice.SIM.types:type_name -> unifiedfleet.api.v1.models.AttachedDevice.SIM.SIMType
+	29, // [29:29] is the sub-list for method output_type
+	29, // [29:29] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_init() }
@@ -1755,8 +1987,11 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_init() 
 		(*Devboard_Andreiboard)(nil),
 		(*Devboard_Icetower)(nil),
 		(*Devboard_Dragonclaw)(nil),
+		(*Devboard_Dt)(nil),
+		(*Devboard_Nt)(nil),
+		(*Devboard_H1)(nil),
 	}
-	file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[8].OneofWrappers = []any{
+	file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_msgTypes[11].OneofWrappers = []any{
 		(*ServerMachine_ChromeBrowserMachine)(nil),
 		(*ServerMachine_AndroidHostMachine)(nil),
 	}
@@ -1766,7 +2001,7 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_init() 
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDesc), len(file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   12,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

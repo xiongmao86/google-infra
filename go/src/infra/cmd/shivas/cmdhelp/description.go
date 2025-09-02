@@ -2443,6 +2443,10 @@ Examples:
 shivas add peripheral-amt -dut {DUT name} -amt-hostname {amt hostname} -use-tls
 shivas delete peripheral-amt -dut {DUT name}
 `
+	// Devboard help texts
+	DevboardBoardHelpText    string = "Board name of devboard, for example dt, nt, h1"
+	DevboardDebuggerHelpText string = "Debugger serial of devboard"
+	DevboardGscHelpText      string = "GSC serial of devboard"
 )
 
 func CronTriggerAvailableJobsString() string {

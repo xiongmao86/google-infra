@@ -14105,7 +14105,10 @@ type FleetClient interface {
 	DeleteVlan(ctx context.Context, in *DeleteVlanRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// ImportOSVlans imports the ChromeOS vlans, ips, and dhcp configs.
 	ImportOSVlans(ctx context.Context, in *ImportOSVlansRequest, opts ...grpc.CallOption) (*status.Status, error)
-	// FixVlan fixes a vlan with incorrect IP address allocations.
+	// TEMPORARY: FixVlan fixes a vlan with incorrect IP address allocations.
+	// This RPC is meant to be used only members of the Fleet SW team to help
+	// with fixing b/437885587.
+	// TODO: b/437885587 - Remove this RPC once b/437885587 is fully resolved.
 	FixVlan(ctx context.Context, in *FixVlanRequest, opts ...grpc.CallOption) (*FixVlanResponse, error)
 	// UpdateState updates the state for a resource.
 	// If the state doesn't exist before, it will create the state record for the resource.
@@ -16910,7 +16913,10 @@ type FleetServer interface {
 	DeleteVlan(context.Context, *DeleteVlanRequest) (*emptypb.Empty, error)
 	// ImportOSVlans imports the ChromeOS vlans, ips, and dhcp configs.
 	ImportOSVlans(context.Context, *ImportOSVlansRequest) (*status.Status, error)
-	// FixVlan fixes a vlan with incorrect IP address allocations.
+	// TEMPORARY: FixVlan fixes a vlan with incorrect IP address allocations.
+	// This RPC is meant to be used only members of the Fleet SW team to help
+	// with fixing b/437885587.
+	// TODO: b/437885587 - Remove this RPC once b/437885587 is fully resolved.
 	FixVlan(context.Context, *FixVlanRequest) (*FixVlanResponse, error)
 	// UpdateState updates the state for a resource.
 	// If the state doesn't exist before, it will create the state record for the resource.

@@ -176,6 +176,11 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.Var(utils.CSVString(&c.modemInfo), "modeminfo", cmdhelp.ModemInfoHelpText+". "+cmdhelp.ClearFieldHelpText)
 		c.Flags.Var(utils.CSVStringList(&c.simInfo), "siminfo", cmdhelp.SimInfoHelpText+". "+cmdhelp.ClearFieldHelpText)
 
+		// Devboard
+		c.Flags.StringVar(&c.devboardBoard, "devboard-board", "", cmdhelp.DevboardDebuggerHelpText)
+		c.Flags.StringVar(&c.devboardDebugger, "devboard-debugger", "", cmdhelp.DevboardDebuggerHelpText)
+		c.Flags.StringVar(&c.devboardGsc, "devboard-gsc", "", cmdhelp.DevboardGscHelpText)
+
 		// Scheduling
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
 		c.Flags.StringVar(&c.deployBBProject, "deploy-project", "chromeos", "LUCI project to run deploy in. Defaults to `chromeos`")
@@ -245,6 +250,11 @@ type updateDUT struct {
 	modemInfo           []string
 	simInfo             [][]string
 	starfishSlotMapping string
+
+	// Devboard fields
+	devboardBoard    string
+	devboardDebugger string
+	devboardGsc      string
 
 	// For use in determining if a flag is set
 	flagInputs map[string]bool
@@ -524,6 +534,10 @@ func (c updateDUT) validateArgs() error {
 		if c.logicalZone != "" && !ufsUtil.IsLogicalZone(c.logicalZone) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid logical zone, please check help info for '-logicalzone'.", c.logicalZone)
 		}
+
+		if (c.devboardDebugger != "" || c.devboardGsc != "") && c.devboardBoard == "" {
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\ndevboard-board is required for devboard updates")
+		}
 	}
 	if c.newSpecsFile != "" {
 		// Helper function to return the formatted error.
@@ -572,7 +586,16 @@ func (c *updateDUT) parseArgs() ([]*ufsAPI.UpdateMachineLSERequest, error) {
 		}}, nil
 	}
 
-	lse, mask, err := c.initializeLSEAndMask(nil)
+	var lse *ufspb.MachineLSE
+	var mask *field_mask.FieldMask
+	var err error
+
+	if c.devboardBoard != "" {
+		lse, mask, err = c.initializeDevboardLSEAndMask(nil)
+	} else {
+		lse, mask, err = c.initializeLSEAndMask(nil)
+	}
+
 	if err != nil {
 		return nil, err
 	}
@@ -1075,6 +1098,128 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 	// Check if nothing is being updated. Updating with an empty mask overwrites everything.
 	if !c.forceDeploy && (len(mask.Paths) == 0 || mask.Paths[0] == "") {
 		return nil, nil, cmdlib.NewQuietUsageError(c.Flags, "Nothing to update")
+	}
+
+	return lse, mask, nil
+}
+
+func (c *updateDUT) initializeDevboardLSEAndMask(recMap map[string]string) (*ufspb.MachineLSE, *field_mask.FieldMask, error) {
+	var name, hive, debugger, gsc string
+	var pools, machines []string
+	if recMap != nil {
+		// CSV map. Assign all the params to the variables.
+		name = recMap["name"]
+		machines = []string{recMap["asset"]}
+		pools = strings.Fields(recMap["pools"])
+		hive = recMap["hive"]
+		debugger = recMap["debugger"]
+		gsc = recMap["gsc"]
+	} else {
+		// command line parameters. Update vars with the correct values.
+		name = c.hostname
+		machines = []string{c.machine}
+		pools = c.pools
+		hive = c.hive
+		debugger = c.devboardDebugger
+		gsc = c.devboardGsc
+	}
+
+	// Generate lse and mask
+	lse := &ufspb.MachineLSE{
+		Lse: &ufspb.MachineLSE_ChromeosMachineLse{
+			ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{
+				ChromeosLse: &ufspb.ChromeOSMachineLSE_DeviceLse{
+					DeviceLse: &ufspb.ChromeOSDeviceLSE{
+						Device: &ufspb.ChromeOSDeviceLSE_Devboard{
+							Devboard: &chromeosLab.Devboard{},
+						},
+					},
+				},
+			},
+		},
+	}
+	mask := &field_mask.FieldMask{}
+	lse.Name = name
+	lse.Hostname = name
+
+	// Check if machines are being updated.
+	if len(machines) > 0 && machines[0] != "" {
+		lse.Machines = machines
+		mask.Paths = append(mask.Paths, machinesPath)
+	}
+
+	// Check if debugger field is being updated.
+	if debugger != "" {
+		mask.Paths = append(mask.Paths, "devboard.debugger")
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Debugger = debugger
+	}
+
+	// Check if gsc field is being updated.
+	if gsc != "" {
+		mask.Paths = append(mask.Paths, "devboard.gsc")
+		lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Gsc = gsc
+	}
+
+	// Check and update pools if required.
+	if len(pools) > 0 && pools[0] != "" {
+		mask.Paths = append(mask.Paths, "devboard.pools")
+		// Check if user is clearing the pool
+		if ufsUtil.ContainsAnyStrings(pools, utils.ClearFieldValue) {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = nil
+		} else {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = pools
+		}
+	}
+
+	// Check if hive field is being updated.
+	if hive != "" {
+		mask.Paths = append(mask.Paths, "devboard.hive")
+		if hive != utils.ClearFieldValue {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Hive = hive
+		} else {
+			lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Hive = ""
+		}
+	}
+
+	// Check if description field is being updated/cleared.
+	if c.description != "" {
+		mask.Paths = append(mask.Paths, descriptionPath)
+		if c.description != utils.ClearFieldValue {
+			lse.Description = c.description
+		} else {
+			lse.Description = ""
+		}
+	}
+
+	// Check if deployment ticket is being updated/cleared.
+	if c.deploymentTicket != "" {
+		mask.Paths = append(mask.Paths, ticketPath)
+		if c.deploymentTicket != utils.ClearFieldValue {
+			lse.DeploymentTicket = c.deploymentTicket
+		} else {
+			lse.DeploymentTicket = ""
+		}
+	}
+
+	// Check if tags are being appended/deleted. Tags can either be appended or cleared.
+	if len(c.tags) > 0 {
+		mask.Paths = append(mask.Paths, tagsPath)
+		lse.Tags = c.tags
+		// Check if utils.ClearFieldValue is included in any of the tags.
+		if ufsUtil.ContainsAnyStrings(c.tags, utils.ClearFieldValue) {
+			lse.Tags = nil
+		}
+	}
+
+	// Check if logical zone is being updated.
+	if c.logicalZone != "" {
+		mask.Paths = append(mask.Paths, logicalZonePath)
+		lse.LogicalZone = ufsUtil.ToLogicalZone(c.logicalZone)
+	}
+
+	// Check if nothing is being updated. Updating with an empty mask overwrites everything.
+	if !c.forceDeploy && (len(mask.Paths) == 0 || mask.Paths[0] == "") {
+		return nil, nil, cmdlib.NewQuietUsageError(c.Flags, "Nothing to update for devboard")
 	}
 
 	return lse, mask, nil
