@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	luciauth "go.chromium.org/luci/server/auth"
 )
@@ -261,7 +262,7 @@ func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader, 
 
 // TestRunnerBBReqToSchedukeReq converts a ScheduleBuildRequest for a
 // test_runner BB build to a Scheduke request.
-func (s *SchedukeClient) TestRunnerBBReqToSchedukeReq(bbReq *buildbucketpb.ScheduleBuildRequest) (*schedukeapi.KeyedTaskRequestEvents, error) {
+func (s *SchedukeClient) TestRunnerBBReqToSchedukeReq(ctx context.Context, bbReq *buildbucketpb.ScheduleBuildRequest) (*schedukeapi.KeyedTaskRequestEvents, error) {
 	bbReqBytes := []byte(protojson.Format(bbReq))
 	compressedReqJSON, err := compressAndEncodeBBReq(bbReqBytes)
 	if err != nil {
@@ -287,6 +288,13 @@ func (s *SchedukeClient) TestRunnerBBReqToSchedukeReq(bbReq *buildbucketpb.Sched
 	deadline, err := timeFromTimestampPBString(deadlineStruct.GetStringValue())
 	if err != nil {
 		return nil, fmt.Errorf("error parsing deadline for ScheduleBuildRequest %v: %w", bbReq, err)
+	}
+	// If the ExecutionTimeout was set (probably by tr_hours), then reduce the
+	// deadline for scheduling to prevent finding a DUT just in time for the task to timeout.
+	if bbReq.ExecutionTimeout != nil {
+		timeout := bbReq.ExecutionTimeout.AsDuration()
+		deadline = deadline.Add(-timeout)
+		logging.Infof(ctx, "Reducing scheduke deadline by ExecutionTimeout %s to %s", timeout, deadline)
 	}
 	tags := bbReq.GetTags()
 	qsAccount := trQSAccount(tags)
