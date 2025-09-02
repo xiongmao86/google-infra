@@ -1,3 +1,7 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package asset
 
 import (
@@ -29,7 +33,7 @@ import (
 // AddAssetCmd add an asset to database
 var AddAssetCmd = &subcommands.Command{
 	UsageLine: "asset [options...]",
-	ShortDesc: "Add an asset(Chromebook, Servo, Labstation)",
+	ShortDesc: "Add an asset(Chromebook, Servo, Labstation, Devboard)",
 	LongDesc:  cmdhelp.AddAssetLongDesc,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addAsset{}
