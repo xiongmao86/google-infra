@@ -197,11 +197,15 @@ const (
 	AssocHostPortPath string = "assocHostPort"
 
 	// Devboard
-	AndreiboardUltradebugSerialPath                    string = "devboard.andreiboard.ultradebug_serial"
+	AndreiboardUltradebugSerialPath string = "devboard.andreiboard.ultradebug_serial"
+	DevboardDebuggerPath            string = "devboard.debugger"
+	DevboardGscPath                 string = "devboard.gsc"
+	DevboardPoolsPath               string = "devboard.pools"
+	DevboardPoolsRemovePath         string = "devboard.pools.remove"
+	DevboardHivePath                string = "devboard.hive"
+
 	ChromeosMachineLseDeviceLseDevboardPoolsPath       string = "chromeos_machine_lse.device_lse.devboard.pools"
 	ChromeosMachineLseDeviceLseDevboardPoolsRemovePath string = "chromeos_machine_lse.device_lse.devboard.pools.remove"
-	DevboardPoolsPath                                  string = "devboard.pools"
-	DevboardPoolsRemovePath                            string = "devboard.pools.remove"
 	// Non-standard
 	PoolsDevboardPath       string = "pools-devboard"
 	PoolsDevboardRemovePath string = "pools-devboard-remove"

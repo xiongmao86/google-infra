@@ -67,6 +67,18 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called CreateLabstation. Hostname: %s", z, machinelse.GetHostname())
 				machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetHostname()
 				return CreateLabstation(ctx, machinelse)
+			case *ufspb.ChromeOSDeviceLSE_Devboard:
+				// The machinelse update is of type chromeos dut
+				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called createDevboard", z)
+				// Capture results for Pub/Sub publishing attempt. Err is not handled here
+				// as it will be handled by the caller.
+				machineLSE, err := CreateDevboard(ctx, machinelse)
+
+				if err == nil {
+					publishLSEsEvent(ctx, "CreateMachineLSE", machineLSE)
+				}
+
+				return machineLSE, err
 			case nil:
 				logging.Errorf(ctx, "CreateMachineLSE[%T]: Expected ChromeOSDeviceLSE to be set", y)
 				return nil, status.Error(codes.InvalidArgument, "Unexpected ChromeOSDeviceLSE type. ChromeOSDeviceLSE is nil")
@@ -362,7 +374,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 
 	// If it's a Devboard
 	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
-		return updateDevboard(ctx, machinelse, mask)
+		return UpdateDevboard(ctx, machinelse, mask)
 	}
 
 	var oldMachinelse *ufspb.MachineLSE
@@ -1538,6 +1550,11 @@ func validateUpdateMachineLSEPoolNames(ctx context.Context, machinelse *ufspb.Ma
 		pools = machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()
 	}
 
+	// If its a Devboard
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
+		pools = machinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetPools()
+	}
+
 	for _, poolName := range pools {
 		if poolName != "" && !util.PoolNameRegex.MatchString(poolName) {
 			return status.Errorf(codes.InvalidArgument, "Invalid Pool Name %s", poolName)
@@ -2467,89 +2484,6 @@ func GetAttachedDeviceData(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.
 		Machine:   machine,
 		DutState:  dutState,
 	}, nil
-}
-
-// updateDevboard updates devboard machinelse in datastore.
-func updateDevboard(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
-	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(machinelse)
-
-		// Get the existing MachineLSE(Devboard).
-		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
-		if err != nil {
-			return errors.Fmt("Failed to get existing MachineLSE: %w", err)
-		}
-		// Validate that we are updating a Devboard. Will lead to segfault later otherwise.
-		if oldMachinelse.GetChromeosMachineLse() == nil || oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard() == nil {
-			return status.Errorf(codes.Aborted, "%s is not a devboard. Cannot update", machinelse.GetName())
-		}
-		// Validate the update mask and process it.
-		if mask != nil && len(mask.Paths) > 0 {
-			if err := validateUpdateMachineLSEDDevboardMask(mask, machinelse); err != nil {
-				return err
-			}
-			machinelse, err = processUpdateMachineLSEDevboardUpdateMask(ctx, proto.Clone(oldMachinelse).(*ufspb.MachineLSE), machinelse, mask)
-			if err != nil {
-				return err
-			}
-		} else {
-			// TODO(bniche): After shivas implemented full proto update, allow entire proto update.
-			return status.Error(codes.InvalidArgument, "devboard mask cannot be empty/nil.")
-		}
-		// BatchUpdate Devboards
-		_, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse})
-		if err != nil {
-			logging.Errorf(ctx, "Failed to BatchUpdate Devboard machinelse %s", err) //nolint:staticcheck
-			return err
-		}
-		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
-		return hc.SaveChangeEvents(ctx)
-	}
-	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		logging.Errorf(ctx, "Failed to update MachineLSE Devboard in datastore: %s", err)
-		return nil, errors.Fmt("UpdateDevboard - failed transaction: %w", err)
-	}
-	return machinelse, nil
-}
-
-// validateUpdateMachineLSEDevboardMask validates the input mask for the given machineLSE.
-//
-// Assumes that devboard and mask aren't empty. This is because this function is not called otherwise.
-func validateUpdateMachineLSEDDevboardMask(mask *field_mask.FieldMask, machinelse *ufspb.MachineLSE) error {
-	// validate the given field mask
-	for _, path := range mask.Paths {
-		switch path {
-		case util.NamePath:
-			return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDevboardUpdateMask - name cannot be updated, delete and create a new machinelse instead.")
-		case util.ChromeosMachineLseDeviceLseDevboardPoolsPath, util.DevboardPoolsPath, util.PoolsDevboardPath:
-		case util.ChromeosMachineLseDeviceLseDevboardPoolsRemovePath, util.DevboardPoolsRemovePath, util.PoolsDevboardRemovePath:
-		default:
-			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDevboardUpdateMask - unsupported update mask path %q", path)
-		}
-	}
-	return nil
-}
-
-// processUpdateMachineLSEDevboardUpdateMask process the update mask and returns the machine lse with updated parameters.
-func processUpdateMachineLSEDevboardUpdateMask(ctx context.Context, oldMachineLse, newMachineLse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
-	oldDevboard := oldMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDevboard()
-	newDevboard := newMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDevboard()
-	for _, path := range mask.Paths {
-		switch path {
-		// Appends the contents of pools from rpc to the devboard pools.
-		case util.ChromeosMachineLseDeviceLseDevboardPoolsPath, util.DevboardPoolsPath, util.PoolsDevboardPath:
-			oldDevboard.Pools = mergeTags(oldDevboard.GetPools(), newDevboard.GetPools())
-		// Removes the contents of pools from rpc to the devboard pools.
-		case util.ChromeosMachineLseDeviceLseDevboardPoolsRemovePath, util.DevboardPoolsRemovePath, util.PoolsDevboardRemovePath:
-			oldPools := oldDevboard.GetPools()
-			for _, p := range newDevboard.GetPools() {
-				oldPools = util.RemoveStringEntry(oldPools, p)
-			}
-			oldDevboard.Pools = oldPools
-		}
-	}
-	// return existing/old machinelse with new updated values.
-	return oldMachineLse, nil
 }
 
 // assignRealmFromMachine assigns the realm given to the machine to machine_lse
