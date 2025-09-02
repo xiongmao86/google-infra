@@ -1056,19 +1056,6 @@ SPECS.update({
         ),
         Prebuilt(
             'pillow',
-            '9.5.0',
-            [
-                'manylinux-x64-py3.11',
-                'linux-arm64-py3.11',
-                'mac-x64-py3.11',
-                'mac-arm64-py3.11',
-                'windows-x64-py3.11',
-                'windows-x86-py3.11',
-            ],
-            arch_map={'linux-arm64-py3.11': ['manylinux_2_17_aarch64']},
-        ),
-        Prebuilt(
-            'pillow',
             '10.4.0',
             [
                 'manylinux-x64-py3.11',

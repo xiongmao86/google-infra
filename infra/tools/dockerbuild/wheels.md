@@ -7345,23 +7345,6 @@ wheel: <
 
 ## **pillow**
 
-### 9.5.0
-
-```protobuf
-wheel: <
-  name: "infra/python/wheels/pillow/${vpython_platform}"
-  version: "version:9.5.0"
->
-```
-
-
-* *linux-arm64-py3.11*
-* *mac-arm64-py3.11*
-* *mac-x64-py3.11*
-* *manylinux-x64-py3.11*
-* *windows-x64-py3.11*
-* *windows-x86-py3.11*
-
 ### 10.4.0
 
 ```protobuf
