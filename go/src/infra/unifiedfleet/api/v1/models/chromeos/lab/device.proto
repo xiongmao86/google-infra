@@ -106,8 +106,11 @@ message Labstation {
   string hive = 5;
 }
 
-// Next Tag: 3
+// Next Tag: 6
 message Devboard {
-  Servo servo = 1;
+  Servo servo = 1 [deprecated = true];
   repeated string pools = 2;
+  string debugger = 3;
+  string gsc = 4;
+  string hive = 5;
 }
