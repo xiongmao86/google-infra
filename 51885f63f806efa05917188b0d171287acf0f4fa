@@ -34,6 +34,24 @@
       "parentUuid": "fc8fa41b_5add06e5",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ed9c0a_5bb4df1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-02T19:42:01Z",
+      "side": 1,
+      "message": "It looks like there were some changes in sys/unix which are runtime conditional on support:\n  * https://github.com/golang/go/blob/b1959cf6f7673eaffa89bbdb00e68b30cde3aa8a/src/cmd/vendor/golang.org/x/sys/unix/syscall_darwin.go#L608\n\nThis is the only obvious source for potential incompatibility after looking at `git diff -S darwin refs/remotes/origin/release-branch.go1.24`, but I think the runtime check means that this should just result in a runtime error on macos 11 or lower.",
+      "parentUuid": "5fb51c19_a26e7e8a",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
