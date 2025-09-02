@@ -16,6 +16,23 @@
       "message": "Since it is provisioning related, I think it is better to have Julio to take a look. Remove myself from the reviewer list and add Julio to the reviewer list.",
       "revId": "33599a37710c3b376ff224ddb73488c3e6db0ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15c69c9_d2ffac6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-02T15:49:32Z",
+      "side": 1,
+      "message": "We\u0027re currently in the process of migrating ownership of provisioning so i\u0027m going to hold off on this change for now while we finalize the process so that we don\u0027t accidentally start any fires during the transition.\n\nI think this is a change we should try out eventually but since there is a knowledge gap on servod this is a risky change.",
+      "revId": "33599a37710c3b376ff224ddb73488c3e6db0ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
