@@ -9,20 +9,47 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"path/filepath"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
 	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 
+	bolsSatlabTesting "go.chromium.org/infra/cros/cmd/cft/bols_satlab/testing"
 	lsnexusTesting "go.chromium.org/infra/cros/cmd/cft/lsnexus/testing"
 )
 
-// startServer starts the LSNexus test server and waits for a shutdown signal.
-// This function is similar to verify, but it does not run any tests.
+// startServer starts the LSNexus test server, manages a local BOLS instance if requested,
+// and waits for a shutdown signal to perform graceful cleanup.
 func startServer(ctx context.Context, logger *log.Logger, a *args) error {
+	logger.Println("lsnexus_testing server version ", Version)
+
+	// stopBolsFunc will be nil if the local BOLS server is not started.
+	var stopBolsFunc func()
+	if a.localBolsPort != 0 {
+		if a.bolsAddr != "" {
+			return fmt.Errorf("-local_bols_port (%d) and -bols_addr (%s) cannot be used at the same time",
+				a.localBolsPort, a.bolsAddr)
+		}
+
+		// Create a dedicated directory for the local BOLS server.
+		bolsDir := filepath.Join(a.workingDir, "satlab")
+		logger.Printf("Starting a local BOLS satlab server on port %d (logs in %s)...", a.localBolsPort, bolsDir)
+		var bolsAddr string
+		var err error
+		stopBolsFunc, bolsAddr, err = bolsSatlabTesting.StartLocalServer(bolsDir, a.localBolsPort)
+		if err != nil {
+			return fmt.Errorf("Failed to start local BOLS server: %w", err)
+		}
+		a.bolsAddr = bolsAddr
+		logger.Printf("Local BOLS server started successfully at %s", a.bolsAddr)
+	}
+
+	// Create a dedicated directory for the LSNexus server.
+	lsnexusDir := filepath.Join(a.workingDir, "lsnexus")
 	lsnexusTestServerAddr, stopLsNexusTestServer, err := lsnexusTesting.StartServer(
-		a.workingDir,
+		lsnexusDir,
 		a.board,
 		a.model,
 		nil,
@@ -33,10 +60,14 @@ func startServer(ctx context.Context, logger *log.Logger, a *args) error {
 		a.port,
 	)
 	if err != nil {
+		// If the LSNexus server fails to start, we should stop the BOLS server if we started it.
+		if stopBolsFunc != nil {
+			stopBolsFunc()
+		}
 		return fmt.Errorf("failed to start LSNexus test server: %w", err)
 	}
 
-	logger.Printf("LSNexus test server started at: %s", lsnexusTestServerAddr)
+	logger.Printf("LSNexus test server started at: %s (logs in %s)", lsnexusTestServerAddr, lsnexusDir)
 	logger.Println("Server is running. Press Ctrl-C to stop.")
 
 	// Wait for the context to be cancelled (e.g., by an interrupt signal).
@@ -62,8 +93,14 @@ func startServer(ctx context.Context, logger *log.Logger, a *args) error {
 		}
 	}
 
-	logger.Println("Stopping the server...")
+	logger.Println("Stopping the LSNexus server...")
 	stopLsNexusTestServer()
-	logger.Println("Server stopped.")
+	logger.Println("LSNexus Server stopped.")
+
+	if stopBolsFunc != nil {
+		logger.Println("Stopping the BOLS server...")
+		stopBolsFunc()
+		logger.Println("BOLS Server stopped.")
+	}
 	return nil
 }

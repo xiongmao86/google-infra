@@ -16,6 +16,7 @@ import (
 	"strings"
 	"time"
 
+	bolsSatlabTesting "go.chromium.org/infra/cros/cmd/cft/bols_satlab/testing"
 	"go.chromium.org/infra/cros/cmd/cft/common/errors"
 )
 
@@ -59,12 +60,13 @@ type args struct {
 	workingDir      string
 	bolsAddr        string
 	lsNexusAddr     string
-	servodPort      int
 	servodContainer string
+	servodPort      int
 	servoSerial     string
 	testServod      bool
 	board           string
 	model           string
+	localBolsPort   int
 	port            int
 }
 
@@ -85,6 +87,7 @@ func runCLI(ctx context.Context, d []string) int {
 	fs.BoolVar(&a.testServod, "test_servod", true, "Test servo related APIs.")
 	fs.StringVar(&a.board, "board", "", "The board of the DUT")
 	fs.StringVar(&a.model, "model", "", "The model of the DUT")
+	fs.IntVar(&a.localBolsPort, "local_bols_port", 0, "Port to start a local BOLS satlab service on. Cannot be used with -bols_addr.")
 	fs.Parse(d)
 
 	os.MkdirAll(filepath.Join(a.workingDir, "data"), 0755)
@@ -97,6 +100,27 @@ func runCLI(ctx context.Context, d []string) int {
 
 	logger := newLogger(logFile)
 	logger.Println("lsnexus_testing version ", Version)
+
+	// Validate and handle the new local_bols_port flag.
+	if a.localBolsPort != 0 {
+		if a.bolsAddr != "" {
+			logger.Fatalln("Error: -local_bols_port and -bols_addr cannot be used at the same time.")
+			return 1
+		}
+
+		// Create a dedicated directory for the local BOLS server.
+		bolsDir := filepath.Join(a.workingDir, "satlab")
+		logger.Printf("Starting a local BOLS satlab server on port %d (artifacts in %s)...", a.localBolsPort, bolsDir)
+		stopBolsFunc, bolsAddr, err := bolsSatlabTesting.StartLocalServer(bolsDir, a.localBolsPort)
+		if err != nil {
+			logger.Fatalf("Failed to start local BOLS server: %v", err)
+			return 1
+		}
+		defer stopBolsFunc()
+		a.bolsAddr = bolsAddr
+		logger.Printf("Local BOLS server started successfully at %s", a.bolsAddr)
+	}
+
 	if err := verify(ctx, logger, &a); err != nil {
 		logger.Fatalln("Failed in verification: ", err)
 	}
@@ -121,6 +145,7 @@ func runLSNexusServer(ctx context.Context, d []string) int {
 	fs.StringVar(&a.board, "board", "", "The board of the DUT")
 	fs.StringVar(&a.model, "model", "", "The model of the DUT")
 	fs.IntVar(&a.port, "port", 0, "The port for the LSNexus test server. Default value is 0 (ephemeral).")
+	fs.IntVar(&a.localBolsPort, "local_bols_port", 0, "Port to start a local BOLS satlab service on. Cannot be used with -bols_addr.")
 	fs.Parse(d)
 
 	os.MkdirAll(filepath.Join(a.workingDir, "data"), 0755)
@@ -132,7 +157,6 @@ func runLSNexusServer(ctx context.Context, d []string) int {
 	defer logFile.Close()
 
 	logger := newLogger(logFile)
-	logger.Println("lsnexus_testing server version ", Version)
 	if err := startServer(ctx, logger, &a); err != nil {
 		logger.Fatalln("Failed to run server: ", err)
 	}

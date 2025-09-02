@@ -7,11 +7,11 @@ package server
 import (
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"syscall"
 
 	"google.golang.org/grpc"
@@ -147,13 +147,14 @@ func StartServerForTesting(
 	bolsAddr string,
 	port int) (addr string, stopFunc func(), err error) {
 
-	logFile, err := common.CreateLogFile(filepath.Join(artifactDir, "lsnexus_test_server_log.txt"))
+	logFile, err := common.CreateLogFile(artifactDir)
 	if err != nil {
 		return "", nil, fmt.Errorf("failed to create log file: %w", err)
 	}
 	// stopFunc will be responsible for closing logFile
 
-	logger := common.NewLogger(logFile)
+	logger := newLogger(logFile)
+	log.SetOutput(logger.Writer())
 
 	if bolsAddr == "" {
 		logFile.Close() // Clean up log file on early exit
@@ -218,4 +219,14 @@ func StartServerForTesting(
 	}
 
 	return addr, stopFunc, nil
+}
+
+// newLogger creates a logger. Using go default logger for now.
+func newLogger(logFiles ...*os.File) *log.Logger {
+	writers := []io.Writer{os.Stderr}
+	for _, logFile := range logFiles {
+		writers = append(writers, logFile)
+	}
+	mw := io.MultiWriter(writers...)
+	return log.New(mw, "", log.LstdFlags|log.LUTC)
 }
