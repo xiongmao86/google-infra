@@ -16,6 +16,24 @@
       "message": "We need to keep using go1.24 until app engine supports go1.25? Also we need to support macOS 11 until when we drop macOS 11 support per http://go/fsck-lifecycle-mac?",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb51c19_a26e7e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-02T19:25:44Z",
+      "side": 1,
+      "message": "Appengine supports 1.25 now: https://cloud.google.com/appengine/docs/standard/lifecycle/support-schedule#go\n\nThe macOS 11 bit is more concerning though.",
+      "parentUuid": "fc8fa41b_5add06e5",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
