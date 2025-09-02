@@ -16,6 +16,41 @@
       "message": "This could have unintended consequences in Scheduke. In order to consider this CL we need to deep dive into the service more to understand what the impact would be.",
       "revId": "cdf332fe983670b6cbea958b3776aa6b76c09e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e6a115_e4ac9e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-02T22:35:12Z",
+      "side": 1,
+      "message": "The problem that this cl fixes represents a 15% test failure rate.  This will only affect people using the tr_hours param, which is just firmware auto-qual.\n\nThe risk is minimal and the reward is large.",
+      "parentUuid": "fefd7c9b_6152122b",
+      "revId": "cdf332fe983670b6cbea958b3776aa6b76c09e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dfc2a6_dc491b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-02T22:35:12Z",
+      "side": 1,
+      "message": "Thi",
+      "revId": "cdf332fe983670b6cbea958b3776aa6b76c09e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
