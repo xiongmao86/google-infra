@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefd7c9b_6152122b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-02T17:41:50Z",
+      "side": 1,
+      "message": "This could have unintended consequences in Scheduke. In order to consider this CL we need to deep dive into the service more to understand what the impact would be.",
+      "revId": "cdf332fe983670b6cbea958b3776aa6b76c09e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
