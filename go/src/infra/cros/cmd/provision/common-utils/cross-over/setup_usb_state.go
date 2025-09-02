@@ -38,6 +38,16 @@ func NewSetupUSBState(params *CrossOverParameters) commonutils.ServiceState {
 
 func (s SetupUSBState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
 	log.Println("Executing " + s.Name())
+	// Resetting the power to the USB stick to eliminate problems with the USB hub freezing in the servo.
+	if err := callServodRetry(ctx, log, "top_usb_pwr_en", "off", s.params); err != nil {
+		return commonutils.WrapStringInAny("INFRA: unable to power off top usb"), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
+	}
+	if err := callServodRetry(ctx, log, "top_usbkey_mux", "servo_sees_usbkey", s.params); err != nil {
+		return commonutils.WrapStringInAny("INFRA: unable to set USB to host"), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
+	}
+	if err := callServodRetry(ctx, log, "top_usb_pwr_en", "on", s.params); err != nil {
+		return commonutils.WrapStringInAny("INFRA: unable to power on top usb"), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
+	}
 	provisionOSImagePath := s.getProvisionOSImagePath(ctx, log)
 	// TODO: Instead of passing cache server url, we should pass gs path and cros-servod should build cache url from it.
 	provisionImgCacheServerPath := fmt.Sprintf("http://%s:%v/download/%s", s.params.Dut.GetCacheServer().GetAddress().GetAddress(), s.params.Dut.GetCacheServer().GetAddress().GetPort(), provisionOSImagePath[5:])
