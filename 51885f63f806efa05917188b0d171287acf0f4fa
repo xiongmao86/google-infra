@@ -52,6 +52,24 @@
       "parentUuid": "5fb51c19_a26e7e8a",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f52a2e5_5c1219e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-02T19:43:04Z",
+      "side": 1,
+      "message": "Oh, nevermind - it looks like there are fundamental symbol limitations as well (e.g. https://logs.chromium.org/logs/infra/buildbucket/cr-buildbucket/8704812240550465329/+/u/init_infra_go_env/stdout)",
+      "parentUuid": "14ed9c0a_5bb4df1e",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
