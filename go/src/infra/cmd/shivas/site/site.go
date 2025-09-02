@@ -34,20 +34,23 @@ type Environment struct {
 
 var TSMonFlags = tsmon.NewFlags()
 
-// Prod is the environment for prod.
-func Prod(isLocal bool) Environment {
+// prod is the environment for prod.
+func prod(isLocal bool, instance string) Environment {
 	if isLocal {
 		return localDevEnv
 	}
-	return prodEnv
+	env := prodEnv
+	if instance != "" {
+		env.UnifiedFleetService = fmt.Sprintf("%s.%s", instance, env.UnifiedFleetService)
+	}
+	return env
 }
 
 // prodEnv is the prod environment.
 var prodEnv = Environment{
 	// TODO(gregorynisbet): remove once stable version moves to UFS.
-	AdminService:     "chromeos-skylab-bot-fleet.appspot.com",
-	InventoryService: "cros-lab-inventory.appspot.com",
-	//TODO(eshwarn) : Change it to prod during release
+	AdminService:        "chromeos-skylab-bot-fleet.appspot.com",
+	InventoryService:    "cros-lab-inventory.appspot.com",
 	UnifiedFleetService: "ufs.api.cr.dev",
 	SwarmingService:     "https://chromeos-swarming.appspot.com/",
 	// TODO(crbug/1128496): remove when fixed
@@ -56,12 +59,14 @@ var prodEnv = Environment{
 	QueenService:           "drone-queen-prod.appspot.com",
 }
 
-// Dev is the environment for dev.
-func Dev(isLocal bool) Environment {
+// dev is the environment for dev.
+func dev(isLocal bool, instance string) Environment {
 	if isLocal {
 		return localDevEnv
 	}
-	return devEnv
+	env := devEnv
+	env.UnifiedFleetService = fmt.Sprintf("%s.%s", instance, env.UnifiedFleetService)
+	return env
 }
 
 // localDevEnv is the local dev environment.
@@ -82,7 +87,7 @@ var devEnv = Environment{
 	// TODO(gregorynisbet): remove once stable version moves to UFS.
 	AdminService:        "skylab-staging-bot-fleet.appspot.com",
 	InventoryService:    "cros-lab-inventory-dev.appspot.com",
-	UnifiedFleetService: "staging.ufs.api.cr.dev",
+	UnifiedFleetService: "ufs.api.cr.dev",
 	SwarmingService:     "https://chromium-swarm-dev.appspot.com/",
 	// TODO(crbug/1128496): remove when fixed
 	SwarmingServiceAccount: "skylab-admin-task@chromeos-service-accounts-dev.iam.gserviceaccount.com",
@@ -148,6 +153,7 @@ func (f *OutputFlags) NoEmit() bool {
 type EnvFlags struct {
 	local     bool
 	dev       bool
+	instance  string
 	namespace string
 }
 
@@ -155,6 +161,7 @@ type EnvFlags struct {
 func (f *EnvFlags) Register(fl *flag.FlagSet) {
 	fl.BoolVar(&f.local, "local", false, "Run locally (or use env var SHIVAS_ENV=LOCAL)")
 	fl.BoolVar(&f.dev, "dev", false, "Run in dev environment (or use env var SHIVAS_ENV=DEV)")
+	fl.StringVar(&f.instance, "instance", "", "Target a specific instance (eg. canary, stable)")
 	fl.StringVar(&f.namespace, "namespace", "", fmt.Sprintf("namespace where data resides. Users can also set os env SHIVAS_NAMESPACE. Valid namespaces: [%s]", strings.Join(ufsUtil.ValidClientNamespaceStr(), ", ")))
 
 	shivasEnv := strings.ToLower(os.Getenv("SHIVAS_ENV"))
@@ -169,12 +176,28 @@ func (f *EnvFlags) validate() error {
 	devlikeFlags := 0
 	if f.local {
 		devlikeFlags++
+		if f.instance != "" {
+			return errors.New("-local and -instance are not compatible")
+		}
 	}
 	if f.dev {
 		devlikeFlags++
+		switch f.instance {
+		case "stable", "canary":
+			return errors.New("cannot call prod UFS with -dev flags")
+		case "":
+			f.instance = "staging"
+		}
 	}
 	if devlikeFlags > 1 {
 		return errors.New("exactly one of -dev and -local may be specified")
+	} else if devlikeFlags == 0 {
+		switch f.instance {
+		case "stable", "canary", "":
+			// okay
+		default:
+			return errors.New("instance must be one of 'canary' or 'stable' for prod env")
+		}
 	}
 	return nil
 }
@@ -185,12 +208,12 @@ func (f EnvFlags) Env() Environment {
 		panic(err.Error())
 	}
 	if f.local {
-		return Dev(true)
+		return dev(true, "")
 	}
 	if f.dev {
-		return Dev(false)
+		return dev(false, f.instance)
 	}
-	return Prod(false)
+	return prod(false, f.instance)
 }
 
 // Namespace returns the namespace and validates the namespace is:
