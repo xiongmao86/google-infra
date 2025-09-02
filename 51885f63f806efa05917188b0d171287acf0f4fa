@@ -70,6 +70,24 @@
       "parentUuid": "14ed9c0a_5bb4df1e",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1759f6_f22eb820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-09-02T22:55:14Z",
+      "side": 1,
+      "message": "Noting that it\u0027s documented at https://go.dev/doc/go1.24#darwin and https://go.dev/doc/go1.25#darwin that the last Go release with support for macOS 11 is Go 1.24; Go 1.25 requires macOS 12+. (And Go 1.24 will be within Go\u0027s [support window](https://go.dev/doc/devel/release#policy) until 1.26 is released in Feb 2026.)",
+      "parentUuid": "2f52a2e5_5c1219e4",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
