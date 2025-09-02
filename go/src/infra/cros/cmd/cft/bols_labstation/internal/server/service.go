@@ -711,8 +711,19 @@ func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRe
 }
 
 // GetDolosStatus read the status of the Dolos.
-func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
+func (s *service) GetDolosStatus(ctx context.Context, req *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
+	s.logger.Println("Receive GetDolosStatus Request")
+	uartname := req.GetDolosId().GetDolosUartName()
+	serial := req.GetStationId().GetServoSerial()
+	if uartname == "" && serial == "" {
+		return nil, errors.New("get dolos status: either uartname or serial must be provided")
+	}
+	status, err := s.bolsExecutor.GetDolosStatus(ctx, uartname, serial)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to get dolos status: %w", err))
+	}
+	s.logger.Println("Served GetDolosStatus Request Successfully")
+	return status, nil
 }
 
 // FindDolosUART finds the UART of the Dolos.

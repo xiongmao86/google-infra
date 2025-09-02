@@ -12,8 +12,6 @@ import (
 	"strings"
 	"time"
 
-	"google.golang.org/protobuf/encoding/protojson"
-
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
 	"go.chromium.org/luci/common/errors"
 )
@@ -50,7 +48,6 @@ const (
 	servoHubFileName      = "devpath"
 	productFileName       = "product"
 	configurationFileName = "configuration"
-	dolosCmd              = "/usr/bin/doloscmd"
 )
 
 // vidPidServoTypes is a mapping of various VID:PID values to servo types.
@@ -219,40 +216,6 @@ func convertVidPidToServoType(vidPid string) (string, error) {
 		return "", errors.Reason("convert vid pid to servo type: servo type for vidPid %q does not exist", vidPid).Err()
 	}
 	return deviceType, nil
-}
-
-// FindDolosUART finds the UART of the Dolos.
-func (r *BolsExecutor) FindDolosUart(ctx context.Context, serialCable string) (string, error) {
-	const dolosSubCmdFindUart = "find-uartname"
-	args := []string{dolosSubCmdFindUart, "--serial", serialCable}
-	out, err := r.Executor.RunCommand(ctx, 20*time.Second, dolosCmd, args...)
-	if err != nil {
-		return "", errors.Annotate(err, "find dolos uart: failed to run %s with args %v: %s", dolosCmd, args, string(out)).Err()
-	}
-	return string(out), nil
-}
-
-// GetDolosVersion retrieves the version of a Dolos device.
-func (r *BolsExecutor) GetDolosVersion(ctx context.Context, uartname string, serial string) (string, error) {
-	r.logger.Printf("Executing doloscmd version for uartname - %s", uartname)
-	r.logger.Printf("Executing doloscmd version for serial - %s", serial)
-	const dolosSubCmdVersion = "version"
-	var args []string
-	if uartname != "" {
-		args = []string{dolosSubCmdVersion, "--uartname", uartname}
-	} else {
-		args = []string{dolosSubCmdVersion, "--serial", serial}
-	}
-	out, err := r.Executor.RunCommand(ctx, 20*time.Second, dolosCmd, args...)
-	if err != nil {
-		return "", errors.Annotate(err, "doloscmd version failed with output %q", string(out)).Err()
-	}
-	r.logger.Printf("doloscmd version output: %s", string(out))
-	var decoded bols.GetDolosVersionResponse
-	if err := protojson.Unmarshal(out, &decoded); err != nil {
-		return "", errors.Annotate(err, "failed to unmarshal dolos version").Err()
-	}
-	return decoded.GetVersion(), nil
 }
 
 // UpdateServoFirmware updates the firmware of a servo device.
