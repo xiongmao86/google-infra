@@ -16,6 +16,24 @@
       "message": "I was hesitant to remove \"staging\" because it now defaults to prod, but I figured making `dev()` and `prod()` package scoped is sufficient. Let me know if I should change this (eg. make it a string template).",
       "revId": "93c86931b979e87ced306ed9732eeb5c6adcafcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "734ab7f6_26d9e7a6",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-02T19:54:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae9e3519_959f97e7",
+      "revId": "93c86931b979e87ced306ed9732eeb5c6adcafcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
