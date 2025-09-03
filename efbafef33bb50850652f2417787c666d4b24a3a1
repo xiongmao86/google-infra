@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77813467_cbc12954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-03T02:39:36Z",
+      "side": 1,
+      "message": "please add details how the changes tested. usually i see pattern\n```\nBUG\u003db:12345678\nTEST\u003dunittest, manual testing with ...., make test e.t.c.",
+      "revId": "efbafef33bb50850652f2417787c666d4b24a3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a46666c_489d40aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-03T02:39:36Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "efbafef33bb50850652f2417787c666d4b24a3a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
