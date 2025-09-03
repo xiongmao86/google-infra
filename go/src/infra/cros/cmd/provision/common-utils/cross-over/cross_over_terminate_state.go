@@ -38,22 +38,6 @@ func (s CrossOverTerminateState) Execute(ctx context.Context, log *log.Logger) (
 	} else {
 		successMsg = "INFRA: cross-over provision to CROS successful"
 	}
-	if s.params.StopServo {
-		req := &api.StopServodRequest{}
-		req.ServodPort = s.params.Dut.GetChromeos().GetServo().GetServodAddress().GetPort()
-		req.ServoHostPath = s.params.Dut.GetChromeos().GetServo().GetServodAddress().GetAddress() + servoSSHPort
-		if strings.Contains(req.ServoHostPath, satlab) {
-			req.ServodDockerContainerName = s.params.Dut.GetChromeos().GetServo().GetServodAddress().GetAddress()
-		}
-		log.Printf("\nCalling stop servod with request %v.", req)
-		_, err := s.params.ServoNexusClient.StopServod(ctx, req)
-		if err != nil {
-			log.Println("Warning: failed to stop servod", err)
-			saveServoLogs(ctx, log, s.params.ServoNexusClient, s.params.Dut)
-			return commonutils.WrapStringInAny(successMsg), api.InstallResponse_STATUS_SUCCESS, nil
-		}
-		log.Printf("\nStopped servod process")
-	}
 	return commonutils.WrapStringInAny(successMsg), api.InstallResponse_STATUS_SUCCESS, nil
 }
 

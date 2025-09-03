@@ -38,7 +38,6 @@ type CrossOverParameters struct {
 	PostProvisionState commonutils.ServiceState
 	ServoNexusClient   api.ServodServiceClient
 	PrevError          string
-	StopServo          bool
 	PartnerMetadata    *api.PartnerMetadata
 	KernelPrebuilts    *api.KernelPrebuilts
 }
@@ -80,13 +79,9 @@ func (s CrossOverInitState) Execute(ctx context.Context, log *log.Logger) (*anyp
 	}
 
 	err = startServod(ctx, log, s.params.ServoNexusClient, s.params.Dut)
-	stopServo := true
-	if err != nil && strings.Contains(err.Error(), jobRunning) {
-		stopServo = false
-	} else if err != nil {
+	if err != nil && !strings.Contains(err.Error(), jobRunning) {
 		return commonutils.WrapStringInAny("INFRA: unable to start servod process"), api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
 	}
-	s.params.StopServo = stopServo
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
