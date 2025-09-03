@@ -5,7 +5,7 @@ modify or add functionality to shivas. It provides necessary details for most of
 the use cases that will be encountered when modifying shivas. If you are looking
 for [user-manual](go/shivas-manual-os), the built-in `-help` would give the most
 updated and correct information. Please contact us at
-browser-fleet-automation@google.com if you find something missing in this
+<browser-fleet-automation@google.com> if you find something missing in this
 document.*
 
 [TOC]
@@ -21,6 +21,7 @@ compile the tool and run it, however the services that tool connects to will
 require user authorization.
 
 ## Compiling Shivas
+
 Shivas is shipped with a makefile that handles most of the compilation. Compile
 shivas using `make` and delete the compiled files using `make clean`. It is also
 possible to compile shivas using `go build`.
@@ -29,11 +30,13 @@ possible to compile shivas using `go build`.
 It is possible to compile shivas for testing locally. This will make shivas hit
 `localhost` for UFS endpoints. You need to run UFS locally to be able use shivas
 this way. Compile shivas for local use by running
-```
+
+```sh
 make clean && make
 ```
 
 ## Source code survey
+
 * **cmdhelp**: Contains most of the help description strings. It's a good place
   to dump all the strings that will be used in help menu.
 * **internal**: Contains the logic to run all the commands in shivas
@@ -44,12 +47,14 @@ make clean && make
 ## UFS API (quick look)
 
 UFS APIs are generally given as a set of four operations per entity. They are
+
 * Create:\
   Takes the complete proto message describing the entity for update
   and returns the updated proto message\
   Example:\
     `CreateAsset`RPC takes the asset proto to be created
-    ```
+
+    ```proto
       message CreateAssetRequest {
         // The asset to register
         models.asset asset = 1 [(google.api.field_behavior) = REQUIRED];
@@ -61,7 +66,8 @@ UFS APIs are generally given as a set of four operations per entity. They are
   requested entity. This will always return a single entity.\
   Example:\
     `GetAsset` RPC takes the asset name to be retrieved.
-    ```
+
+    ```proto
       message GetAssetRequest {
         // The name of the asset to retrieve.
         string name = 1 [
@@ -70,6 +76,7 @@ UFS APIs are generally given as a set of four operations per entity. They are
         ];
       }
     ```
+
   List is generally used when the result of the query is more than one. List
   allows for filters, which are usually used in order to obtain the result.
   The results of the query might also be broken up into multiple messages.
@@ -78,7 +85,8 @@ UFS APIs are generally given as a set of four operations per entity. They are
     `ListAsset` RPC takes page_size, page_token(cursor), filter and keys_only
     flag and returns a list of assets along with an optional token for the
     next_page
-    ```
+
+    ```proto
       message ListAssetsRequest {
         // The maximum number of assets to return. The service may return fewer than
         // this value.
@@ -110,11 +118,13 @@ UFS APIs are generally given as a set of four operations per entity. They are
         string next_page_token = 2;
       }
     ```
+
 * Update:\
     This type of operation generally takes two inputs, entity and a list of
     strings called update_mask.\
     Example:
-    ```
+
+    ```proto
       message UpdateAssetRequest {
         // The asset to update.
         models.asset asset = 1 [(google.api.field_behavior) = REQUIRED];
@@ -124,13 +134,15 @@ UFS APIs are generally given as a set of four operations per entity. They are
       }
 
     ```
+
     There are two types of update operations that are available.
-    * Full Update:\
+  * Full Update:\
       Whatever data exists on the given entity is overwritten. This would only
       be performed if `update_mask == nil`\
       Example:\
         Consider existing asset `my-laptop`
-        ```
+
+        ```json
           {
             "name": "my-laptop",
             "type": "DUT",
@@ -156,8 +168,10 @@ UFS APIs are generally given as a set of four operations per entity. They are
             },
           }
         ```
+
         Updating it with
-        ```
+
+        ```json
           {
             "name": "my-laptop",
             "type": "LABSTATION",
@@ -174,13 +188,15 @@ UFS APIs are generally given as a set of four operations per entity. They are
             },
           }
         ```
+
         Will replace entire row with the new configuration. This results in the
         info field being reset.
-    * Partial Update:\
+  * Partial Update:\
       A set of field masks are provided in `update_mask`.\
       Example:\
         Consider the following update run on the same entity as above
-        ```
+
+        ```json
           {
             "asset" : {
               "name": "my-laptop",
@@ -195,10 +211,12 @@ UFS APIs are generally given as a set of four operations per entity. They are
             "update_mask": ["type", "model", "location.aisle"]
           }
         ```
+
         This will only update the `type`, `model` and `location.aisle`. The
         `position` and `zone` fields are ignored. This will update the given
         entry as
-        ```
+
+        ```json
           {
             "name": "my-laptop",
             "type": "DUT",
@@ -215,10 +233,12 @@ UFS APIs are generally given as a set of four operations per entity. They are
             },
           }
         ```
+
 * Delete:\
     Only take the primary key for the entity and deletes the record\
     Example:
-    ```
+
+    ```proto
       message DeleteAssetRequest {
         // The name of the asset to delete
         string name = 1 [
@@ -232,6 +252,7 @@ Entities tracked by UFS are generally required to support these 4 operations.
 This is commonly referred to as CRUD operations
 
 **Note:**
+
 * There is another operation that is applicable to a significant number of
   entities. Rename basically creates a new entry for the given entity and deletes
   the old one. Rename is also implemented using a generic template. Check
@@ -240,6 +261,7 @@ This is commonly referred to as CRUD operations
   generally not used through shivas.
 
 ## Shivas input types
+
 * Command Line flags:\
     Most user friendly mode of input provided by shivas. If the command is
     modifying/updating an entity, then this probably maps to a partial update
@@ -259,6 +281,7 @@ This is commonly referred to as CRUD operations
     Check help for the subset of options that they support.
 
 ### Update Command line flags
+
 Command line flags can be added to any given command. The flags are created
 using [flags](https://pkg.go.dev/flag) package. Strings are by far the most
 common ones, but bools, strings slices, ints ... etc,. are also supported. It is
@@ -266,6 +289,7 @@ also possible to create a custom flags type. Make sure to validate the inputs
 for the new flag.
 
 #### Default flags
+
 All shivas commands include three default flagsets. These are auth flags that
 handle the authorization options, `env` flags that handle processing the
 environment vars, `common` flags which include `verbose` option and `output`
@@ -273,17 +297,20 @@ flags handle the output format for shivas. Include these in your command as
 required.
 
 ### Update CSV format
+
 This is generally not recommended as it is likely to break something downstream.
 If you have to update the CSV fields, they are usually recorded as `mcsvFields`.
 CSV updates are treated as if command line updates were performed quickly in
 succession.
 
 **Note:**
-* Send an email to ufs-announce@google.com with the request. This will allow
+
+* Send an email to <ufs-announce@google.com> with the request. This will allow
   relevant parties to respond with their concerns.
-* CC chrome-fleet-software@google.com on the bug to get approval for this.
+* CC <chrome-fleet-software@google.com> on the bug to get approval for this.
 
 ## Testing with UFS locally
+
 It is possible to run UFS locally and test your changes to the code. UFS is
 compiled as a binary which in theory can be run on any computer. This can be
 done by running `make dev` in the UFS source code. This will allow you to test
@@ -304,23 +331,27 @@ your changes locally with a few catches.
 
 If this is your first time you will also need to provide creds to Shivas.
 
-```
+```sh
 shivas login
 ```
 
 ## Namespaces in UFS
+
 UFS differentiates between the `browser` or `os` namespace to perform updates to
 the relevant databases. This is done in shivas by setting `SHIVAS_NAMESPACE` to
 either `browser` or `os`. You can also include `env` flags in your command that
 will allow for `-namespace` flag that can be set wile running the command.\
 If you wish your command to run only one one of these namespaces, you need to
 explicitly set the namespace in your context as follows
-```
+
+```go
 ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
 ```
+
 where ufsUtil is the utils package in UFS.
 
 ## Barcode reader support
+
 Shivas supports using barcode reader for updates. This is done to speed up the
 work for certain workflows. Barcode reader can only be used in certain
 circumstances, this is due to the obvious limitations with amount of data that
@@ -339,17 +370,19 @@ Check `-scan` functionality in add/update assets for some implementation
 details.
 
 ## Shivas support for X language/Shivas wrappers
+
 Shivas was intended to be used as an user tool. That is no longer true and
 various wrappers in multiple languages has been written for shivas. It is
 generally recommended to call the UFS API directly if possible. But as UFS RPCs
 are implemented using gRPC and it might not be supported in your situation, some
 wrappers were inevitable for shivas. Before implementing a new wrapper for
 shivas, please check if any of the following is available.
+
 * gRPC support for your OS/Language
 * use code search to look for existing wrappers
 
 If no alternative is available, please announce your intention to shivas
-maintainers at ufs-announce@google.com. Check `-version` option in shivas and
+maintainers at <ufs-announce@google.com>. Check `-version` option in shivas and
 use it to avoid unexpected crashes when someone changes the output format. And
 finally add your implementation to the list below
 
@@ -357,6 +390,7 @@ finally add your implementation to the list below
   intended for use in Windows VMs and bots
 
 ## Testing shivas
+
 Shivas code is generally not tested. This was because it was never intended to
 be used in it's current context and was initially conceived as a light weight
 tool for updating UFS. That no longer being the case, it is recommended that you
@@ -364,3 +398,6 @@ add unit tests to any new command that gets added to shivas. Owners approval
 will be hard to get without any tests written for the tool. We will be really
 happy if you can add unit tests to existing code.
 
+To run the tests, use the `make test` command from within the `shivas` directory.
+
+This will run all the unit tests in the `shivas` directory and its subdirectories.
