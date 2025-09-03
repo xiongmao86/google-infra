@@ -34,6 +34,24 @@
       "parentUuid": "dbd97640_b3e2254d",
       "revId": "e65e69ee0f4f9cb2266bc77d1b10c2d980bdbc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68440401_40fd29c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2025-09-03T01:09:50Z",
+      "side": 1,
+      "message": "I mean I\u0027m not sure if this bugtemplate tool is still running. It might be from the Monorail era.\n\nAnyway, probably not worth putting time into figuring that out.",
+      "parentUuid": "1b9f3f3e_cbc31344",
+      "revId": "e65e69ee0f4f9cb2266bc77d1b10c2d980bdbc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
