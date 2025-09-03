@@ -70,6 +70,11 @@ func TestParseVlan(t *testing.T) {
 		assert.Loosely(t, freeEndIP, should.Equal("10.2.255.254"))
 		assert.Loosely(t, reservedNum, should.Equal(12))
 	})
+
+	ftt.Run("ParseVlan - CIDR block too large", t, func(t *ftt.Test) {
+		_, _, _, _, _, err := ParseVlan("fake_vlan", "10.0.0.0/17", "", "")
+		assert.Loosely(t, err, should.NotBeNil)
+	})
 }
 
 type parseVlanOutput = struct {
