@@ -5,5 +5,4 @@
 // Package cron contains the cron trigger API.
 package cron
 
-//go:generate cproto
-//go:generate svcdec -type CronServer
+//go:generate cproto -use-grpc-plugin
