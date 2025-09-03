@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8643f0_8fe0d7fd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-03T09:23:59Z",
+      "side": 1,
+      "message": "I guess this should never really happen since if `COUNT(*)` returns 0 we shouldn\u0027t have that row in the first place.\n\nMaybe you could add a warning log for us to double check that it\u0027s not happening.",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 0
+      },
+      "revId": "5469f6589b757e89e01591ce5272f98daa910de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cc9910c_94f28ba5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-03T09:23:59Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tif data.CurrentAllocated \u003e data.MaxDevicesAllocated {\n```\n\nI think this is only needed if the newer is greater than the older.",
+      "revId": "5469f6589b757e89e01591ce5272f98daa910de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2708dc5_1079bdd5",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_latest_daily_max_table.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-03T09:23:59Z",
+      "side": 1,
+      "message": "NIT: You could only run this if there are new rows as an additional optimization.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "5469f6589b757e89e01591ce5272f98daa910de1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
