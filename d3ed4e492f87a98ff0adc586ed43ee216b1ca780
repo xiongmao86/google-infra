@@ -16,6 +16,23 @@
       "message": "For the reviewer: please make sure I didn\u0027t miss any ACL checks.",
       "revId": "d3ed4e492f87a98ff0adc586ed43ee216b1ca780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74671a8_893ae4a2",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/testing.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-03T22:28:54Z",
+      "side": 1,
+      "message": "TODO: Can we pass in `acl: checkAccess` instead? We need to ensure `grpc.Method(ctx)` is properly setup.\n\nAlternatively, is that necessary?",
+      "revId": "d3ed4e492f87a98ff0adc586ed43ee216b1ca780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
