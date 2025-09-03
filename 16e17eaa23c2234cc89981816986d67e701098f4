@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c29b52f_6b3523f2",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-03T17:36:27Z",
+      "side": 0,
+      "message": "i would keep the line with comment to explain why we should not to do so. as for local testing we my to want to have it.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "16e17eaa23c2234cc89981816986d67e701098f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
