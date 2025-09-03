@@ -88,6 +88,24 @@
       "parentUuid": "2f52a2e5_5c1219e4",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831bc6fb_73f25e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-03T05:15:54Z",
+      "side": 1,
+      "message": "Yes, though previous go releases dropped support without actually breaking on older platforms. It looks like chrome and go support windows have gotten desynchronized (again 😞)",
+      "parentUuid": "2f1759f6_f22eb820",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
