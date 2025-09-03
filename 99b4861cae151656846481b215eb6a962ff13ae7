@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c5fc7b_537284a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-09-03T10:11:45Z",
+      "side": 1,
+      "message": "Uhh, sorry, I didn\u0027t mean to CQ+2 this - don\u0027t know why the UI picked it even though the change doesn\u0027t seem to have autosubmit enabled? 😞 I hope it\u0027s fine.",
+      "revId": "99b4861cae151656846481b215eb6a962ff13ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
