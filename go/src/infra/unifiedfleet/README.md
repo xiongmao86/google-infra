@@ -22,6 +22,7 @@ To run UFS with a coneectioon to [the dev UFS datastore](https://pantheon.corp.g
 make dev
 ```
 
+<<<<<<< HEAD
 ### Connecting to a Local Datastore Emulator
 
 To connect to a local datastore emulator, run the following command:
