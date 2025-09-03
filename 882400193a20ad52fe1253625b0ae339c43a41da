@@ -34,6 +34,24 @@
       "parentUuid": "1e1a1d0a_1d0f8e2a",
       "revId": "882400193a20ad52fe1253625b0ae339c43a41da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d0d50b_4727701d",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-03T22:22:10Z",
+      "side": 1,
+      "message": "TODO: wait for https://crrev.com/c/6913824",
+      "parentUuid": "02c631ba_23836449",
+      "revId": "882400193a20ad52fe1253625b0ae339c43a41da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
