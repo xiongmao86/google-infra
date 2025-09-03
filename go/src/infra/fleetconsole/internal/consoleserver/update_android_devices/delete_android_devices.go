@@ -9,10 +9,11 @@ import (
 	"database/sql"
 	"fmt"
 
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
-func deleteAndroidDevicesOfHostNotInList(ctx context.Context, db *sql.DB, hostName string, devices []device) error {
+func deleteAndroidDevicesOfHostNotInList(ctx context.Context, db *sql.DB, hostName string, devices []*androiddevicedb.DeviceDAO) error {
 	if len(devices) == 0 {
 		q := "DELETE FROM android_devices WHERE hostname = $1"
 		_, err := db.ExecContext(ctx, q, hostName)
@@ -24,7 +25,7 @@ func deleteAndroidDevicesOfHostNotInList(ctx context.Context, db *sql.DB, hostNa
 	args := make([]any, len(devices)+1)
 	args[0] = hostName
 	for i, d := range devices {
-		args[i+1] = d.id
+		args[i+1] = d.Id
 	}
 
 	_, err := db.ExecContext(ctx, q, args...)
