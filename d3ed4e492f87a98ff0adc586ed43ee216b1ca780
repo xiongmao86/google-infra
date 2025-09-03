@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a82f2e9_e2454a0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-03T22:27:22Z",
+      "side": 1,
+      "message": "For the reviewer: please make sure I didn\u0027t miss any ACL checks.",
+      "revId": "d3ed4e492f87a98ff0adc586ed43ee216b1ca780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
