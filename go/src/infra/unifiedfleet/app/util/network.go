@@ -124,6 +124,9 @@ func ParseVlan(vlanName, cidr, freeStartIPStr, freeEndIPStr string) ([]*ufspb.IP
 	}
 	ones, bits := subnet.Mask.Size()
 	length := 1 << (bits - ones)
+	if length > maxPreallocatedVlanSize {
+		return nil, 0, "", "", 0, errors.Fmt("CIDR block size %d for vlan %s exceeds the maximum of %d. See: http://b/442887109", length, vlanName, maxPreallocatedVlanSize)
+	}
 	startIP := ip
 	freeStartIP, err := getFreeStartIP(freeStartIPStr, startIP)
 	if err != nil {
