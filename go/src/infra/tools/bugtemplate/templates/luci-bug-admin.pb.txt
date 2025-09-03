@@ -3,7 +3,7 @@ summary: "Requesting a change"
 description: <<END
 
 Need to create/delete CrIA (chrome-infra-auth.appspot.com) groups?
-Please file a bug at go/chopssec-crbug. NOT HERE.
+Please file a bug at go/pdeiosec-bug NOT HERE.
 
 ----------------------------------------
 This is http://go/luci-bug-admin.
