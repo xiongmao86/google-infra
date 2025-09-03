@@ -16,6 +16,9 @@ import (
 // user agent, etc.)
 type Option func(*config)
 
+// TODO(echoyang): Update all clients and remove this alias
+var NewFleetPRPCClient = NewFleetClient
+
 // NewClient creates a new Client instance to access UFS.
 // The context is saved and used internally by the authenticator. Canceling it
 // will cause request authentication to fail.
