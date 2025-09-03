@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	"go.chromium.org/infra/unifiedfleet/app/model/configuration"
 	. "go.chromium.org/infra/unifiedfleet/app/model/datastore"
 	"go.chromium.org/infra/unifiedfleet/app/model/history"
@@ -766,13 +767,13 @@ func TestBatchGetVlans(t *testing.T) {
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
-		t.Run("Batch get vlans  - missing id", func(t *ftt.Test) {
+		t.Run("Batch get vlans - missing id", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetVlans(ctx, []string{"vlan-batchGet-non-existing"})
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring("vlan-batchGet-non-existing"))
 		})
-		t.Run("Batch get vlans  - empty input", func(t *ftt.Test) {
+		t.Run("Batch get vlans - empty input", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetVlans(ctx, nil)
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
@@ -781,6 +782,67 @@ func TestBatchGetVlans(t *testing.T) {
 			resp, err = configuration.BatchGetVlans(ctx, input)
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
+		})
+	})
+}
+
+func TestFixVlan(t *testing.T) {
+	t.Parallel()
+	ctx := testingContext()
+	ftt.Run("FixVlan", t, func(t *ftt.Test) {
+		t.Run("FixVlan - happy path", func(t *ftt.Test) {
+			vlan1 := mockVlan("fix-vlan-1", "192.168.100.0/27")
+			_, err := CreateVlan(ctx, vlan1)
+			assert.NoErr(t, err)
+
+			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
+
+			// Delete some IPs
+			err = configuration.BatchDeleteIPs(ctx, []string{ips[0].Id, ips[1].Id})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(30))
+
+			_, err = FixVlan(ctx, &ufsAPI.FixVlanRequest{
+				Names: []string{"fix-vlan-1"},
+			})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-1"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
+		})
+
+		t.Run("FixVlan - idempotent", func(t *ftt.Test) {
+			vlan1 := mockVlan("fix-vlan-2", "192.168.101.0/27")
+			_, err := CreateVlan(ctx, vlan1)
+			assert.NoErr(t, err)
+
+			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-2"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
+
+			_, err = FixVlan(ctx, &ufsAPI.FixVlanRequest{
+				Names: []string{"fix-vlan-2"},
+			})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-2"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
+
+			_, err = FixVlan(ctx, &ufsAPI.FixVlanRequest{
+				Names: []string{"fix-vlan-2"},
+			})
+			assert.NoErr(t, err)
+
+			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": "fix-vlan-2"})
+			assert.NoErr(t, err)
+			assert.Loosely(t, ips, should.HaveLength(32))
 		})
 	})
 }

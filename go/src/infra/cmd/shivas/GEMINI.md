@@ -85,3 +85,9 @@ SHIVAS_NAMESPACE=browser ./shivas delete nic test-nic -local
 SHIVAS_NAMESPACE=browser ./shivas delete machine test-machine -local
 SHIVAS_NAMESPACE=browser ./shivas delete rack test-rack -local
 SHIVAS_NAMESPACE=browser ./shivas delete vlan browser:999 -local
+```
+
+### 5. Running Tests
+
+To run the tests, use the `make test` command from within the `shivas` directory.
+This will run all the unit tests in the `shivas` directory and its subdirectories.

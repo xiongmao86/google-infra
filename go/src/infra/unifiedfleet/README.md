@@ -14,14 +14,18 @@ for any questions with regards to UFS*
 Run UFS locally on your workstation (provided you have permissions). Makefile
 has a few builds that help you with this.
 
+<<<<<<< HEAD
 ### Connecting to the Dev Datastore
 
 To run UFS with a coneectioon to [the dev UFS datastore](https://pantheon.corp.google.com/datastore/databases?referrer=search&hl=en&project=unified-fleet-system-dev), run the following command:
 
+=======
+>>>>>>> 8b6e287add (WIP: fix vlan)
 ```sh
 make dev
 ```
 
+<<<<<<< HEAD
 ### Connecting to a Local Datastore Emulator
 
 To connect to a local datastore emulator, run the following command:
@@ -70,6 +74,8 @@ To populate the local datastore with data from the production environment, follo
 
 ### Authentication
 
+=======
+>>>>>>> 8b6e287add (WIP: fix vlan)
 You might need to run
 
 ```sh
