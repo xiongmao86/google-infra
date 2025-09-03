@@ -50,6 +50,24 @@
       "message": "LGTM. for now. give a time for other to review",
       "revId": "33599a37710c3b376ff224ddb73488c3e6db0ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4542b5f0_54de69d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-03T21:51:34Z",
+      "side": 1,
+      "message": "This is now approved by the new owner.",
+      "parentUuid": "b15c69c9_d2ffac6f",
+      "revId": "33599a37710c3b376ff224ddb73488c3e6db0ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
