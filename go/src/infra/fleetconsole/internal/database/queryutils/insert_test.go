@@ -54,11 +54,5 @@ func TestInsertBuilder(t *testing.T) {
 			assert.Loosely(t, q.Parameters, should.Match([]any{"dev4", "repair", "name4"}))
 			assert.Loosely(t, q.Statement, should.Equal(`INSERT INTO "Devices" ( id, dut_state, dut_name ) VALUES ($1, $2, $3) ON CONFLICT (id) DO UPDATE SET dut_state = EXCLUDED.dut_state;`))
 		})
-
-		t.Run("error on mismatched columns and values", func(t *ftt.Test) {
-			builder := NewInsertBuilder(table).Columns(idColumn).Values("dev5", "mismatch")
-			_, err := builder.Build()
-			assert.Loosely(t, err, should.NotBeNil)
-		})
 	})
 }

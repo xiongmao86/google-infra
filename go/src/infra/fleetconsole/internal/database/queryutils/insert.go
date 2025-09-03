@@ -8,8 +8,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-
-	"go.chromium.org/luci/common/errors"
 )
 
 type ConflictBuilder struct {
@@ -66,10 +64,6 @@ func (builder *InsertBuilder) Build() (*Query, error) {
 		builder.AllColumns()
 	}
 
-	if len(builder.columns) != len(builder.values) {
-		return nil, errors.Fmt("number of columns (%d) does not match number of values (%d)", len(builder.columns), len(builder.values))
-	}
-
 	var sb strings.Builder
 	sb.WriteString("INSERT INTO \"")
 	sb.WriteString(builder.table.name)
@@ -83,7 +77,7 @@ func (builder *InsertBuilder) Build() (*Query, error) {
 	}
 	sb.WriteString(" ) VALUES ")
 
-	sb.WriteString(ValuesString(len(builder.columns), len(builder.columns)))
+	sb.WriteString(ValuesString(len(builder.values), len(builder.columns)))
 
 	if builder.conflict != nil && len(builder.conflict.constrainColumns) > 0 {
 		sb.WriteString(" ON CONFLICT (")
