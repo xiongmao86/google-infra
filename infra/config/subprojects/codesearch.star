@@ -408,11 +408,11 @@ chromium_genfiles(
         "corpus": "chromium.googlesource.com/codesearch/chromium/src//main",
         "build_config": "ios",
     },
-    os = "Mac-14|Mac-15",
+    os = "Mac-15",
     cpu_cores = "8",
     cpu = "arm64",
     machine_type = "n1-highcpu-8",
-    xcode_build_version = "16b40",
+    xcode_build_version = "17a5305f",
 )
 
 chromium_genfiles(
