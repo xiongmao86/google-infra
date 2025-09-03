@@ -13,10 +13,15 @@ import (
 )
 
 type CronServerImpl struct {
+	api.UnsafeCronServer
+	acl func(context.Context) error
 }
 
 // TriggerCronJob triggers the given cron job to run. Fails if the Job is already running.
 func (c *CronServerImpl) TriggerCronJob(ctx context.Context, job *api.TriggerCronJobReq) (*empty.Empty, error) {
+	if err := c.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := job.Validate(); err != nil {
 		return nil, err
 	}

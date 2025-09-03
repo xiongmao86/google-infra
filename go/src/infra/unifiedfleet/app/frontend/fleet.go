@@ -5,6 +5,8 @@
 package frontend
 
 import (
+	"context"
+
 	"github.com/golang/protobuf/proto"
 	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"google.golang.org/grpc/codes"
@@ -28,6 +30,7 @@ const (
 // FleetServerImpl implements the configuration server interfaces.
 type FleetServerImpl struct {
 	ufspb.UnimplementedFleetServer
+	acl            func(context.Context) error
 	importPageSize int
 	CloudProject   string
 }

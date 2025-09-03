@@ -22,6 +22,9 @@ func (fs *FleetServerImpl) CreateDefaultWifi(ctx context.Context, req *ufsAPI.Cr
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}
@@ -39,6 +42,9 @@ func (fs *FleetServerImpl) GetDefaultWifi(ctx context.Context, req *ufsAPI.GetDe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -57,6 +63,9 @@ func (fs *FleetServerImpl) ListDefaultWifis(ctx context.Context, req *ufsAPI.Lis
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -80,6 +89,9 @@ func (fs *FleetServerImpl) DeleteDefaultWifi(ctx context.Context, req *ufsAPI.De
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -93,6 +105,9 @@ func (fs *FleetServerImpl) UpdateDefaultWifi(ctx context.Context, req *ufsAPI.Up
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}

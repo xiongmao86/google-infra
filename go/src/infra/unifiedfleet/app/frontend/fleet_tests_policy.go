@@ -15,6 +15,9 @@ import (
 
 // CheckFleetTestsPolicy returns whether the given the test parameters are for a valid test.
 func (fs *FleetServerImpl) CheckFleetTestsPolicy(ctx context.Context, req *api.CheckFleetTestsPolicyRequest) (response *api.CheckFleetTestsPolicyResponse, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	// Check test parameters
 	var statusCode api.TestStatus_Code
 	err = controller.IsValidTest(ctx, req)

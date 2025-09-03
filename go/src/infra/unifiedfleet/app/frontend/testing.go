@@ -36,6 +36,7 @@ func newTestFixtureWithContext(ctx context.Context, t *testing.T) (testFixture, 
 	mc := gomock.NewController(t)
 
 	tf.Fleet = &FleetServerImpl{
+		acl:            func(ctx context.Context) error { return nil },
 		importPageSize: testImportPageSize,
 	}
 	validate := func() {

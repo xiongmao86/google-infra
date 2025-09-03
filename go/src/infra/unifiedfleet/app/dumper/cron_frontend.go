@@ -6,8 +6,9 @@ package dumper
 
 import (
 	"context"
+	"strings"
 
-	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -22,13 +23,15 @@ import (
 // InstallCronServices installs ...
 func InstallCronServices(apiServer *server.Server) {
 	apiServer.ConfigurePRPC(func(p *prpc.Server) { p.AccessControl = prpc.AllowOriginAll })
-	api.RegisterCronServer(apiServer, &api.DecoratedCron{
-		Service: &CronServerImpl{},
-		Prelude: checkCronAccess,
-	})
+	api.RegisterCronServer(apiServer, &CronServerImpl{acl: checkCronAccess})
 }
 
-func checkCronAccess(ctx context.Context, rpcName string, _ proto.Message) (context.Context, error) {
+func checkCronAccess(ctx context.Context) error {
+	method, ok := grpc.Method(ctx)
+	if !ok {
+		return status.Errorf(codes.Internal, "Could not retrieve gRPC method")
+	}
+	rpcName := method[strings.LastIndex(method, "/")+1:]
 	logging.Debugf(ctx, "Check access for %s", rpcName)
 	// Only we trigger the cron jobs.
 	// Distributed fleet temporarily allowed during read realms rollout.
@@ -36,11 +39,11 @@ func checkCronAccess(ctx context.Context, rpcName string, _ proto.Message) (cont
 	allow, err := auth.IsMember(ctx, group...)
 	if err != nil {
 		logging.Errorf(ctx, "Check group %q membership failed: %s", group, err.Error())
-		return ctx, status.Errorf(codes.Internal, "can't check access group membership: %s", err)
+		return status.Errorf(codes.Internal, "can't check access group membership: %s", err)
 	}
 	if !allow {
-		return ctx, status.Errorf(codes.PermissionDenied, "%s is not a member of %s", auth.CurrentIdentity(ctx), group)
+		return status.Errorf(codes.PermissionDenied, "%s is not a member of %s", auth.CurrentIdentity(ctx), group)
 	}
 	logging.Infof(ctx, "%s is a member of %s", auth.CurrentIdentity(ctx), group)
-	return ctx, nil
+	return nil
 }

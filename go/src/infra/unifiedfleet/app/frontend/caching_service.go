@@ -22,6 +22,9 @@ func (fs *FleetServerImpl) CreateCachingService(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -40,6 +43,9 @@ func (fs *FleetServerImpl) UpdateCachingService(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -58,6 +64,9 @@ func (fs *FleetServerImpl) GetCachingService(ctx context.Context, req *ufsAPI.Ge
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -76,6 +85,9 @@ func (fs *FleetServerImpl) ListCachingServices(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -99,6 +111,9 @@ func (fs *FleetServerImpl) DeleteCachingService(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}

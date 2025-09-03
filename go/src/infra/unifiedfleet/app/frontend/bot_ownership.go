@@ -21,6 +21,9 @@ func (fs *FleetServerImpl) GetOwnershipData(ctx context.Context, req *ufsAPI.Get
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -37,6 +40,9 @@ func (fs *FleetServerImpl) ListOwnershipData(ctx context.Context, req *ufsAPI.Li
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}

@@ -26,6 +26,9 @@ func (fs *FleetServerImpl) CreateChromePlatform(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -44,6 +47,9 @@ func (fs *FleetServerImpl) UpdateChromePlatform(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -62,6 +68,9 @@ func (fs *FleetServerImpl) GetChromePlatform(ctx context.Context, req *ufsAPI.Ge
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -80,6 +89,9 @@ func (fs *FleetServerImpl) BatchGetChromePlatforms(ctx context.Context, req *ufs
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	platforms, err := controller.BatchGetChromePlatforms(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -98,6 +110,9 @@ func (fs *FleetServerImpl) GetDHCPConfig(ctx context.Context, req *ufsAPI.GetDHC
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -114,6 +129,9 @@ func (fs *FleetServerImpl) BatchGetDHCPConfigs(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	dhcps, err := controller.BatchGetDhcpConfigs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
@@ -128,6 +146,9 @@ func (fs *FleetServerImpl) ListChromePlatforms(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -151,6 +172,9 @@ func (fs *FleetServerImpl) DeleteChromePlatform(ctx context.Context, req *ufsAPI
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -161,6 +185,9 @@ func (fs *FleetServerImpl) DeleteChromePlatform(ctx context.Context, req *ufsAPI
 
 // ListOSVersions lists the chrome os versions in batch.
 func (fs *FleetServerImpl) ListOSVersions(ctx context.Context, req *ufsAPI.ListOSVersionsRequest) (response *ufsAPI.ListOSVersionsResponse, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	return nil, nil
 }
 
@@ -169,6 +196,9 @@ func (fs *FleetServerImpl) CreateMachineLSEPrototype(ctx context.Context, req *u
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -187,6 +217,9 @@ func (fs *FleetServerImpl) UpdateMachineLSEPrototype(ctx context.Context, req *u
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -205,6 +238,9 @@ func (fs *FleetServerImpl) GetMachineLSEPrototype(ctx context.Context, req *ufsA
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -223,6 +259,9 @@ func (fs *FleetServerImpl) BatchGetMachineLSEPrototypes(ctx context.Context, req
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	prototypes, err := controller.BatchGetMachineLSEPrototypes(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -241,6 +280,9 @@ func (fs *FleetServerImpl) ListMachineLSEPrototypes(ctx context.Context, req *uf
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -264,6 +306,9 @@ func (fs *FleetServerImpl) DeleteMachineLSEPrototype(ctx context.Context, req *u
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -277,6 +322,9 @@ func (fs *FleetServerImpl) CreateRackLSEPrototype(ctx context.Context, req *ufsA
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -295,6 +343,9 @@ func (fs *FleetServerImpl) UpdateRackLSEPrototype(ctx context.Context, req *ufsA
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -313,6 +364,9 @@ func (fs *FleetServerImpl) GetRackLSEPrototype(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -331,6 +385,9 @@ func (fs *FleetServerImpl) BatchGetRackLSEPrototypes(ctx context.Context, req *u
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	prototypes, err := controller.BatchGetRackLSEPrototypes(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -349,6 +406,9 @@ func (fs *FleetServerImpl) ListRackLSEPrototypes(ctx context.Context, req *ufsAP
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -372,6 +432,9 @@ func (fs *FleetServerImpl) DeleteRackLSEPrototype(ctx context.Context, req *ufsA
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -385,6 +448,9 @@ func (fs *FleetServerImpl) CreateVlan(ctx context.Context, req *ufsAPI.CreateVla
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -403,6 +469,9 @@ func (fs *FleetServerImpl) UpdateVlan(ctx context.Context, req *ufsAPI.UpdateVla
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -421,6 +490,9 @@ func (fs *FleetServerImpl) GetVlan(ctx context.Context, req *ufsAPI.GetVlanReque
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -439,6 +511,9 @@ func (fs *FleetServerImpl) ListIPs(ctx context.Context, req *ufsAPI.ListIPsReque
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -458,6 +533,9 @@ func (fs *FleetServerImpl) BatchGetVlans(ctx context.Context, req *ufsAPI.BatchG
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	vlans, err := controller.BatchGetVlans(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -476,6 +554,9 @@ func (fs *FleetServerImpl) ListVlans(ctx context.Context, req *ufsAPI.ListVlansR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -499,6 +580,9 @@ func (fs *FleetServerImpl) DeleteVlan(ctx context.Context, req *ufsAPI.DeleteVla
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -509,6 +593,9 @@ func (fs *FleetServerImpl) DeleteVlan(ctx context.Context, req *ufsAPI.DeleteVla
 
 // ImportOSVlans imports the ChromeOS vlans, ips and dhcp configs.
 func (fs *FleetServerImpl) ImportOSVlans(ctx context.Context, req *ufsAPI.ImportOSVlansRequest) (response *status.Status, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	es, err := external.GetServerInterface(ctx)
 	if err != nil {
 		return nil, err
@@ -535,6 +622,9 @@ func (fs *FleetServerImpl) UpdateConfigBundle(ctx context.Context, req *ufsAPI.U
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}

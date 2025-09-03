@@ -23,6 +23,9 @@ func (fs *FleetServerImpl) RackRegistration(ctx context.Context, req *ufsAPI.Rac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -48,6 +51,9 @@ func (fs *FleetServerImpl) MachineRegistration(ctx context.Context, req *ufsAPI.
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -66,6 +72,9 @@ func (fs *FleetServerImpl) UpdateMachine(ctx context.Context, req *ufsAPI.Update
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -84,6 +93,9 @@ func (fs *FleetServerImpl) GetMachine(ctx context.Context, req *ufsAPI.GetMachin
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -102,6 +114,9 @@ func (fs *FleetServerImpl) BatchGetMachines(ctx context.Context, req *ufsAPI.Bat
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	machines, err := controller.BatchGetMachines(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -120,6 +135,9 @@ func (fs *FleetServerImpl) ListMachines(ctx context.Context, req *ufsAPI.ListMac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -143,6 +161,9 @@ func (fs *FleetServerImpl) DeleteMachine(ctx context.Context, req *ufsAPI.Delete
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -156,6 +177,9 @@ func (fs *FleetServerImpl) RenameMachine(ctx context.Context, req *ufsAPI.Rename
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}
@@ -173,6 +197,9 @@ func (fs *FleetServerImpl) UpdateRack(ctx context.Context, req *ufsAPI.UpdateRac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -191,6 +218,9 @@ func (fs *FleetServerImpl) GetRack(ctx context.Context, req *ufsAPI.GetRackReque
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -215,6 +245,9 @@ func (fs *FleetServerImpl) BatchGetRacks(ctx context.Context, req *ufsAPI.BatchG
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	racks, err := controller.BatchGetRacks(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -233,6 +266,9 @@ func (fs *FleetServerImpl) ListRacks(ctx context.Context, req *ufsAPI.ListRacksR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -256,6 +292,9 @@ func (fs *FleetServerImpl) DeleteRack(ctx context.Context, req *ufsAPI.DeleteRac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -269,6 +308,9 @@ func (fs *FleetServerImpl) RenameRack(ctx context.Context, req *ufsAPI.RenameRac
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}
@@ -286,6 +328,9 @@ func (fs *FleetServerImpl) CreateNic(ctx context.Context, req *ufsAPI.CreateNicR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -304,6 +349,9 @@ func (fs *FleetServerImpl) UpdateNic(ctx context.Context, req *ufsAPI.UpdateNicR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -322,6 +370,9 @@ func (fs *FleetServerImpl) GetNic(ctx context.Context, req *ufsAPI.GetNicRequest
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -340,6 +391,9 @@ func (fs *FleetServerImpl) BatchGetNics(ctx context.Context, req *ufsAPI.BatchGe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	nics, err := controller.BatchGetNics(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -358,6 +412,9 @@ func (fs *FleetServerImpl) ListNics(ctx context.Context, req *ufsAPI.ListNicsReq
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -381,6 +438,9 @@ func (fs *FleetServerImpl) DeleteNic(ctx context.Context, req *ufsAPI.DeleteNicR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -394,6 +454,9 @@ func (fs *FleetServerImpl) RenameNic(ctx context.Context, req *ufsAPI.RenameNicR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}
@@ -411,6 +474,9 @@ func (fs *FleetServerImpl) CreateKVM(ctx context.Context, req *ufsAPI.CreateKVMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -429,6 +495,9 @@ func (fs *FleetServerImpl) UpdateKVM(ctx context.Context, req *ufsAPI.UpdateKVMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -482,6 +551,9 @@ func (fs *FleetServerImpl) GetKVM(ctx context.Context, req *ufsAPI.GetKVMRequest
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -500,6 +572,9 @@ func (fs *FleetServerImpl) BatchGetKVMs(ctx context.Context, req *ufsAPI.BatchGe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	kvms, err := controller.BatchGetKVMs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
@@ -518,6 +593,9 @@ func (fs *FleetServerImpl) ListKVMs(ctx context.Context, req *ufsAPI.ListKVMsReq
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -541,6 +619,9 @@ func (fs *FleetServerImpl) DeleteKVM(ctx context.Context, req *ufsAPI.DeleteKVMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -554,6 +635,9 @@ func (fs *FleetServerImpl) CreateRPM(ctx context.Context, req *ufsAPI.CreateRPMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -572,6 +656,9 @@ func (fs *FleetServerImpl) UpdateRPM(ctx context.Context, req *ufsAPI.UpdateRPMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -625,6 +712,9 @@ func (fs *FleetServerImpl) GetRPM(ctx context.Context, req *ufsAPI.GetRPMRequest
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -643,6 +733,9 @@ func (fs *FleetServerImpl) BatchGetRPMs(ctx context.Context, req *ufsAPI.BatchGe
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	rpms, err := controller.BatchGetRPMs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
@@ -661,6 +754,9 @@ func (fs *FleetServerImpl) ListRPMs(ctx context.Context, req *ufsAPI.ListRPMsReq
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -684,6 +780,9 @@ func (fs *FleetServerImpl) DeleteRPM(ctx context.Context, req *ufsAPI.DeleteRPMR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -697,6 +796,9 @@ func (fs *FleetServerImpl) CreateDrac(ctx context.Context, req *ufsAPI.CreateDra
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -720,6 +822,9 @@ func (fs *FleetServerImpl) UpdateDrac(ctx context.Context, req *ufsAPI.UpdateDra
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -773,6 +878,9 @@ func (fs *FleetServerImpl) GetDrac(ctx context.Context, req *ufsAPI.GetDracReque
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -791,6 +899,9 @@ func (fs *FleetServerImpl) BatchGetDracs(ctx context.Context, req *ufsAPI.BatchG
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	dracs, err := controller.BatchGetDracs(ctx, util.FormatDHCPHostnames(util.FormatInputNames(req.GetNames())))
 	if err != nil {
 		return nil, err
@@ -809,6 +920,9 @@ func (fs *FleetServerImpl) ListDracs(ctx context.Context, req *ufsAPI.ListDracsR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -832,6 +946,9 @@ func (fs *FleetServerImpl) DeleteDrac(ctx context.Context, req *ufsAPI.DeleteDra
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -845,6 +962,9 @@ func (fs *FleetServerImpl) CreateSwitch(ctx context.Context, req *ufsAPI.CreateS
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -863,6 +983,9 @@ func (fs *FleetServerImpl) UpdateSwitch(ctx context.Context, req *ufsAPI.UpdateS
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -881,6 +1004,9 @@ func (fs *FleetServerImpl) GetSwitch(ctx context.Context, req *ufsAPI.GetSwitchR
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -899,6 +1025,9 @@ func (fs *FleetServerImpl) BatchGetSwitches(ctx context.Context, req *ufsAPI.Bat
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	switches, err := controller.BatchGetSwitches(ctx, util.FormatInputNames(req.GetNames()))
 	if err != nil {
 		return nil, err
@@ -917,6 +1046,9 @@ func (fs *FleetServerImpl) ListSwitches(ctx context.Context, req *ufsAPI.ListSwi
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -940,6 +1072,9 @@ func (fs *FleetServerImpl) DeleteSwitch(ctx context.Context, req *ufsAPI.DeleteS
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -953,6 +1088,9 @@ func (fs *FleetServerImpl) RenameSwitch(ctx context.Context, req *ufsAPI.RenameS
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}
@@ -970,6 +1108,9 @@ func (fs *FleetServerImpl) CreateAsset(ctx context.Context, req *ufsAPI.CreateAs
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -989,6 +1130,9 @@ func (fs *FleetServerImpl) UpdateAsset(ctx context.Context, req *ufsAPI.UpdateAs
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -1008,6 +1152,9 @@ func (fs *FleetServerImpl) GetAsset(ctx context.Context, req *ufsAPI.GetAssetReq
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -1027,6 +1174,9 @@ func (fs *FleetServerImpl) ListAssets(ctx context.Context, req *ufsAPI.ListAsset
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
@@ -1050,6 +1200,9 @@ func (fs *FleetServerImpl) DeleteAsset(ctx context.Context, req *ufsAPI.DeleteAs
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -1063,6 +1216,9 @@ func (fs *FleetServerImpl) RenameAsset(ctx context.Context, req *ufsAPI.RenameAs
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err = req.Validate(); err != nil {
 		return
 	}

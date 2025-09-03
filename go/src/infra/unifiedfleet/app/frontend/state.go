@@ -20,6 +20,9 @@ import (
 
 // UpdateState updates the state for a resource.
 func (fs *FleetServerImpl) UpdateState(ctx context.Context, req *ufsAPI.UpdateStateRequest) (response *ufspb.StateRecord, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -32,6 +35,9 @@ func (fs *FleetServerImpl) UpdateState(ctx context.Context, req *ufsAPI.UpdateSt
 
 // GetState returns the state for a resource.
 func (fs *FleetServerImpl) GetState(ctx context.Context, req *ufsAPI.GetStateRequest) (response *ufspb.StateRecord, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -40,11 +46,17 @@ func (fs *FleetServerImpl) GetState(ctx context.Context, req *ufsAPI.GetStateReq
 
 // UpdateDutState updates DUT state for a DUT.
 func (fs *FleetServerImpl) UpdateDutState(ctx context.Context, req *ufsAPI.UpdateDutStateRequest) (response *chromeosLab.DutState, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	return nil, fmt.Errorf("func UpdateDutState deprecated")
 }
 
 // UpdateDeviceRecoveryData update device configs for a DUT
 func (fs *FleetServerImpl) UpdateDeviceRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) (rsp *ufsAPI.UpdateDeviceRecoveryDataResponse, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		logging.Errorf(ctx, "UpdateDeviceRecoverData request validate fail - %s", err.Error())
 		return nil, err
@@ -58,6 +70,9 @@ func (fs *FleetServerImpl) UpdateDeviceRecoveryData(ctx context.Context, req *uf
 
 // UpdateTestData updates the device date provide by Test runner.
 func (fs *FleetServerImpl) UpdateTestData(ctx context.Context, req *ufsAPI.UpdateTestDataRequest) (rsp *ufsAPI.UpdateTestDataResponse, err error) {
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		logging.Errorf(ctx, "UpdateTestData request validate fail - %s", err.Error())
 		return nil, err
@@ -74,6 +89,9 @@ func (fs *FleetServerImpl) GetDutState(ctx context.Context, req *ufsAPI.GetDutSt
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
@@ -86,6 +104,9 @@ func (fs *FleetServerImpl) ListDutStates(ctx context.Context, req *ufsAPI.ListDu
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	if err := fs.acl(ctx); err != nil {
+		return nil, err
+	}
 	if err := ufsAPI.ValidateListRequest(req); err != nil {
 		return nil, err
 	}
