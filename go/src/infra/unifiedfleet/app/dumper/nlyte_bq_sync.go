@@ -137,22 +137,24 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 			var row assetResult
 			if err := it.Next(&row); err != nil {
 				if !errors.Is(err, iterator.Done) {
+					logging.Errorf(ctx, "Unable to get results for Nlyte asset ID %q: %s", row.ID, err)
 					c <- func() error {
 						return errors.Fmt("reading nlyte query results: %w", err)
 					}
+					continue
 				}
 				break
-			} else {
-				logging.Debugf(ctx, "Nlyte sync attempt got data: %+v", row)
-				c <- func() error {
-					nlyteAssetMap.Store(row.Tag, struct{}{})
-					na, err := row.toAssetProto()
-					if err != nil {
-						return err
-					}
-					return nlyteUpcertAsset(ctx, na)
-				}
 			}
+			logging.Debugf(ctx, "Nlyte sync attempt got data: %+v", row)
+			c <- func() error {
+				nlyteAssetMap.Store(row.Tag, struct{}{})
+				na, err := row.toAssetProto()
+				if err != nil {
+					return err
+				}
+				return nlyteUpcertAsset(ctx, na)
+			}
+
 		}
 	})
 	if err != nil {
