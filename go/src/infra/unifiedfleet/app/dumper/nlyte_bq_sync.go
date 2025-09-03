@@ -36,16 +36,24 @@ var (
 )
 
 type assetResult struct {
-	ID                 int
-	Tag, Serial, Type  string
-	Row, Rack          string
-	HostNumber         int
-	Model, Board, Zone bigquery.NullString
+	ID                     int
+	Type                   string
+	Tag, Serial, Row, Rack bigquery.NullString
+	HostNumber             int
+	Model, Board, Zone     bigquery.NullString
 }
 
 func (a assetResult) toAssetProto() (*ufspb.Asset, error) {
 	var merr []error
 
+	if !a.Tag.Valid {
+		merr = append(merr, errors.New("missing asset tag"))
+		return nil, errors.Join(merr...)
+	}
+	if !a.Zone.Valid {
+		merr = append(merr, errors.New("missing zone"))
+		return nil, errors.Join(merr...)
+	}
 	zoneString := strings.ToUpper(a.Zone.StringVal)
 	if !strings.HasPrefix(zoneString, "ZONE_") {
 		zoneString = fmt.Sprintf("ZONE_%s", zoneString)
@@ -59,23 +67,34 @@ func (a assetResult) toAssetProto() (*ufspb.Asset, error) {
 		merr = append(merr, errors.New(fmt.Sprintf("unknown asset type %q", a.Type)))
 	}
 
-	return &ufspb.Asset{
-		Name:  a.Tag,
-		Type:  ufspb.AssetType(typeInt),
-		Model: a.Model.StringVal,
+	asset := &ufspb.Asset{
+		Name: a.Tag.StringVal,
+		Type: ufspb.AssetType(typeInt),
 		Info: &ufspb.AssetInfo{
-			AssetTag:     a.Tag,
-			BuildTarget:  a.Board.StringVal,
-			Model:        a.Model.StringVal,
-			SerialNumber: a.Serial,
+			AssetTag: a.Tag.StringVal,
 		},
 		Location: &ufspb.Location{
 			Zone:     ufspb.Zone(zoneInt),
-			Row:      a.Row,
-			Rack:     a.Rack,
 			Position: strconv.Itoa(a.HostNumber),
 		},
-	}, errors.Join(merr...)
+	}
+	if a.Row.Valid {
+		asset.Location.Row = a.Row.StringVal
+	}
+	if a.Rack.Valid {
+		asset.Location.Rack = a.Rack.StringVal
+	}
+	if a.Model.Valid {
+		asset.Info.Model = a.Model.StringVal
+		asset.Model = a.Model.StringVal
+	}
+	if a.Board.Valid {
+		asset.Info.BuildTarget = a.Board.StringVal
+	}
+	if a.Serial.Valid {
+		asset.Info.SerialNumber = a.Serial.StringVal
+	}
+	return asset, errors.Join(merr...)
 }
 
 func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
