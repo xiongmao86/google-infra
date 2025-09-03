@@ -50,6 +50,7 @@ Gets the vlan and prints the output in the user-specified format.`,
 		c.Flags.IntVar(&c.pageSize, "n", 0, cmdhelp.ListPageSizeDesc)
 		c.Flags.BoolVar(&c.keysOnly, "keys", false, cmdhelp.KeysOnlyText)
 		c.Flags.BoolVar(&c.listIPs, "ips", false, cmdhelp.ShowIPsText)
+		c.Flags.BoolVar(&c.allIPs, "all-ips", false, "Show all IPs, not just occupied/reserved ones.")
 
 		c.Flags.Var(flag.StringSlice(&c.states), "state", "Name(s) of a state to filter by. Can be specified multiple times."+cmdhelp.StateFilterHelpText)
 		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name(s) of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
@@ -74,6 +75,7 @@ type getVlan struct {
 	pageSize int
 	keysOnly bool
 	listIPs  bool
+	allIPs   bool
 }
 
 func (c *getVlan) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -120,11 +122,11 @@ func (c *getVlan) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	if c.listIPs {
+	if c.listIPs || c.allIPs {
 		if len(res) != 1 {
-			return cmdlib.NewUsageError(c.Flags, "`-ips` only works with single vlan retrieval.")
+			return cmdlib.NewUsageError(c.Flags, "`-ips` or `-all-ips` only works with single vlan retrieval.")
 		}
-		if err := printUsedIPs(ctx, ic, res, c.outputFlags.JSON()); err != nil {
+		if err := printIPs(ctx, ic, res, c.outputFlags.JSON(), c.allIPs); err != nil {
 			return err
 		}
 	} else {
@@ -185,7 +187,7 @@ func printVlanNormal(entities []proto.Message, tsv, keysOnly bool) error {
 	return nil
 }
 
-func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, json bool) error {
+func getIPsToPrint(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, allIPs bool) ([]*ufspb.IP, error) {
 	v := res[0].(*ufspb.Vlan)
 	toPrint := make([]*ufspb.IP, 0)
 	curPageToken := ""
@@ -196,11 +198,15 @@ func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Messag
 			PageToken: curPageToken,
 		})
 		if err != nil {
-			return err
+			return nil, err
 		}
-		for _, ip := range resIPs.GetIps() {
-			if ip.GetOccupied() || ip.GetReserve() {
-				toPrint = append(toPrint, ip)
+		if allIPs {
+			toPrint = append(toPrint, resIPs.GetIps()...)
+		} else {
+			for _, ip := range resIPs.GetIps() {
+				if ip.GetOccupied() || ip.GetReserve() {
+					toPrint = append(toPrint, ip)
+				}
 			}
 		}
 		nextPageToken := resIPs.GetNextPageToken()
@@ -209,6 +215,15 @@ func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Messag
 		} else {
 			curPageToken = nextPageToken
 		}
+	}
+	return toPrint, nil
+}
+
+func printIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Message, json, allIPs bool) error {
+	v := res[0].(*ufspb.Vlan)
+	toPrint, err := getIPsToPrint(ctx, ic, res, allIPs)
+	if err != nil {
+		return err
 	}
 
 	if len(toPrint) > 0 {
@@ -225,11 +240,11 @@ func printUsedIPs(ctx context.Context, ic ufsAPI.FleetClient, res []proto.Messag
 }
 
 func (c *getVlan) validateArgs() error {
-	if c.Flags.NArg() == 0 && c.listIPs {
-		return cmdlib.NewUsageError(c.Flags, "Please provide the vlan name if `-ips` is specified.")
+	if c.Flags.NArg() == 0 && (c.listIPs || c.allIPs) {
+		return cmdlib.NewUsageError(c.Flags, "Please provide the vlan name if `-ips` or `-all-ips` is specified.")
 	}
-	if c.Flags.NArg() > 1 && c.listIPs {
-		return cmdlib.NewUsageError(c.Flags, "Please only provide 1 vlan name if `-ips` is specified.")
+	if c.Flags.NArg() > 1 && (c.listIPs || c.allIPs) {
+		return cmdlib.NewUsageError(c.Flags, "Please only provide 1 vlan name if `-ips` or `-all-ips` is specified.")
 	}
 	return nil
 }
