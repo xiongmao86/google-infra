@@ -22,6 +22,30 @@
       },
       "revId": "16e17eaa23c2234cc89981816986d67e701098f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2988f6be_0e1ff74a",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-03T20:45:19Z",
+      "side": 0,
+      "message": "This line is wrong in any case. If you had to restart servod because of an error, that should not change whether you found it running at the beginning or not.",
+      "parentUuid": "0c29b52f_6b3523f2",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 25
+      },
+      "revId": "16e17eaa23c2234cc89981816986d67e701098f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
