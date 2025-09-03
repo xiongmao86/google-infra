@@ -35,7 +35,7 @@ func NewClient(ctx context.Context, o ...Option) (FleetClient, error) {
 	if err != nil {
 		return nil, fmt.Errorf("new UFS client: could not establish HTTP client: %w", err)
 	}
-	return NewFleetPRPCClient(&prpc.Client{
+	return NewFleetClient(&prpc.Client{
 		C:    hc,
 		Host: c.ufsService,
 		Options: &prpc.Options{

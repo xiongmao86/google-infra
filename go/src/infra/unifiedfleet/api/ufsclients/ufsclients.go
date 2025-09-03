@@ -44,7 +44,7 @@ func NewUFSClientFromServer(ctx context.Context, ufsHostname string, prpcOptions
 		Host:    ufsHostname,
 		Options: prpcOptions,
 	}
-	return ufsAPI.NewFleetPRPCClient(prpcClient), nil
+	return ufsAPI.NewFleetClient(prpcClient), nil
 }
 
 // SetUFSNamespace sets the UFS namespace in the context.
@@ -67,5 +67,5 @@ func NewUFSClientFromCLI(ctx context.Context, ufsHostname string, authFlags *aut
 		Host:    ufsHostname,
 		Options: prpcOptions,
 	}
-	return ufsAPI.NewFleetPRPCClient(prpcClient), nil
+	return ufsAPI.NewFleetClient(prpcClient), nil
 }
