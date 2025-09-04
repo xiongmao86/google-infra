@@ -33,11 +33,6 @@ GO_VERSION_RE = re.compile(r'^go (\d+\.\d+(?:\.\d+)?)$', re.MULTILINE)
 CIPD_PACKAGES = {
     'siso': {
         'platforms': {
-            'linux-386': {
-                'GOOS': 'linux',
-                'GOARCH': '386',
-                'GO386': 'sse2',
-            },
             'linux-amd64': {
                 'GOOS': 'linux',
                 'GOARCH': 'amd64',
@@ -236,7 +231,7 @@ def GenTests(api):
                   }],
                   'install_mode': '',
                   'package': 'build/siso/linux-amd64',
-                  'root': '[CLEANUP]/tmp_tmp_3'
+                  'root': '[CLEANUP]/tmp_tmp_1'
               })
           ]),
       api.post_process(
@@ -280,7 +275,7 @@ def GenTests(api):
                   }],
                   'install_mode': '',
                   'package': 'build/siso/windows-amd64',
-                  'root': '[CLEANUP]/tmp_tmp_17'
+                  'root': '[CLEANUP]/tmp_tmp_15'
               })
           ]),
       api.post_process(
@@ -324,7 +319,7 @@ def GenTests(api):
                   }],
                   'install_mode': '',
                   'package': 'build/siso/mac-arm64',
-                  'root': '[CLEANUP]/tmp_tmp_13'
+                  'root': '[CLEANUP]/tmp_tmp_11'
               })
           ]),
       api.post_process(
@@ -369,7 +364,7 @@ def GenTests(api):
                   }],
                   'install_mode': '',
                   'package': 'build/siso/linux-armv6l',
-                  'root': '[CLEANUP]/tmp_tmp_7'
+                  'root': '[CLEANUP]/tmp_tmp_5'
               })
           ]),
       api.post_process(
