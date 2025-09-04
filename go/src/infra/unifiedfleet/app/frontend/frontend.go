@@ -8,7 +8,6 @@ import (
 	"context"
 	"regexp"
 
-	"github.com/golang/protobuf/proto"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -45,19 +44,14 @@ func InstallServices(apiServer *server.Server, cloudProject string) {
 		// enabling non-standard field masks semantics.
 		p.EnableNonStandardFieldMasks = true
 	})
-	api.RegisterFleetServer(apiServer, &api.DecoratedFleet{
-		Service: &FleetServerImpl{
-			CloudProject: cloudProject,
-		},
-		Prelude: checkAccess,
-	})
+	api.RegisterFleetServer(apiServer, &FleetServerImpl{CloudProject: cloudProject})
 }
 
 // InstallHandlers installs non PRPC handlers
 func InstallHandlers(r *router.Router, mc router.MiddlewareChain) {
 	mc = mc.Extend(func(ctx *router.Context, next router.Handler) {
-		context, err := checkAccess(ctx.Request.Context(), ctx.HandlerPath, nil)
-		ctx.Request = ctx.Request.WithContext(context)
+		err := acl.CheckAccessWithPath(ctx.Request.Context(), ctx.HandlerPath)
+		ctx.Request = ctx.Request.WithContext(ctx.Request.Context())
 		if err != nil {
 			logging.Errorf(ctx.Request.Context(), "Failed authorization %v", err)
 			return
@@ -66,26 +60,6 @@ func InstallHandlers(r *router.Router, mc router.MiddlewareChain) {
 	})
 	r.POST("/pubsub/hart", mc, HaRTPushHandler)
 	r.POST(untrusted.VerifierEndpoint, mc, untrusted.DeploymentVerifier)
-}
-
-// checkAccess verifies that the request is from an authorized user.
-func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.Context, error) {
-	logging.Debugf(ctx, "Check access for %s", rpcName)
-	// Everyone can call the RPC to check fleet test policy
-	if rpcName == "CheckFleetTestsPolicy" {
-		return ctx, nil
-	}
-	group := acl.Resolve(rpcName)
-	allow, err := auth.IsMember(ctx, group...)
-	if err != nil {
-		logging.Errorf(ctx, "Check group '%s' membership failed: %s", group, err.Error())
-		return ctx, status.Errorf(codes.Internal, "can't check access group membership: %s", err)
-	}
-	if !allow {
-		return ctx, status.Errorf(codes.PermissionDenied, "%s is not a member of %s", auth.CurrentIdentity(ctx), group)
-	}
-	logging.Infof(ctx, "%s is a member of %s", auth.CurrentIdentity(ctx), group)
-	return ctx, nil
 }
 
 // Determines if a given email is an @google.com email
