@@ -280,6 +280,7 @@ func buildCTPRequest(v1 *test_platform.Request, buildState *build.State) *testap
 		// Reuse translate flag from v1 to signal dynamic run in v2.
 		RunDynamic: v1.GetParams().GetTranslateTrv2Request(),
 		IsAlRun:    getIsALRun(v1),
+		DddInfo:    buildDDDInfo(v1),
 	}
 }
 
@@ -678,4 +679,11 @@ func getIsALRun(v1 *test_platform.Request) bool {
 	}
 
 	return false
+}
+
+// buildDDDInfo converts a v1 ctp request testplan DDDVariantCategory into a DDDInfo object.
+func buildDDDInfo(v1 *test_platform.Request) *testapi.DDDInfo {
+	return &testapi.DDDInfo{
+		VariantCategory: v1.GetTestPlan().GetDddVariantCategory(),
+	}
 }

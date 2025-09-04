@@ -147,6 +147,7 @@ func getTestPlan(config *suschpb.SchedulerConfig) *requestpb.Request_TestPlan {
 		EnableAutotestSharding: config.GetEnableAutotestSharding(),
 		TagCriteria:            config.GetRunOptions().GetTagCriteria(),
 		IgnoreVariantCategory:  config.GetRunOptions().GetIgnoreVariantCategory(),
+		DddVariantCategory:     config.GetDddOptions().GetDddVariantCategory(),
 	}
 
 	if config.GetRunOptions().GetMaxInShard() > 0 {
