@@ -169,6 +169,15 @@ func getTestId(testCaseResult *apipb.TestCaseResult) string {
 // genTestResultStatus converts a TestCase Verdict into a ResultSink Status and
 // determines the expected field.
 func genTestResultStatus(result *apipb.TestCaseResult) (status pb.TestStatus, expected bool) {
+	// Map TestDidNotRunErr and FailedToRunTastPrefix to unexpectedly skipped
+	// (NOSTATUS in Testhaus).
+	// See: b/275382856, b/433419343.
+	for _, err := range result.GetErrors() {
+		if strings.Contains(err.GetMessage(), TestDidNotRunErr) || strings.HasPrefix(err.GetMessage(), FailedToRunTastPrefix) {
+			return pb.TestStatus_SKIP, false
+		}
+	}
+
 	switch result.GetVerdict().(type) {
 	case *apipb.TestCaseResult_Pass_:
 		return pb.TestStatus_PASS, true
