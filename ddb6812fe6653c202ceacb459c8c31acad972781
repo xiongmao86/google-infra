@@ -16,6 +16,24 @@
       "message": "This seems like a solid implementation - my one high level thought is that it\u0027s a decent bit of new code - should we consider adding tests?",
       "revId": "ddb6812fe6653c202ceacb459c8c31acad972781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17c57d3_1c173d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-04T17:25:44Z",
+      "side": 1,
+      "message": "I was planning on testing it locally because there are a lot of dependencies but the environment is not set up to mock them especially for auth. And writing integration tests will take a little while to do",
+      "parentUuid": "ea0ff152_4e2a431d",
+      "revId": "ddb6812fe6653c202ceacb459c8c31acad972781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
