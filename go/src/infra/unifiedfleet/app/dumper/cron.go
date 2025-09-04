@@ -13,6 +13,7 @@ import (
 )
 
 type CronServerImpl struct {
+	api.UnsafeCronServer
 }
 
 // TriggerCronJob triggers the given cron job to run. Fails if the Job is already running.

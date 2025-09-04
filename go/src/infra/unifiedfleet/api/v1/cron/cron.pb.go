@@ -10,13 +10,7 @@
 
 package cron
 
-import prpc "go.chromium.org/luci/grpc/prpc"
-
 import (
-	context "context"
-	grpc "google.golang.org/grpc"
-	codes "google.golang.org/grpc/codes"
-	status "google.golang.org/grpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -135,100 +129,4 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_cron_cron_proto_init() {
 	File_go_chromium_org_infra_unifiedfleet_api_v1_cron_cron_proto = out.File
 	file_go_chromium_org_infra_unifiedfleet_api_v1_cron_cron_proto_goTypes = nil
 	file_go_chromium_org_infra_unifiedfleet_api_v1_cron_cron_proto_depIdxs = nil
-}
-
-// Reference imports to suppress errors if they are not otherwise used.
-var _ context.Context
-var _ grpc.ClientConnInterface
-
-// This is a compile-time assertion to ensure that this generated file
-// is compatible with the grpc package it is being compiled against.
-const _ = grpc.SupportPackageIsVersion6
-
-// CronClient is the client API for Cron service.
-//
-// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
-type CronClient interface {
-	TriggerCronJob(ctx context.Context, in *TriggerCronJobReq, opts ...grpc.CallOption) (*emptypb.Empty, error)
-}
-type cronPRPCClient struct {
-	client *prpc.Client
-}
-
-func NewCronPRPCClient(client *prpc.Client) CronClient {
-	return &cronPRPCClient{client}
-}
-
-func (c *cronPRPCClient) TriggerCronJob(ctx context.Context, in *TriggerCronJobReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	out := new(emptypb.Empty)
-	err := c.client.Call(ctx, "unifiedfleet.api.v1.cron.Cron", "TriggerCronJob", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-type cronClient struct {
-	cc grpc.ClientConnInterface
-}
-
-func NewCronClient(cc grpc.ClientConnInterface) CronClient {
-	return &cronClient{cc}
-}
-
-func (c *cronClient) TriggerCronJob(ctx context.Context, in *TriggerCronJobReq, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, "/unifiedfleet.api.v1.cron.Cron/TriggerCronJob", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-// CronServer is the server API for Cron service.
-type CronServer interface {
-	TriggerCronJob(context.Context, *TriggerCronJobReq) (*emptypb.Empty, error)
-}
-
-// UnimplementedCronServer can be embedded to have forward compatible implementations.
-type UnimplementedCronServer struct {
-}
-
-func (*UnimplementedCronServer) TriggerCronJob(context.Context, *TriggerCronJobReq) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method TriggerCronJob not implemented")
-}
-
-func RegisterCronServer(s prpc.Registrar, srv CronServer) {
-	s.RegisterService(&_Cron_serviceDesc, srv)
-}
-
-func _Cron_TriggerCronJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TriggerCronJobReq)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CronServer).TriggerCronJob(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/unifiedfleet.api.v1.cron.Cron/TriggerCronJob",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CronServer).TriggerCronJob(ctx, req.(*TriggerCronJobReq))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-var _Cron_serviceDesc = grpc.ServiceDesc{
-	ServiceName: "unifiedfleet.api.v1.cron.Cron",
-	HandlerType: (*CronServer)(nil),
-	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "TriggerCronJob",
-			Handler:    _Cron_TriggerCronJob_Handler,
-		},
-	},
-	Streams:  []grpc.StreamDesc{},
-	Metadata: "go.chromium.org/infra/unifiedfleet/api/v1/cron/cron.proto",
 }

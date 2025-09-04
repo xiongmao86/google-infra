@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/server/limiter"
 	"go.chromium.org/luci/server/module"
 
+	"go.chromium.org/infra/unifiedfleet/app/acl"
 	"go.chromium.org/infra/unifiedfleet/app/config"
 	"go.chromium.org/infra/unifiedfleet/app/dumper"
 	"go.chromium.org/infra/unifiedfleet/app/external"
@@ -47,6 +48,7 @@ func main() {
 		}
 		srv.Context = dumper.Use(srv.Context, client)
 		srv.Context = dumper.UseProject(srv.Context, srv.Options.CloudProject)
+		srv.RegisterUnaryServerInterceptors(acl.CheckCronAccessInterceptor)
 		dumper.InstallCronServices(srv)
 		if err := dumper.InitServer(srv); err != nil {
 			return err
