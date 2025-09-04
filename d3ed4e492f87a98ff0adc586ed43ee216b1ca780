@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f45abe_4901c6af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-04T00:36:06Z",
+      "side": 1,
+      "message": "Noted in the chat thread, but I think you want https://pkg.go.dev/go.chromium.org/luci/server#Server.RegisterUnaryServerInterceptors as a way to apply this uniformly to all methods without needing the copypasta you\u0027ve got here",
+      "revId": "d3ed4e492f87a98ff0adc586ed43ee216b1ca780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74671a8_893ae4a2",
