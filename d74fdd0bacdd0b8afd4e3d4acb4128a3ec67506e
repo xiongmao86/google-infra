@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d98518e_5e81b943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-04T18:09:00Z",
+      "side": 1,
+      "message": "For `api/`, most of the meaningful changes are in the various `gen.go` and `client.go` files. Everything else was generated.\n\nAll changes in the other dirs (ie. `app/` and `cmd/`) are meaningful.",
+      "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
