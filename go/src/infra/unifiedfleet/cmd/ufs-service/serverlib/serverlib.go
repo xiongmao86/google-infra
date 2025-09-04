@@ -98,7 +98,7 @@ func ServerMain(cfgLoader *config.Loader) func(*server.Server) error {
 			panic(err)
 		}
 
-		srv.RegisterUnaryServerInterceptors(versionInterceptor, namespaceInterceptor, frontend.PartnerInterceptor)
+		srv.RegisterUnaryServerInterceptors(versionInterceptor, namespaceInterceptor, frontend.PartnerInterceptor, frontend.CheckAccessInterceptor)
 		frontend.InstallServices(srv, srv.Options.CloudProject)
 
 		// Add authenticator for handling JWT tokens. This is required to
