@@ -16,6 +16,52 @@
       "message": "For `api/`, most of the meaningful changes are in the various `gen.go` and `client.go` files. Everything else was generated.\n\nAll changes in the other dirs (ie. `app/` and `cmd/`) are meaningful.",
       "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c15a45_2fbedcb7",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-04T18:43:34Z",
+      "side": 1,
+      "message": "Can we add unit tests for this new interceptor? I see we already have some for the Partner interceptors",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e26f63_51a0e4b6",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-04T18:43:34Z",
+      "side": 1,
+      "message": "This logic seems to be mostly repeated in cron_frontend.go (other than the acl groups logic). Can we extract it out and reuse it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
