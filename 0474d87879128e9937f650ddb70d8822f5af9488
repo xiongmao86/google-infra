@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6875c6e7_76ad8e14",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-04T05:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5e828e_e8cb8f0d",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "0474d87879128e9937f650ddb70d8822f5af9488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f01e57_76efb173",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Yeah, good point. Thanks for reminding that. I think it will be easier later to have the same structure. Will change that as well.",
       "parentUuid": "79f01e57_76efb173",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "0474d87879128e9937f650ddb70d8822f5af9488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c2e7f3_2196599c",
+        "filename": "go/src/infra/fleetconsole/internal/database/android_devicedb/deviceDAO.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-04T05:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36742d7a_77db96fc",
       "range": {
         "startLine": 21,
         "startChar": 0,
