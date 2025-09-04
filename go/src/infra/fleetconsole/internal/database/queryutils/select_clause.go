@@ -66,7 +66,8 @@ func (c *ConditionalCountClause) LessThan(value string) *FieldSelectClause {
 
 func (c *ConditionalCountClause) toFieldSelectClause(operator string, value string) *FieldSelectClause {
 	return &FieldSelectClause{
-		fieldSelectClause: fmt.Sprintf("SUM(CASE WHEN %s %s '%s' THEN 1 ELSE 0 END)", c.field, operator, value),
+		// COALESCE is needed in case the query finds no rows
+		fieldSelectClause: fmt.Sprintf("COALESCE(SUM(CASE WHEN %s %s '%s' THEN 1 ELSE 0 END), 0)", c.field, operator, value),
 		binding:           c.binding,
 	}
 }
