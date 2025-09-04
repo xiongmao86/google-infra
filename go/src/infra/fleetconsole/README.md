@@ -34,29 +34,29 @@ make run-local-db
 If you are unable to use Docker, you can set up a local PostgreSQL database
 using Homebrew.
 
-1.  **Install PostgreSQL:**
+1. **Install PostgreSQL:**
 
     ```sh
     brew install postgresql
     ```
 
-2.  **Start the PostgreSQL service:**
+2. **Start the PostgreSQL service:**
 
     ```sh
     brew services start postgresql
     ```
 
-3.  **Set the password for the default `postgres` user:** The application
+3. **Set the password for the default `postgres` user:** The application
     expects the password to be `password`.
 
     ```sh
     psql -d postgres -c "ALTER USER postgres WITH PASSWORD 'password';"
     ```
 
-4.  **Run database migrations:** Follow the instructions in the
+4. **Run database migrations:** Follow the instructions in the
     [Run migrations](#migrations-local) section.
 
-5.  **Run the web server:**
+5. **Run the web server:**
 
     ```sh
     make build
@@ -108,9 +108,9 @@ EOF
 
 ### Run the web client
 
-*   See:
+* See:
     [Milo UI docs on running / building code](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/local_development_workflows.md)
-*   Client code dir:
+* Client code dir:
     <https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/>
 
 ## How to manually test
@@ -162,7 +162,7 @@ Run `make debug-server` to build an executable with dlv debug options
 After, start an instance of server. eg local sqldb connection pointing to ufs
 dev:
 
-```
+```sh
 dlv exec ./fleetconsoleserver -- \
 -sqldb-connection-url="pgx://postgres@localhost:5432/postgres" \
 -sqldb-password-secret="devsecret-text://password" \
@@ -278,18 +278,20 @@ terraform apply
 
 ### Backend
 
-#### Push to dev
+#### Automatic Deployment
 
-When a new cl is submitted it's automatically uploaded to dev.
+##### Push to dev
 
-#### Push to prod
+Dev is deployed through push on green.
 
-To push dev to prod, use
-[Fleet Console backend promoter](https://luci-scheduler.appspot.com/jobs/infra-internal/fleet-console-backend-promoter).
+##### Push to prod
 
-#### Environment changes
+To push dev to prod, use the
+[Fleet Console backend promoter](https://luci-scheduler.appspot.com/jobs/infra-internal/fleet-console-backend-promoter) and click the "Trigger" action.
 
-If you need to make change to the deployment environment
+#### Manual Deployment
+
+If you need to deploy a change manually, you can follow these steps:
 
 ```sh
 cd /your/infra/directory/data/cloud-run/projects/fleet-console/
@@ -319,17 +321,17 @@ From here you can simply make the required edits and submit a new cl
 
 ## Links
 
-### Dev
+### Dev Environment
 
-*   Dev instance URL:
+* Dev instance URL:
     <https://fleet-console-dev-1037063051440.us-central1.run.app>
 
 [fleet-console-dev](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-dev/metrics?inv=1&invt=Abh2rA&project=fleet-console-dev)
 is deployed automatically after CLs land.
 
-### Prod
+### Prod Environment
 
-*   Prod instance URL:
+* Prod instance URL:
     <https://fleet-console-prod-1012156191214.us-central1.run.app>
 
 [fleet-console-prod](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-prod/metrics?inv=1&invt=Abh2rA&project=fleet-console-prod)
