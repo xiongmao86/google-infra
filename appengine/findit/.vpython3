@@ -64,7 +64,7 @@ wheel: <
 
 wheel: <
   name: "infra/python/wheels/numpy/${vpython_platform}"
-  version: "version:1.2x.supported.1"
+  version: "version:1.23.5.chromium.4"
 >
 
 wheel: <
@@ -89,7 +89,7 @@ wheel: <
 
 wheel: <
   name: "infra/python/wheels/pillow/${vpython_platform}"
-  version: "version:8.3.1"
+  version: "version:10.4.0"
 >
 
 wheel: <

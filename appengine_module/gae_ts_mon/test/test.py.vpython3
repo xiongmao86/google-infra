@@ -92,7 +92,7 @@ wheel: <
 # Required by appengine-python-standard==1.1.1
 wheel: <
   name: "infra/python/wheels/pillow/${vpython_platform}"
-  version: "version:8.3.1"
+  version: "version:10.4.0"
 >
 
 # Required by appengine-python-standard==1.1.1
