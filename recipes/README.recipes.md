@@ -1661,7 +1661,7 @@ https://chromium.googlesource.com/chromium/tools/build.
 
 Recipe to perform packaging for build repo.
 
-&mdash; **def [RunSteps](/recipes/recipes/buildinfra_packager.py#87)(api):**
+&mdash; **def [RunSteps](/recipes/recipes/buildinfra_packager.py#82)(api):**
 ### *recipes* / [chromium\_bootstrap/test](/recipes/recipes/chromium_bootstrap/test.py)
 
 
