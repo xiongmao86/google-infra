@@ -163,3 +163,36 @@ func TestGetTestPlanIgnoreVariantCategory(t *testing.T) {
 		}
 	}
 }
+
+func TestGetTestPlanDDDOptions(t *testing.T) {
+	type DDDOptionsTest struct {
+		name           string
+		input          *suschpb.SchedulerConfig
+		expectedResult string
+	}
+	getDDDOptionsTests := []DDDOptionsTest{
+		{
+			name:           "Category Blank",
+			input:          &suschpb.SchedulerConfig{DddOptions: &suschpb.SchedulerConfig_DDDOptions{DddVariantCategory: ""}},
+			expectedResult: "",
+		},
+		{
+			name:           "Category Graphics",
+			input:          &suschpb.SchedulerConfig{DddOptions: &suschpb.SchedulerConfig_DDDOptions{DddVariantCategory: "`{\"name\": \"Graphics:board_gpu-id\"}`"}},
+			expectedResult: "`{\"name\": \"Graphics:board_gpu-id\"}`",
+		},
+		{
+			name:           "Category Empty",
+			input:          &suschpb.SchedulerConfig{RunOptions: &suschpb.SchedulerConfig_RunOptions{}},
+			expectedResult: "",
+		},
+	}
+
+	for _, test := range getDDDOptionsTests {
+		testPlan := getTestPlan(test.input)
+		actual := testPlan.GetDddVariantCategory()
+		if testPlan.GetDddVariantCategory() != test.expectedResult {
+			t.Fatalf("Test %s: EXPECTED - %s , ACTUAL -  %s", test.name, test.expectedResult, actual)
+		}
+	}
+}
