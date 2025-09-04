@@ -32,10 +32,10 @@ func SetUfsNameSpace(ctx context.Context, nameSpace string) context.Context {
 	return metadata.NewOutgoingContext(ctx, md)
 }
 
-func GetAllUfsDevices(ctx context.Context, ufsClient Client) ([]*ufsmodel.DeviceLabels, error) {
+func getAllUfsDevicesByNamespace(ctx context.Context, ufsClient Client, namespace string) ([]*ufsmodel.DeviceLabels, error) {
 	var devices []*ufsmodel.DeviceLabels
 	nextPageToken := ""
-	ctx = SetUfsNameSpace(ctx, ufsUtil.OSNamespace)
+	ctx = SetUfsNameSpace(ctx, namespace)
 	for {
 		res, err := ufsClient.ListDeviceLabels(ctx, &ufspb.ListDeviceLabelsRequest{
 			PageSize:  1000,
@@ -54,4 +54,18 @@ func GetAllUfsDevices(ctx context.Context, ufsClient Client) ([]*ufsmodel.Device
 	}
 
 	return devices, nil
+}
+
+func GetAllUfsDevices(ctx context.Context, ufsClient Client) ([]*ufsmodel.DeviceLabels, error) {
+	osDevices, err := getAllUfsDevicesByNamespace(ctx, ufsClient, ufsUtil.OSNamespace)
+	if err != nil {
+		return nil, err
+	}
+
+	osPartnerDevices, err := getAllUfsDevicesByNamespace(ctx, ufsClient, ufsUtil.OSPartnerNamespace)
+	if err != nil {
+		return nil, err
+	}
+
+	return append(osDevices, osPartnerDevices...), nil
 }
