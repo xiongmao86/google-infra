@@ -54,6 +54,10 @@ run-hot-dev-db:
 .PHONY: build
 build: consoleadmin fleetconsoleserver
 
+.PHONY: cache
+cache: consoleadmin
+	./consoleadmin repopulate-cache -local
+
 # Regenerate protos for Fleet Console Server
 .PHONY: gen
 gen:
