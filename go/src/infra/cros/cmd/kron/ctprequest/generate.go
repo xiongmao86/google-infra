@@ -230,8 +230,9 @@ func BuildCTPRequest(config *suschpb.SchedulerConfig, board, model, buildTarget,
 			Decorations: &requestpb.Request_Params_Decorations{
 				Tags: getTags(board, model, buildImage, branchTrigger, config),
 			},
-			RunViaCft:            config.GetRunOptions().GetRunViaCft(),
-			RunViaTrv2:           config.GetRunOptions().GetRunViaTrv2(),
+			RunViaCft:  config.GetRunOptions().GetRunViaCft(),
+			RunViaTrv2: config.GetRunOptions().GetRunViaTrv2(),
+			// TODO(b/443055846): remove AL testing from Kron
 			IsAlRun:              strings.HasPrefix(config.GetName(), "AL."),
 			TranslateTrv2Request: config.GetRunOptions().GetDynamicTrv2(),
 			UserDefinedFilters:   append(config.GetKarbonFilters(), config.GetKoffeeFilters()...),
