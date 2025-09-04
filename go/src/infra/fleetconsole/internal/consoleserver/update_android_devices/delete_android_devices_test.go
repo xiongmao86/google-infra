@@ -12,6 +12,8 @@ import (
 	"github.com/DATA-DOG/go-sqlmock"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
+
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
 )
 
 func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
@@ -26,9 +28,9 @@ func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
 			"host1", "device1", "device2",
 		).WillReturnResult(sqlmock.NewResult(0, 1))
 
-		devices := []device{
-			{id: "device1"},
-			{id: "device2"},
+		devices := []*androiddevicedb.DeviceDAO{
+			{Id: "device1"},
+			{Id: "device2"},
 		}
 
 		err = deleteAndroidDevicesOfHostNotInList(ctx, db, "host1", devices)
