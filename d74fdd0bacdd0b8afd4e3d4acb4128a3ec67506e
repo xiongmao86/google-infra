@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3f1e91_ef9cffb0",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-04T20:43:47Z",
+      "side": 1,
+      "message": "Done. I added `app/acl/checks_test.go`",
+      "parentUuid": "f5c15a45_2fbedcb7",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e26f63_51a0e4b6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-04T18:43:34Z",
       "side": 1,
       "message": "This logic seems to be mostly repeated in cron_frontend.go (other than the acl groups logic). Can we extract it out and reuse it?",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "d74fdd0bacdd0b8afd4e3d4acb4128a3ec67506e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d32407_f3966ff5",
+        "filename": "go/src/infra/unifiedfleet/app/frontend/frontend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-04T20:43:47Z",
+      "side": 1,
+      "message": "Done. I moved it all to `app/acl/checks.go`.",
+      "parentUuid": "07e26f63_51a0e4b6",
       "range": {
         "startLine": 66,
         "startChar": 0,
