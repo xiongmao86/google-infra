@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286dade3_8b91163b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-04T00:02:44Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "1a67bd6f9e1d8cd720806e80bd1f9fc11272fa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53959136_289d8be8",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-04T00:02:44Z",
+      "side": 1,
+      "message": "if possible try to avoid reverse in the conditions.\nthe alternative is \n```\nif errors.Is(err, iterator.Done) {\n    break\n}\nlogging.Errorf(ctx, \"Unable to get results for Nlyte asset ID %d: %s\", row.ID, err)\nc \u003c- func() error {\n    return errors.Fmt(\"reading nlyte query results: %w\", err)\n}\ncontinue\n```",
+      "range": {
+        "startLine": 139,
+        "startChar": 7,
+        "endLine": 139,
+        "endChar": 37
+      },
+      "revId": "1a67bd6f9e1d8cd720806e80bd1f9fc11272fa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
