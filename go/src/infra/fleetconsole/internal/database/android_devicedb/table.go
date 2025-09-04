@@ -19,6 +19,7 @@ var (
 		queryutils.ColumnTypeJSONB).WithJSONFullPath(func(fields ...string) []string {
 		pathComponents := []string{}
 		pathComponents = append(pathComponents, fields...)
+		pathComponents = append(pathComponents, "Values")
 		return pathComponents
 	}).Build()
 

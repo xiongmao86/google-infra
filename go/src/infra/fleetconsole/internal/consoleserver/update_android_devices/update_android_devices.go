@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
 
@@ -51,16 +52,7 @@ type host struct {
 	state     string
 }
 
-type device struct {
-	id        string
-	hostname  string
-	labName   string
-	hostGroup []string
-	runTarget string
-	state     string
-}
-
-func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord) (*host, []device) {
+func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord) (*host, []*androiddevicedb.DeviceDAO) {
 	hostname := labResource.HostEntry.Identifier["host_name"]
 	var hostGroup []string
 	for _, attr := range labResource.HostEntry.Attribute {
@@ -90,33 +82,42 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 	}
 
 	// Using a map to avoid duplicate ids
-	devices := make(map[string]device)
+	devices := make(map[string]*androiddevicedb.DeviceDAO)
 	for _, d := range labResource.DeviceEntry {
-		runTarget := ""
-		state := "" //TODO (pietroscutta): parse the state into an enum
+		id := d.Identifier["device_id"]
+		if id == "" {
+			continue
+		}
+
+		if _, exists := devices[id]; exists {
+			logging.Warningf(ctx, "Duplicate device ID found: %s", id)
+			continue
+		}
+
+		device := androiddevicedb.DeviceDAO{
+			Id:        id,
+			LabName:   labName,
+			Hostname:  hostname,
+			HostGroup: hostGroup,
+			Labels:    make(map[string]*androiddevicedb.LabelValuesDAO),
+		}
+
 		for _, attr := range d.Attribute {
 			if attr.Name == "run_target" {
-				runTarget = attr.Value
+				device.RunTarget = attr.Value
 			}
 			if attr.Name == "status" {
-				state = attr.Value
+				device.State = attr.Value //TODO (pietroscutta): parse the state into an enum
+			}
+
+			if label, ok := device.Labels[attr.Name]; ok {
+				label.Values = append(label.Values, attr.Value)
+			} else {
+				device.Labels[attr.Name] = &androiddevicedb.LabelValuesDAO{Values: []string{attr.Value}}
 			}
 		}
 
-		if id := d.Identifier["device_id"]; id != "" && runTarget != "" {
-			if _, exists := devices[id]; exists {
-				logging.Warningf(ctx, "Duplicate device ID found: %s", id)
-			}
-
-			devices[id] = device{
-				id:        id,
-				labName:   labName,
-				hostGroup: hostGroup,
-				runTarget: runTarget,
-				state:     state,
-				hostname:  hostname,
-			}
-		}
+		devices[id] = &device
 	}
 
 	return host, slices.Collect(maps.Values(devices))
