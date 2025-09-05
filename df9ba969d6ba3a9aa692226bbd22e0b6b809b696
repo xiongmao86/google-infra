@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74521594_ba777027",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-05T17:47:02Z",
+      "side": 1,
+      "message": "to extract listener to early stage to get port information earlier.",
+      "parentUuid": "65dd867d_09ce6deb",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42fcdf78_4414e5eb",
         "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-09-05T17:44:46Z",
       "side": 1,
       "message": "Why do you need to change this line?",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fdaf02_0a431390",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-05T17:47:02Z",
+      "side": 1,
+      "message": "i removed the name of the server as that is just a log and it can be fixed to reduce provided params.",
+      "parentUuid": "42fcdf78_4414e5eb",
       "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
