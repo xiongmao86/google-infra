@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a9b2b2_2aeea84e",
+        "filename": "go/src/infra/cros/cmd/common_lib/commonbuilders/ctp2_builder_helper.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-05T21:39:48Z",
+      "side": 1,
+      "message": "no need for parenthesis here.",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 28
+      },
+      "revId": "0109a6464f86ec088673a80fa9cdfd37a5f93d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
