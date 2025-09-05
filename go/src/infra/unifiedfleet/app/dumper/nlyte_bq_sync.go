@@ -147,11 +147,11 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 			}
 			logging.Debugf(ctx, "Nlyte sync attempt got data: %+v", row)
 			c <- func() error {
-				nlyteAssetMap.Store(row.Tag, struct{}{})
 				na, err := row.toAssetProto()
 				if err != nil {
 					return err
 				}
+				nlyteAssetMap.Store(row.Tag.StringVal, struct{}{})
 				return nlyteUpcertAsset(ctx, na)
 			}
 
