@@ -12,6 +12,7 @@ import (
 	"net"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 
 	"google.golang.org/grpc"
@@ -86,6 +87,21 @@ func startServer(ctx context.Context, server *grpc.Server, name string, ls *LsNe
 	if err != nil {
 		return fmt.Errorf("failed to create a net listener: %w", err)
 	}
+
+	// Get the actual port number.
+	_, portStr, err := net.SplitHostPort(l.Addr().String())
+	if err != nil {
+		return fmt.Errorf("failed to parse listener address: %w", err)
+	}
+
+	// Write the port to lsnexus_port file.
+	portFilePath := filepath.Join(args.logDir, "lsnexus_port")
+	err = os.WriteFile(portFilePath, []byte(portStr), 0644)
+	if err != nil {
+		return fmt.Errorf("failed to write port file: %w", err)
+	}
+	ls.logger.Printf("Wrote port %s to %s", portStr, portFilePath)
+
 	err = portdiscovery.WriteServiceMetadata(name, l.Addr().String(), ls.logger)
 	if err != nil {
 		return fmt.Errorf("failed to write metadata port: %w", err)
