@@ -66,11 +66,12 @@ func (s FirmwareUpdateRwState) Execute(ctx context.Context, log *log.Logger) (*a
 		}
 	}
 
+	if err := s.service.ExtractFirmwareVersions(ctx, true /* WP */, futilityImageArgs, mainRwPath); err != nil {
+		return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
+	}
+
 	if s.service.SkipFlashIfVersionIsCorrect() {
 		log.Printf("[FW Provisioning: Update RW] checking versions")
-		if err := s.service.ExtractFirmwareVersions(ctx, true /* WP */, futilityImageArgs, mainRwPath); err != nil {
-			return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-		}
 		versions, err := s.service.ActiveFirmwareVersions(ctx)
 		if err != nil {
 			return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
