@@ -16,6 +16,40 @@
       "message": "Can we simply utilize CFT metadata file?\n\nPlease see go/cft-port-discovery",
       "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dd867d_09ce6deb",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-05T17:44:46Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you need to refactor this function.\n\nAll you need to do is to dump the port information into lsnexus_port file, right?\n\nIt is like a few line codes.",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42fcdf78_4414e5eb",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-05T17:44:46Z",
+      "side": 1,
+      "message": "Why do you need to change this line?",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
