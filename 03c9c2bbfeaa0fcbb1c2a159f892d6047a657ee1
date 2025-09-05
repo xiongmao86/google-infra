@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dd7575_29200a4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-09-05T04:49:29Z",
+      "side": 1,
+      "message": "for this, no need to drop windows-386 too?",
+      "revId": "03c9c2bbfeaa0fcbb1c2a159f892d6047a657ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec79ad4b_7614a610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-09-05T04:49:29Z",
+      "side": 1,
+      "message": "hmm, no siso users on 32bit arch?",
+      "revId": "03c9c2bbfeaa0fcbb1c2a159f892d6047a657ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
