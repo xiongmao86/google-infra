@@ -68,6 +68,7 @@ const (
 	LabelPartner                           = "partner"
 	LabelPool                              = "label-pool"
 	LabelSuite                             = "label-suite"
+	ExtraBuildFlavor                       = "extra-build-flavor"
 	Suite                                  = "suite"
 	Branch                                 = "branch"
 	AnalyticsName                          = "analytics_name"

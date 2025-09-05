@@ -91,6 +91,7 @@ type TrV2ReqHelper struct {
 	maxDuration      time.Duration
 	lookupTable      map[string]string
 
+	extraBuildFlavor string
 	analyticsName    string
 	parentRequestUID string
 	currSwarmingID   string
@@ -121,7 +122,7 @@ func FakeHwTarget(board, model, variant string) *HwTarget {
 
 // GenerateTrv2Req generates ScheduleBuildRequest.
 func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper, isLED bool, tags []string) (*buildbucketpb.ScheduleBuildRequest, error) {
-	err := populateHelper(ctx, trHelper)
+	err := populateHelper(ctx, trHelper, tags)
 	if err != nil {
 		return nil, errors.Fmt("unable to build up context: : %w", err)
 	}
@@ -383,7 +384,7 @@ func targetToBoardModelVariant(target *testapi.Target) (string, string, string) 
 		strings.ToLower(target.GetSwarmingDef().GetVariant())
 }
 
-func populateHelper(ctx context.Context, trHelper *TrV2ReqHelper) error {
+func populateHelper(ctx context.Context, trHelper *TrV2ReqHelper, tags []string) error {
 	if trHelper.schedUnit != nil {
 		// new proto flow (supports multi-dut)
 		err := populateHelperNewProto(ctx, trHelper)
@@ -399,6 +400,14 @@ func populateHelper(ctx context.Context, trHelper *TrV2ReqHelper) error {
 			return err
 		}
 	}
+
+	// Allows overriding of extra-build-flavor, enabling b/441715217
+	for _, tag := range tags {
+		if after, found := strings.CutPrefix(tag, "extra-build-flavor:"); found {
+			trHelper.extraBuildFlavor = after
+		}
+	}
+
 	trHelper.suiteName = trHelper.suiteInfo.GetSuiteRequest().GetTestSuite().GetName()
 	trHelper.pool = getPool(trHelper.suiteInfo)
 	trHelper.currBBID = trHelper.build.Build().GetId()
@@ -1425,7 +1434,13 @@ func getExecutionMetadata(trHelper *TrV2ReqHelper) *testapi.ExecutionMetadata {
 		suiteExecMetadata.Args = append(suiteExecMetadata.Args, &testapi.Arg{Flag: "extra_build", Value: secondaryBuildID})
 	}
 	if extraBuildTargetFromATP == "" {
-		suiteExecMetadata.Args = append(suiteExecMetadata.Args, &testapi.Arg{Flag: "extra_build_flavor", Value: secondaryBuildTarget})
+		// Assuming non-ATP flow, default the extraBuildFlavor to secondaryBuildTarget for most cases.
+		// However, users can override this behavior by providing extra_build_flavor via a tag. See b/441715217.
+		extraBuildFlavorValue := secondaryBuildTarget
+		if trHelper.extraBuildFlavor != "" {
+			extraBuildFlavorValue = trHelper.extraBuildFlavor
+		}
+		suiteExecMetadata.Args = append(suiteExecMetadata.Args, &testapi.Arg{Flag: "extra_build_flavor", Value: extraBuildFlavorValue})
 	}
 	if antsInvocationId == "" && trHelper.alStateInfo.ATPInvocation != nil {
 		suiteExecMetadata.Args = append(suiteExecMetadata.Args, &testapi.Arg{Flag: "ants_invocation_id", Value: trHelper.alStateInfo.ATPInvocation.InvocationId})
