@@ -280,7 +280,7 @@ func buildCTPRequest(v1 *test_platform.Request, buildState *build.State) *testap
 		// Reuse translate flag from v1 to signal dynamic run in v2.
 		RunDynamic: v1.GetParams().GetTranslateTrv2Request(),
 		IsAlRun:    getIsALRun(v1),
-		DddInfo:    buildDDDInfo(v1),
+		// DddInfo:    buildDDDInfo(v1),
 	}
 }
 
@@ -322,6 +322,12 @@ func buildSuiteRequest(v1 *test_platform.Request) *testapi.SuiteRequest {
 	if v1.GetParams().GetScheduling().GetTrHours() > 0 {
 		tags = append(tags, fmt.Sprintf("tr-hours:%d", v1.GetParams().GetScheduling().GetTrHours()))
 	}
+	
+	extraBuildFlavor := getTag(v1.GetParams().GetDecorations().GetTags(), common.ExtraBuildFlavor)
+	if (extraBuildFlavor != "") {
+		tags = append(tags, fmt.Sprintf("%s:%s", common.ExtraBuildFlavor, extraBuildFlavor))
+	}
+	
 
 	return &testapi.SuiteRequest{
 		SuiteRequest: &testapi.SuiteRequest_TestSuite{
