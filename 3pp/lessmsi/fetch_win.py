@@ -27,10 +27,9 @@ WINDOWS_ASSET_RE = re.compile(r'^lessmsi-v.*\.zip$')
 
 def do_latest():
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/activescott/lessmsi/releases/latest'
-          ))['tag_name'].lstrip('v'))
+      urllib.request.urlopen(
+          'https://github.com/activescott/lessmsi/releases/latest').geturl()
+      .split('/')[-1].lstrip('v'))
 
 
 def get_download_url(version):
