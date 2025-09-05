@@ -10,6 +10,8 @@ import (
 
 	"google.golang.org/grpc/metadata"
 
+	"go.chromium.org/luci/common/logging"
+
 	ufsmodel "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
@@ -61,11 +63,13 @@ func GetAllUfsDevices(ctx context.Context, ufsClient Client) ([]*ufsmodel.Device
 	if err != nil {
 		return nil, err
 	}
+	logging.Infof(ctx, "Found %d devices in os namespace", len(osDevices))
 
 	osPartnerDevices, err := getAllUfsDevicesByNamespace(ctx, ufsClient, ufsUtil.OSPartnerNamespace)
 	if err != nil {
 		return nil, err
 	}
+	logging.Infof(ctx, "Found %d devices in os-partner namespace", len(osPartnerDevices))
 
 	return append(osDevices, osPartnerDevices...), nil
 }
