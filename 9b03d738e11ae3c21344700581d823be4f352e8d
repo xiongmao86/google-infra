@@ -16,6 +16,41 @@
       "message": "Hmm, rate limit error is happening? \n\nhttps://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8704588486597125521/+/u/build_packages__pkgbuild_/stdout#L800_27",
       "revId": "9b03d738e11ae3c21344700581d823be4f352e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065ba474_d31bedf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-05T07:31:08Z",
+      "side": 1,
+      "message": "LGTM other than the",
+      "revId": "9b03d738e11ae3c21344700581d823be4f352e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564ef523_a864a0ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-05T07:31:08Z",
+      "side": 1,
+      "message": "`wasmtime` doesn\u0027t look related to this CL.",
+      "parentUuid": "40f52ff2_e83c305a",
+      "revId": "9b03d738e11ae3c21344700581d823be4f352e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
