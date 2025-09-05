@@ -93,7 +93,9 @@ func (d *DUT) add(ctx context.Context, executor executor.IExecCommander, w io.Wr
 	// Do not validate this flag here since we don't want to potentially drift
 	// out of sync with the format that shivas expects.
 	// TODO(gregorynisbet): Consider pre-populating it.
-	flags["servo"] = []string{d.Servo}
+	if d.Servo != "" {
+		flags["servo"] = []string{d.Servo}
+	}
 
 	// These flags control where the deploy task is run.
 	flags["deploy-project"] = []string{site.GetLUCIProject()}
