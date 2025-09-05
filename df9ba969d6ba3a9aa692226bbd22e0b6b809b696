@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb9a2bf_829365e5",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-05T18:47:04Z",
+      "side": 1,
+      "message": "resolved based on offline discussion.",
+      "parentUuid": "74521594_ba777027",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42fcdf78_4414e5eb",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "i removed the name of the server as that is just a log and it can be fixed to reduce provided params.",
       "parentUuid": "42fcdf78_4414e5eb",
+      "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626ed67e_5493ff92",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-05T18:47:04Z",
+      "side": 1,
+      "message": "resolved based on offline discussion.",
+      "parentUuid": "f9fdaf02_0a431390",
       "revId": "df9ba969d6ba3a9aa692226bbd22e0b6b809b696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
