@@ -12,6 +12,7 @@ import (
 	"net"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"syscall"
 
 	"google.golang.org/grpc"
@@ -46,7 +47,7 @@ type LsNexus struct {
 	currentLogFileName string
 }
 
-func NewServer(logger *log.Logger, artifactDir string) (*LsNexus, *grpc.Server) {
+func newServer(logger *log.Logger, artifactDir string) (*LsNexus, *grpc.Server) {
 	s := &LsNexus{
 		logger:      logger,
 		artifactDir: artifactDir,
@@ -75,21 +76,46 @@ func Start(ctx context.Context, name, defaultLogDir string) error {
 	log.SetOutput(logger.Writer())
 	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", args.port, args.logDir)
 
-	ls, server := NewServer(logger, args.logDir)
+	l, err := startListener(name, logger, args)
+	if err != nil {
+		return err
+	}
+	logger.Println("Listener started!")
+
+	ls, server := newServer(logger, args.logDir)
 	logger.Println("Server created!")
 
-	return startServer(ctx, server, name, ls, args)
+	return startServer(ctx, server, ls, args, l)
 }
 
-func startServer(ctx context.Context, server *grpc.Server, name string, ls *LsNexus, args *inputArgs) error {
+func startListener(name string, logger *log.Logger, args *inputArgs) (net.Listener, error) {
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", args.port))
 	if err != nil {
-		return fmt.Errorf("failed to create a net listener: %w", err)
+		return nil, fmt.Errorf("failed to create a net listener: %w", err)
 	}
-	err = portdiscovery.WriteServiceMetadata(name, l.Addr().String(), ls.logger)
+
+	// Get the actual port number.
+	_, portStr, err := net.SplitHostPort(l.Addr().String())
 	if err != nil {
-		return fmt.Errorf("failed to write metadata port: %w", err)
+		return nil, fmt.Errorf("failed to parse listener address: %w", err)
 	}
+
+	// Write the port to lsnexus_port file.
+	portFilePath := filepath.Join(args.logDir, "lsnexus_port")
+	err = os.WriteFile(portFilePath, []byte(portStr), 0644)
+	if err != nil {
+		return nil, fmt.Errorf("failed to write port file: %w", err)
+	}
+	logger.Printf("Wrote port %s to %s", portStr, portFilePath)
+
+	err = portdiscovery.WriteServiceMetadata(name, l.Addr().String(), logger)
+	if err != nil {
+		return nil, fmt.Errorf("failed to write metadata port: %w", err)
+	}
+	return l, nil
+}
+
+func startServer(ctx context.Context, server *grpc.Server, ls *LsNexus, args *inputArgs, l net.Listener) error {
 	// initialize the service state from it.
 	if args.useSelfInitializetion() {
 		if err := ls.initializeByLabservice(ctx, args.labserviceAddr, args.dutName); err != nil {
@@ -106,7 +132,7 @@ func startServer(ctx context.Context, server *grpc.Server, name string, ls *LsNe
 			// unrecoverable state.
 			ls.logger.Fatalf("failed to serve: %v", err)
 		}
-		ls.logger.Printf("Started %s on %s", name, l.Addr().String())
+		ls.logger.Printf("Started server on %s", l.Addr().String())
 	}()
 
 	// Set up a channel to listen for interrupt and termination signals.

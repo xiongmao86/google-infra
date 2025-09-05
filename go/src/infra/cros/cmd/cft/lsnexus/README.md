@@ -9,6 +9,8 @@ The `lsnexus` CLI helps you manage communication with a labstation and Servod. I
 - CFT mode: Automatically starts the service and controls it using Start and Stop RPCs on the GenericService.
 - ATE mode: Starts the service, specifically configured with the -dut and -labservice parameters you provide.
 
+Upon startup, the service will create a file named `lsnexus_port` in the specified log directory. This file contains the port number the service is listening on.
+
 ### Example
 
 #### Start service like in CFT

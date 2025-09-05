@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"google.golang.org/grpc"
@@ -318,6 +320,45 @@ func TestCallServodGet(t *testing.T) {
 	}
 }
 
+func TestStartListener(t *testing.T) {
+	t.Parallel()
+	logDir := t.TempDir()
+
+	logFile, err := common.CreateLogFile(logDir)
+	if err != nil {
+		t.Fatalf("failed to create log file: %v", err)
+	}
+	defer logFile.Close()
+	logger := common.NewLogger(logFile)
+
+	args := &inputArgs{
+		port:   0, // Let the OS pick a port
+		logDir: logDir,
+	}
+
+	listener, err := startListener("test_lsnexus", logger, args)
+	if err != nil {
+		t.Fatalf("startListener failed: %v", err)
+	}
+	defer listener.Close()
+
+	// Check if the port file was created and has the correct port.
+	_, portStr, err := net.SplitHostPort(listener.Addr().String())
+	if err != nil {
+		t.Fatalf("failed to parse listener address: %v", err)
+	}
+
+	portFilePath := filepath.Join(logDir, "lsnexus_port")
+	content, err := os.ReadFile(portFilePath)
+	if err != nil {
+		t.Fatalf("failed to read port file: %v", err)
+	}
+
+	if string(content) != portStr {
+		t.Errorf("port file content mismatch: got %s, want %s", string(content), portStr)
+	}
+}
+
 // service holds info for server.
 type mockBolsService struct {
 	bols.UnimplementedBolsServiceServer
@@ -399,18 +440,26 @@ func startLSNexusServer(ctx context.Context, dir string) (stopFunc func(), addr 
 	if err != nil {
 		return nil, "", fmt.Errorf("failed to create log file: %w", err)
 	}
-	defer logFile.Close()
+	// Do not close logFile here, it's used by the server.
 	logger := common.NewLogger(logFile)
 	log.SetOutput(logger.Writer())
-
-	_, server := NewServer(logger, dir)
-	l, err := net.Listen("tcp", "localhost:0")
-	if err != nil {
-		return nil, "", fmt.Errorf("failed to create a net listener: %w", err)
+	args := &inputArgs{
+		port:   0,
+		logDir: dir,
 	}
+
+	l, err := startListener("test_lsnexus", logger, args)
+	if err != nil {
+		logFile.Close()
+		return nil, "", err
+	}
+
+	_, server := newServer(logger, dir)
+
 	go server.Serve(l)
 
 	return func() {
 		server.Stop()
+		logFile.Close()
 	}, l.Addr().String(), nil
 }
