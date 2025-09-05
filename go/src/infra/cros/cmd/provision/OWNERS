@@ -1,9 +1,5 @@
 # Do not inherit parents from top-level OWNERS
 set noparent
 
-# CrOS Infra Test Scheduling & Execution Team
-include chromiumos/owners:v1:/infra/OWNERS.tse
-
-
-# Provisioning contributors
-kimjae@google.com
+# Fleet platform team
+include chromiumos/owners:v1:/infra/OWNERS.fleetplatform
