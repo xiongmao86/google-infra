@@ -1,5 +1,5 @@
 create {
-  platform_re: "linux-.*"
+  platform_re: "mac-.*|linux-.*"
   source {
     url {
       download_url: "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz"
@@ -11,8 +11,11 @@ create {
   }
 
   build {
+    tool: "tools/autoconf"
+    tool: "tools/automake"
     tool: "tools/gettext"
     tool: "tools/help2man"
+    tool: "tools/libtool"
     tool: "tools/sed"
   }
 
