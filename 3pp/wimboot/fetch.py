@@ -18,10 +18,8 @@ _PLATFORMS = {
 
 def do_latest():
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/ipxe/wimboot/releases/latest'))
-      ['tag_name'])
+      urllib.request.urlopen('https://github.com/ipxe/wimboot/releases/latest')
+      .geturl().split('/')[-1])
 
 
 def get_download_url(version, platform):
