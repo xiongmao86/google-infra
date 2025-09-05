@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f89e648_59d680ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-09-05T02:13:21Z",
+      "side": 1,
+      "message": "Is it possible this CL broke something? When I try to generate a new CTP cipd for LED testing I get the following error: \n\n```\n/upload_to_ctpv2_cipd.sh test\n ----- building ctpv2...\nbuilding binary...\n# go.chromium.org/infra/cros/cmd/common_lib/commonbuilders\n../common_lib/commonbuilders/ctp2_builder_helper.go:283:3: unknown field DddInfo in struct literal of type \"go.chromium.org/chromiumos/config/go/test/api\".CTPRequest\n../common_lib/commonbuilders/ctp2_builder_helper.go:685:55: undefined: testapi.DDDInfo\n../common_lib/commonbuilders/ctp2_builder_helper.go:686:18: undefined: testapi.DDDInfo\n../common_lib/commonbuilders/ctp2_builder_helper.go:687:37: v1.GetTestPlan().GetDddVariantCategory undefined (type *test_platform.Request_TestPlan has no field or method GetDddVariantCategory)\n```\nThat or something else is broken on my local setup, but I\u0027m using the main branch.",
+      "revId": "00fd738fb48c5e32d0e26287a905e9d0257d1895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
