@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b78c8a_f50978a2",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/select_clause.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-05T12:50:24Z",
+      "side": 1,
+      "message": "NIT: would be nice to comment on why COALESCE is used here. I guess it\u0027s when the result set is empty?",
+      "range": {
+        "startLine": 69,
+        "startChar": 34,
+        "endLine": 69,
+        "endChar": 90
+      },
+      "revId": "d1ec2c87cbf7fb4cf745fefe04f0f80762996062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
