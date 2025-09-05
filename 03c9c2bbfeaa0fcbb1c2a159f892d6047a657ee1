@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dcda34b_98636205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-05T05:06:23Z",
+      "side": 1,
+      "message": "It seems fine to drop it.\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/windows_build_instructions.md#system-requirements",
+      "parentUuid": "d5dd7575_29200a4e",
+      "revId": "03c9c2bbfeaa0fcbb1c2a159f892d6047a657ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec79ad4b_7614a610",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-05T04:49:29Z",
       "side": 1,
       "message": "hmm, no siso users on 32bit arch?",
+      "revId": "03c9c2bbfeaa0fcbb1c2a159f892d6047a657ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69928667_e022c1be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-05T05:06:23Z",
+      "side": 1,
+      "message": "\u003e You must use a 64-bit system to build.\n\nSo, I think it\u0027s fine to not provide 32-bit Siso.",
+      "parentUuid": "ec79ad4b_7614a610",
       "revId": "03c9c2bbfeaa0fcbb1c2a159f892d6047a657ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
