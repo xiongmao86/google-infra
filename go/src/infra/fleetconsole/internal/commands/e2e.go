@@ -1,0 +1,53 @@
+// Copyright 2025 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package commands
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/maruel/subcommands"
+
+	"go.chromium.org/luci/common/cli"
+
+	"go.chromium.org/infra/fleetconsole/internal/commands/e2etests"
+	"go.chromium.org/infra/fleetconsole/internal/site"
+)
+
+var E2ECommand *subcommands.Command = &subcommands.Command{
+	UsageLine: "e2e [options...]",
+	ShortDesc: "run an e2e test",
+	LongDesc:  "Run an e2e test against a deployed instance of fleet console.",
+	CommandRun: func() subcommands.CommandRun {
+		c := &e2eCommand{}
+		c.Init()
+		c.Flags.StringVar(&c.name, "name", "", "name of the test to run")
+		return c
+	},
+}
+
+type e2eCommand struct {
+	site.Subcommand
+	name string
+}
+
+// Run is the main entrypoint to the ping.
+func (c *e2eCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	ctx := cli.GetContext(a, c, env)
+	err := c.innerRun(ctx, a, args, env)
+	return c.Done(ctx, err)
+}
+
+func (c *e2eCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
+	if c.name == "" {
+		return fmt.Errorf("-name is required")
+	}
+	switch c.name {
+	case "ensure-no-nil-values-in-db":
+		return e2etests.EnsureNoNilValuesInDb(ctx)
+	default:
+		return fmt.Errorf("unknown test: %s", c.name)
+	}
+}

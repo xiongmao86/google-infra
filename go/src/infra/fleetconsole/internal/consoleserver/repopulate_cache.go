@@ -61,7 +61,7 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 	}
 	logging.Infof(ctx, "Got %d devices", len(devices))
 
-	saveDevices(ctx, sqldb.MustGetDB(ctx), devices)
+	SaveDevices(ctx, sqldb.MustGetDB(ctx), devices)
 
 	err = deleteOtherDevices(ctx, sqldb.MustGetDB(ctx), devices)
 	if err != nil {
@@ -135,7 +135,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 	return devices, nil
 }
 
-func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) {
+func SaveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) {
 	q := `INSERT INTO "Devices" (
 			id,
 			dut_id,
