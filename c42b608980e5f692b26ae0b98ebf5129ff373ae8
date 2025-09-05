@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a6db95_94340940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-05T22:32:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d33ac027_a053a39b",
+      "revId": "c42b608980e5f692b26ae0b98ebf5129ff373ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa621955_3a002d01",
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "If Tag is NULL, making the proto fails, so we would follow the error path.\nEven for code that attempts to access a NULL, the given value is an empty type, so an empty string in this case; it won\u0027t panic.",
       "parentUuid": "fa621955_3a002d01",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "c42b608980e5f692b26ae0b98ebf5129ff373ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3216646a_373abf75",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-05T22:32:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e71c3fd3_2196209f",
       "range": {
         "startLine": 154,
         "startChar": 24,
