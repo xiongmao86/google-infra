@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e7d2b1_4cf7c608",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-09-05T03:28:56Z",
+      "side": 1,
+      "message": "Wanted to add this to help debug if this was an auth issue. \n\nI also think it will be helpful for us to have more info logging in general in the future for debugging various prod issues.",
+      "revId": "63df929c7c7d64306f1d7c4aad5e4470daa18d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
