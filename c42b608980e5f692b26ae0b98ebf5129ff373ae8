@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57957738_1669182f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-09-05T21:06:14Z",
+      "side": 1,
+      "message": "I\u0027m not sure the failure is to do with my code directly; seems the presubmit job is failing to load some expected modules?\n\nFailed to call [\u0027go\u0027, \u0027mod\u0027, \u0027tidy\u0027], return code 1:\nNone\n\nI can try running that locally and see what happens",
+      "parentUuid": "5d6f0ef7_ab01e91a",
+      "revId": "c42b608980e5f692b26ae0b98ebf5129ff373ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa621955_3a002d01",
         "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
         "patchSetId": 1
