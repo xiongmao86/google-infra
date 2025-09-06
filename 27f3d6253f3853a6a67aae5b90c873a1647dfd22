@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aed3867_02ac5d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-09-06T05:11:28Z",
+      "side": 1,
+      "message": "test led job https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8704504099000611009/overview",
+      "revId": "27f3d6253f3853a6a67aae5b90c873a1647dfd22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
