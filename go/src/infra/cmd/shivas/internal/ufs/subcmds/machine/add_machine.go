@@ -6,6 +6,7 @@ package machine
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 
@@ -18,6 +19,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	"go.chromium.org/infra/libs/skylab/common/heuristics"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
@@ -80,6 +82,24 @@ type addMachine struct {
 	tags             []string
 }
 
+var mcsvFields = []string{
+	"name",
+	"zone",
+	"rack",
+	"serial",
+	"assettag",
+	"platform",
+	"kvm",
+	"kvmport",
+	"deploymentticket",
+	"model",
+	"cputype",
+	"drivemodel",
+	"storage",
+	"memory",
+	"tags",
+}
+
 func (c *addMachine) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
@@ -113,29 +133,42 @@ func (c *addMachine) innerRun(a subcommands.Application, args []string, env subc
 	})
 
 	var machineRegistrationReq ufsAPI.MachineRegistrationRequest
+	var reqs []*ufsAPI.MachineRegistrationRequest
 	if c.newSpecsFile != "" {
-		var machine ufspb.Machine
-		if err = utils.ParseJSONFile(c.newSpecsFile, &machine); err != nil {
-			return err
+		if utils.IsCSVFile(c.newSpecsFile) {
+			reqs, err = c.parseMCSV()
+			if err != nil {
+				return err
+			}
+		} else {
+			var machine ufspb.Machine
+			if err = utils.ParseJSONFile(c.newSpecsFile, &machine); err != nil {
+				return err
+			}
+			ufsZone := machine.GetLocation().GetZone()
+			machine.Realm = ufsUtil.ToUFSRealm(ufsZone.String())
+			machineRegistrationReq.Machine = &machine
 		}
-		ufsZone := machine.GetLocation().GetZone()
-		machine.Realm = ufsUtil.ToUFSRealm(ufsZone.String())
-
-		machineRegistrationReq.Machine = &machine
 	} else {
 		c.parseArgs(&machineRegistrationReq)
 	}
 
-	if !ufsUtil.ValidateTags(machineRegistrationReq.Machine.Tags) {
-		return fmt.Errorf("%s", ufsAPI.InvalidTags)
+	if len(reqs) == 0 {
+		reqs = append(reqs, &machineRegistrationReq)
 	}
-
-	res, err := ic.MachineRegistration(ctx, &machineRegistrationReq)
-	if err != nil {
-		return err
+	for _, r := range reqs {
+		if !ufsUtil.ValidateTags(r.Machine.Tags) {
+			fmt.Printf("Failed to add machine %s: %s\n", r.Machine.GetName(), ufsAPI.InvalidTags)
+			continue
+		}
+		res, err := ic.MachineRegistration(ctx, r)
+		if err != nil {
+			fmt.Printf("Failed to add machine %s. %s\n", r.Machine.GetName(), err)
+			continue
+		}
+		utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
+		fmt.Println("Successfully added the machine: ", res.GetName())
 	}
-	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-	fmt.Println("Successfully added the machine: ", res.GetName())
 	return nil
 }
 
@@ -251,4 +284,124 @@ func (c *addMachine) validateArgs() error {
 		}
 	}
 	return nil
+}
+
+// parseMCSV parses the MCSV file and returns machine requests
+func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	for i, rec := range records {
+		// if i is 1, determine whether this is a header
+		if i == 0 && heuristics.LooksLikeHeader(rec) {
+			if err := utils.ValidateSameStringArray(mcsvFields, rec); err != nil {
+				return nil, err
+			}
+			continue
+		}
+		req := &ufsAPI.MachineRegistrationRequest{
+			Machine: &ufspb.Machine{
+				Location: &ufspb.Location{},
+			},
+		}
+		for i := range mcsvFields {
+			name := mcsvFields[i]
+			value := rec[i]
+			switch name {
+			case "name":
+				req.Machine.Name = value
+			case "zone":
+				if !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(value)) {
+					return nil, fmt.Errorf("Error in line %d.\n%s is not a valid zone name. %s", i, value, cmdhelp.ZoneFilterHelpText)
+				}
+				ufsZone := ufsUtil.ToUFSZone(value)
+				req.Machine.Location.Zone = ufsZone
+				if ufsUtil.IsInBrowserZone(ufsZone.String()) {
+					req.Machine.Device = &ufspb.Machine_ChromeBrowserMachine{
+						ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
+							DisplayName:  req.Machine.Name,
+							KvmInterface: &ufspb.KVMInterface{},
+							RpmInterface: &ufspb.RPMInterface{},
+						},
+					}
+				} else if ufsUtil.IsInAndroidZone(ufsZone.String()) {
+					req.Machine.Device = &ufspb.Machine_ServerMachine{
+						ServerMachine: &ufspb.ServerMachine{
+							Device: &ufspb.ServerMachine_AndroidHostMachine{
+								AndroidHostMachine: &ufspb.AndroidHostMachine{},
+							},
+						},
+					}
+				} else {
+					req.Machine.Device = &ufspb.Machine_ChromeosMachine{
+						ChromeosMachine: &ufspb.ChromeOSMachine{},
+					}
+				}
+			case "rack":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\nNeed rack to create as asset. %s", i, name)
+				}
+				req.Machine.Location.Rack = value
+			case "serial":
+				req.Machine.SerialNumber = value
+			case "assettag":
+				req.Machine.AssetTag = value
+			case "platform":
+				if req.Machine.GetChromeBrowserMachine() != nil {
+					req.Machine.GetChromeBrowserMachine().ChromePlatform = value
+				}
+			case "kvm":
+				if req.Machine.GetChromeBrowserMachine() != nil {
+					req.Machine.GetChromeBrowserMachine().GetKvmInterface().Kvm = value
+				}
+			case "kvmport":
+				if req.Machine.GetChromeBrowserMachine() != nil {
+					req.Machine.GetChromeBrowserMachine().GetKvmInterface().PortName = value
+				}
+			case "deploymentticket":
+				if req.Machine.GetChromeBrowserMachine() != nil {
+					req.Machine.GetChromeBrowserMachine().DeploymentTicket = value
+				}
+			case "model":
+				if req.Machine.GetServerMachine() != nil {
+					req.Machine.GetServerMachine().Model = value
+				}
+			case "cputype":
+				if req.Machine.GetServerMachine() != nil {
+					req.Machine.GetServerMachine().CpuType = value
+				}
+			case "drivemodel":
+				if req.Machine.GetServerMachine() != nil {
+					req.Machine.GetServerMachine().DriveModel = value
+				}
+			case "storage":
+				if req.Machine.GetServerMachine() != nil {
+					storageBytes, err := utils.ConvertToBytes(value)
+					if err != nil {
+						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'storage' value %s: %w", i, value, err)
+					}
+					req.Machine.GetServerMachine().Storage = storageBytes
+				}
+			case "memory":
+				if req.Machine.GetServerMachine() != nil {
+					memoryBytes, err := utils.ConvertToBytes(value)
+					if err != nil {
+						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'memory' value %s: %w", i, value, err)
+					}
+					req.Machine.GetServerMachine().Memory = memoryBytes
+				}
+			case "tags":
+				tags := strings.Fields(value)
+				if !ufsUtil.ValidateTags(tags) {
+					return nil, fmt.Errorf("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+				}
+				req.Machine.Tags = tags
+			default:
+				return nil, fmt.Errorf("Error in line %d.\nUnknown field: %s", i, name)
+			}
+		}
+		reqs = append(reqs, req)
+	}
+	return reqs, nil
 }
