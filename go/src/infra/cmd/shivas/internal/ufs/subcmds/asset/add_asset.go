@@ -1,3 +1,7 @@
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package asset
 
 import (
@@ -259,7 +263,7 @@ func (c *addAsset) parseArgs() (*ufspb.Asset, error) {
 	return asset, nil
 }
 
-// parseMCSV parses the MCSV file and returns rack requests
+// parseMCSV parses the MCSV file and returns asset requests
 func (c *addAsset) parseMCSV() ([]*ufsAPI.CreateAssetRequest, error) {
 	records, err := utils.ParseMCSVFile(c.newSpecsFile)
 	if err != nil {
