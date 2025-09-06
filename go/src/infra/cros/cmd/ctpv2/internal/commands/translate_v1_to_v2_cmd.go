@@ -373,6 +373,14 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 	}
 	ctpReq.KarbonFilters = getKarbonFilters(testJobMsg)
 	ctpReq.RunDynamic = true
+	variantCategory, err := getVariantCategoryFromArgs(testJobMsg)
+	if err != nil {
+		return errors.Fmt("variant category info err: %s: %w", err.Error(), err)
+	}
+	// Only generate DDDInfo for the request if variant_category exists in testJobMsg
+	if variantCategory != "" {
+		ctpReq.DddInfo = &api.DDDInfo{VariantCategory: variantCategory}
+	}
 
 	return nil
 }
@@ -908,4 +916,19 @@ func NewTranslateV1toV2Cmd() *TranslateV1ToV2Cmd {
 	abstractCmd := interfaces.NewAbstractCmd(TranslateV1toV2RequestType)
 	abstractSingleCmdByNoExecutor := &interfaces.AbstractSingleCmdByNoExecutor{AbstractCmd: abstractCmd}
 	return &TranslateV1ToV2Cmd{AbstractSingleCmdByNoExecutor: abstractSingleCmdByNoExecutor}
+}
+
+func getVariantCategoryFromArgs(testJobMsg *common.TestJobMessage) (string, error) {
+	if testJobMsg.Test != nil {
+		for _, arg := range testJobMsg.Test.Args {
+			if arg.Key == "variant_category" {
+				// variant_category should have exactly one value.
+				if len(arg.Values) != 1 {
+					return "", fmt.Errorf("exactly one value is expected for variant_category, found %d", len(arg.Values))
+				}
+				return arg.Values[0], nil
+			}
+		}
+	}
+	return "", nil
 }
