@@ -63,6 +63,29 @@
       },
       "revId": "4d3475df5cca8390a07cda9cd327935b4788a8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad8070c9_fbfd8637",
+        "filename": "go/src/infra/fleetconsole/docs/handling_errors.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-08T18:26:17Z",
+      "side": 1,
+      "message": "This isn\u0027t true - in fact, errors.WrapIf and errors.Fmt are both implemented directly in terms of stdlib `fmt.Errorf`. The following snippets are identical:\n\n```\n// Manually formatting the error and capturing the stack if there isn\u0027t\n// one in err already, but only if err is not nil.\nif err !\u003d nil {\n  err \u003d stacktag.Capture(fmt.Errorf(\"blah: %w\", err), 0)\n}\n```\n```\n// Formatting and capturing the stack all in one, but only if err is not nil.\nif err !\u003d nil {\n  err \u003d errors.Fmt(\"blah: %w\", err)\n}\n```\n```\n// Format and capture stack for non-nil errors - pass through nil.\nerr \u003d errors.WrapIf(err, \"blah\")\n```\n\n\n\nWhat problems were you running into?\n\nIt IS true that `errors.Fmt(\"blah: %w\", err)` where `err \u003d\u003d nil` will *still return an error* though (where `errors.Wrapf(err, \"blah\")` will return nil). That\u0027s really the only difference between them though.\n\nIt is ALSO true that if you use `fmt.Errorf` mixed with `errors.Fmt` (or `errors.WrapIf`), you can get surprising stack traces because the stack will only be captured at the place you first use an `errors.Fmt`. So, if you have many layers of the stack using fmt.Errorf, and then very high up the stack, possibly in a helper function, you use `errors.Fmt` for the first time, the stack will be captured and attributed to that very high layer of the stack.\n\nMy recommendation is:\n  * use errors.Fmt where you know that the wrapped error will not be nil, and want to signal to the reader of the code that you are adding context to a non-nil error.\n  * use errors.WrapIf where `err` MAY be nil.\n  * avoid `fmt.Errorf` (to ensure that the captured stack is as accurate as possible)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 144
+      },
+      "revId": "4d3475df5cca8390a07cda9cd327935b4788a8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
