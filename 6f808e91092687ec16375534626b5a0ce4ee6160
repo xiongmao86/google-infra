@@ -22,6 +22,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fed11dc_6634fbbd",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-08T04:55:43Z",
+      "side": 1,
+      "message": "It\u0027s probably fine but I would prefer using `https://api.github.com/repos/bazelbuild/bazel/releases/latest` and parse its json output.",
+      "parentUuid": "831a8329_582df891",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
