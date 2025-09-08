@@ -18,6 +18,7 @@ import (
 
 	bolsSatlabTesting "go.chromium.org/infra/cros/cmd/cft/bols_satlab/testing"
 	lsnexusTesting "go.chromium.org/infra/cros/cmd/cft/lsnexus/testing"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 // startServer starts the LSNexus test server, manages a local BOLS instance if requested,
@@ -48,7 +49,16 @@ func startServer(ctx context.Context, logger *log.Logger, a *args) error {
 
 	// Create a dedicated directory for the LSNexus server.
 	lsnexusDir := filepath.Join(a.workingDir, "lsnexus")
+	logFile, err := common.CreateLogFile(lsnexusDir)
+	if err != nil {
+		return fmt.Errorf("failed to create log file: %w", err)
+	}
+	defer logFile.Close()
+
+	// Use log.New and not common.NewLogger to avoid changing the default logger.
+	testServerLogger := log.New(logFile, "", log.LstdFlags|log.Lshortfile)
 	lsnexusTestServerAddr, stopLsNexusTestServer, err := lsnexusTesting.StartServer(
+		testServerLogger,
 		lsnexusDir,
 		a.board,
 		a.model,
