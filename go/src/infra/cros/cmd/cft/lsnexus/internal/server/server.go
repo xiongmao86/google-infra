@@ -7,7 +7,6 @@ package server
 import (
 	"context"
 	"fmt"
-	"io"
 	"log"
 	"net"
 	"os"
@@ -73,7 +72,6 @@ func Start(ctx context.Context, name, defaultLogDir string) error {
 	defer logFile.Close()
 
 	logger := common.NewLogger(logFile)
-	log.SetOutput(logger.Writer())
 	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", args.port, args.logDir)
 
 	ls, server := NewServer(logger, args.logDir)
@@ -153,6 +151,7 @@ func startServer(ctx context.Context, server *grpc.Server, name string, ls *LsNe
 // It requires a BOLS address and will fail if the address is empty or connection fails.
 // Returns the server's address, a function to stop the server (which also closes BOLS conn), and any error.
 func StartServerForTesting(
+	logger *log.Logger,
 	artifactDir string,
 	board string,
 	model string,
@@ -163,24 +162,13 @@ func StartServerForTesting(
 	bolsAddr string,
 	port int) (addr string, stopFunc func(), err error) {
 
-	logFile, err := common.CreateLogFile(artifactDir)
-	if err != nil {
-		return "", nil, fmt.Errorf("failed to create log file: %w", err)
-	}
-	// stopFunc will be responsible for closing logFile
-
-	logger := newLogger(logFile)
-	log.SetOutput(logger.Writer())
-
 	if bolsAddr == "" {
-		logFile.Close() // Clean up log file on early exit
 		return "", nil, fmt.Errorf("StartServerForTesting: BOLS address cannot be empty")
 	}
 
 	logger.Printf("StartServerForTesting: Attempting to connect to BOLS at %s", bolsAddr)
 	bolsClient, bolsGrpcConn, connErr := connectToBOLS(bolsAddr)
 	if connErr != nil {
-		logFile.Close() // Clean up log file on early exit
 		// Error is already descriptive from connectToBOLS
 		return "", nil, fmt.Errorf("StartServerForTesting: %w", connErr)
 	}
@@ -207,7 +195,6 @@ func StartServerForTesting(
 	lis, err := net.Listen("tcp", fmt.Sprintf("localhost:%d", port))
 	if err != nil {
 		bolsGrpcConn.Close() // Clean up BOLS connection
-		logFile.Close()      // Clean up log file
 		return "", nil, fmt.Errorf("failed to listen: %w", err)
 	}
 
@@ -231,18 +218,7 @@ func StartServerForTesting(
 		}
 		server.Stop()
 		logger.Printf("LSNexus test server (via StartServerForTesting) stopped on %s", addr)
-		logFile.Close()
 	}
 
 	return addr, stopFunc, nil
-}
-
-// newLogger creates a logger. Using go default logger for now.
-func newLogger(logFiles ...*os.File) *log.Logger {
-	writers := []io.Writer{os.Stderr}
-	for _, logFile := range logFiles {
-		writers = append(writers, logFile)
-	}
-	mw := io.MultiWriter(writers...)
-	return log.New(mw, "", log.LstdFlags|log.LUTC)
 }

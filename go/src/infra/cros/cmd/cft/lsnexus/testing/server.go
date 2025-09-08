@@ -6,6 +6,8 @@
 package testing
 
 import (
+	"log"
+
 	internalServer "go.chromium.org/infra/cros/cmd/cft/lsnexus/internal/server"
 )
 
@@ -14,6 +16,7 @@ import (
 // It pre-configures the LSNexus instance with the provided parameters.
 // Returns the server's address, a function to stop the server, and any error.
 func StartServer(
+	logger *log.Logger,
 	artifactDir string,
 	board string,
 	model string,
@@ -25,6 +28,7 @@ func StartServer(
 	port int) (addr string, stopFunc func(), err error) {
 
 	return internalServer.StartServerForTesting(
+		logger,
 		artifactDir,
 		board,
 		model,

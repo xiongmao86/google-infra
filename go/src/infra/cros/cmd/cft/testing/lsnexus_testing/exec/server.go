@@ -49,6 +49,7 @@ func startServer(ctx context.Context, logger *log.Logger, a *args) error {
 	// Create a dedicated directory for the LSNexus server.
 	lsnexusDir := filepath.Join(a.workingDir, "lsnexus")
 	lsnexusTestServerAddr, stopLsNexusTestServer, err := lsnexusTesting.StartServer(
+		logger,
 		lsnexusDir,
 		a.board,
 		a.model,
