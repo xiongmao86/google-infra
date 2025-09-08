@@ -73,7 +73,7 @@ func UploadLog(ctx context.Context, task UploadJobLogTask) (string, error) {
 	defer f.Close()
 
 	// Set GCS object name
-	o := fmt.Sprintf("%s%s%s", BucketDir, FilePrefix, task.Id)
+	o := fmt.Sprintf("%s%s%s.tar.gz", BucketDir, FilePrefix, task.Id)
 
 	// Create GCS writer and upload
 	wc := c.Bucket(site.GetGCSImageBucket()).Object(o).NewWriter(ctx)
