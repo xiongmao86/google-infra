@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61038b4c_f315e357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-08T17:23:25Z",
+      "side": 1,
+      "message": "this seems like a remake of http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/cft/common/adb/adb_cmds.go?l\u003d158 is it just possible to use that?",
+      "revId": "02c3782987115cad6ae23426c4ba914a08709431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
