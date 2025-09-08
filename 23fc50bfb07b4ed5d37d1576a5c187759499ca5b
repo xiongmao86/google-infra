@@ -33,6 +33,24 @@
       "message": "Can we use LSNexus.MakeTempDir instead?\n\nhttps://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:src/config/proto/chromiumos/test/api/lsnexus/lsnexus_service.proto;drc\u003d46ea995bdc5e4e11ee6a41b298baba3df00fd482;l\u003d46",
       "revId": "23fc50bfb07b4ed5d37d1576a5c187759499ca5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d3a097_ca7873af",
+        "filename": "go/src/infra/cros/cmd/provision/cros-fw-provision/service/firmwareservice.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-08T23:14:25Z",
+      "side": 1,
+      "message": "This is making a temp for on the DUT not on the servod host.",
+      "parentUuid": "358d1d50_d4e84331",
+      "revId": "23fc50bfb07b4ed5d37d1576a5c187759499ca5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
