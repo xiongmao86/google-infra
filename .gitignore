@@ -42,3 +42,6 @@ reasons.sqlite
 .vscode
 .idea
 infra.iml
+
+# Binaries created by makefiles
+go/src/infra/cros/cmd/cft/testing/lsnexus_testing/lsnexus_testing
