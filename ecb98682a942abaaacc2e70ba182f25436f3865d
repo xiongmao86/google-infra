@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1b155b_1b9cb452",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-08T22:54:38Z",
+      "side": 1,
+      "message": "lsnexus and lsnexus_testing should go to different log file.",
+      "revId": "ecb98682a942abaaacc2e70ba182f25436f3865d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dfa9f9_9ac743f8",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-08T22:54:38Z",
+      "side": 1,
+      "message": "lsnexus and lsnexus_testing should go to different log file.",
+      "revId": "ecb98682a942abaaacc2e70ba182f25436f3865d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
