@@ -36,7 +36,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to get user realms: %w", err))
+			return nil, errors.WrapIf(err, "failed to get user realms: %w")
 		}
 
 		logging.Errorf(ctx, "failed to get user realms: %s", err)
@@ -46,7 +46,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	results, hasMoreData, err := devicesdb.List(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize, realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to list devices"))
+			return nil, errors.WrapIf(err, "failed to list devices")
 		}
 
 		logging.Errorf(ctx, "failed to list devices: %s", err)

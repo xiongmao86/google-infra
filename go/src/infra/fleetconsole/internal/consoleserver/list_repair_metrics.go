@@ -38,7 +38,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	results, hasMoreData, err := queryDbListRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to list repair metrics"))
+			return nil, errors.WrapIf(err, "failed to list repair metrics")
 		}
 		logging.Errorf(ctx, "failed to list repair metrics: %s", err)
 		return nil, err
@@ -56,7 +56,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	totalSize, err := queryDbCountPlatformRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to count repair metrics"))
+			return nil, errors.WrapIf(err, "failed to count repair metrics")
 		}
 		logging.Errorf(ctx, "failed to count repair metrics: %s", err)
 		return nil, err

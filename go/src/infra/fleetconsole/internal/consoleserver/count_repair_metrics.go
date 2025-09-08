@@ -27,7 +27,7 @@ func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, re
 	result, err := queryDbCountRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
+			return nil, errors.WrapIf(err, "failed to count repair metrics: %w")
 		}
 		logging.Errorf(ctx, "failed to Count repair metrics: %s", err)
 		return nil, err
