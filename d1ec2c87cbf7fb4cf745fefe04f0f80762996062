@@ -22,6 +22,30 @@
       },
       "revId": "d1ec2c87cbf7fb4cf745fefe04f0f80762996062",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5630cfe_5c907134",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/select_clause.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-08T09:04:32Z",
+      "side": 1,
+      "message": "Yep, that is it. I added a comment",
+      "parentUuid": "97b78c8a_f50978a2",
+      "range": {
+        "startLine": 69,
+        "startChar": 34,
+        "endLine": 69,
+        "endChar": 90
+      },
+      "revId": "d1ec2c87cbf7fb4cf745fefe04f0f80762996062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
