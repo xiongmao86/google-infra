@@ -64,6 +64,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		Pool:             c.pool,
 		Suite:            c.suite,
 		TargetType:       c.targetType,
+		TestTarget:       c.testTarget,
 		Tests:            tests,
 		Testplan:         c.testplan,
 		TestplanLocal:    c.testplanLocal,
