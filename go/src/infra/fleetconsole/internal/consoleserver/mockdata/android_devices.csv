@@ -1,0 +1,4 @@
+id,lab_name,host_group,run_target,state,hostname
+device-a,lab-a,"group-a",target-a,MISSING,host-a
+device-b,lab-b,"group-c",target-b,BUSY,host-b
+device-c,lab-a,"group-a",target-c,MISSING,host-c

@@ -66,7 +66,7 @@ func TestQueryBuilder(t *testing.T) {
 		})
 
 		t.Run("query for a specific column's distinct values", func(t *ftt.Test) {
-			q, err := NewQueryBuilder(table).WithSelectClause(true, dutStateColumn).WithFromClause().Build(nil)
+			q, err := NewQueryBuilder(table).WithSelectClause(true, "", dutStateColumn).WithFromClause().Build(nil)
 			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.BeEmpty)
 			assert.Loosely(t, testutils.NormalizeSQL(q.Statement), should.Equal("SELECT DISTINCT dut_state FROM \"Devices\";"))

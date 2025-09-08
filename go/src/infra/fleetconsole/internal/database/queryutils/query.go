@@ -80,11 +80,11 @@ func (q *QueryBuilder) WithSelectAllClause(excludeColumns ...*Column) *QueryBuil
 			columnsToSelect = append(columnsToSelect, column)
 		}
 	}
-	return q.WithSelectClause(false, columnsToSelect...)
+	return q.WithSelectClause(false, "", columnsToSelect...)
 }
 
 // WithSelectClause adds a select clause with the specified columns to the query.
-func (q *QueryBuilder) WithSelectClause(distinct bool, columns ...*Column) *QueryBuilder {
+func (q *QueryBuilder) WithSelectClause(distinct bool, sqlTransformFunc string, columns ...*Column) *QueryBuilder {
 	var result strings.Builder
 	result.WriteString("SELECT ")
 	if distinct {
@@ -94,7 +94,15 @@ func (q *QueryBuilder) WithSelectClause(distinct bool, columns ...*Column) *Quer
 		if i > 0 {
 			result.WriteString(", ")
 		}
+		// Applies a custom function to the column
+		if sqlTransformFunc != "" {
+			result.WriteString(sqlTransformFunc)
+			result.WriteString("(")
+			result.WriteString(c.name)
+			result.WriteString(") AS ")
+		}
 		result.WriteString(c.name)
+
 	}
 
 	q.selectClause = &SelectClause{selectClause: result.String()}
@@ -183,9 +191,9 @@ func (q *QueryBuilder) Build(realms []string) (*Query, error) {
 
 	if q.fromClause == "" {
 		if q.sqlLangType == BigQueryLangType {
-			q.fromClause = fmt.Sprintf("FROM `%s`", q.table.name)
+			q.fromClause = fmt.Sprintf("FROM `%s`", q.table.Name)
 		} else {
-			q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.name)
+			q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.Name)
 		}
 	}
 
