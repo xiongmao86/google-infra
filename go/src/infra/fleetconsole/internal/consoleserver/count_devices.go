@@ -27,7 +27,7 @@ func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fle
 	case fleetconsolerpc.Platform_ANDROID:
 		return countDevicesAndroid(ctx, req)
 	default:
-		return nil, errors.Fmt("Invalid platform: %s", req.Platform.String())
+		return nil, errors.WrapIf(err, "Invalid platform: %s", req.Platform.String())
 	}
 }
 

@@ -27,7 +27,7 @@ import (
 func dmClient(ctx context.Context, host string, authFlags authcli.Flags) (testapi.DeviceLeaseServiceClient, error) {
 	httpClient, err := authenticatedClient(ctx, host, authFlags)
 	if err != nil {
-		return nil, errors.Fmt("ping: %w", err)
+		return nil, errors.WrapIf(err, "ping")
 	}
 	prpcClient := &prpc.Client{
 		C:    httpClient,
@@ -46,7 +46,7 @@ func dmClient(ctx context.Context, host string, authFlags authcli.Flags) (testap
 func consoleClient(ctx context.Context, host string, authFlags authcli.Flags, useHTTP bool, timeout time.Duration) (fleetconsolerpc.FleetConsoleClient, error) {
 	httpClient, err := authenticatedClient(ctx, host, authFlags)
 	if err != nil {
-		return nil, errors.Fmt("ping: %w", err)
+		return nil, errors.WrapIf(err, "ping")
 	}
 	prpcClient := &prpc.Client{
 		C:    httpClient,
@@ -74,7 +74,7 @@ func swarmingClient(ctx context.Context, host string, authFlags authcli.Flags) (
 func uiClient(ctx context.Context, host string, authFlags authcli.Flags) (*http.Client, error) {
 	httpClient, err := authenticatedClient(ctx, host, authFlags)
 	if err != nil {
-		return nil, errors.Fmt("ui client: %w", err)
+		return nil, errors.WrapIf(err, "ui client")
 	}
 	return httpClient, nil
 }
@@ -88,7 +88,7 @@ func authenticatedClient(ctx context.Context, host string, authFlags authcli.Fla
 
 	httpClient, err := authenticator.Client()
 	if err != nil {
-		return nil, errors.Fmt("creating authenticated client: %w", err)
+		return nil, errors.WrapIf(err, "creating authenticated client")
 	}
 	return httpClient, nil
 }
@@ -96,7 +96,7 @@ func authenticatedClient(ctx context.Context, host string, authFlags authcli.Fla
 func authenticator(ctx context.Context, host string, authFlags authcli.Flags) (*auth.Authenticator, error) {
 	authOptions, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Fmt("creating authenticated client: %w", err)
+		return nil, errors.WrapIf(err, "creating authenticated client")
 	}
 	authOptions.UseIDTokens = true
 	if authOptions.Audience == "" {

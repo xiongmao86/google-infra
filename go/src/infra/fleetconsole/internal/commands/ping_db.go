@@ -44,15 +44,15 @@ func (c *pingDBCommand) Run(a subcommands.Application, args []string, env subcom
 func (c *pingDBCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("ping db - getting host: %w", err)
+		return errors.WrapIf(err, "ping db - getting host")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 	if err != nil {
-		return errors.Fmt("ping db - creating console client: %w", err)
+		return errors.WrapIf(err, "ping db - creating console client")
 	}
 	resp, err := client.PingDB(ctx, &fleetconsolerpc.PingDBRequest{})
 	if err != nil {
-		return errors.Fmt("ping db - calling PingDB: %w", err)
+		return errors.WrapIf(err, "ping db - calling PingDB")
 	}
 	showProto(a.GetOut(), resp)
 	return nil

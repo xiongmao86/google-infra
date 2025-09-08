@@ -53,7 +53,7 @@ func (c *listDevicesCommand) innerRun(ctx context.Context, a subcommands.Applica
 		tally := 0
 		client, err := dmClient(ctx, devicemanagerclient.DMProdURL, c.AuthFlags)
 		if err != nil {
-			return errors.Fmt("ping (direct): %w", err)
+			return errors.WrapIf(err, "ping (direct)")
 		}
 
 		iter := devicemanagerclient.ListDevicesIter(ctx, client, &api.ListDevicesRequest{

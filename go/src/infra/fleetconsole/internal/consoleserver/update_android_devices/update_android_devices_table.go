@@ -46,7 +46,7 @@ func updateAndroidDevicesTable(ctx context.Context, db *sql.DB, devices []*andro
 		args...,
 	)
 	if err != nil {
-		return errors.Fmt("failed to update android device: %w", err)
+		return errors.WrapIf(err, "failed to update android device")
 	}
 
 	return nil

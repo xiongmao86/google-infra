@@ -29,7 +29,7 @@ func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.C
 
 	rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return "", errors.Fmt("failed to read devices from the db: %w", err)
+		return "", errors.WrapIf(err, "failed to read devices from the db")
 	}
 	defer rows.Close()
 
@@ -66,13 +66,13 @@ func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.C
 		)
 
 		if err != nil {
-			return "", errors.Fmt("ExportCSV: %w", err)
+			return "", errors.WrapIf(err, "ExportCSV")
 		}
 
 		labels := make(map[string]*LabelValuesDAO)
 		err = json.Unmarshal(labelsJSON, &labels)
 		if err != nil {
-			return "", errors.Fmt("ExportCSV: %w", err)
+			return "", errors.WrapIf(err, "ExportCSV")
 		}
 
 		for _, column := range columns {
@@ -103,11 +103,11 @@ func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.C
 	}
 
 	if err := rows.Close(); err != nil {
-		return "", errors.Fmt("ExportCSV: %w", err)
+		return "", errors.WrapIf(err, "ExportCSV")
 	}
 
 	if err := rows.Err(); err != nil {
-		return "", errors.Fmt("ExportCSV: %w", err)
+		return "", errors.WrapIf(err, "ExportCSV")
 	}
 
 	csvWriter.Flush()

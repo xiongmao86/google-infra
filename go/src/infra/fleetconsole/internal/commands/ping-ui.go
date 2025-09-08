@@ -44,7 +44,7 @@ func (c *pingUICommand) Run(a subcommands.Application, args []string, env subcom
 func (c *pingUICommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.CommonFlags.UIHost()
 	if err != nil {
-		return errors.Fmt("ping: %w", err)
+		return errors.WrapIf(err, "ping")
 	}
 	client, err := uiClient(ctx, host, c.AuthFlags)
 	if err != nil {

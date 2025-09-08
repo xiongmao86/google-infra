@@ -44,7 +44,7 @@ func (c *pingCommand) Run(a subcommands.Application, args []string, env subcomma
 func (c *pingCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("ping: %w", err)
+		return errors.WrapIf(err, "ping")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 	if err != nil {
@@ -52,7 +52,7 @@ func (c *pingCommand) innerRun(ctx context.Context, a subcommands.Application, a
 	}
 	resp, err := client.Ping(ctx, &fleetconsolerpc.PingRequest{})
 	if err != nil {
-		return errors.Fmt("ping: %w", err)
+		return errors.WrapIf(err, "ping")
 	}
 	showProto(a.GetOut(), resp)
 	return nil
