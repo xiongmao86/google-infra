@@ -46,6 +46,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9fe2f2_25876b4c",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-08T04:59:48Z",
+      "side": 1,
+      "message": "I would prefer the API if that works too, but given that we constantly hit rate limits and `/latest` is a publicly-documented feature https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases I would prefer something that reliably works over something that is \"correct\" on paper and but works unreliably in practice.",
+      "parentUuid": "5fed11dc_6634fbbd",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
