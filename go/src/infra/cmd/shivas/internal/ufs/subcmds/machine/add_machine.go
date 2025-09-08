@@ -218,10 +218,10 @@ func (c *addMachine) validateArgs() error {
 		if c.model != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-model' cannot be specified at the same time.")
 		}
-		if c.storage != "" {
+		if c.storage != "0" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-storage' cannot be specified at the same time.")
 		}
-		if c.memory != "" {
+		if c.memory != "0" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-memory' cannot be specified at the same time.")
 		}
 		if c.cpuType != "" {
