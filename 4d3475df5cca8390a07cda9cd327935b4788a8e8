@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7122fac9_770eec6a",
+        "filename": "go/src/infra/fleetconsole/docs/handling_errors.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-08T14:45:59Z",
+      "side": 1,
+      "message": "maybe it\u0027s worth pointing out that we are using different errors.Fmt than the standard go library, which can be confusing. And technically with our luci implementation it seems like this exact code would actually be correct, right? Not sure how to best phrase that, though, it\u0027s just confusing overall XD",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 68
+      },
+      "revId": "4d3475df5cca8390a07cda9cd327935b4788a8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
