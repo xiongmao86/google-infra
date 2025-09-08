@@ -9,7 +9,6 @@ import (
 	"context"
 	"flag"
 	"fmt"
-	"io"
 	"log"
 	"os"
 	"path/filepath"
@@ -17,40 +16,12 @@ import (
 	"time"
 
 	bolsSatlabTesting "go.chromium.org/infra/cros/cmd/cft/bols_satlab/testing"
-	"go.chromium.org/infra/cros/cmd/cft/common/errors"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 const (
 	defaultRootPath = "/tmp/test/lsnexus_testing"
 )
-
-// createLogFile creates a file and its parent directory for logging purpose.
-func createLogFile(fullPath string) (*os.File, error) {
-	if err := os.MkdirAll(fullPath, 0755); err != nil {
-		return nil, errors.NewStatusError(errors.IOCreateError,
-			fmt.Errorf("failed to create directory %v: %w", fullPath, err))
-	}
-
-	logFullPathName := filepath.Join(fullPath, "log.txt")
-
-	// Log the full output of the command to disk.
-	logFile, err := os.Create(logFullPathName)
-	if err != nil {
-		return nil, errors.NewStatusError(errors.IOCreateError,
-			fmt.Errorf("failed to create file %v: %w", logFullPathName, err))
-	}
-	return logFile, nil
-}
-
-// newLogger creates a logger. Using go default logger for now.
-func newLogger(logFiles ...*os.File) *log.Logger {
-	writers := []io.Writer{os.Stderr}
-	for _, logFile := range logFiles {
-		writers = append(writers, logFile)
-	}
-	mw := io.MultiWriter(writers...)
-	return log.New(mw, "", log.LstdFlags|log.LUTC)
-}
 
 // Version is the version info of this command. It is filled in during emerge.
 var Version = "<unknown>"
@@ -92,13 +63,13 @@ func runCLI(ctx context.Context, d []string) int {
 
 	os.MkdirAll(filepath.Join(a.workingDir, "data"), 0755)
 
-	logFile, err := createLogFile(filepath.Join(a.workingDir, "log"))
+	logFile, err := common.CreateLogFile(filepath.Join(a.workingDir, "log"))
 	if err != nil {
 		log.Fatalln("Failed to create log file", err)
 	}
 	defer logFile.Close()
 
-	logger := newLogger(logFile)
+	logger := common.NewLogger(logFile)
 	logger.Println("lsnexus_testing version ", Version)
 
 	// Validate and handle the new local_bols_port flag.
@@ -150,13 +121,13 @@ func runLSNexusServer(ctx context.Context, d []string) int {
 
 	os.MkdirAll(filepath.Join(a.workingDir, "data"), 0755)
 
-	logFile, err := createLogFile(filepath.Join(a.workingDir, "log"))
+	logFile, err := common.CreateLogFile(filepath.Join(a.workingDir, "log"))
 	if err != nil {
 		log.Fatalln("Failed to create log file", err)
 	}
 	defer logFile.Close()
 
-	logger := newLogger(logFile)
+	logger := common.NewLogger(logFile)
 	if err := startServer(ctx, logger, &a); err != nil {
 		logger.Fatalln("Failed to run server: ", err)
 	}
