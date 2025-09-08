@@ -22,6 +22,30 @@
       },
       "revId": "45561b9f1eda919b33a7774c35d50d9c3a979a09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e86fcc_31459f5f",
+        "filename": "go/src/infra/unifiedfleet/app/acl/checks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-08T21:01:45Z",
+      "side": 1,
+      "message": "Acknowledged. I have a fix here: https://crrev.com/c/6925920",
+      "parentUuid": "c02ac81b_9ae3e9a9",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "45561b9f1eda919b33a7774c35d50d9c3a979a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
