@@ -8,7 +8,6 @@ package server
 import (
 	"context"
 	"fmt"
-	"log"
 	"net"
 	"testing"
 
@@ -401,7 +400,6 @@ func startLSNexusServer(ctx context.Context, dir string) (stopFunc func(), addr 
 	}
 	defer logFile.Close()
 	logger := common.NewLogger(logFile)
-	log.SetOutput(logger.Writer())
 
 	_, server := NewServer(logger, dir)
 	l, err := net.Listen("tcp", "localhost:0")
