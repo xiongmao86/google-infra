@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1366a8b_08d2b027",
+        "filename": "go/src/infra/unifiedfleet/app/acl/checks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-08T20:30:21Z",
+      "side": 1,
+      "message": "Is there a better way to fetch the service name? Should I hard-code it?\n\nThis struct var has the following description:\n```\n// Fleet_ServiceDesc is the grpc.ServiceDesc for Fleet service.\n// It\u0027s only intended for direct use with grpc.RegisterService,\n// and not to be introspected or modified (even as a copy)\n```\n\nhttps://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/unifiedfleet/api/v1/rpc/fleet_grpc.pb.go#5103",
+      "revId": "753da07cf7bd92bba45631af28c9e9feed5335e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
