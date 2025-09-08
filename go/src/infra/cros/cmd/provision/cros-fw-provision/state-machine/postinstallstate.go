@@ -27,7 +27,7 @@ func (s FirmwarePostInstallState) Execute(ctx context.Context, log *log.Logger) 
 	fwMetadata := s.service.GetVersions()
 	s.service.DeleteArchiveDirectories()
 	if s.service.RestartRequired {
-		err := s.service.RestartDut(ctx, false)
+		err := s.service.RestartDut(ctx)
 		if err != nil {
 			return fwMetadata, api.InstallResponse_STATUS_DUT_UNREACHABLE_POST_FIRMWARE_UPDATE, err
 		}

@@ -7,6 +7,7 @@ package firmwareservice
 import (
 	"bufio"
 	"context"
+	goerrors "errors"
 	"fmt"
 	"log"
 	"net/url"
@@ -22,11 +23,10 @@ import (
 
 	conf "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
-	"go.chromium.org/infra/cros/cmd/provision/common-utils/servo_lib"
-	"go.chromium.org/infra/cros/cmd/provision/common-utils/servoadapter"
 )
 
 // FirmwareVersions holds the ro and rw versions read from a firmware binary.
@@ -70,22 +70,14 @@ type FirmwareService struct {
 
 	forceFlashSameVersion bool
 
-	ecChip string
-
 	// imagesMetadata is a map from gspath -> ImageArchiveMetadata.
 	// Allows to avoid redownloading/reprocessing archives.
 	imagesMetadata map[string]ImageArchiveMetadata
 
 	// DUTServer is the gRPC connection to the DUT.
-	DUTServer api.DutServiceClient
-	// servoClient is the gRPC connection to the Servo Nexus.
-	servoClient api.ServodServiceClient
-	servoConfig *labapi.Servo
-
-	useServo bool
-	// wrapper around servoClient connection with extra servod-related functions
-	servoConnection servoadapter.ServoHostInterface
-	servoPort       int
+	DUTServer     api.DutServiceClient
+	servoConfig   *labapi.Servo
+	LSNexusClient lsnexus.LSNexusServiceClient
 
 	CacheServer      url.URL
 	ExpectedVersions FirmwareVersions
@@ -106,8 +98,8 @@ type versionJSON struct {
 
 // NewFirmwareService initializes a FirmwareService.
 func NewFirmwareService(ctx context.Context, dutServer api.DutServiceClient,
-	servoClient api.ServodServiceClient, cacheServer url.URL, board, model string,
-	useServo bool, req *api.InstallRequest, servoConfig *labapi.Servo) (*FirmwareService, api.InstallResponse_Status, error) {
+	lsnexusClient lsnexus.LSNexusServiceClient, cacheServer url.URL, board, model string,
+	req *api.InstallRequest, servoConfig *labapi.Servo) (*FirmwareService, api.InstallResponse_Status, error) {
 	metadata := new(api.FirmwareProvisionInstallMetadata)
 	if req.GetMetadata().MessageIs(metadata) {
 		if err := req.GetMetadata().UnmarshalTo(metadata); err != nil {
@@ -132,12 +124,11 @@ func NewFirmwareService(ctx context.Context, dutServer api.DutServiceClient,
 	fws := FirmwareService{
 		connection:            dutAdapter,
 		DUTServer:             dutServer,
-		servoClient:           servoClient,
+		LSNexusClient:         lsnexusClient,
 		servoConfig:           servoConfig,
 		board:                 board,
 		model:                 model,
 		forceFlashSameVersion: metadata.GetForceFlashSameVersion(),
-		useServo:              useServo,
 		imagesMetadata:        make(map[string]ImageArchiveMetadata),
 		CacheServer:           cacheServer,
 		durableTmpDir:         durableTmpDir,
@@ -158,10 +149,6 @@ func NewFirmwareService(ctx context.Context, dutServer api.DutServiceClient,
 	fws.ecRoPath = detailedRequest.EcRoPayload.GetFirmwareImagePath()
 	fws.ecRwPath = detailedRequest.EcRwPayload.GetFirmwareImagePath()
 
-	if useServo {
-		fws.prepareServoConnection(ctx, servoClient)
-	}
-
 	fws.PrintRequestInfo()
 
 	if !fws.UpdateRo() && !fws.UpdateRw() {
@@ -173,58 +160,6 @@ func NewFirmwareService(ctx context.Context, dutServer api.DutServiceClient,
 
 func (fws *FirmwareService) IsAndroid() bool {
 	return fws.isAndroid
-}
-
-// Confirms that cros-servod connection is functional, and fills the following
-// fields in FirmwareService:
-//   - servoConnection
-//   - ecChip
-//   - servoPort
-func (fws *FirmwareService) prepareServoConnection(ctx context.Context, servoClient api.ServodServiceClient) error {
-	if servoClient == nil {
-		return errors.New("servo use is requested, but servo client not provided")
-	}
-
-	// Note: dut.GetChromeos().Servo.ServodAddress.Port is the port of cros-servod
-	// service, we seem to be missing port of servod itself.
-	// Always use default servod port 9999 for now.
-	if fws.servoPort == 0 {
-		fws.servoPort = 9999
-	}
-
-	fws.servoConnection = servoadapter.NewServoHostAdapterFromExecCmder(fws.board,
-		fws.model,
-		fws.servoPort,
-		servoClient)
-
-	// Ask servod for servo_type. This implicitly checks if servod is running
-	// and servo connection is working.
-	servoTypeStr, err := fws.servoConnection.GetVariable(ctx, "servo_type")
-	if err != nil {
-		return errors.Wrapf(err, "failed to get servo_type. "+
-			"Is servod running on port %v and connected to the DUT?",
-			fws.servoPort)
-	}
-
-	// ask servod for serial number of the connected DUT.
-	servoType := servo_lib.NewServoType(servoTypeStr)
-
-	if servoType.IsMultipleServos() {
-		// Handle dual servo.
-		// We need CCD if ec_ro is set, otherwise, servo_micro will be faster.
-		preferCCD := false
-		if fws.ecRoPath != nil {
-			preferCCD = true
-		}
-		servoSubtypeStr := servoType.PickServoSubtype(preferCCD)
-		servoType = servo_lib.NewServoType(servoSubtypeStr)
-	}
-
-	fws.ecChip, err = fws.servoConnection.GetVariable(ctx, "ec_chip")
-	if err != nil {
-		return errors.Wrap(err, "failed to get ec_chip variable")
-	}
-	return nil
 }
 
 // PrintRequestInfo logs details of the provisioning operation.
@@ -295,44 +230,8 @@ func (fws *FirmwareService) WaitForReconnect(ctx context.Context) error {
 	return connectErr
 }
 
-// RestartDut restarts the DUT using one of the available mechanisms.
-// Preferred restart method is to send "power_state:reset" command to servod.
-// If servod restarting failed/not available in the environment,
-// then this function will try to SSH to the DUT and run `restart`,
-// if |requireServoReset| is false. If |requireServoReset| is True, restart over
-// SSH will not be attempted, and the function will return an error.
-func (fws *FirmwareService) RestartDut(ctx context.Context, requireServoReset bool) error {
-	if requireServoReset && fws.servoConnection == nil {
-		return errors.New("servo restart is required but servo connection not available")
-	}
-	// over Servo first
-	if fws.servoConnection != nil {
-		log.Printf("[FW Provisioning: Restart DUT] restarting DUT with \"dut-control power_state:reset\" over servo.")
-		servoRestartErr := fws.servoConnection.RunDutControl(ctx, []string{"power_state:reset"})
-		if servoRestartErr == nil {
-			fws.RestartRequired = false
-			if fws.connection != nil {
-				// If SSH connection to DUT was available, wait until it's back up again.
-				return fws.WaitForReconnect(ctx)
-			}
-			waitDuration := 30 * time.Second
-			log.Printf("[FW Provisioning: Restart DUT] waiting for %v for DUT to finish rebooting.", waitDuration.String())
-			time.Sleep(waitDuration)
-			powerState, getPowerStateErr := fws.servoConnection.GetVariable(ctx, "ec_system_powerstate")
-			if getPowerStateErr != nil {
-				log.Printf("[FW Provisioning: Restart DUT] failed to get power state after reboot: %v", getPowerStateErr)
-			} else {
-				log.Printf("[FW Provisioning: Restart DUT] DUT power state after reboot: %v", powerState)
-			}
-			return getPowerStateErr
-		}
-		log.Printf("[FW Provisioning: Restart DUT] failed to restart DUT via Servo: %v.", servoRestartErr)
-		if requireServoReset {
-			return servoRestartErr
-		}
-	}
-
-	// over SSH if allowed by |requireServoReset|
+// RestartDut restarts the DUT.
+func (fws *FirmwareService) RestartDut(ctx context.Context) error {
 	if fws.connection != nil {
 		log.Printf("[FW Provisioning: Restart DUT] restarting DUT over SSH.")
 		fws.connection.Restart(ctx)
@@ -349,19 +248,9 @@ func (fws *FirmwareService) GetModel() string {
 
 // DeleteArchiveDirectories deletes files on the servo host or DUT.
 func (fws *FirmwareService) DeleteArchiveDirectories() error {
-	var cleanedDevice commonutils.ServiceAdapterInterface
-	if fws.useServo {
-		// If servo is used, the files will be located on the ServoHost.
-		cleanedDevice = fws.servoConnection
-	} else {
-		// If SSH is used, the files will be located on the DUT in /tmp/
-		// It's not strictly necessary to delete them before reboot.
-		cleanedDevice = fws.connection
-	}
-
 	var allErrors []string
 	for _, imgMetadata := range fws.imagesMetadata {
-		err := cleanedDevice.DeleteDirectory(context.Background(), imgMetadata.ArchiveDir)
+		err := fws.connection.DeleteDirectory(context.Background(), imgMetadata.ArchiveDir)
 		if err != nil {
 			allErrors = append(allErrors, fmt.Sprintf("failed to delete %v: %v", imgMetadata.ArchiveDir, err))
 		}
@@ -405,69 +294,44 @@ func (fws *FirmwareService) ServodDockerContainerName() string {
 //
 // If flashing over ssh, simply calls runFutilityViaSSH().
 // If flashing over servo, also runs pre- and post-flashing dut-controls.
-func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, futilityImageArgs []string, apImagePath, ecImagePath string) (api.InstallResponse_Status, error) {
+func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, futilityImageArgs []string, apImagePath, ecImagePath string) (status api.InstallResponse_Status, retErr error) {
 	err := fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
 	if err != nil && strings.Contains(err.Error(), "CSME_LOCKED") {
-		if fws.servoClient != nil {
+		if fws.LSNexusClient != nil {
 			log.Printf("Attempting to unlock CSME via servo")
-			op, err := fws.servoClient.StartServod(ctx, &api.StartServodRequest{
-				ServoHostPath:             fws.ServoHostPath(),
-				ServodDockerContainerName: fws.ServodDockerContainerName(),
-				ServodPort:                fws.servoConfig.GetServodAddress().GetPort(),
-				SerialName:                fws.servoConfig.GetSerial(),
-				Board:                     fws.board,
-				Model:                     fws.model,
+			_, err := fws.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
+				ReuseExisting: true,
 			})
 			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (lsnexus)")
 			}
-			waitCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			defer cancel()
-			opAny, err := commonutils.WaitLongRunningOp(waitCtx, log.Default(), op)
+			tempDir, err := fws.LSNexusClient.MakeTempDir(ctx, &lsnexus.MakeTempDirRequest{})
 			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (lro)")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to create temp dir")
 			}
-			startResponse := new(api.StartServodResponse)
-			if err := opAny.UnmarshalTo(startResponse); err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (anypb)")
-			}
-			if startResponse.GetFailure() != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "failed to start servod: %s", startResponse.GetFailure().GetErrorMessage())
-			}
-			tmpName := fmt.Sprintf("/var/tmp/bios_%d.bin", fws.servoConfig.GetServodAddress().GetPort())
 			defer func() {
-				out, err := fws.servoClient.ExecCmd(ctx, &api.ExecCmdRequest{
-					ServoHostPath:             fws.ServoHostPath(),
-					ServodDockerContainerName: fws.ServodDockerContainerName(),
-					Command:                   fmt.Sprintf("rm %s", tmpName),
+				_, err := fws.LSNexusClient.RemoveDir(ctx, &lsnexus.RemoveDirRequest{
+					Path: tempDir.Path,
 				})
 				if err != nil {
-					log.Printf("Failed to rm temp file: %s, exit code %d: %s", err, out.GetExitInfo().GetStatus(), out.GetStderr())
-				} else if out.GetExitInfo().GetStatus() != 0 {
-					log.Printf("Failed to rm temp file, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+					retErr = goerrors.Join(retErr, errors.Wrap(err, "failed to delete temp dir"))
+					status = api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED
 				}
 			}()
+			tempFile := fmt.Sprintf("%s/bios.bin", tempDir)
 			log.Printf("Reading BIOS")
-			out, err := fws.servoClient.ExecCmd(ctx, &api.ExecCmdRequest{
-				ServoHostPath:             fws.ServoHostPath(),
-				ServodDockerContainerName: fws.ServodDockerContainerName(),
-				Command:                   fmt.Sprintf("futility read --servo_port=%d %s", fws.servoConfig.GetServodAddress().GetPort(), tmpName),
+			out, err := fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
+				Params: []string{"read", tempFile},
 			})
 			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
-			} else if out.GetExitInfo().GetStatus() != 0 {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Errorf("backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed: %s", string(out.Output.Stderr))
 			}
 			log.Printf("Writing BIOS")
-			out, err = fws.servoClient.ExecCmd(ctx, &api.ExecCmdRequest{
-				ServoHostPath:             fws.ServoHostPath(),
-				ServodDockerContainerName: fws.ServodDockerContainerName(),
-				Command:                   fmt.Sprintf("futility update --servo_port=%d --quirks=unlock_csme -i %s --mode=recovery --wp=0", fws.servoConfig.GetServodAddress().GetPort(), tmpName),
+			out, err = fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
+				Params: []string{"update", "--quirks=unlock_csme", "-i", tempFile, "--mode=recovery", "--wp=0"},
 			})
 			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
-			} else if out.GetExitInfo().GetStatus() != 0 {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Errorf("update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "update fw failed: %s", string(out.Output.Stderr))
 			}
 			if err := fws.WaitForReconnect(ctx); err != nil {
 				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "DUT not avaliable after CSME unlock")
@@ -488,11 +352,10 @@ func (fws *FirmwareService) ExtractFirmwareVersions(ctx context.Context, rwOnly 
 	futilityArgs := futilityImageArgs
 	futilityArgs = append([]string{"update", "--manifest"}, futilityArgs...)
 
-	connection := fws.GetConnectionToFlashingDevice()
 	for i, a := range futilityArgs {
 		futilityArgs[i] = Escape(a)
 	}
-	out, err := connection.RunCmd(ctx, "futility", futilityArgs)
+	out, err := fws.connection.RunCmd(ctx, "futility", futilityArgs)
 	if err != nil {
 		return errors.Wrap(err, "failed to exec futility")
 	}
@@ -524,11 +387,11 @@ func (fws *FirmwareService) ExtractFirmwareVersions(ctx context.Context, rwOnly 
 	// If there is no EC RW version, get the EC RW hash from the AP image.
 	if versions.Default.AP.Versions.ECRW == "" && apImagePath != "" && fws.board != "drallion" && fws.board != "sarien" {
 		ecImagePath := fmt.Sprintf("%s-ecrw.hash", apImagePath)
-		_, err = connection.RunCmd(ctx, "cbfstool", []string{Escape(apImagePath), "extract", "-r", "FW_MAIN_A", "-n", "ecrw.hash", "-f", Escape(ecImagePath)})
+		_, err = fws.connection.RunCmd(ctx, "cbfstool", []string{Escape(apImagePath), "extract", "-r", "FW_MAIN_A", "-n", "ecrw.hash", "-f", Escape(ecImagePath)})
 		if err != nil {
 			return errors.Wrap(err, "failed to extract ecrw.hash")
 		}
-		out, err = connection.RunCmd(ctx, "od", []string{"-A", "n", "-t", "x1", Escape(ecImagePath)})
+		out, err = fws.connection.RunCmd(ctx, "od", []string{"-A", "n", "-t", "x1", Escape(ecImagePath)})
 		if err != nil {
 			return errors.Wrap(err, "failed to get ecrw hash")
 		}
@@ -749,21 +612,6 @@ func (fws *FirmwareService) CheckForCSMESections(ctx context.Context, imagePath 
 	return false, nil
 }
 
-// GetConnectionToFlashingDevice returns connection to the device that stores the
-// firmware image and runs futility.
-// Returns connection to ServoHost if fws.useServo, connection to DUT otherwise.
-func (fws *FirmwareService) GetConnectionToFlashingDevice() commonutils.ServiceAdapterInterface {
-	if fws.useServo {
-		return fws.servoConnection
-	}
-	return fws.connection
-}
-
-// IsServoUsed returns whether servo is used during the provisioning.
-func (fws *FirmwareService) IsServoUsed() bool {
-	return fws.useServo
-}
-
 // GetMainRwPath returns the path of the read/write part of the AP firmware.
 func (fws *FirmwareService) GetMainRwPath() string {
 	return fws.mainRwPath.GetPath()
@@ -976,7 +824,6 @@ func parseConfigYaml(ctx context.Context, yamlPath string, configIndex int, conn
 // DownloadAndProcess gets ready to extract the selected archive.
 // It doesn't actually do any downloading and should be renamed.
 func (fws *FirmwareService) DownloadAndProcess(ctx context.Context, gsPath string) error {
-	connection := fws.GetConnectionToFlashingDevice()
 	if _, alreadyProcessed := fws.imagesMetadata[gsPath]; !alreadyProcessed {
 		// Infer names for the local files and folders from basename of gsPath.
 		archiveFilename := filepath.Base(gsPath)
@@ -993,7 +840,7 @@ func (fws *FirmwareService) DownloadAndProcess(ctx context.Context, gsPath strin
 		}
 
 		// Use mktemp to safely create a unique temp directory that survives reboots.
-		archiveDir, err := connection.RunCmd(ctx, "mktemp", []string{
+		archiveDir, err := fws.connection.RunCmd(ctx, "mktemp", []string{
 			"-d",
 			fmt.Sprintf("--tmpdir=%s", fws.durableTmpDir),
 			fmt.Sprintf("'cros-fw-provision.%s.XXXXXXXXX'", archiveSubfolder),
@@ -1014,20 +861,4 @@ func (fws *FirmwareService) DownloadAndProcess(ctx context.Context, gsPath strin
 func (fws *FirmwareService) GetImageMetadata(gspath string) (ImageArchiveMetadata, bool) {
 	metadata, ok := fws.imagesMetadata[gspath]
 	return metadata, ok
-}
-
-// ProvisionWithFlashEC flashes EC image using flash_ec script.
-func (fws *FirmwareService) ProvisionWithFlashEC(ctx context.Context, ecImage, flashECScriptPath string) error {
-	customBitbangRate := ""
-	if fws.ecChip == "stm32" {
-		customBitbangRate = "--bitbang_rate=57600"
-	}
-	flashCmdArgs := fmt.Sprintf("--ro --chip=%s --board=%s --image=%s --port=%v %s --verify --verbose",
-		fws.ecChip, fws.model, Escape(ecImage), fws.servoPort, customBitbangRate)
-	output, err := fws.GetConnectionToFlashingDevice().RunCmd(ctx, flashECScriptPath, strings.Split(flashCmdArgs, " "))
-	if err != nil {
-		log.Println(output)
-		return err
-	}
-	return nil
 }

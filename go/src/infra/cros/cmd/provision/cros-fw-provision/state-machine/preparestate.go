@@ -26,11 +26,7 @@ func NewFirmwarePrepareState(service *firmwareservice.FirmwareService) ServiceSt
 // FirmwarePrepareState downloads and extracts every image from the request.
 // The already downloaded images will not be downloaded and extracted again.
 func (s FirmwarePrepareState) Execute(ctx context.Context, log *log.Logger) (*api.FirmwareProvisionResponse, api.InstallResponse_Status, error) {
-	firmwareImageDestination := "DUT"
-	if s.service.IsServoUsed() {
-		firmwareImageDestination = "ServoHost"
-	}
-	log.Printf("[FW Provisioning: Prepare FW] preparing for %v\n", firmwareImageDestination)
+	log.Printf("[FW Provisioning: Prepare FW] preparing for DUT")
 	if err := s.service.WaitForReconnect(ctx); err != nil {
 		return nil, api.InstallResponse_STATUS_DUT_UNREACHABLE_PRE_PROVISION, err
 	}
