@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cfceac_4fb22f14",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-08T23:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30667737_ff540f46",
+      "revId": "b3d3cf3ea9d9a3bdf0fa54c6592ebe53c58c074b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ac97420_3246548a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-08T23:19:45Z",
       "side": 1,
       "message": "Why do we still need to pass in the logger? StartServer take care of it itself?",
+      "revId": "b3d3cf3ea9d9a3bdf0fa54c6592ebe53c58c074b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4b2a5b_735518c5",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/verify.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-08T23:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac97420_3246548a",
       "revId": "b3d3cf3ea9d9a3bdf0fa54c6592ebe53c58c074b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
