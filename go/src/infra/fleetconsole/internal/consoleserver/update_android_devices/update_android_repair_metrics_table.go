@@ -87,12 +87,12 @@ func getSLOData(ctx context.Context, tx *sql.Tx) ([]sloData, error) {
 		WITH device_counts AS (
 			SELECT
 				lab_name,
-				unnest(host_group) as host_group,
+				host_group,
 				run_target,
 				COUNT(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 END) AS offline_count,
 				COUNT(*) AS total_count
-			FROM
-				android_devices
+			FROM (SELECT lab_name, unnest(host_group) as host_group, run_target, state
+				  FROM android_devices) as temp
 			GROUP BY
 				lab_name, host_group, run_target
 		),

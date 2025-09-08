@@ -100,11 +100,11 @@ func getDailyMaxData(ctx context.Context, tx *sql.Tx) ([]androidDailyMaxData, er
 		WITH current_counts AS (
 			SELECT
 				lab_name,
-				unnest(host_group) as host_group,
+				host_group,
 				run_target,
 				COUNT(CASE WHEN LOWER(state) = 'busy' THEN 1 END) as current_allocated
-			FROM
-				android_devices
+			FROM (SELECT lab_name, unnest(host_group) as host_group, run_target, state
+				  FROM android_devices) as temp
 			GROUP BY
 				lab_name, host_group, run_target
 		),
