@@ -7,7 +7,6 @@ package server
 import (
 	"context"
 	"fmt"
-	"io"
 	"log"
 	"net"
 	"os"
@@ -73,7 +72,6 @@ func Start(ctx context.Context, name, defaultLogDir string) error {
 	defer logFile.Close()
 
 	logger := common.NewLogger(logFile)
-	log.SetOutput(logger.Writer())
 	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", args.port, args.logDir)
 
 	ls, server := NewServer(logger, args.logDir)
@@ -169,8 +167,8 @@ func StartServerForTesting(
 	}
 	// stopFunc will be responsible for closing logFile
 
-	logger := newLogger(logFile)
-	log.SetOutput(logger.Writer())
+	// Use log.New and not common.NewLogger to avoid changing the default logger that is being used by lsnexus_testing
+	logger := log.New(logFile, "", log.LstdFlags|log.Lshortfile)
 
 	if bolsAddr == "" {
 		logFile.Close() // Clean up log file on early exit
@@ -235,14 +233,4 @@ func StartServerForTesting(
 	}
 
 	return addr, stopFunc, nil
-}
-
-// newLogger creates a logger. Using go default logger for now.
-func newLogger(logFiles ...*os.File) *log.Logger {
-	writers := []io.Writer{os.Stderr}
-	for _, logFile := range logFiles {
-		writers = append(writers, logFile)
-	}
-	mw := io.MultiWriter(writers...)
-	return log.New(mw, "", log.LstdFlags|log.LUTC)
 }
