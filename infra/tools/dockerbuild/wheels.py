@@ -897,6 +897,19 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'pyrefly',
+            '0.31.1',
+            packaged=[
+                'mac-x64-py3.11',
+                'mac-arm64-py3.11',
+                'manylinux-x64-py3.11',
+                'linux-arm64-py3.11',
+                'linux-armv6-py3.11',
+                'windows-x64-py3.11',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'pytype',
             '2023.10.17',
             packaged=(),
