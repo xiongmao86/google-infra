@@ -56,6 +56,7 @@ type Run struct {
 	Build         string
 	Pool          string
 	Suite         string
+	Target        string
 	TargetType    string
 	Tests         []string
 	Testplan      string
@@ -625,7 +626,10 @@ func (c *Run) adaptImage() {
 		return
 	}
 	if c.Desktop && c.Build != "" {
-		c.Image = fmt.Sprintf("android-build/build_explorer/artifacts_list/%s/%s-%s/attempts/latest/artifacts/android-desktop_image.bin.gz", c.Build, c.Board, c.TargetType)
+		if c.Target == "" {
+			c.Target = fmt.Sprintf("%s-%s", c.Board, c.TargetType)
+		}
+		c.Image = fmt.Sprintf("android-build/build_explorer/artifacts_list/%s/%s/attempts/latest/artifacts/android-desktop_image.bin.gz", c.Build, c.Target)
 		return
 	}
 	if misc.IsCustomBuild(c.Build) {
