@@ -9256,6 +9256,26 @@ wheel: <
 
 * *universal*
 
+## **pyrefly**
+
+### 0.31.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pyrefly/${vpython_platform}"
+  version: "version:0.31.1"
+>
+```
+
+
+* *linux-arm64-py3.11*
+* *linux-armv6-py3.11*
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
+* *manylinux-x64-py3.11*
+* *windows-x64-py3.11*
+* *windows-x86-py3.11*
+
 ## **pyrsistent-py3**
 
 ### 0.16.0
