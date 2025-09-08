@@ -26,6 +26,7 @@ type runFlags struct {
 	build            string
 	pool             string
 	suite            string
+	target           string
 	targetType       string
 	test             string
 	testplan         string
@@ -53,7 +54,8 @@ type runFlags struct {
 func registerRunFlags(c *run) {
 	c.Flags.StringVar(&c.image, "image", "", "image to run test against")
 	c.Flags.StringVar(&c.suite, "suite", "", "test suite to execute")
-	c.Flags.StringVar(&c.targetType, "target-type", site.DefaultTargetType, fmt.Sprintf("target type to be used. Default '%s'", site.DefaultTargetType))
+	c.Flags.StringVar(&c.target, "target", "", "desktop target name to be used. Has priority over -target-type")
+	c.Flags.StringVar(&c.targetType, "target-type", site.DefaultTargetType, fmt.Sprintf("target type to be used. With -board forms -target. Default '%s'", site.DefaultTargetType))
 	c.Flags.StringVar(&c.test, "test", "", "individual test to execute")
 	c.Flags.StringVar(&c.testplan, "testplan", "", "path to testplan file")
 	// changing the variable to match with the standard convention

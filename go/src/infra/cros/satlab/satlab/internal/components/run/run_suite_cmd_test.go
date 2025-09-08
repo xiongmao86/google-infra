@@ -55,6 +55,7 @@ func TestValidateArgs(t *testing.T) {
 				runFlags: runFlags{
 					test:      "rlz_CheckPing.should_send_rlz_ping_missing",
 					desktop:   true,
+					target:    "gumboz-user",
 					harness:   "tauto",
 					board:     "zork",
 					model:     "gumboz",
@@ -162,6 +163,7 @@ func TestValidateArgs(t *testing.T) {
 					harness:     "tast",
 					dynamicTrv2: true,
 					desktop:     true,
+					target:      "gumboz-userdebug",
 					cft:         true},
 			},
 		},
