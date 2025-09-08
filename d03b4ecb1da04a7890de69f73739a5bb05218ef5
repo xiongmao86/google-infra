@@ -16,6 +16,46 @@
       "message": "I think Varun moved, so picking someone from TSE team for now.\n\nLet\u0027s wait for answer from TSE team first.",
       "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281bd0ab_4e3d2a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-08T19:06:59Z",
+      "side": 1,
+      "message": "I think it makes sense to move this file to `go/src/infra/cros/cmd/provision/OWNERS` cross-over is just part of the provisioning logic and doesn\u0027t properly set owners for all the provisioning code.",
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398e0873_9e7789c4",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-08T19:06:59Z",
+      "side": 1,
+      "message": "You\u0027ll want to do a set no-parent if you want to block reviews so that only fleet can review. This just adds them to the list.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 56
+      },
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
