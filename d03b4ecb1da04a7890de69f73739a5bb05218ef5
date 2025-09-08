@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52e33c3_90b8f9e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-08T17:53:07Z",
+      "side": 1,
+      "message": "I think Varun moved, so picking someone from TSE team for now.\n\nLet\u0027s wait for answer from TSE team first.",
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
