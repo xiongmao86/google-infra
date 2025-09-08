@@ -54,6 +54,53 @@ type ADBClient struct {
 	adbPath     string
 }
 
+// connectWithRetry will attempt to connect to the specified target. It will
+// retry a few times if the connection fails.
+func connectWithRetry(parentCtx context.Context, adbPath string, target string) error {
+	var err error
+	var output []byte
+	connected := false
+	// b/440104091: The unix socket for what ever reason takes a bit of time
+	// to get started. This can cause `adb connect` to fail if the `adbd` is
+	// already running. If we see a failure, we retry a few times.
+	for range 5 {
+		if err := parentCtx.Err(); err != nil {
+			return err
+		}
+		// Use a short timeout for each attempt.
+		ctx, cancel := context.WithTimeout(parentCtx, 10*time.Second)
+		cmd := exec.CommandContext(ctx, adbPath, "connect", target)
+		log.Printf("Running %+v", cmd.Args)
+		output, err = cmd.CombinedOutput()
+		cancel()
+
+		// adb connect always returns a zero exit code, so we need to parse stdout.
+		// We can't check the error until we've checked the output.
+		sout := string(output)
+		log.Printf("output: %s", sout)
+
+		if strings.Contains(sout, "connected to") {
+			connected = true
+			break
+		}
+
+		log.Printf("adb connect failed, retrying...")
+		select {
+		case <-time.After(1 * time.Second):
+		case <-parentCtx.Done():
+			return parentCtx.Err()
+		}
+	}
+
+	if !connected {
+		if err != nil {
+			return fmt.Errorf("adb connect failed after retries with error: %w. Last output: %s", err, string(output))
+		}
+		return fmt.Errorf("adb connect failed after retries. Last output: %s", string(output))
+	}
+	return nil
+}
+
 // NewADBClient creates a new ADB client. `parentCtx` will be used to
 // automatically close the ADB client. This is useful if `target` is provided
 // by a different service.
@@ -63,7 +110,7 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 		adbPath = path
 	}
 
-	if _, err := runCommand(adbPath, "connect", target); err != nil {
+	if err := connectWithRetry(parentCtx, adbPath, target); err != nil {
 		return nil, err
 	}
 
