@@ -16,7 +16,7 @@ import (
 func Connect(dbURI string) (*sql.DB, error) {
 	dbPool, err := sql.Open("pgx", dbURI)
 	if err != nil {
-		return nil, errors.Fmt("connect to db: %w", err)
+		return nil, errors.WrapIf(err, "connect to db")
 	}
 	return dbPool, nil
 }

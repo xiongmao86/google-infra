@@ -19,12 +19,12 @@ func (frontend *FleetConsoleFrontend) PingUfs(ctx context.Context, req *fleetcon
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	ufsClient, err := frontend.ufsClient(ctx, frontend.IsProdEnvironment())
 	if err != nil {
-		return nil, errors.Fmt("ping ufs: %w", err)
+		return nil, errors.WrapIf(err, "ping ufs")
 	}
 
 	_, err2 := ufsClient.ListMachineLSEs(ctx, &ufsAPI.ListMachineLSEsRequest{PageSize: 1})
 	if err2 != nil {
-		return nil, errors.Fmt("ping ufs: %w", err2)
+		return nil, errors.WrapIf(err2, "ping ufs")
 	}
 	return &fleetconsolerpc.PingUfsResponse{}, nil
 }

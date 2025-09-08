@@ -10,15 +10,15 @@ import (
 )
 
 func InvalidTokenError(err error) error {
-	return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("invalid_page_token: %w", err))
+	return grpcutil.InvalidArgumentTag.Apply(errors.WrapIf(err, "invalid_page_token"))
 }
 
 func InvalidFilterError(err error) error {
-	return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("invalid_filter: %w", err))
+	return grpcutil.InvalidArgumentTag.Apply(errors.WrapIf(err, "invalid_filter"))
 }
 
 func InvalidOrderByError(err error) error {
-	return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("invalid_order_by: %w", err))
+	return grpcutil.InvalidArgumentTag.Apply(errors.WrapIf(err, "invalid_order_by"))
 }
 
 func BadRequest(err error, reason string, args ...any) error {

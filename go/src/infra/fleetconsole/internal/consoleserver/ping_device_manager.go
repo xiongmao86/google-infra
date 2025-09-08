@@ -20,12 +20,12 @@ func (frontend *FleetConsoleFrontend) PingDeviceManager(ctx context.Context, req
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	deviceManagerClient, err := frontend.deviceManagerClient(ctx, frontend.IsProdEnvironment())
 	if err != nil {
-		return nil, errors.Fmt("ping device manager: %w", err)
+		return nil, errors.WrapIf(err, "ping device manager")
 	}
 	_, err = deviceManagerClient.Leaser.ListDevices(ctx, &api.ListDevicesRequest{PageSize: 1})
 	if err != nil {
 		logging.Infof(ctx, "device manager: %v\n", err)
-		return nil, errors.Fmt("ping device manager: %w", err)
+		return nil, errors.WrapIf(err, "ping device manager")
 	}
 	return &fleetconsolerpc.PingDeviceManagerResponse{}, nil
 }

@@ -21,7 +21,7 @@ import (
 func CreateBBClient(ctx context.Context) (buildbucket.Client, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsCredentialsForwarder)
 	if err != nil {
-		return nil, errors.Fmt("getting credentials to set up buildbucket client: %w", err)
+		return nil, errors.WrapIf(err, "getting credentials to set up buildbucket client")
 	}
 
 	httpClient := &http.Client{
@@ -31,7 +31,7 @@ func CreateBBClient(ctx context.Context) (buildbucket.Client, error) {
 
 	client, err := buildbucket.NewClient(ctx, httpClient, &prpcOpts)
 	if err != nil {
-		return nil, errors.Fmt("setting up the buildbucket client: %w", err)
+		return nil, errors.WrapIf(err, "setting up the buildbucket client")
 	}
 	logging.Infof(ctx, "successfully set up buildbucket client")
 	return client, nil

@@ -43,7 +43,7 @@ func (c *mockUpdateAndroidDevicesRun) Run(a subcommands.Application, args []stri
 func (c *mockUpdateAndroidDevicesRun) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("mock update android devices: %w", err)
+		return errors.WrapIf(err, "mock update android devices")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Minute)
 	if err != nil {

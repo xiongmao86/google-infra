@@ -44,15 +44,15 @@ func (c *repopulateCacheCommand) Run(a subcommands.Application, args []string, e
 func (c *repopulateCacheCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("repopulate cache: %w", err)
+		return errors.WrapIf(err, "repopulate cache")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Minute)
 	if err != nil {
-		return errors.Fmt("repopulate cache: %w", err)
+		return errors.WrapIf(err, "repopulate cache")
 	}
 	resp, err := client.RepopulateCache(ctx, &fleetconsolerpc.RepopulateCacheRequest{})
 	if err != nil {
-		return errors.Fmt("repopulate cache: %w", err)
+		return errors.WrapIf(err, "repopulate cache")
 	}
 	showProto(a.GetOut(), resp)
 	return nil

@@ -25,7 +25,7 @@ func (frontend *FleetConsoleFrontend) PingDB(ctx context.Context, req *fleetcons
 	defer cancel()
 	if err := sqldb.MustGetDB(ctx).PingContext(ctx); err != nil {
 		logging.Errorf(ctx, "ping db call failed: %s", err)
-		return nil, errors.Fmt("pinging db: %w", err)
+		return nil, errors.WrapIf(err, "pinging db")
 	}
 	logging.Infof(ctx, "successful end of ping db call")
 	return &fleetconsolerpc.PingDBResponse{}, nil

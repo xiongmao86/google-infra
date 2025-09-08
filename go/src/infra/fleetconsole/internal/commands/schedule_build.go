@@ -55,11 +55,11 @@ func (c *scheduleBuildCommand) innerRun(ctx context.Context, a subcommands.Appli
 	}
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("schedule build - getting host: %w", err)
+		return errors.WrapIf(err, "schedule build - getting host")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 	if err != nil {
-		return errors.Fmt("schedule build - creating console client: %w", err)
+		return errors.WrapIf(err, "schedule build - creating console client")
 	}
 
 	req := &fleetconsolerpc.ScheduleBuildRequest{
@@ -71,7 +71,7 @@ func (c *scheduleBuildCommand) innerRun(ctx context.Context, a subcommands.Appli
 
 	resp, err := client.ScheduleBuild(ctx, req)
 	if err != nil {
-		return errors.Fmt("schedule build - calling ScheduleBuild: %w", err)
+		return errors.WrapIf(err, "schedule build - calling ScheduleBuild")
 	}
 	showProto(a.GetOut(), resp)
 	return nil

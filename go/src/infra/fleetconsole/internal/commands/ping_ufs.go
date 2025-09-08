@@ -53,17 +53,17 @@ func (c *pingUFSCommand) Run(a subcommands.Application, args []string, env subco
 func (c *pingUFSCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("ping: %w", err)
+		return errors.WrapIf(err, "ping")
 	}
 	switch c.mode {
 	case "default":
 		client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 		if err != nil {
-			return errors.Fmt("ping (default): %w", err)
+			return errors.WrapIf(err, "ping (default)")
 		}
 		resp, err := client.PingUfs(ctx, &fleetconsolerpc.PingUfsRequest{})
 		if err != nil {
-			return errors.Fmt("ping (default): %w", err)
+			return errors.WrapIf(err, "ping (default)")
 		}
 		showProto(a.GetOut(), resp)
 		return nil
@@ -76,7 +76,7 @@ func (c *pingUFSCommand) innerRun(ctx context.Context, a subcommands.Application
 			PageSize: 3,
 		})
 		if err != nil {
-			return errors.Fmt("ping (direct): %w", err)
+			return errors.WrapIf(err, "ping (direct)")
 		}
 		showProto(a.GetOut(), resp)
 		return nil
