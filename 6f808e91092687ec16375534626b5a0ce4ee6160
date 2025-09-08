@@ -70,6 +70,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb7752d_aff8b1c4",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-08T05:07:26Z",
+      "side": 1,
+      "message": "I think the uncertain part is less about `releases/latest` more about whether the link it redirects to will always be `releases/tag/v4.1.1` which we assume -1 is the tag. The rate limit issue is fixable and we already have a plan (and most of the code) so I think we don\u0027t need to workaround it at the moment.\n\n(though it does need someone to finish it, at some point)\n\nEither way, we could leave TODO here if rate limit is the main concern.",
+      "parentUuid": "8e9fe2f2_25876b4c",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
