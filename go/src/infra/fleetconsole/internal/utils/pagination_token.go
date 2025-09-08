@@ -23,7 +23,7 @@ func OffsetToPageToken(offset int, hashComponents []string) (string, error) {
 	})
 
 	if err != nil {
-		return "", errors.Fmt("failed to encrypt page token: %w", err)
+		return "", errors.WrapIf(err, "failed to encrypt page token")
 	}
 
 	return base64.RawURLEncoding.EncodeToString(nextPageToken), nil

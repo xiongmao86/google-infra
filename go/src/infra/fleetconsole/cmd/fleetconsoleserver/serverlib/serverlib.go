@@ -103,25 +103,25 @@ func ServerMain(srv *server.Server) error {
 
 	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
 	if err != nil {
-		return errors.Fmt("failed to get inventory service address: %w", err)
+		return errors.WrapIf(err, "failed to get inventory service address")
 	}
 	consoleserver.SetInventoryServiceAddress(consoleFrontend, inventoryServiceAddress)
 
 	adminServiceAddress, err := GetAdminServiceAddress(srv.Context)
 	if err != nil {
-		return errors.Fmt("failed to get admin service address: %w", err)
+		return errors.WrapIf(err, "failed to get admin service address")
 	}
 	consoleserver.SetAdminServiceAddress(consoleFrontend, adminServiceAddress)
 
 	inventoryNamespace, err := GetInventoryNamespace(srv.Context)
 	if err != nil {
-		return errors.Fmt("failed to get inventory namespace: %w", err)
+		return errors.WrapIf(err, "failed to get inventory namespace")
 	}
 	consoleserver.SetInventoryNamespace(consoleFrontend, inventoryNamespace)
 
 	cipdVersion, err := GetCIPDVersion(srv.Context)
 	if err != nil {
-		return errors.Fmt("failed to get CIPD version: %w", err)
+		return errors.WrapIf(err, "failed to get CIPD version")
 	}
 	consoleserver.SetCIPDVersion(consoleFrontend, cipdVersion)
 
@@ -194,7 +194,7 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 		deviceManagerAddr = res[0]
 		port, err := strconv.Atoi(res[1])
 		if err != nil {
-			return nil, errors.Fmt("parsing device manager port from flag: %w", err)
+			return nil, errors.WrapIf(err, "parsing device manager port from flag")
 		}
 
 		deviceManagerPort = port
@@ -203,7 +203,7 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 	deviceManagerClient, err := devicemanagerclient.NewClient(ctx, auth.AsCredentialsForwarder, deviceManagerAddr, deviceManagerPort, *flags.UseLocalDeviceManager)
 	if err != nil {
 		logging.Errorf(ctx, "encountered error while initializing device manager: %s", err)
-		return nil, errors.Fmt("configuring device manager client: %w", err)
+		return nil, errors.WrapIf(err, "configuring device manager client")
 	}
 	return deviceManagerClient, nil
 }
@@ -236,7 +236,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 		ufsAddr = res[0]
 		port, err := strconv.Atoi(res[1])
 		if err != nil {
-			return nil, errors.Fmt("parsing ufs port from flag: %w", err)
+			return nil, errors.WrapIf(err, "parsing ufs port from flag")
 		}
 		ufsPort = port
 	}
@@ -244,7 +244,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 	// This stanza is copied from the fleet cost service.
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Fmt("setting up UFS client: %w", err)
+		return nil, errors.WrapIf(err, "setting up UFS client")
 	}
 	httpClient := &http.Client{
 		Transport: t,

@@ -21,7 +21,7 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to get user realms: %w", err))
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to get user realms"))
 		}
 
 		logging.Errorf(ctx, "failed to get user realms: %s", err)
@@ -31,7 +31,7 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 	csvData, err := devicesdb.ExportCSV(ctx, sqldb.MustGetDB(ctx), req.GetColumns(), req.GetFilter(), req.GetOrderBy(), req.GetIds(), realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to export devices to CSV: %w", err))
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to export devices to CSV"))
 		}
 
 		logging.Errorf(ctx, "failed to export devices to CSV: %s", err)

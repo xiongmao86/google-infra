@@ -46,7 +46,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	results, hasMoreData, err := devicesdb.List(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize, realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list devices: %w", err))
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to list devices"))
 		}
 
 		logging.Errorf(ctx, "failed to list devices: %s", err)

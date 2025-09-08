@@ -38,7 +38,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	results, hasMoreData, err := queryDbListRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list repair metrics: %w", err))
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to list repair metrics"))
 		}
 		logging.Errorf(ctx, "failed to list repair metrics: %s", err)
 		return nil, err
@@ -56,7 +56,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	totalSize, err := queryDbCountPlatformRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to count repair metrics"))
 		}
 		logging.Errorf(ctx, "failed to count repair metrics: %s", err)
 		return nil, err
@@ -81,7 +81,7 @@ func queryDbCountPlatformRepairMetrics(ctx context.Context, db *sql.DB, filters 
 		if err == sql.ErrNoRows {
 			return 0, nil
 		}
-		return 0, errors.Fmt("failed to execute count query: %w", err)
+		return 0, errors.WrapIf(err, "failed to execute count query")
 	}
 
 	return totalSize, nil
@@ -96,7 +96,7 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 	rows, err := db.QueryContext(ctx, query.Statement, query.Parameters...)
 
 	if err != nil {
-		return nil, false, errors.Fmt("failed to execute query: %w", err)
+		return nil, false, errors.WrapIf(err, "failed to execute query")
 	}
 	defer rows.Close()
 
@@ -173,7 +173,7 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 
 	query, err := qBuilder.Build(nil)
 	if err != nil {
-		return nil, errors.Fmt("failed to build query: %w", err)
+		return nil, errors.WrapIf(err, "failed to build query")
 	}
 
 	return query, nil
@@ -192,7 +192,7 @@ func buildQueryCountPlatformRepairMetrics(filters string) (*queryutils.Query, er
 
 	query, err := qBuilder.Build(nil)
 	if err != nil {
-		return nil, errors.Fmt("failed to build query: %w", err)
+		return nil, errors.WrapIf(err, "failed to build query")
 	}
 
 	return query, nil

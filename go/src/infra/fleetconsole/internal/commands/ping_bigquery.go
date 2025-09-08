@@ -44,7 +44,7 @@ func (c *pingBigQueryQueryCommand) Run(a subcommands.Application, args []string,
 func (c *pingBigQueryQueryCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("ping big query: %w", err)
+		return errors.WrapIf(err, "ping big query")
 	}
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 	if err != nil {
@@ -52,7 +52,7 @@ func (c *pingBigQueryQueryCommand) innerRun(ctx context.Context, a subcommands.A
 	}
 	resp, err := client.PingBigQuery(ctx, &fleetconsolerpc.PingBigQueryRequest{})
 	if err != nil {
-		return errors.Fmt("ping big query: %w", err)
+		return errors.WrapIf(err, "ping big query")
 	}
 	showProto(a.GetOut(), resp)
 	return nil
