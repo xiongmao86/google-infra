@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecba49b2_488e9d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-09T20:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281bd0ab_4e3d2a27",
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21556492_ea768858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-09T20:51:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d52e33c3_90b8f9e6",
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398e0873_9e7789c4",
@@ -72,6 +108,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "398e0873_9e7789c4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 56
+      },
+      "revId": "d03b4ecb1da04a7890de69f73739a5bb05218ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26712af8_1b948cba",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-09T20:51:42Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of no-parent in general, but whatever.",
+      "parentUuid": "8ceec7ef_bcd2dd23",
       "range": {
         "startLine": 1,
         "startChar": 0,
