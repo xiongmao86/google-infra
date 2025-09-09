@@ -866,7 +866,7 @@ func (c *addDUT) initializeDevboardLSEAndAsset(recMap map[string]string) (*dutDe
 			},
 		},
 	}
-	var name, board, model, debugger, gsc string
+	var name, board, model, debugger, gsc, hive string
 	var pools, machines []string
 	if recMap != nil {
 		// CSV map
@@ -877,6 +877,7 @@ func (c *addDUT) initializeDevboardLSEAndAsset(recMap map[string]string) (*dutDe
 		board = recMap["board"]
 		debugger = recMap["debugger"]
 		gsc = recMap["gsc"]
+		hive = recMap["hive"]
 	} else {
 		// command line parameters
 		name = c.hostname
@@ -886,6 +887,7 @@ func (c *addDUT) initializeDevboardLSEAndAsset(recMap map[string]string) (*dutDe
 		board = c.board
 		debugger = c.devboardDebugger
 		gsc = c.devboardGsc
+		hive = c.hive
 	}
 
 	if model == "" {
@@ -896,6 +898,7 @@ func (c *addDUT) initializeDevboardLSEAndAsset(recMap map[string]string) (*dutDe
 	lse.Hostname = name
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Debugger = debugger
 	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Gsc = gsc
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Hive = hive
 	lse.Machines = machines
 
 	// Use the input params if available for all the options.

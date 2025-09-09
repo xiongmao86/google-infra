@@ -503,7 +503,7 @@ func (x *Labstation) GetHive() string {
 	return ""
 }
 
-// Next Tag: 5
+// Next Tag: 6
 type Devboard struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto.
@@ -511,6 +511,7 @@ type Devboard struct {
 	Pools         []string `protobuf:"bytes,2,rep,name=pools,proto3" json:"pools,omitempty"`
 	Debugger      string   `protobuf:"bytes,3,opt,name=debugger,proto3" json:"debugger,omitempty"`
 	Gsc           string   `protobuf:"bytes,4,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	Hive          string   `protobuf:"bytes,5,opt,name=hive,proto3" json:"hive,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -574,6 +575,13 @@ func (x *Devboard) GetGsc() string {
 	return ""
 }
 
+func (x *Devboard) GetHive() string {
+	if x != nil {
+		return x.Hive
+	}
+	return ""
+}
+
 var File_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto protoreflect.FileDescriptor
 
 const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDesc = "" +
@@ -629,12 +637,13 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_
 	"\x06servos\x18\x02 \x03(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoR\x06servos\x12@\n" +
 	"\x03rpm\x18\x03 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.OSRPMR\x03rpm\x12\x14\n" +
 	"\x05pools\x18\x04 \x03(\tR\x05pools\x12\x12\n" +
-	"\x04hive\x18\x05 \x01(\tR\x04hive\"\x98\x01\n" +
+	"\x04hive\x18\x05 \x01(\tR\x04hive\"\xac\x01\n" +
 	"\bDevboard\x12H\n" +
 	"\x05servo\x18\x01 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoB\x02\x18\x01R\x05servo\x12\x14\n" +
 	"\x05pools\x18\x02 \x03(\tR\x05pools\x12\x1a\n" +
 	"\bdebugger\x18\x03 \x01(\tR\bdebugger\x12\x10\n" +
-	"\x03gsc\x18\x04 \x01(\tR\x03gscBEZCgo.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab;ufspbb\x06proto3"
+	"\x03gsc\x18\x04 \x01(\tR\x03gsc\x12\x12\n" +
+	"\x04hive\x18\x05 \x01(\tR\x04hiveBEZCgo.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab;ufspbb\x06proto3"
 
 var (
 	file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDescOnce sync.Once
