@@ -46,6 +46,30 @@
       },
       "revId": "5e6f7abe2cc3e473d9daf2b7957f681c3d7371ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608c6c51_8795a5cc",
+        "filename": "go/src/infra/cros/cmd/ctpv2/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-09T20:21:50Z",
+      "side": 1,
+      "message": "oh i see what you\u0027re doing. I think all of us on the team just call `go build` from the root directory. I thought you were trying to do what `gclient sync` does.",
+      "parentUuid": "8a476605_2d43e6b4",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 49
+      },
+      "revId": "5e6f7abe2cc3e473d9daf2b7957f681c3d7371ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
