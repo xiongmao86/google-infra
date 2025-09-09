@@ -282,17 +282,26 @@ func setupEnv(ctx context.Context, inputs *golangbuildpb.Inputs, builderName, go
 
 // setupModuleEnv applies module-specific environment variables.
 // These should be discussed in advance, and kept to a minimum.
-func setupModuleEnv(ctx context.Context, m module) context.Context {
+func setupModuleEnv(ctx context.Context, inputs *golangbuildpb.Inputs, m module) context.Context {
 	switch m.Path {
 	default:
 		return ctx
 	case "golang.org/x/tools/gopls":
-		// setupEnv currently overrides GOTOOLCHAIN to local to catch and report
-		// what happens with the exact local toolchain it selected. Experiment with
-		// not doing that in one module for reasons motivated in go.dev/issue/67749.
-		env := environ.FromCtx(ctx)
-		env.Remove("GOTOOLCHAIN")
-		return env.SetInCtx(ctx)
+		// TODO(go.dev/issue/75338): This special case covers Go command version 1.23 needs per https://go.dev/gopls/#support-policy.
+		if (inputs.GoBranch == "release-branch.go1.21" || inputs.GoBranch == "release-branch.go1.23") &&
+			inputs.Project == "tools" && inputs.Target.Goos == "linux" && inputs.Target.Goarch == "amd64" {
+			// A special case for x/tools on release-branch.go1.{21,23} and linux/amd64:
+			// test only the x/tools/gopls nested module and nothing else in x/tools.
+			// This module should work via the default GOTOOLCHAIN=auto setting (i.e., by unsetting GOTOOLCHAIN=local below)
+			// and https://go.dev/doc/toolchain#select. Other parts of x/tools might
+			// not work, which is WAI since they're not supported per Go release policy.
+			// See go.dev/issue/65917 and go.dev/issue/75338.
+			env := environ.FromCtx(ctx)
+			env.Remove("GOTOOLCHAIN")
+			return env.SetInCtx(ctx)
+		}
+
+		return ctx
 	}
 }
 
