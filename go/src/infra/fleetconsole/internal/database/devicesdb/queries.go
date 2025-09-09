@@ -6,6 +6,7 @@ package devicesdb
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
@@ -35,8 +36,8 @@ func buildListDevicesQuery(ctx context.Context, offset, pageSize int, filter, or
 	return q.Build(realms)
 }
 
-func buildGetColumnQuery(ctx context.Context, distinct bool, column *queryutils.Column, realms []string) (*queryutils.Query, error) {
-	q, _ := queryutils.NewQueryBuilder(DevicesTable).WithSelectClause(distinct, column).WithFromClause().Build(realms)
+func buildGetColumnQuery(ctx context.Context, distinct bool, sqlTransformFunc string, table *queryutils.Table, column *queryutils.Column, realms []string) (*queryutils.Query, error) {
+	q, _ := queryutils.NewQueryBuilder(table).WithSelectClause(distinct, sqlTransformFunc, column).WithFromClause().Build(realms)
 	return q, nil
 }
 
@@ -46,17 +47,17 @@ func buildGetColumnQuery(ctx context.Context, distinct bool, column *queryutils.
 // to unnest the labels on the database side. This approach is significantly more performant than fetching the entire
 // JSONB object for each device and processing it in the application. By offloading the JSON parsing and extraction
 // to the database, we minimize data transfer and reduce the computational load on the application server.
-func buildGetUnnestedLabelsQuery(ctx context.Context, realms []string) (*queryutils.Query, error) {
-	q, err := queryutils.NewQueryBuilder(DevicesTable).
+func buildGetUnnestedLabelsQuery(ctx context.Context, table *queryutils.Table, realms []string) (*queryutils.Query, error) {
+	q, err := queryutils.NewQueryBuilder(table).
 		WithRawSelectClause(`
 	SELECT
 		key,
 		value`).
-		WithRawFromClause(`
+		WithRawFromClause(fmt.Sprintf(`
 	FROM
-		"Devices",
+		"%s",
 		jsonb_each(labels) AS t(key, value_obj),
-		jsonb_array_elements_text(value_obj->'Values') as value`).
+		jsonb_array_elements_text(value_obj->'Values') as value`, table.Name)).
 		WithGroupByClause("key, value").
 		Build(realms)
 	if err != nil {

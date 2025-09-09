@@ -66,10 +66,17 @@ func TestQueryBuilder(t *testing.T) {
 		})
 
 		t.Run("query for a specific column's distinct values", func(t *ftt.Test) {
-			q, err := NewQueryBuilder(table).WithSelectClause(true, dutStateColumn).WithFromClause().Build(nil)
+			q, err := NewQueryBuilder(table).WithSelectClause(true, "", dutStateColumn).WithFromClause().Build(nil)
 			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.BeEmpty)
 			assert.Loosely(t, testutils.NormalizeSQL(q.Statement), should.Equal("SELECT DISTINCT dut_state FROM \"Devices\";"))
+		})
+
+		t.Run("query a column with transformation applied", func(t *ftt.Test) {
+			q, err := NewQueryBuilder(table).WithSelectClause(true, "UNNEST", dutStateColumn).WithFromClause().Build(nil)
+			assert.NoErr(t, err)
+			assert.Loosely(t, q.Parameters, should.BeEmpty)
+			assert.Loosely(t, testutils.NormalizeSQL(q.Statement), should.Equal("SELECT DISTINCT UNNEST(dut_state) AS dut_state FROM \"Devices\";"))
 		})
 
 		t.Run("query for specific ids and with empty realms", func(t *ftt.Test) {

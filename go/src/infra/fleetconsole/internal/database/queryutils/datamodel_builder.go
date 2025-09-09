@@ -64,7 +64,7 @@ func (t *TableBuilder) Build() *Table {
 	}
 
 	return &Table{
-		name:                 t.name,
+		Name:                 t.name,
 		Columns:              t.columns,
 		columnByExternalName: columnByExternalName,
 	}

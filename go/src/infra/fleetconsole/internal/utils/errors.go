@@ -7,6 +7,8 @@ package utils
 import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
+
+	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 )
 
 func InvalidTokenError(err error) error {
@@ -19,6 +21,10 @@ func InvalidFilterError(err error) error {
 
 func InvalidOrderByError(err error) error {
 	return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("invalid_order_by: %w", err))
+}
+
+func PlatformNotSupportedError(platform fleetconsolerpc.Platform) error {
+	return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("platform_not_supported: %q", platform))
 }
 
 func BadRequest(err error, reason string, args ...any) error {
