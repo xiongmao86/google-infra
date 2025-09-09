@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74bb2681_cf4fdb0f",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T18:55:15Z",
+      "side": 1,
+      "message": "\u0027I would prefer to just return the error straight away here\u0027: I just kept the wrappers cause it gives a bit more information about where exactly the error occurred. Though I am also happy to remove it as it simplifies the code a lot. So I am happy to go both ways. If you still think removing them is better that\u0027s +1 on that, and I am fine to remove them.",
+      "parentUuid": "8e920d14_4f688f14",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cbeb98_d7ca0a5b",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
         "patchSetId": 1
@@ -126,6 +150,30 @@
       "writtenOn": "2025-09-09T15:46:32Z",
       "side": 1,
       "message": "Add a default case that returns an error with INVALID_ARGUMENT \"unsupported platform\" or something like that.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81306541_cecc5d97",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T18:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6cbeb98_d7ca0a5b",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -159,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b61f164_2966db81",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T18:55:15Z",
+      "side": 1,
+      "message": "Actually agree. Didn\u0027t wanted to have lot\u0027s of duplication, but I was waiting for at least one more opinion against to change it 😄",
+      "parentUuid": "888e341b_fcfa570e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc3d473_2bcc9198",
@@ -182,6 +254,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7043c45_c54a8958",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T18:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc3d473_2bcc9198",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c839622_4968a429",
@@ -195,6 +291,30 @@
       "writtenOn": "2025-09-09T15:46:32Z",
       "side": 1,
       "message": "Could you also add a new test with a `sqlTransformFunc` specified?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 106
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2080a3b_d2b24137",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T18:55:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c839622_4968a429",
       "range": {
         "startLine": 69,
         "startChar": 0,
