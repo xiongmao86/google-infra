@@ -46,6 +46,30 @@
       },
       "revId": "f8c40eaee0971cdf488fa7c8be576a06850af889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592d52b0_fd506b5e",
+        "filename": "go/src/infra/unifiedfleet/app/acl/checks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-09-09T20:22:41Z",
+      "side": 1,
+      "message": "interesting... good to know.",
+      "parentUuid": "7210b065_9e93c3f0",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "f8c40eaee0971cdf488fa7c8be576a06850af889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
