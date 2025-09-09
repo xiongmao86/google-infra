@@ -96,6 +96,11 @@ type AddDUT struct {
 	// SkipDNS controls whether to modify the `/etc/dut_hosts/hosts` file on the dns container
 	SkipDNS bool
 
+	// Devboard debugger serial
+	DevboardDebugger string
+	// Devboard GSC serial
+	DevboardGsc string
+
 	// qualifiedHostname is the hostname with the SatlabID prepended
 	qualifiedHostname string
 	// qualifiedServo is the servo with the SatlabID prepended
@@ -187,6 +192,16 @@ func (c *AddDUT) TriggerRun(
 	if err := validateHostname(c.Hostname); err != nil {
 		return err
 	}
+
+	// Devboard model defaults to board and does not need a dns entry
+	if c.DevboardDebugger != "" || c.DevboardGsc != "" {
+		if c.Model == "" {
+			c.Model = c.Board
+		}
+		c.SkipDNS = true
+		c.AssetType = "devboard"
+	}
+
 	if err := validateBoardAndModel(c.Board, c.Model); err != nil {
 		return err
 	}
@@ -216,7 +231,9 @@ func (c *AddDUT) TriggerRun(
 	// setup rack
 	c.setupRack()
 	// setup servo
-	c.setupServo(dockerHostBoxIdentifier)
+	if c.AssetType != "devboard" {
+		c.setupServo(dockerHostBoxIdentifier)
+	}
 	// setup zone
 	c.setupZone()
 
@@ -457,6 +474,13 @@ func makeAddShivasFlags(c *AddDUT) flagmap {
 	if c.IsDesktop {
 		out["os-restriction"] = []string{"ANDROID_ONLY"}
 	}
+	if c.DevboardDebugger != "" {
+		out["devboard-debugger"] = []string{c.DevboardDebugger}
+	}
+	if c.DevboardGsc != "" {
+		out["devboard-gsc"] = []string{c.DevboardGsc}
+	}
+
 	return out
 }
 

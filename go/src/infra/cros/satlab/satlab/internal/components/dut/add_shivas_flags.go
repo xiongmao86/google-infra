@@ -68,4 +68,8 @@ func registerAddShivasFlags(c *addDUTCmd) {
 	// crbug.com/1188488 showed us that it might be wise to add model/board during deployment if required.
 	c.Flags.StringVar(&c.Model, "model", "", "model of the DUT undergoing deployment. If not given, HaRT data is used. Fails if model is not known for the DUT")
 	c.Flags.StringVar(&c.Board, "board", "", "board of the DUT undergoing deployment. If not given, HaRT data is used. Fails if board is not known for the DUT")
+
+	// Devboard fields
+	c.Flags.StringVar(&c.DevboardDebugger, "devboard-debugger", "", "Devboard debugger serial.")
+	c.Flags.StringVar(&c.DevboardGsc, "devboard-gsc", "", "Devboard GSC serial.")
 }
