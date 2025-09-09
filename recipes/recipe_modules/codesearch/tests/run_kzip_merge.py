@@ -11,6 +11,7 @@ from recipe_engine.post_process import (
 DEPS = [
     'codesearch',
     'recipe_engine/path',
+    'recipe_engine/platform',
     'recipe_engine/properties',
     'recipe_engine/step',
 ]
@@ -28,11 +29,34 @@ def RunSteps(api):
 def GenTests(api):
   yield api.test(
       'do merge',
+      api.platform('linux', 64),
       api.post_process(
           StepCommandContains,
           'merge kzips',
           [
               '[START_DIR]/packages/kythe/tools/kzip',
+              'merge',
+              '--encoding',
+              'PROTO',
+              '--output',
+              '[CLEANUP]/tmp_tmp_1',
+              '[START_DIR]/path/to/foo.kzip',
+              '[START_DIR]/path/to/bar.kzip',
+              '[START_DIR]/path/to/baz.kzip',
+          ],
+      ),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'do merge mac',
+      api.platform('mac', 64),
+      api.post_process(
+          StepCommandContains,
+          'merge kzips',
+          [
+              '[START_DIR]/packages/kythe-go/kzip',
               'merge',
               '--encoding',
               'PROTO',
