@@ -106,6 +106,16 @@ func (cmd *PrepareFilterContainersInfoCmd) updateLocalTestStateKeeper(
 	return nil
 }
 
+// hasArg checks if a specific argument exists in a slice of arguments.
+func hasArg(args []string, argToFind string) bool {
+	for _, arg := range args {
+		if arg == argToFind {
+			return true
+		}
+	}
+	return false
+}
+
 // addEnableTFPluginFlag adds the -use-tf-plugin flag to binary arguments if conditions are met.
 func addEnableTFPluginFlag(ctx context.Context, filter *testapi.CTPFilter, experiments []string) {
 	if filter.GetContainerInfo().GetContainer().GetName() == "ants-publish-filter" && experiments != nil {
@@ -142,7 +152,10 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
-		filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
+
+		if !hasArg(filter.GetContainerInfo().BinaryArgs, "-env") {
+			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
+		}
 		// Enable TF plugin in production for internal jobs when LUCI experimental flag is set.
 		if !cmd.IsPartnerRun {
 			addEnableTFPluginFlag(ctx, filter, cmd.Experiments)
