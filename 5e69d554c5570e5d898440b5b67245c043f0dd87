@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40e86176_d364d24f",
+        "filename": "go/src/infra/fleetconsole/internal/commands/e2etests/ensure_no_nil_values.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T16:28:05Z",
+      "side": 1,
+      "message": "Good point I added a comment on the `e2e` command",
+      "parentUuid": "e5133370_382a6d19",
+      "revId": "5e69d554c5570e5d898440b5b67245c043f0dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73a30848_989d2c1c",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-09-08T14:20:08Z",
       "side": 1,
       "message": "it\u0027s generally a bad practice to have to expose functions only for tests. A proper integration test would do it differently, but we don\u0027t need to go into detail yet. Here I would suggest either:\n1. don\u0027t expose it and handle it separately in the tests (even by copying the exact same method) - better IMO\n2. expose it, but add a comment that it should be hidden when integration tests are setup. This is risky though, there\u0027s a high chance we will forget about it",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "5e69d554c5570e5d898440b5b67245c043f0dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969e8865_54f87fb0",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T16:28:05Z",
+      "side": 1,
+      "message": "I moved the test to the same folder and reverted this function to private. It\u0027s not one of the solutions you proposed but let me know if it works for you",
+      "parentUuid": "73a30848_989d2c1c",
       "range": {
         "startLine": 64,
         "startChar": 1,
