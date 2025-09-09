@@ -374,7 +374,7 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		//
 		// See go.dev/issue/69332.
 		if goBranchVersion, ok := strings.CutPrefix(spec.inputs.GoBranch, "release-branch."); ok &&
-			environ.FromCtx(setupModuleEnv(ctx, m)).Get("GOTOOLCHAIN") == "local" &&
+			environ.FromCtx(setupModuleEnv(ctx, spec.inputs, m)).Get("GOTOOLCHAIN") == "local" &&
 			goversion.Compare(goBranchVersion+".999", m.Minimum) < 0 {
 			logSkippedModule(ctx, m.Path, fmt.Sprintf("skipping because module requires %s but this builder "+
 				"is testing with GOTOOLCHAIN=local and local toolchain %s.x", m.Minimum, goBranchVersion))
@@ -390,19 +390,20 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		// in the "Steps & Logs" section.
 		return nil
 	}
-	{ // TODO(go.dev/issue/65917): Come back to this after followup discussion; this special case covers gopls v0.17.0 needs.
-		if spec.inputs.GoBranch == "release-branch.go1.21" && spec.inputs.Project == "tools" {
-			// A special case for x/tools on release-branch.go1.21:
+	{ // TODO(go.dev/issue/75338): This special case covers Go command version 1.23 needs per https://go.dev/gopls/#support-policy.
+		if (spec.inputs.GoBranch == "release-branch.go1.21" || spec.inputs.GoBranch == "release-branch.go1.23") &&
+			spec.inputs.Project == "tools" && spec.inputs.Target.Goos == "linux" && spec.inputs.Target.Goarch == "amd64" {
+			// A special case for x/tools on release-branch.go1.{21,23} and linux/amd64:
 			// test only the x/tools/gopls nested module and nothing else in x/tools.
 			// This module should work via the default GOTOOLCHAIN=auto setting (see setupModuleEnv)
 			// and https://go.dev/doc/toolchain#select. Other parts of x/tools might
 			// not work, which is WAI since they're not supported per Go release policy.
-			// See go.dev/issue/65917.
+			// See go.dev/issue/65917 and go.dev/issue/75338.
 			modules = slices.DeleteFunc(modules, func(m module) bool {
 				return m.Path != "golang.org/x/tools/gopls"
 			})
 			if len(modules) != 1 {
-				return infraErrorf("got %d modules selected in x/tools @ 1.21, want 1: %v", len(modules), modules)
+				return infraErrorf("got %d modules selected in x/tools @ %s, want 1: %v", len(modules), spec.inputs.GoBranch, modules)
 			}
 		}
 	}
@@ -438,7 +439,7 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 	}
 	var testErrors []error
 	for _, m := range modules {
-		ctx := setupModuleEnv(ctx, m)
+		ctx := setupModuleEnv(ctx, spec.inputs, m)
 		if spec.inputs.Target.Goarch == "wasm" {
 			var err error
 			ctx, err = addGoWasmExecToPath(ctx, spec, m)
@@ -515,7 +516,7 @@ func logGoEnvForModules(ctx context.Context, spec *buildSpec, modules []module, 
 	step, ctx := build.StartStep(ctx, "go env"+map[bool]string{true: " -changed"}[changed])
 	defer step.End(nil)
 	for _, m := range modules {
-		ctx := setupModuleEnv(ctx, m)
+		ctx := setupModuleEnv(ctx, spec.inputs, m)
 		envCmd := spec.goCmd(ctx, m.RootDir, "env")
 		if changed {
 			envCmd.Args = append(envCmd.Args, "-changed")
@@ -537,7 +538,7 @@ func compileTestsInParallel(ctx context.Context, spec *buildSpec, modules []modu
 	for i, p := range ports {
 		portContext := addPortEnv(ctx, p, "GOMAXPROCS="+fmt.Sprint(max(1, runtime.NumCPU()/(len(ports)*len(modules)))))
 		for j, m := range modules {
-			portContext := setupModuleEnv(portContext, m)
+			portContext := setupModuleEnv(portContext, spec.inputs, m)
 			stepName := fmt.Sprintf("test %s module", m.Path)
 			if len(ports) > 1 || !proto.Equal(p, spec.inputs.Target) {
 				stepName += fmt.Sprintf(" for %s", p)
@@ -754,7 +755,7 @@ func upgradeGoModLang(ctx context.Context, spec *buildSpec, modules []module) (e
 	}
 	var errs []error
 	for _, m := range modules {
-		ctx := setupModuleEnv(ctx, m)
+		ctx := setupModuleEnv(ctx, spec.inputs, m)
 		editCmd := spec.goCmd(ctx, m.RootDir, "mod", "edit", "-go="+langVer)
 		err := cmdStepRun(ctx, fmt.Sprintf("set go directive to %s in %q", langVer, m.RepoRelativeGoMod), editCmd, true)
 		errs = append(errs, err)
