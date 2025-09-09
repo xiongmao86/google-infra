@@ -16,6 +16,24 @@
       "message": "Blocked here: b/443207050, I commented here as well: https://buganizer.corp.google.com/issues/432483135#comment66",
       "revId": "e3b56e241ad9cbd8603b1fa5f0f5e4604bbc1074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29190482_a205eafc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-09-09T14:09:12Z",
+      "side": 1,
+      "message": "crrev.com/i/8575735 landed, so you should have resources now to do a cq dry run again.",
+      "parentUuid": "55d3bb35_03be2a01",
+      "revId": "e3b56e241ad9cbd8603b1fa5f0f5e4604bbc1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
