@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a65aa7d_c5494914",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-09-09T22:59:51Z",
+      "side": 1,
+      "message": "Tried it out via a [shadow build](https://ci.chromium.org/ui/p/golang/builders/ci.shadow/x_tools-go1.24-darwin-amd64_11/b8704165329888362497/infra).",
+      "revId": "3892e8a06e1da39b3b19f44bfe8c1cb9a136ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd428538_c2789f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-09-09T22:59:51Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "3892e8a06e1da39b3b19f44bfe8c1cb9a136ff5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
