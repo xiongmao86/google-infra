@@ -288,6 +288,10 @@ func (cmd *AlStatusUpdateCmd) generateInvocation(ctx context.Context, _ *build.S
 		},
 		Properties: []*androidbuildinternal.Property{
 			{
+				Name:  common.AncestorsPropName,
+				Value: strconv.Itoa(int(cmd.BuildState.Build().GetId())),
+			},
+			{
 				Name:  "cluster_id",
 				Value: "skylab",
 			},
