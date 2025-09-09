@@ -16,6 +16,7 @@ DEPS = [
     'codesearch',
     'recipe_engine/json',
     'recipe_engine/path',
+    'recipe_engine/platform',
     'recipe_engine/properties',
 ]
 
@@ -41,6 +42,7 @@ def RunSteps(api, out_path, build_config):
 def GenTests(api):
   yield api.test(
       'basic',
+      api.platform('linux', 64),
       api.properties(
           out_path=api.path.checkout_dir.joinpath('src', 'out', 'linux-Debug')),
       api.post_process(
@@ -80,7 +82,49 @@ def GenTests(api):
   )
 
   yield api.test(
+      'basic_mac',
+      api.platform('mac', 64),
+      api.properties(
+          out_path=api.path.checkout_dir.joinpath('src', 'out', 'linux-Debug')),
+      api.post_process(
+          StepCommandContains,
+          'extract Rust kzips',
+          [
+              '[START_DIR]/packages/kythe-go/rust',
+              '--corpus',
+              'test-corpus',
+              '--output',
+              '[CLEANUP]/tmp_tmp_1',
+              '--vnames_json_path',
+              # api.raw_io.input_text outputs a placeholder that resolves to a
+              # filename when running the recipe, however for testing purposes
+              # will resolve to the actual file contents.
+              api.json.dumps([{
+                  'pattern': '../../(.*)',
+                  'vname': {
+                      'path': '@1@'
+                  },
+              }, {
+                  'pattern': '([^.].*)',
+                  'vname': {
+                      'path': 'linux-Debug/@1@',
+                      'root': 'out'
+                  },
+              }]),
+              '--root',
+              '[CACHE]/builder/src/out/linux-Debug',
+              '--project_json',
+              '[CACHE]/builder/src/out/linux-Debug/rust-project.json',
+          ]),
+      api.post_process(StepCommandDoesNotContain, 'extract Rust kzips',
+                       ['--build_config']),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
       'with_build_config',
+      api.platform('linux', 64),
       api.properties(
           out_path=api.path.checkout_dir.joinpath('src', 'out', 'linux-Debug'),
           build_config='test-build-config',

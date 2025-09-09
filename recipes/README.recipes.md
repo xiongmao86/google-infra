@@ -363,12 +363,12 @@ Args:
     account credentials to use.
 ### *recipe_modules* / [codesearch](/recipes/recipe_modules/codesearch)
 
-[DEPS](/recipes/recipe_modules/codesearch/__init__.py#5): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [depot\_tools/tryserver][depot_tools/recipe_modules/tryserver], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/commit\_position][recipe_engine/recipe_modules/commit_position], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+[DEPS](/recipes/recipe_modules/codesearch/__init__.py#5): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [depot\_tools/tryserver][depot_tools/recipe_modules/tryserver], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/commit\_position][recipe_engine/recipe_modules/commit_position], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/step][recipe_engine/recipe_modules/step]
 
 
 #### **class [CodesearchApi](/recipes/recipe_modules/codesearch/api.py#11)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
-&mdash; **def [add\_kythe\_metadata](/recipes/recipe_modules/codesearch/api.py#75)(self):**
+&mdash; **def [add\_kythe\_metadata](/recipes/recipe_modules/codesearch/api.py#76)(self):**
 
 Adds inline Kythe metadata to Mojom generated files.
 
@@ -376,7 +376,7 @@ This metadata is used to connect things in the generated file to the thing
 in the Mojom file which generated it. This is made possible by annotations
 added to the generated file by the Mojo compiler.
 
-&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#478)(self, copy, revision, kzip_path=None, ignore=None):**
+&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#498)(self, copy, revision, kzip_path=None, ignore=None):**
 
 Check out the generated files repo and sync the generated files
    into this checkout.
@@ -401,7 +401,7 @@ Args:
   ignore: List of paths that shouldn't be synced.
   revision: A commit hash to be used in the commit message.
 
-&mdash; **def [cleanup\_old\_generated](/recipes/recipe_modules/codesearch/api.py#30)(self, age_days: int=7, checkout_dir: Optional[config_types.Path]=None):**
+&mdash; **def [cleanup\_old\_generated](/recipes/recipe_modules/codesearch/api.py#31)(self, age_days: int=7, checkout_dir: Optional[config_types.Path]=None):**
 
 Clean up generated files older than the specified number of days.
 
@@ -410,11 +410,11 @@ Args:
   checkout_dir: The directory where code is checked out. If not specified,
     use checkout_dir initialized in path module by default
 
-&mdash; **def [clone\_clang\_tools](/recipes/recipe_modules/codesearch/api.py#187)(self, clone_dir):**
+&mdash; **def [clone\_clang\_tools](/recipes/recipe_modules/codesearch/api.py#207)(self, clone_dir):**
 
 Clone chromium/src clang tools.
 
-&mdash; **def [create\_and\_upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#290)(self, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
+&mdash; **def [create\_and\_upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#310)(self, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
 
 Create the kythe index pack and upload it to google storage.
 Legacy wrapper around create_kythe_index_pack and upload_kythe_index_pack.
@@ -433,7 +433,7 @@ Args:
 Returns:
   Path to the generated index pack.
 
-&mdash; **def [create\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#326)(self, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
+&mdash; **def [create\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#346)(self, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
 
 Create the kythe index pack.
 
@@ -445,14 +445,19 @@ Args:
 Returns:
   Path to the generated index pack.
 
-&mdash; **def [ensure\_kythe](/recipes/recipe_modules/codesearch/api.py#90)(self):**
+&mdash; **def [ensure\_kythe](/recipes/recipe_modules/codesearch/api.py#91)(self):**
 
 Ensures kythe is installed using cipd and returns its root directory.
     
 
-&mdash; **def [get\_config\_defaults](/recipes/recipe_modules/codesearch/api.py#25)(self):**
+&mdash; **def [ensure\_kythe\_go](/recipes/recipe_modules/codesearch/api.py#102)(self):**
 
-&mdash; **def [run\_clang\_tool](/recipes/recipe_modules/codesearch/api.py#196)(self, clang_dir: Optional[config_types.Path]=None, run_dirs: Optional[Iterable[config_types.Path]]=None, target_architecture: Optional[str]=None):**
+Ensures kythe-go (unofficial build from kythe go sources) is installed
+using cipd and returns its root directory.
+
+&mdash; **def [get\_config\_defaults](/recipes/recipe_modules/codesearch/api.py#26)(self):**
+
+&mdash; **def [run\_clang\_tool](/recipes/recipe_modules/codesearch/api.py#216)(self, clang_dir: Optional[config_types.Path]=None, run_dirs: Optional[Iterable[config_types.Path]]=None, target_architecture: Optional[str]=None):**
 
 Download and run the clang tool.
 
@@ -461,7 +466,7 @@ Args:
   run_dirs: Dirs in which to run the clang tool.
   target_architecture: If given, the architecture to transpile for.
 
-&mdash; **def [run\_kzip\_merge](/recipes/recipe_modules/codesearch/api.py#162)(self, \*kzip_inputs):**
+&mdash; **def [run\_kzip\_merge](/recipes/recipe_modules/codesearch/api.py#179)(self, \*kzip_inputs):**
 
 Merges multiple kzips into a single kzip.
 The kzips are assumed to all be protobuf-encoded.
@@ -472,12 +477,12 @@ adequate, as the merge will be performed as a discrete serial step.
 Args:
   kzip_inputs: Paths to kzip files to merge.
 
-&mdash; **def [run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/api.py#101)(self, source_dir: config_types.Path):**
+&mdash; **def [run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/api.py#115)(self, source_dir: config_types.Path):**
 
 Runs the kythe rust-project.json extractor.
     
 
-&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#385)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
+&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#405)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
 
 Upload the given kythe index pack to google storage.
 
@@ -1747,16 +1752,16 @@ The protos are exported via a symlink in
 &mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/create_kythe_index_pack.py#17)(api):**
 ### *recipes* / [codesearch:tests/run\_kzip\_merge](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py)
 
-[DEPS](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py#11): [codesearch](#recipe_modules-codesearch), [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+[DEPS](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py#11): [codesearch](#recipe_modules-codesearch), [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step]
 
 
-&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py#19)(api):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_kzip_merge.py#20)(api):**
 ### *recipes* / [codesearch:tests/run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py)
 
-[DEPS](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#15): [codesearch](#recipe_modules-codesearch), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
+[DEPS](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#15): [codesearch](#recipe_modules-codesearch), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
 
 
-&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#29)(api, out_path, build_config):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/codesearch/tests/run_rust_project_extractor.py#30)(api, out_path, build_config):**
 ### *recipes* / [codesearch:tests/upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/tests/upload_kythe_index_pack.py)
 
 [DEPS](/recipes/recipe_modules/codesearch/tests/upload_kythe_index_pack.py#9): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [codesearch](#recipe_modules-codesearch), [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
