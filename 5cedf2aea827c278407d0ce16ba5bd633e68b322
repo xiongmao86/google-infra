@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a0fc7e_4a30897a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-09-09T15:12:00Z",
+      "side": 1,
+      "message": "Just for my own understanding -- how is the `go test` command you ran covering these changes? I don\u0027t see a unit test for this cmd itself in the directory.",
+      "revId": "5cedf2aea827c278407d0ce16ba5bd633e68b322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
