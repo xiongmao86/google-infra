@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1cd813_50616073",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/machine/add_machine_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-09-09T19:54:58Z",
+      "side": 1,
+      "message": "Nit: Might be better to use `` strings and literal new lines instead of concatenation.\ngo/go-style/best-practices#string-constants",
+      "revId": "60df1bbf2e49cf2ac1014eba03f51e105eb1b311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783f863b_0755cbd1",
+        "filename": "go/src/infra/cmd/shivas/utils/csv_input.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-09-09T19:54:58Z",
+      "side": 1,
+      "message": "What about using sort.Slice and slices.Equal instead of a bespoke implementation?",
+      "revId": "60df1bbf2e49cf2ac1014eba03f51e105eb1b311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
