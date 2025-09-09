@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1708761b_6906eaeb",
+        "filename": "go/src/infra/cros/recovery/logger/metrics/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-09T21:27:52Z",
+      "side": 1,
+      "message": "please add a description of the method.",
+      "range": {
+        "startLine": 265,
+        "startChar": 1,
+        "endLine": 265,
+        "endChar": 61
+      },
+      "revId": "bbf319771c3560ef3537d1ddfa605a1865d18a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b06149f_905ba720",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-09T21:27:52Z",
+      "side": 1,
+      "message": "Is there reason why we call it per configuration and not per plan like what we do in runDUTPlanPerResource? there is we check if metricSaver is provided and safe with other details.",
+      "revId": "bbf319771c3560ef3537d1ddfa605a1865d18a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c81d569_3fb4b6fa",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-09T21:27:52Z",
+      "side": 1,
+      "message": "please register as defer before `runDUTPlans` in this way it should not affect execution of the task.",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 46
+      },
+      "revId": "bbf319771c3560ef3537d1ddfa605a1865d18a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9566ee7d_184dea2a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-09T21:27:52Z",
+      "side": 1,
+      "message": "Please ensure there\u0027s no state dependency; the action itself should determine whether to generate a failure.",
+      "range": {
+        "startLine": 169,
+        "startChar": 5,
+        "endLine": 169,
+        "endChar": 91
+      },
+      "revId": "bbf319771c3560ef3537d1ddfa605a1865d18a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
