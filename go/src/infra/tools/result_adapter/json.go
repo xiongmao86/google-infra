@@ -24,7 +24,6 @@ import (
 	sinkpb "go.chromium.org/luci/resultdb/sink/proto/v1"
 )
 
-const gtestScheme = "gtest"
 const testNamePrefixKey = "test_name_prefix"
 
 var (
@@ -140,6 +139,11 @@ func (r *JSONTestResults) ToProtos(ctx context.Context, normPathToFullPath map[s
 
 	ret := make([]*sinkpb.TestResult, 0, len(r.Tests))
 	buf := &bytes.Buffer{}
+
+	if len(testNames) > 1 && scheme == singleScheme {
+		return nil, fmt.Errorf("scheme %q was specified, but there is more than one test name in the results file, e.g. %q and %q", singleScheme, testNames[0], testNames[1])
+	}
+
 	for _, name := range testNames {
 		// Populate protos.
 		if err := r.Tests[name].toProtos(ctx, &ret, buf, name, globalTags, normPathToFullPath, testLocations, scheme); err != nil {
@@ -328,11 +332,11 @@ func (f *TestFields) toProtos(ctx context.Context, dest *[]*sinkpb.TestResult, b
 	}
 
 	var structuredTestID *sinkpb.TestIdentifier
-	if scheme == gtestScheme {
+	if scheme != "" {
 		var err error
-		_, structuredTestID, err = rewriteGTestID(testName)
+		structuredTestID, err = parseTestIDAsScheme(testName, scheme)
 		if err != nil {
-			return fmt.Errorf("rewriting GTest test name into structured ID: %s", err)
+			return err
 		}
 	}
 

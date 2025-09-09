@@ -815,7 +815,7 @@ Backtrace:
 		})
 	})
 
-	ftt.Run(`extractGTestParameters`, t, func(t *ftt.Test) {
+	ftt.Run(`rewriteGTestID`, t, func(t *ftt.Test) {
 		t.Run(`type parametrized`, func(t *ftt.Test) {
 			t.Run(`with instantiation`, func(t *ftt.Test) {
 				baseID, structuredID, err := rewriteGTestID("MyInstantiation/FooTest/1.DoesBar")
