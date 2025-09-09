@@ -88,6 +88,121 @@
       "parentUuid": "34792e33_6797f222",
       "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e920d14_4f688f14",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:46:32Z",
+      "side": 1,
+      "message": "I think I would prefer to just return the error straight away here.\n\nAlso from the testing me and @polarczyk@google.com did the `grpcutil.CanceledTag.Apply` should not be necessary",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6cbeb98_d7ca0a5b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:46:32Z",
+      "side": 1,
+      "message": "Add a default case that returns an error with INVALID_ARGUMENT \"unsupported platform\" or something like that.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888e341b_fcfa570e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:46:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure I like this new test. I get that you are trying to have less repetition between the two tests but I think that tests should have as little logic as possible and it should be very clear what is the input and what is the expectation.\nI think there is room for disagreement here but I would prefer to have two separate tests with hard coded everything, even if they are almost the same.\n\nTo me it\u0027s not imediatelly clear what the expected query is after all the string manipulation. I almost need a new test for this test 😅",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc3d473_2bcc9198",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:46:32Z",
+      "side": 1,
+      "message": "Why the `+` here? Can\u0027t this be just a single string literal?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 3
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c839622_4968a429",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T15:46:32Z",
+      "side": 1,
+      "message": "Could you also add a new test with a `sqlTransformFunc` specified?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 106
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
