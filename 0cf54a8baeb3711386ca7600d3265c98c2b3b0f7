@@ -70,6 +70,24 @@
       "parentUuid": "6da44351_e75c0aaa",
       "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec052912_02654f44",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-09T07:50:27Z",
+      "side": 1,
+      "message": "Yep I did that, that\u0027s why I was a bit confused that it works, but anyway it is good ) Overall I tested all locally both chromeos and android (like local frontend connected to the local backend)",
+      "parentUuid": "34792e33_6797f222",
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
