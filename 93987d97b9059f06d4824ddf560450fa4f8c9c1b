@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782a8895_0191e852",
+        "filename": "go/src/infra/cros/cmd/provision/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-09T21:59:11Z",
+      "side": 0,
+      "message": "Let\u0027s leave kimjae in. He\u0027s definitely a contributor here. Otherwise LGTM",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "93987d97b9059f06d4824ddf560450fa4f8c9c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
