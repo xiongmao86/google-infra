@@ -34,6 +34,7 @@ type runFlags struct {
 	harness          string
 	testArgs         string
 	satlabId         string
+	testTarget       string
 	desktop          bool
 	cft              bool
 	trv2             bool
@@ -61,6 +62,7 @@ func registerRunFlags(c *run) {
 	// changing the variable to match with the standard convention
 	// but not changing flag name as it is now used by users
 	c.Flags.StringVar(&c.testplanLocal, "testplan_local", "", "path to local testplan file")
+	c.Flags.StringVar(&c.testTarget, "test-target", "", "test suite target name")
 	c.Flags.StringVar(&c.model, "model", "", "model specifies what model a test should run on")
 	c.Flags.StringVar(&c.board, "board", "", "board is the board to run against")
 	c.Flags.StringVar(&c.milestone, "milestone", "", "milestone of the ChromeOS image")

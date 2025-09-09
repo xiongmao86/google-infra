@@ -58,6 +58,7 @@ type Run struct {
 	Suite         string
 	Target        string
 	TargetType    string
+	TestTarget    string
 	Tests         []string
 	Testplan      string
 	TestplanLocal string
@@ -417,6 +418,10 @@ func (c *Run) setTags(ctx context.Context) map[string]string {
 	// Add user-added tags.
 	for key, val := range c.Tags {
 		tags[key] = val
+	}
+
+	if c.TestTarget != "" {
+		tags["label-extra-build-flavor"] = c.TestTarget
 	}
 
 	// Get satlab ID set by user, defaulting to the current box id.
