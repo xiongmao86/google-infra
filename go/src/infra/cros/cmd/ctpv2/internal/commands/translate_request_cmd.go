@@ -162,10 +162,10 @@ func (cmd *TranslateRequestCmd) Execute(ctx context.Context) error {
 	suitemd.SchedulerInfo = generateSchedulerInfo(cmd.CtpReq)
 
 	// dddInfo contains 3D specific information; ex VariantCategory
-	dddInfo := cmd.CtpReq.GetDddInfo()
-	if dddInfo != nil {
-		suitemd.DddInfo = dddInfo
-	}
+	// dddInfo := cmd.CtpReq.GetDddInfo()
+	// if dddInfo != nil {
+	// 	suitemd.DddInfo = dddInfo
+	// }
 
 	internalStruct.SuiteInfo = &testapi.SuiteInfo{
 		SuiteMetadata: suitemd,
