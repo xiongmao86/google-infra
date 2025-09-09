@@ -33,6 +33,24 @@
       "message": "you will need a .vpython3 spec like https://chromium.googlesource.com/infra/infra/+/main/3pp/amd_rx_5500_xt_drivers/.vpython3",
       "revId": "06ccbe08c7f832243ae53f16a420e1a330520f3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ef8381_111786a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1540127
+      },
+      "writtenOn": "2025-09-09T23:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4821cc00_520c6aca",
+      "revId": "06ccbe08c7f832243ae53f16a420e1a330520f3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
