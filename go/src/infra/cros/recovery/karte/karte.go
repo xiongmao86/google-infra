@@ -93,6 +93,23 @@ func (c *client) createObservations(ctx context.Context, actionName string, obse
 	return nil
 }
 
+// registerFailure creates failures in karte.
+func (c *client) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	if c == nil {
+		return errors.Reason("create: client cannot be nil").Err()
+	}
+	_, err := c.impl.CreateFailure(
+		ctx,
+		&kartepb.CreateFailureRequest{
+			Failure: convertFailureToKarteFailure(failure),
+		},
+	)
+	if err != nil {
+		return errors.Annotate(err, "registerFailure").Err()
+	}
+	return errors.WrapIf(err, "registerFailure")
+}
+
 // defaultResultSetSize is the number of records to return by default from Karte.
 const defaultResultSetSize = 1000
 
