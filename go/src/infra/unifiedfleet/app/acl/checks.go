@@ -16,26 +16,46 @@ import (
 	"go.chromium.org/luci/server/auth"
 )
 
+const (
+	// Based on the package name and RPC service name in
+	// go.chromium.org/infra/unifiedfleet/api/v1/cron/cron.proto
+	dumperServiceName = "unifiedfleet.api.v1.cron.Cron"
+
+	// Based on the package name and RPC service name in
+	// go.chromium.org/infra/unifiedfleet/api/v1/rpc/fleet.proto
+	ufsServiceName = "unifiedfleet.api.v1.rpc.Fleet"
+)
+
 // CheckCronAccessInterceptor verifies that the request is from an authorized user for the dumper service.
 func CheckCronAccessInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
-	method := info.FullMethod
-	rpcName := method[strings.LastIndex(method, "/")+1:]
-	// Only we trigger the cron jobs.
-	// Distributed fleet temporarily allowed during read realms rollout.
-	group := []string{"mdb/chrome-fleet-software-team", "mdb/chromeos-distributed-fleet-platform"}
-	if err := checkAccess(ctx, rpcName, group); err != nil {
-		return nil, err
+	methodSlice := strings.Split(info.FullMethod, "/")
+	serviceName := methodSlice[1]
+	rpcName := methodSlice[2]
+	// Only check UFS Cron RPCs.
+	// LUCI server includes some RPCs that perform their own authentication.
+	if serviceName == dumperServiceName {
+		// Only we trigger the cron jobs.
+		// Distributed fleet temporarily allowed during read realms rollout.
+		group := []string{"mdb/chrome-fleet-software-team", "mdb/chromeos-distributed-fleet-platform"}
+		if err := checkAccess(ctx, rpcName, group); err != nil {
+			return nil, err
+		}
 	}
 	return handler(ctx, req)
 }
 
 // CheckAccessInterceptor verifies that the request is from an authorized user for the UFS service.
 func CheckAccessInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
-	method := info.FullMethod
-	rpcName := method[strings.LastIndex(method, "/")+1:]
-	group := Resolve(rpcName)
-	if err := checkAccess(ctx, rpcName, group); err != nil {
-		return nil, err
+	methodSlice := strings.Split(info.FullMethod, "/")
+	serviceName := methodSlice[1]
+	rpcName := methodSlice[2]
+	// Only check UFS Fleet RPCs.
+	// LUCI server includes some RPCs that perform their own authentication.
+	if serviceName == ufsServiceName {
+		group := Resolve(rpcName)
+		if err := checkAccess(ctx, rpcName, group); err != nil {
+			return nil, err
+		}
 	}
 	return handler(ctx, req)
 }

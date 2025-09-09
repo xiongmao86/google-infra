@@ -70,7 +70,7 @@ func TestCheckAccess(t *testing.T) {
 
 func TestCheckCronAccessInterceptor(t *testing.T) {
 	t.Parallel()
-	info := &grpc.UnaryServerInfo{FullMethod: "/ufs.api.v1.cron.Cron/SomeCron"}
+	info := &grpc.UnaryServerInfo{FullMethod: "/unifiedfleet.api.v1.cron.Cron/SomeCron"}
 
 	ftt.Run("Check Cron Access", t, func(t *ftt.Test) {
 		t.Run("allow - fleet software team", func(t *ftt.Test) {
@@ -96,7 +96,7 @@ func TestCheckCronAccessInterceptor(t *testing.T) {
 func TestCheckAccessInterceptor(t *testing.T) {
 	// Do not run in parallel as this test modifies global state via Register.
 	// This RPC is not in the ACL map, so it will default to admin-only.
-	info := &grpc.UnaryServerInfo{FullMethod: "/ufs.api.v1.service.UFS/SomeAdminRPC"}
+	info := &grpc.UnaryServerInfo{FullMethod: "/unifiedfleet.api.v1.rpc.Fleet/SomeAdminRPC"}
 	Register(&config.Config{
 		Acls: []*config.ACL{
 			{
