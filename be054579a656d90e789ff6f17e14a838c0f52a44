@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8671c3fe_6e756516",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-09T20:29:49Z",
+      "side": 1,
+      "message": "nit: `checkAndRegisterRepairFailure`",
+      "revId": "be054579a656d90e789ff6f17e14a838c0f52a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823983b3_263abdf3",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-09T20:29:49Z",
+      "side": 1,
+      "message": "I think we want to consider both `NeedsRepair` and `Ready` for the originalDUT",
+      "range": {
+        "startLine": 170,
+        "startChar": 74,
+        "endLine": 170,
+        "endChar": 88
+      },
+      "revId": "be054579a656d90e789ff6f17e14a838c0f52a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f8154f_0a749a5d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-09T20:29:49Z",
+      "side": 1,
+      "message": "Should this be `FailureTypeRepair`?",
+      "range": {
+        "startLine": 174,
+        "startChar": 28,
+        "endLine": 174,
+        "endChar": 51
+      },
+      "revId": "be054579a656d90e789ff6f17e14a838c0f52a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb3ec0e_5e48fabf",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-09T20:29:49Z",
+      "side": 1,
+      "message": "Should this be `DeviceOsBuild`? And `DeviceOsType` should map to `dut.VersionInfo.DeviceOsType`",
+      "revId": "be054579a656d90e789ff6f17e14a838c0f52a44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
