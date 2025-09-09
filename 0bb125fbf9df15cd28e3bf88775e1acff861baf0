@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5f7121e7_cf9ee989",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-09T11:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25f7a74_0a37e715",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "0bb125fbf9df15cd28e3bf88775e1acff861baf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "817d9e71_1c6a996b",
         "filename": "recipes/recipe_modules/codesearch/api.py",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-09T10:54:49Z",
       "side": 1,
       "message": "nit: same here.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "0bb125fbf9df15cd28e3bf88775e1acff861baf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2801e9bd_5455f3c8",
+        "filename": "recipes/recipe_modules/codesearch/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-09T11:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817d9e71_1c6a996b",
       "range": {
         "startLine": 193,
         "startChar": 0,
