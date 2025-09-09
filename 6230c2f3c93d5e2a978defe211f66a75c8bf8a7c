@@ -16,6 +16,23 @@
       "message": "PTAL:\n\nI do see additional versions for linux, but we don\u0027t seem to have the same mapping available (so probably this is fine to stick to the 3 major platforms):\n```\n    {file \u003d \"pyrefly-0.31.1-py3-none-macosx_10_12_x86_64.whl\", hash \u003d \"sha256:b251a502a3d7c435361fa66449b0d3eaafd9e5b7bd16802e626ae28fa8972e54\"},\n    {file \u003d \"pyrefly-0.31.1-py3-none-macosx_11_0_arm64.whl\", hash \u003d \"sha256:3f9ca929a9a259c3c2d2d10b7639e68a6ec11f227cf0f5525a53ceb720b065ea\"},\n    {file \u003d \"pyrefly-0.31.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl\", hash \u003d \"sha256:68cf8e4b4abbdb0f50919caf1310e82fc7f2b09ba5152bfcedd8fda189b0cf42\"},\n    {file \u003d \"pyrefly-0.31.1-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl\", hash \u003d \"sha256:a3f7c67586f506910248cc410b5232418635604c8cc2f4d61d6432418c6a5647\"},\n    {file \u003d \"pyrefly-0.31.1-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\", hash \u003d \"sha256:3c0d809af388144cb148eb11c6ebc33f8e5c6adafc22a7f0da99d9b555123e42\"},\n    {file \u003d \"pyrefly-0.31.1-py3-none-win32.whl\", hash \u003d \"sha256:8bde23e37fb68367b691b7491880e0ce95e150d879fe43e3a86e78f3cf911a23\"},\n```",
       "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769eee2f_a765a902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-09T02:01:35Z",
+      "side": 1,
+      "message": "skip or use packaged on linux arm",
+      "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
