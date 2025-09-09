@@ -80,3 +80,11 @@ paths:
       https://chromium.googlesource.com/chromiumos/platform/tast-tests
       https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/main{/dir}
       https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/main{/dir}/{file}#{line}
+
+  /webpagereplay:
+    repo: https://chromium.googlesource.com/webpagereplay
+    vcs: git
+    display: >
+      https://chromium.googlesource.com/webpagereplay
+      https://chromium.googlesource.com/webpagereplay/+/main{/dir}
+      https://chromium.googlesource.com/webpagereplay/+/main{/dir}/{file}#{line}
