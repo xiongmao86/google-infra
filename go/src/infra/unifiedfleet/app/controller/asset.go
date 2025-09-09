@@ -34,7 +34,7 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 		if err := validateAssetRegistration(ctx, asset); err != nil {
 			return err
 		}
-		if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION {
+		if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION || asset.GetType() == ufspb.AssetType_DEVBOARD {
 			//Create a new machine
 			if err := addMachineHelper(ctx, asset); err != nil {
 				return err
@@ -53,7 +53,7 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		return nil, errors.Fmt("AddAsset - unable to update asset %s: %w", asset.GetName(), err)
 	}
-	if asset.GetType() == ufspb.AssetType_DUT {
+	if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_DEVBOARD {
 		// On successful update to datastore, make an asset info request.
 		herr := util.PublishHaRTAssetInfoRequest(ctx, []string{asset.GetName()})
 		if herr != nil {
@@ -266,7 +266,7 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 			return err
 		}
 		// Rename the machine if it's a DUT or a Labstation.
-		if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION {
+		if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION || asset.GetType() == ufspb.AssetType_DEVBOARD {
 			if _, err := renameMachineInner(ctx, oldName, newName); err != nil {
 				return errors.Fmt("RenameAsset [%s -> %s] - unable to rename machine: %w", oldName, newName, err)
 			}
@@ -311,7 +311,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		if util.IsNotFoundError(err) {
 			// Create a new machine if the updated asset is a
 			// DUT or Labstation.
-			if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION {
+			if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION || asset.GetType() == ufspb.AssetType_DEVBOARD {
 				return addMachineHelper(ctx, asset)
 			}
 			// Nothing to do if its a servo type.
@@ -655,6 +655,8 @@ func CreateMachineFromAsset(asset *ufspb.Asset) *ufspb.Machine {
 		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_CHROMEBOOK
 	case ufspb.AssetType_LABSTATION:
 		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_LABSTATION
+	case ufspb.AssetType_DEVBOARD:
+		device.DeviceType = ufspb.ChromeOSDeviceType_DEVICE_DEVBOARD
 	default:
 		// Only DUTs and Labstations are stored as machines
 		return nil
@@ -725,8 +727,10 @@ func updateMachineFromAsset(ctx context.Context, machine *ufspb.Machine, asset *
 		machine.GetChromeosMachine().DeviceType = ufspb.ChromeOSDeviceType_DEVICE_CHROMEBOOK
 	case ufspb.AssetType_LABSTATION:
 		machine.GetChromeosMachine().DeviceType = ufspb.ChromeOSDeviceType_DEVICE_LABSTATION
+	case ufspb.AssetType_DEVBOARD:
+		machine.GetChromeosMachine().DeviceType = ufspb.ChromeOSDeviceType_DEVICE_DEVBOARD
 	default:
-		// Only DUTs and Labstations are stored as machines
+		// Only DUTs, Labstations, and Devboards are stored as machines
 	}
 	return nil
 }
