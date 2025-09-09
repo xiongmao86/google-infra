@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27ffc31_046e4fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "Tests were written in part by Gemini CLI.",
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f109cd_38a8bff4",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-09-08T04:56:50Z",
       "side": 1,
       "message": "This sentence might be a bit confusing given that this file can be either JSON or MCSV?",
+      "range": {
+        "startLine": 705,
+        "startChar": 0,
+        "endLine": 705,
+        "endChar": 47
+      },
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946f16fa_5224b4de",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63f109cd_38a8bff4",
       "range": {
         "startLine": 705,
         "startChar": 0,
@@ -70,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0011b8c5_208a5850",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f82a007_6092254c",
+      "range": {
+        "startLine": 763,
+        "startChar": 0,
+        "endLine": 763,
+        "endChar": 157
+      },
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e7239d_0f6562c4",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd5ccf3_09830d85",
+      "range": {
+        "startLine": 763,
+        "startChar": 42,
+        "endLine": 763,
+        "endChar": 157
+      },
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "847047ac_49454881",
@@ -83,6 +172,30 @@
       "writtenOn": "2025-09-08T04:56:50Z",
       "side": 1,
       "message": "Nit: This example format might be confusing given that it doesn\u0027t match the full list of items in the header - and the code seems to enforce that all fields must be present?",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 41
+      },
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b09ff15_fe22ad70",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be there. Removed.",
+      "parentUuid": "847047ac_49454881",
       "range": {
         "startLine": 766,
         "startChar": 0,
@@ -110,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d772acd8_ef12a05e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/machine/add_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a684e7_a5adf511",
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d210e8d7_19a5c4bc",
@@ -123,6 +254,30 @@
       "writtenOn": "2025-09-08T04:56:50Z",
       "side": 1,
       "message": "Optional consideration: I\u0027m wondering if there\u0027s a way we can simplify this code to not need to be a giant switch statement - this approach feels kind of brittle, hard to update, and full of repeat code. \n\nIn particular, it feels like most of switch clauses are essentially nil checks + value assignments - I am wondering if about two possible ideas for how to make this more maintainable:\n\n1.) If we can map each key to what part of the object needs to be updated\n2.) Or, if 1.) is not possible, maybe this could be split up into multiple helper functions that that handle eg. req.Machine.GetChromeBrowserMachine(), req.Machine.GetServerMachine(), etc separately so that nil checks don\u0027t need to be repeated. \n\nDon\u0027t feel too strongly about this, so feel free to ignore if it\u0027s not easy to find a way that makes the code more maintainable - but wanted to throw the ideas out there~",
+      "range": {
+        "startLine": 350,
+        "startChar": 3,
+        "endLine": 353,
+        "endChar": 5
+      },
+      "revId": "03e022d95b480654f0356432a7d855843e04f676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3364dd5_793c64f3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/machine/add_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-09T19:11:22Z",
+      "side": 1,
+      "message": "I\u0027m going to defer this. We need to figure out a better approach to field masks.",
+      "parentUuid": "d210e8d7_19a5c4bc",
       "range": {
         "startLine": 350,
         "startChar": 3,
