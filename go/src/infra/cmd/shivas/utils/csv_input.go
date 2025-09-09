@@ -42,6 +42,49 @@ func ParseMCSVFile(specsFile string) ([][]string, error) {
 	return ret, nil
 }
 
+// MapHeaders returns a map of each header to its column index in the input csv file.
+// The expected and actual headers must have a 1:1 relationship
+func MapHeaders(expected []string, actual []string) (map[string]int, error) {
+	m := make(map[string]int)
+	for _, k := range expected {
+		m[k] = -1
+	}
+	for i, k := range actual {
+		if _, ok := m[k]; !ok {
+			return nil, errors.Fmt("Unexpected header %s", k)
+		}
+		m[k] = i
+	}
+	for k, v := range m {
+		if v == -1 {
+			return nil, errors.Fmt("Header %s was not specified", k)
+		}
+	}
+	return m, nil
+}
+
+// ValidateStringArrayIntersection validates if 2 strings slice are same without ordering
+func ValidateStringArrayIntersection(expected []string, actual []string) error {
+	m := make(map[string]struct{})
+	for _, v := range expected {
+		m[v] = struct{}{}
+	}
+	for i, v := range actual {
+		if _, ok := m[v]; !ok {
+			return errors.Fmt("Found unexpected/duplicate value %s in position %d", v, i)
+		}
+		delete(m, v)
+	}
+	missingHeaders := make([]string, 0)
+	for k := range m {
+		missingHeaders = append(missingHeaders, k)
+	}
+	if len(missingHeaders) > 0 {
+		return errors.Fmt("Missing values in input: %v", missingHeaders)
+	}
+	return nil
+}
+
 // ValidateSameStringArray validates if 2 strings slice are same
 func ValidateSameStringArray(expected []string, actual []string) error {
 	if len(expected) != len(actual) {

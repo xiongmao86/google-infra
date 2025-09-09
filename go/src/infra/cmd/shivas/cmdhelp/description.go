@@ -701,7 +701,9 @@ Fetches 5 machines and prints the output in JSON format
 `
 
 	// MachineRegistrationFileText description for machine registration file input
-	MachineRegistrationFileText string = `[JSON Mode] Path to a file containing machine request specification in JSON format.
+	MachineRegistrationFileText string = `[JSON/MCSV Mode] Path to a file containing asset specification.
+
+[JSON Mode] Path to a file containing machine request specification in JSON format.
 This file must contain required machine field and optional nics/drac field.
 
 Example Browser machine creation request:
@@ -753,6 +755,16 @@ Example OS machine creation request:
     "serialNumber": "XXX",
     "chromeosMachine": {}
 }
+
+[MCSV Mode]
+The file may have multiple or one machine csv record.
+
+The header format and sequence should be: [%s]
+Example mcsv format:
+name,zone,rack,serial,assettag,platform,kvm,kvmport,deploymentticket,model,cputype,drivemodel,storage,memory,tags
+server-1,at1,rack23,123,456,,,,,model,x86,WD,1000GiB,32GB,testserver
+server-2,at1,rack23,123,456,,,,,model,x86,WD,512GB,16GB,testserver
+host-1,atl97,rack12,123,456,platform,kvm,8888,b/1234,,,,,,testhost
 
 
 The protobuf definition can be found here:
