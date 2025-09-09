@@ -52,6 +52,24 @@
       "parentUuid": "4076bc24_35886bf6",
       "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34792e33_6797f222",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-09T07:47:34Z",
+      "side": 1,
+      "message": "Have you tried to run it locally? Like run the backend and then run the frontend in main pointing at localhost?",
+      "parentUuid": "6da44351_e75c0aaa",
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
