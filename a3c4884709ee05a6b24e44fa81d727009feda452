@@ -16,6 +16,24 @@
       "message": "missing a leading slash?",
       "revId": "a3c4884709ee05a6b24e44fa81d727009feda452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f833c8e9_ef71f727",
+        "filename": ".gitignore",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-09T21:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76c42664_4e334812",
+      "revId": "a3c4884709ee05a6b24e44fa81d727009feda452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
