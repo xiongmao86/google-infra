@@ -176,6 +176,36 @@ func convertKarteActionToAction(action *kartepb.Action) *metrics.Action {
 	}
 }
 
+// ConvertFailureToKarteFailure takes a failure and converts it to a Karte failure.
+func convertFailureToKarteFailure(failure *metrics.Failure) *kartepb.Failure {
+	if failure == nil {
+		return nil
+	}
+	return &kartepb.Failure{
+		SwarmingTaskId: failure.SwarmingTaskID,
+		BuildbucketId:  failure.BuildbucketID,
+		DeviceModel:    failure.DeviceModel,
+		DeviceBoard:    failure.DeviceBoard,
+		DeviceOsType:   failure.DeviceOsType,
+		DeviceOsBuild:  failure.DeviceOsBuild,
+		DeviceState:    failure.DeviceState,
+		CreatedTime:    convertTimeToProtobufTimestamp(failure.FailureTime),
+		FailureType:    convertFailureTypeToKarteFailureType(failure.FailureType),
+	}
+}
+
+func convertFailureTypeToKarteFailureType(failureType metrics.FailureType) kartepb.Failure_FailureType {
+	switch failureType {
+	case metrics.FailureTypeUnspecified:
+		return kartepb.Failure_FAILURE_TYPE_UNSPECIFIED
+	case metrics.FailureTypeProvisioning:
+		return kartepb.Failure_FAILURE_TYPE_PROVISIONING
+	case metrics.FailureTypeRepair:
+		return kartepb.Failure_FAILURE_TYPE_REPAIR
+	}
+	return kartepb.Failure_FAILURE_TYPE_UNSPECIFIED
+}
+
 // makeKarteObservation takes an action name and an observation and creates a Karte observation.
 func makeKarteObservation(actionName string, observation *metrics.Observation) (*kartepb.Observation, error) {
 	if actionName == "" {

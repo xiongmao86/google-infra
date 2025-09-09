@@ -43,3 +43,8 @@ func (m *fakeMetrics) Update(ctx context.Context, action *metrics.Action) error 
 func (m *fakeMetrics) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryResult, error) {
 	panic("not implemented")
 }
+
+// RegisterFailure is not implemented.
+func (m *fakeMetrics) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	panic("not implemented")
+}

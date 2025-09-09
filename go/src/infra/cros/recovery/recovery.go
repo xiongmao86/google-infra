@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
+	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/recovery/config"
 	"go.chromium.org/infra/cros/recovery/dev"
 	"go.chromium.org/infra/cros/recovery/internal/engine"
@@ -147,6 +148,8 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	if err := runDUTPlans(ctx, dut, config, args); err != nil {
 		errs = append(errs, err)
 	}
+
+	checkForFailure(ctx, dut, args)
 	if err := updateInventory(ctx, dut, args); err != nil {
 		errs = append(errs, err)
 	}
@@ -154,6 +157,34 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 		return errors.Fmt("run recovery: %w", errors.MultiError(errs))
 	}
 	return nil
+}
+
+// checkForFailure checks for a failure state change and send the failure to datastore.
+func checkForFailure(ctx context.Context, dut *tlw.Dut, args *RunArgs) {
+	//var originalDUT *tlw.Dut
+	originalDUT, ok := scopes.GetParam(ctx, "original_dut_info")
+	if !ok || originalDUT.(*tlw.Dut) == nil {
+		return
+	}
+
+	if dut.State == dutstate.RepairFailed && originalDUT.(*tlw.Dut).State == dutstate.Ready {
+		if args.Metrics != nil {
+			failure := &metrics.Failure{
+				DeviceName:     dut.Name,
+				FailureType:    metrics.FailureTypeProvisioning,
+				DeviceBoard:    dut.GetBoard(),
+				DeviceModel:    dut.GetModel(),
+				DeviceState:    dutstate.RepairFailed.String(),
+				SwarmingTaskID: args.SwarmingTaskID,
+				BuildbucketID:  args.BuildbucketID,
+				DeviceOsType:   dut.VersionInfo.Os,
+				FailureTime:    time.Now(),
+			}
+			if err := args.Metrics.RegisterFailure(ctx, failure); err != nil {
+				log.Errorf(ctx, "Failed to create failure record in Karte: %s", err)
+			}
+		}
+	}
 }
 
 // deepCopyDUT creates a deep copy of a *tlw.Dut struct.
