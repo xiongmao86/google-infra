@@ -95,7 +95,7 @@ func (s *SatlabRpcServiceServer) ListAndroidBranches(ctx context.Context, in *pb
 
 // ListAndroidTargets retrieves a list of Android build targets for a specified branch using the provided request data.
 func (s *SatlabRpcServiceServer) ListAndroidTargets(ctx context.Context, in *pb.ListAndroidTargetsRequest) (*pb.ListAndroidTargetsResponse, error) {
-	req := android_services.TargetGetRequest{Branch: in.Branch}
+	req := android_services.TargetGetRequest{Branch: in.Branch, MaxResults: "100"}
 
 	resp, err := android_services.ListTargets(ctx, req)
 	if err != nil {
