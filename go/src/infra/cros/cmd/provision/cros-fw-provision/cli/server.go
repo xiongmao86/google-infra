@@ -20,6 +20,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/longrunning"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/lro"
 
@@ -36,11 +37,8 @@ type FWProvisionServer struct {
 	// or later in user's ProvisionFirmwareRequest
 	dutServer api.DutServiceClient
 
-	// servoClient provides an interface to manipulate DUT via cros-servod
-	// service. Its address may be specified either when server is created,
-	// or later in user's ProvisionFirmwareRequest
-	servoClient api.ServodServiceClient
-	servoConfig *labapi.Servo
+	servoConfig   *labapi.Servo
+	lsnexusClient lsnexus.LSNexusServiceClient
 
 	log        *log.Logger
 	listenPort int
@@ -134,19 +132,20 @@ func (ps *FWProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStar
 		return &response, errors.New("ProvisionStartupRequest: cache_server_address must be visible from DUT, i.e. no localhost")
 	}
 
-	if req.ServoNexusAddr != nil && servoConfig.GetPresent() {
-		servoServerAddr, err := cache.IPEndpointToHostPort(req.ServoNexusAddr)
+	ps.servoConfig = servoConfig
+
+	if req.LsNexusAddr != nil && servoConfig.GetPresent() {
+		lsnexusServerAddr, err := cache.IPEndpointToHostPort(req.LsNexusAddr)
 		if err != nil {
 			response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST
-			return &response, errors.Wrap(err, "failed to parse IpEndpoint of Servo Nexus")
+			return &response, errors.Wrap(err, "failed to parse IpEndpoint of LS Nexus")
 		}
-		servoClient, err := connectToCrosServod(servoServerAddr)
+		lsnexusClient, err := connectToLSNexus(lsnexusServerAddr)
 		if err != nil {
 			response.Status = api.ProvisionStartupResponse_STATUS_STARTUP_FAILED
 			return &response, errors.Wrap(err, "connect to Servo Nexus")
 		}
-		ps.servoClient = servoClient
-		ps.servoConfig = servoConfig
+		ps.lsnexusClient = lsnexusClient
 	}
 
 	response.Status = api.ProvisionStartupResponse_STATUS_SUCCESS
@@ -231,8 +230,8 @@ func (ps *FWProvisionServer) doProvision(ctx context.Context, req *api.InstallRe
 		ps.log.Printf("Provision set OP Response to:%s ", response.String())
 	}()
 
-	fwService, status, err := firmwareservice.NewFirmwareService(ctx, ps.dutServer, ps.servoClient, ps.cacheServer,
-		ps.board, ps.model, false, req, ps.servoConfig)
+	fwService, status, err := firmwareservice.NewFirmwareService(ctx, ps.dutServer, ps.lsnexusClient, ps.cacheServer,
+		ps.board, ps.model, req, ps.servoConfig)
 	if err != nil {
 		ps.log.Printf("Failed to initialize Firmware Service: %v", err)
 		response.Status = status

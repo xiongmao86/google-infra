@@ -8,23 +8,24 @@ package cli
 import (
 	"github.com/pkg/errors"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 )
 
 func connectToDutServer(dutServAddr string) (api.DutServiceClient, error) {
-	dutConn, err := grpc.Dial(dutServAddr, grpc.WithInsecure())
+	dutConn, err := grpc.NewClient(dutServAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to connect to Dut Server")
 	}
 	return api.NewDutServiceClient(dutConn), nil
 }
 
-func connectToCrosServod(crosServodAddr string) (api.ServodServiceClient, error) {
-	servodConn, err := grpc.Dial(crosServodAddr, grpc.WithInsecure())
+func connectToLSNexus(lsnexusAddr string) (lsnexus.LSNexusServiceClient, error) {
+	conn, err := grpc.NewClient(lsnexusAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		return nil, errors.Wrap(err, "failed to connect to cros-servod")
+		return nil, errors.Wrap(err, "failed to connect to lsnexus")
 	}
-	servodServiceClient := api.NewServodServiceClient(servodConn)
-	return servodServiceClient, nil
+	return lsnexus.NewLSNexusServiceClient(conn), nil
 }

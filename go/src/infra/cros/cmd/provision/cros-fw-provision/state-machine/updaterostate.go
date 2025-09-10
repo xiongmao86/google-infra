@@ -15,6 +15,8 @@ import (
 	"github.com/pkg/errors"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/config/go/test/api/bols"
+	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 
 	firmwareservice "go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/service"
 )
@@ -26,8 +28,6 @@ type FirmwareUpdateRoState struct {
 
 // Execute flashes firmware with write-protection disabled using futility.
 func (s FirmwareUpdateRoState) Execute(ctx context.Context, log *log.Logger) (*api.FirmwareProvisionResponse, api.InstallResponse_Status, error) {
-	connection := s.service.GetConnectionToFlashingDevice()
-
 	// form futility command args based on the request
 	var futilityImageArgs []string
 	// Detailed Request
@@ -41,9 +41,29 @@ func (s FirmwareUpdateRoState) Execute(ctx context.Context, log *log.Logger) (*a
 		// Check for RO_AT_BOOT before downloading images, as /var/tmp may be cleared on reboot.
 		out, _, err := firmwareservice.RunDUTCommand(ctx, s.service.DUTServer, time.Minute, "ectool", []string{"flashprotect"}, nil)
 		log.Printf("flashprotect: %s %v", out, err)
-		roAtBootRe := regexp.MustCompile("Flash protect flags:.*ro_at_boot")
+		roAtBootRe := regexp.MustCompile("Flash protect flags:.*(ro_at_boot|wp_gpio_asserted)")
 		if roAtBootRe.MatchString(out) {
-			log.Printf("RO_AT_BOOT is not clear: Rebooting EC")
+			log.Printf("EC Write protect problem")
+			if s.service.LSNexusClient != nil {
+				log.Printf("Disable HW WP")
+				_, err := s.service.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
+					ReuseExisting: true,
+				})
+				if err != nil {
+					return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, errors.Wrap(err, "failed to start servod (lsnexus)")
+				}
+				_, err = s.service.LSNexusClient.CallServod(ctx, &lsnexus.CallServodRequest{
+					Method:  lsnexus.CallServodRequest_SET,
+					Control: "fw_wp_state",
+					Args:    []*bols.ServodValue{{Value: &bols.ServodValue_StringValue{StringValue: "force_off"}}},
+				})
+				if err != nil {
+					return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, errors.Wrap(err, "failed to disable hw wp")
+				}
+			} else {
+				log.Printf("LSNexus missing, skipping hw wp disable")
+			}
+			log.Printf("Reboot EC")
 			_, _, err := firmwareservice.RunDUTCommand(ctx, s.service.DUTServer, time.Minute, "sync", []string{"-d", "/var/tmp", "/usr/local/tmp"}, nil)
 			if err != nil {
 				return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
@@ -69,23 +89,8 @@ func (s FirmwareUpdateRoState) Execute(ctx context.Context, log *log.Logger) (*a
 		if err != nil {
 			return nil, api.InstallResponse_STATUS_DOWNLOADING_FIRMWARE_FAILED, err
 		}
-		if s.service.IsServoUsed() {
-			log.Printf("[FW Provisioning: Update RO] separately flashing EC over Servo with flash_ec")
-			// futility refuses to flash EC over servod as a separate image and only
-			// accepts single image: http://shortn/_dtaO92HvqW. So, for servod, we
-			// use flash_ec script that to flash the EC separately.
-			flashECScript, err := firmwareservice.GetFlashECScript(ctx, connection, ecRoMetadata.ArchiveDir)
-			if err != nil {
-				return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-			}
-			err = s.service.ProvisionWithFlashEC(ctx, ecRoPath, flashECScript)
-			if err != nil {
-				return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
-			}
-		} else {
-			// For SSH, we can simply run `futility ... --ec-image=$EC_IMAGE ...`
-			futilityImageArgs = append(futilityImageArgs, []string{fmt.Sprint("--ec_image=", ecRoPath)}...)
-		}
+		// For SSH, we can simply run `futility ... --ec-image=$EC_IMAGE ...`
+		futilityImageArgs = append(futilityImageArgs, []string{fmt.Sprint("--ec_image=", ecRoPath)}...)
 	}
 
 	mainRoMetadata, ok := s.service.GetImageMetadata(s.service.GetMainRoPath())

@@ -82,16 +82,34 @@ required but never used.
 cd ~/infra && \
 eval `infra/go/env.py` && \
 (cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-dut) && \
-infra/go/bin/cros-dut -cache_address 192.168.100.1:8082 -dut_address ${D?} -port 8123
+cros-dut -cache_address 192.168.100.1:8082 -dut_address ${D?} -port 8123
 ```
 
-Run the servo-nexus server from infra repo (outside chroot)
+Run the lsnexus server from infra repo (outside chroot)
+
+Instructions for using a lab/satlab DUT:
+
+Set up a ssh tunnel for `localhost:9100` (for labstation) or `bols:9100` (for satlab), then run this command.
 
 ```
 cd ~/infra && \
 eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-servod) && \
-infra/go/bin/cros-servod server -server_port 8124
+(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
+lsnexus_testing server -working_dir=/tmp/lsnexus -port=8888 -bols_addr=localhost:${LOCAL_BOLS_PORT} \
+  -servod_port=${SERVO_PORT?} \
+  -servo_serial=${SERVO_SERIAL?} -board=${BOARD?} -model=${MODEL?} \
+  ${SERVOD_CONTAINER:+-servod_container=${SERVOD_CONTAINER}}
+```
+
+Instructions for a local DUT:
+
+```
+cd ~/infra && \
+eval `infra/go/env.py` && \
+(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
+lsnexus_testing server -working_dir=/tmp/lsnexus -port=8888 -local_bols_port=9100 \
+  -servod_port=9999 -servo_serial=${SERVO_SERIAL?} -board=${BOARD?} \
+  -model=${MODEL?} -servod_container=${SERVO_SERIAL?}-docker_servod
 ```
 
 If you are running with a local dut, you will need a cache server. Then set the
@@ -153,9 +171,9 @@ cat >startup.json <<STARTUP
                 "address": "localhost",
                 "port": 8123
         },
-        "servoNexusAddr": {
+        "lsNexusAddr": {
                 "address": "localhost",
-                "port": 8124
+                "port": 8888
         }
 }
 STARTUP
@@ -187,10 +205,9 @@ cat >install.json <<INSTALL
         }
 }
 INSTALL
-cd ~/infra && \
-eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
-infra/go/bin/cros-fw-provision cli -startup startup.json -install install.json
+eval `~/infra/infra/go/env.py` && \
+(cd ~/infra/infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
+cros-fw-provision cli -startup startup.json -install install.json
 ```
 
 If you want to test specific versions like a firmware qual would, this command
@@ -204,16 +221,12 @@ gsutil ls -d gs://{firmware,chromeos}-image-archive/firmware-{ec,${BOARD}}*/*${V
 
 ## Dependencies
 
-cros-fw-provision expects cros-cache, and either cros-dut or cros-servod, to be
-running.
+cros-fw-provision depends on cros-cache, cros-dut, and lsnexus.
 
 In the lab, the cache server should already be up. Local runs of
 cros-fw-provision will need the cache server started.
 
 `cros-dut` is needed if provisioning directly.
-
-`cros-servod` is needed if provisioning over
-[servo]("https://chromium.googlesource.com/chromiumos/third_party/hdctools/+/HEAD/README.md").
 
 ## Lint and formatting
 
