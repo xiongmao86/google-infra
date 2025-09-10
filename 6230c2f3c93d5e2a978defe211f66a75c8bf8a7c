@@ -33,6 +33,24 @@
       "message": "skip or use packaged on linux arm",
       "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af92a95_e39d3d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-10T17:14:24Z",
+      "side": 1,
+      "message": "Side-Q: Could we add a manylinux2014_aarch64 ?",
+      "parentUuid": "769eee2f_a765a902",
+      "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
