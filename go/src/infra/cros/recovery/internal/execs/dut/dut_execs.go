@@ -8,12 +8,14 @@ import (
 	"context"
 	"regexp"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/scopes"
 	"go.chromium.org/infra/cros/recovery/tlw"
 	ufsProto "go.chromium.org/infra/unifiedfleet/api/v1/models"
@@ -147,6 +149,38 @@ func isChromeOSHWExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+func checkAndRegisterRepairFailureExec(ctx context.Context, info *execs.ExecInfo) error {
+	originalDutInfo, ok := scopes.GetParam(ctx, "original_dut_info")
+	if !ok || originalDutInfo.(*tlw.Dut) == nil {
+		return errors.New("original_dut_info is not saved in the context.")
+	}
+
+	dut := info.GetDut()
+	args := info.GetArgs()
+	originalDUT := originalDutInfo.(*tlw.Dut)
+
+	if (dut.State == dutstate.RepairFailed) && (originalDUT.State == dutstate.Ready || originalDUT.State == dutstate.NeedsRepair) {
+		if args.Metrics != nil {
+			failure := &metrics.Failure{
+				DeviceName:     dut.Name,
+				FailureType:    metrics.FailureTypeRepair,
+				DeviceBoard:    dut.GetBoard(),
+				DeviceModel:    dut.GetModel(),
+				DeviceState:    dutstate.RepairFailed.String(),
+				SwarmingTaskID: args.SwarmingTaskID,
+				BuildbucketID:  args.BuildbucketID,
+				DeviceOsBuild:  dut.VersionInfo.Os,
+				DeviceOsType:   dut.VersionInfo.OsType.String(),
+				FailureTime:    time.Now(),
+			}
+			if err := args.Metrics.RegisterFailure(ctx, failure); err != nil {
+				log.Errorf(ctx, "Failed to create failure record in Karte: %s", err)
+			}
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("dut_has_name", hasDutNameActionExec)
 	execs.Register("dut_regex_name_match", regexNameMatchExec)
@@ -156,4 +190,5 @@ func init() {
 	execs.Register("dut_reset_state_reason", resetDutStateReasonExec)
 	execs.Register("dut_state_reason_is_empty", isDutStateReasonEmptyExec)
 	execs.Register("dut_state_reason_set_from_tags", setDutStateReasonFromTaskTagsExec)
+	execs.Register("dut_report_repair_failure", checkAndRegisterRepairFailureExec)
 }

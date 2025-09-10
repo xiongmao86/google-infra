@@ -93,6 +93,13 @@ func NewExecInfo(runArgs *RunArgs, name string, actionArgs []string, actionTimeo
 	}
 }
 
+func (ei *ExecInfo) GetArgs() *RunArgs {
+	if ei == nil || ei.runArgs == nil {
+		return nil
+	}
+	return ei.runArgs
+}
+
 // GetActiveResource returns what is active resource.
 func (ei *ExecInfo) GetActiveResource() string {
 	if ei == nil || ei.runArgs == nil {

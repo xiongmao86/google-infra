@@ -147,6 +147,7 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	if err := runDUTPlans(ctx, dut, config, args); err != nil {
 		errs = append(errs, err)
 	}
+
 	if err := updateInventory(ctx, dut, args); err != nil {
 		errs = append(errs, err)
 	}
