@@ -289,6 +289,15 @@ func TestCrosTestResultConversions(t *testing.T) {
 								},
 							},
 						},
+						{
+							TestCaseInfo: &artifactpb.TestCaseInfo{
+								TestCaseResult: &apipb.TestCaseResult{
+									TestCaseId: &apipb.TestCase_Id{Value: "test3"},
+									Verdict:    &apipb.TestCaseResult_Fail_{},
+									Reason:     FailedToRunTastPrefix,
+								},
+							},
+						},
 					},
 				},
 			}
@@ -308,6 +317,18 @@ func TestCrosTestResultConversions(t *testing.T) {
 					Expected:     false,
 					Status:       pb.TestStatus_SKIP,
 					TestMetadata: &pb.TestMetadata{Name: "test2"},
+				},
+				{
+					TestId:       "test3",
+					Expected:     false,
+					Status:       pb.TestStatus_SKIP,
+					TestMetadata: &pb.TestMetadata{Name: "test3"},
+					FailureReason: &pb.FailureReason{
+						PrimaryErrorMessage: FailedToRunTastPrefix,
+						Errors: []*pb.FailureReason_Error{
+							{Message: FailedToRunTastPrefix},
+						},
+					},
 				},
 			}
 
