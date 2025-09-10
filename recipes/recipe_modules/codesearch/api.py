@@ -14,6 +14,7 @@ class CodesearchApi(recipe_api.RecipeApi):
   def __init__(self, **kwargs):
     super().__init__(**kwargs)
     self._kythe_dir = None
+    self._kythe_go_dir = None
 
   @property
   def _is_experimental(self) -> bool:
@@ -98,6 +99,19 @@ class CodesearchApi(recipe_api.RecipeApi):
       self._kythe_dir = packages_root / 'kythe'
     return self._kythe_dir
 
+  def ensure_kythe_go(self):
+    """Ensures kythe-go (unofficial build from kythe go sources) is installed
+    using cipd and returns its root directory.
+    """
+    if self._kythe_go_dir is None:
+      packages_root = self.m.path.start_dir / 'packages'
+      ensure_file = self.m.cipd.EnsureFile().add_package(
+          'infra/3pp/tools/kythe-go/${platform}', 'version:3@v0.0.73',
+          'kythe-go')
+      self.m.cipd.ensure(packages_root, ensure_file)
+      self._kythe_go_dir = packages_root / 'kythe-go'
+    return self._kythe_go_dir
+
   def run_rust_project_extractor(self, source_dir: config_types.Path):
     """Runs the kythe rust-project.json extractor.
     """
@@ -140,9 +154,14 @@ class CodesearchApi(recipe_api.RecipeApi):
     ]
     vnames_config_json = self.m.json.dumps(vnames_config)
 
+    # Use unofficial `kythe-go` distribution for non-linux.
+    rustproject_extractor_bin = self.ensure_kythe().joinpath(
+        'extractors', 'rustproject_extractor'
+    ) if self.m.platform.is_linux else self.ensure_kythe_go().joinpath('rust')
+
     rust_kzip_path = self.m.path.mkstemp()
     args = [
-        self.ensure_kythe().joinpath('extractors', 'rustproject_extractor'),
+        rustproject_extractor_bin,
         '--corpus',
         self.c.CORPUS,
         '--output',
@@ -169,11 +188,15 @@ class CodesearchApi(recipe_api.RecipeApi):
     Args:
       kzip_inputs: Paths to kzip files to merge.
     """
+    # Use unofficial `kythe-go` distribution for non-linux.
+    kzip_bin = self.ensure_kythe().joinpath(
+        'tools', 'kzip') if self.m.platform.is_linux else self.ensure_kythe_go(
+        ).joinpath('kzip')
     combined_kzip_path = self.m.path.mkstemp()
     self.m.step(
         "merge kzips",
         [
-            self.ensure_kythe().joinpath('tools', 'kzip'),
+            kzip_bin,
             'merge',
             '--encoding',
             'PROTO',
