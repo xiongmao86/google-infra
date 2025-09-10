@@ -47,75 +47,62 @@ func checkCommandContainsArgs(t *testing.T, got, want []string) {
 		got, want)
 }
 
-func TestBuildXtsTestCommand_TestInfoFromExtraBuild(t *testing.T) {
-	metadata := &api.ExecutionMetadata{
-		Args: []*api.Arg{
-			{Flag: "branch", Value: "branch"},
-			{Flag: "build_flavor", Value: "build-flavor"},
-			{Flag: "build_id", Value: "13572468"},
-			{Flag: "extra_branch", Value: "extra-branch"},
-			{Flag: "extra_build", Value: "12345678"},
-			{Flag: "extra_build_flavor", Value: "extra-build-flavor"},
+func TestBuildXtsTestCommand(t *testing.T) {
+	testCases := []struct {
+		name string
+		args []*api.Arg
+		want []string
+	}{
+		{
+			name: "extraBuildInfo",
+			want: []string{"--cts-branch", "extra-branch",
+				"--cts-build-flavor", "extra-build-flavor",
+				"--cts-build-id", "12345678"},
+		},
+		{
+			name: "xtsTestInfoPrecedence",
+			args: []*api.Arg{
+				{Flag: "cts_branch", Value: "cts-branch"},
+				{Flag: "cts_build_flavor", Value: "cts-build-flavor"},
+				{Flag: "cts_build_id", Value: "87654321"},
+			},
+			want: []string{"--cts-branch", "cts-branch",
+				"--cts-build-flavor", "cts-build-flavor",
+				"--cts-build-id", "87654321"},
+		},
+		{
+			name: "missingBuildId",
+			args: []*api.Arg{
+				{Flag: "cts_branch", Value: "cts-branch"},
+				{Flag: "cts_build_flavor", Value: "cts-build-flavor"},
+			},
+			want: []string{
+				"--cts-branch", "cts-branch",
+				"--cts-build-flavor", "cts-build-flavor",
+				"--cts-query-type", "QUERY_LATEST_BUILD",
+			},
 		},
 	}
-	tradefedType = "google"
 
-	got := BuildXtsTestCommand(log.Default(), "cts", fakeTests(),
-		[]string{"dut:5555"}, metadata, "brya", map[string][]string{},
-		"redrix", nil, nil)
-	want := []string{"--cts-branch", "extra-branch",
-		"--cts-build-flavor", "extra-build-flavor",
-		"--cts-build-id", "12345678"}
-	checkCommandContainsArgs(t, got, want)
-}
-
-func TestBuildXtsTestCommand_XtsTestInfoTakesPrecedence(t *testing.T) {
-	metadata := &api.ExecutionMetadata{
-		Args: []*api.Arg{
-			{Flag: "branch", Value: "branch"},
-			{Flag: "build_flavor", Value: "build-flavor"},
-			{Flag: "build_id", Value: "13572468"},
-			{Flag: "cts_branch", Value: "cts-branch"},
-			{Flag: "cts_build_flavor", Value: "cts-build-flavor"},
-			{Flag: "cts_build_id", Value: "87654321"},
-			{Flag: "extra_branch", Value: "extra-branch"},
-			{Flag: "extra_build", Value: "12345678"},
-			{Flag: "extra_build_flavor", Value: "extra-build-flavor"},
-		},
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			tradefedType = "google"
+			branchInfo := []*api.Arg{
+				{Flag: "branch", Value: "branch"},
+				{Flag: "build_flavor", Value: "build-flavor"},
+				{Flag: "build_id", Value: "13572468"},
+				{Flag: "extra_branch", Value: "extra-branch"},
+				{Flag: "extra_build", Value: "12345678"},
+				{Flag: "extra_build_flavor", Value: "extra-build-flavor"},
+			}
+			em := &api.ExecutionMetadata{
+				Args: append(tc.args, branchInfo...),
+			}
+			var args map[string][]string
+			serials := []string{"dut:5555"}
+			got := BuildXtsTestCommand(log.Default(), "cts", fakeTests(),
+				serials, em, "brya", args, "redrix", nil, nil)
+			checkCommandContainsArgs(t, got, tc.want)
+		})
 	}
-	tradefedType = "google"
-
-	got := BuildXtsTestCommand(log.Default(), "cts", fakeTests(),
-		[]string{"dut:5555"}, metadata, "brya", map[string][]string{},
-		"redrix", nil, nil)
-	want := []string{"--cts-branch", "cts-branch",
-		"--cts-build-flavor", "cts-build-flavor",
-		"--cts-build-id", "87654321"}
-	checkCommandContainsArgs(t, got, want)
-}
-
-func TestBuildXtsTestCommand_XtsTestInfoMissingBuildId(t *testing.T) {
-	metadata := &api.ExecutionMetadata{
-		Args: []*api.Arg{
-			{Flag: "branch", Value: "branch"},
-			{Flag: "build_flavor", Value: "build-flavor"},
-			{Flag: "build_id", Value: "13572468"},
-			{Flag: "cts_branch", Value: "cts-branch"},
-			{Flag: "cts_build_flavor", Value: "cts-build-flavor"},
-			{Flag: "extra_branch", Value: "extra-branch"},
-			{Flag: "extra_build", Value: "12345678"},
-			{Flag: "extra_build_flavor", Value: "extra-build-flavor"},
-		},
-	}
-	tradefedType = "google"
-
-	got := BuildXtsTestCommand(log.Default(), "cts", fakeTests(),
-		[]string{"dut:5555"}, metadata, "brya", map[string][]string{},
-		"redrix", nil, nil)
-	want := []string{
-		"--cts-branch", "cts-branch",
-		"--cts-build-flavor", "cts-build-flavor",
-		"--cts-query-type", "QUERY_LATEST_BUILD",
-	}
-	checkCommandContainsArgs(t, got, want)
 }

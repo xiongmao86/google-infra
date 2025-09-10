@@ -24,8 +24,7 @@ func BuildCustomTestCommand(logger *log.Logger, testType string, tests []*api.Te
 	serials []string, metadata *api.ExecutionMetadata, board string, args map[string][]string, model string,
 	servo *labapi.Servo, lsnexus *labapi.IpEndpoint) []string {
 
-	cmd := []string{}
-
+	var cmd []string
 	command, err := extractMetadataFlag(metadata, commandMetadataFlag)
 	if err != nil {
 		logger.Println("Missing/invalid command for custom Tradefed test: ", err)

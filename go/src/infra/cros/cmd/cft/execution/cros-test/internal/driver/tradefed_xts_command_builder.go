@@ -29,13 +29,12 @@ const (
 func getTestRunner(testType string) string {
 	if isAospTradefed() {
 		return fmt.Sprintf("%s-%s", testType, tfAospTestRunner)
-	} else {
-		return tfGoogleTestRunner
 	}
+	return tfGoogleTestRunner
 }
 
 func extractCsuitePackageInfo(logger *log.Logger, metadata *api.ExecutionMetadata) []string {
-	cmd := []string{}
+	var cmd []string
 	if packages, err := extractMetadataFlag(metadata, "driverArg:packages"); err == nil {
 		for _, pkg := range strings.Split(packages, ",") {
 			cmd = append(cmd, "--package="+pkg)
@@ -60,16 +59,17 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 	plan, err := extractMetadataFlag(metadata, planMetadataFlag)
 	if err != nil {
 		// By default, plan is the same as test suite type, i.e. "cts", "dtd", etc (except for STS and CSuite).
-		if testType == "sts" {
+		switch testType {
+		case "sts":
 			plan = "sts-dynamic-full"
-		} else if testType == "csuite" {
+		case "csuite":
 			plan = "csuite-app-launch"
-		} else if testType == "apts" {
+		case "apts":
 			plan = formatTestName(tests[0].GetTestCase().GetId().GetValue())
 			if len(tests) > 1 {
 				logger.Println("Only single test is supported when running APTS test suite, running test: ", plan)
 			}
-		} else {
+		default:
 			plan = testType
 		}
 	}
@@ -256,9 +256,8 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 		if err != nil {
 			logger.Printf("Unable to fetch tests for suite: %s, branch: %s, target: %s, build: %s, %s\n", testType, branch, target, build, err)
 			return nil
-		} else {
-			logger.Printf("Fetched tests for suite: %s, to mount point: %s\n", testType, mountPoint)
 		}
+		logger.Printf("Fetched tests for suite: %s, to mount point: %s\n", testType, mountPoint)
 		cmd = append(cmd, "--enable-module-dynamic-download=true")
 	}
 
