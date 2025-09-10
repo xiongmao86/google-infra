@@ -16,6 +16,24 @@
       "message": "nits: add a test case which test id is a invalid python unit test id.",
       "revId": "95b25d43420265ac28ae706c1886810ee67bc8d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a565b76_1f131c24",
+        "filename": "go/src/infra/tools/result_adapter/schemes_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-09-10T10:21:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504d9e26_2e6ad300",
+      "revId": "95b25d43420265ac28ae706c1886810ee67bc8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
