@@ -106,7 +106,7 @@ class CodesearchApi(recipe_api.RecipeApi):
     if self._kythe_go_dir is None:
       packages_root = self.m.path.start_dir / 'packages'
       ensure_file = self.m.cipd.EnsureFile().add_package(
-          'infra/3pp/tools/kythe-go/${platform}', 'version:3@v0.0.73',
+          'infra/3pp/tools/kythe-go/${platform}', 'version:3@0.0.73',
           'kythe-go')
       self.m.cipd.ensure(packages_root, ensure_file)
       self._kythe_go_dir = packages_root / 'kythe-go'
