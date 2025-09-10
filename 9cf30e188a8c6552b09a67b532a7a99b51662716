@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c01f79_4dbe1ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-10T17:19:24Z",
+      "side": 1,
+      "message": "I recommend to create exec and then test with that on the testbed with custom config and after that merge the changes in the configuration. that will have several benefits:\n1) smaller cls.\n2) better testing",
+      "revId": "9cf30e188a8c6552b09a67b532a7a99b51662716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e73e5c_6a1361dc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-10T17:19:24Z",
+      "side": 1,
+      "message": "please add description to explain what does function do for reader.",
+      "revId": "9cf30e188a8c6552b09a67b532a7a99b51662716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
