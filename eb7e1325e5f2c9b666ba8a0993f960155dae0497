@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b574796e_68784266",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-09-10T00:37:17Z",
+      "side": 1,
+      "message": "Is this fairly static? It feels somewhat brittle if the reason msg is changed and we\u0027re not aware of it though.",
+      "revId": "eb7e1325e5f2c9b666ba8a0993f960155dae0497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
