@@ -132,8 +132,10 @@ func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
 			continue
 		}
 
-		hardwareReqs.Labels[k] = &LabelValuesDAO{
-			Values: v.GetLabelValues(),
+		if values := v.GetLabelValues(); values != nil {
+			hardwareReqs.Labels[k] = &LabelValuesDAO{
+				Values: v.GetLabelValues(),
+			}
 		}
 	}
 
