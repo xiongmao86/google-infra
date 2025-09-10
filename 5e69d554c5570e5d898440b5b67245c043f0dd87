@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1907c5e6_5bb1d649",
+        "filename": "go/src/infra/fleetconsole/internal/commands/e2etests/ensure_no_nil_values.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-10T18:34:59Z",
+      "side": 1,
+      "message": "awesome, thank you!",
+      "parentUuid": "40e86176_d364d24f",
+      "revId": "5e69d554c5570e5d898440b5b67245c043f0dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a30848_989d2c1c",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I moved the test to the same folder and reverted this function to private. It\u0027s not one of the solutions you proposed but let me know if it works for you",
       "parentUuid": "73a30848_989d2c1c",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "5e69d554c5570e5d898440b5b67245c043f0dd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "251bb636_5afb3cc9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-10T18:34:59Z",
+      "side": 1,
+      "message": "works for me, thanks!",
+      "parentUuid": "969e8865_54f87fb0",
       "range": {
         "startLine": 64,
         "startChar": 1,
