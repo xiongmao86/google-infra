@@ -70,3 +70,16 @@ func (m *metrics) Search(ctx context.Context, q *Query) (*QueryResult, error) {
 	}
 	return nil, errors.New("list actions matching: not yet implemented")
 }
+
+// RegisterFailure marshals a failure as JSON and logs it at the debug level.
+func (m *metrics) RegisterFailure(ctx context.Context, failure *Failure) error {
+	if m == nil {
+		return errors.Reason("metrics register failure: metrics cannot be nil").Err()
+	}
+	f, err := json.MarshalIndent(failure, "", "    ")
+	if err != nil {
+		return errors.Annotate(err, "register failure for device %q", failure.DeviceName).Err()
+	}
+	m.logger.Debugf("Register failure for %q: %s\n", failure.DeviceName, string(f))
+	return nil
+}
