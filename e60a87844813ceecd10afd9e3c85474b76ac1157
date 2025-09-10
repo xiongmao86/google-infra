@@ -34,6 +34,24 @@
       "parentUuid": "5bc10fb5_a5aa0449",
       "revId": "e60a87844813ceecd10afd9e3c85474b76ac1157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8e78f2_fd1e36f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-10T18:14:07Z",
+      "side": 1,
+      "message": "i think we already have tools in shivas to support devboards `infra/go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/` please review it as you may want to update it there.",
+      "parentUuid": "204ea159_e7903707",
+      "revId": "e60a87844813ceecd10afd9e3c85474b76ac1157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
