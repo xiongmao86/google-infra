@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad1abd1_30e5ff10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-10T01:51:59Z",
+      "side": 1,
+      "message": "I think we can hold this, https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/8579298 should be able to fix the missing labqual builder issue.",
+      "revId": "4a76167563af20a91073b5c4640638afd50f2837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
