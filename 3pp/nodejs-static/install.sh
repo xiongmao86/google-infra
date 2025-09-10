@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright 2023 The Chromium Authors
+# Copyright 2025 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
@@ -9,5 +9,6 @@ set -o pipefail
 
 PREFIX="$1"
 
-7zr x raw_source_0.7z "-o$PREFIX" -y
-
+./configure --prefix="$PREFIX"
+make -j$(nproc)
+make install
