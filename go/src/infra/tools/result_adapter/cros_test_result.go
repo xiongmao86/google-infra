@@ -172,6 +172,11 @@ func genTestResultStatus(result *apipb.TestCaseResult) (status pb.TestStatus, ex
 	// Map TestDidNotRunErr and FailedToRunTastPrefix to unexpectedly skipped
 	// (NOSTATUS in Testhaus).
 	// See: b/275382856, b/433419343.
+	reason := result.GetReason()
+	if strings.Contains(reason, TestDidNotRunErr) || strings.HasPrefix(reason, FailedToRunTastPrefix) {
+		return pb.TestStatus_SKIP, false
+	}
+
 	for _, err := range result.GetErrors() {
 		if strings.Contains(err.GetMessage(), TestDidNotRunErr) || strings.HasPrefix(err.GetMessage(), FailedToRunTastPrefix) {
 			return pb.TestStatus_SKIP, false
