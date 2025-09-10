@@ -52,6 +52,24 @@
       "parentUuid": "29190482_a205eafc",
       "revId": "e3b56e241ad9cbd8603b1fa5f0f5e4604bbc1074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ee6fc3_2e6d05d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-10T04:49:21Z",
+      "side": 1,
+      "message": "mitigated. 3pp temporarilly targeting windows",
+      "parentUuid": "55d3bb35_03be2a01",
+      "revId": "e3b56e241ad9cbd8603b1fa5f0f5e4604bbc1074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
