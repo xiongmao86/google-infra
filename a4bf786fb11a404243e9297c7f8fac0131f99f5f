@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f209e82b_46cc07df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-10T18:08:08Z",
+      "side": 1,
+      "message": "Removed myself from attention set as Garry wants to wait on this CL",
+      "revId": "a4bf786fb11a404243e9297c7f8fac0131f99f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
