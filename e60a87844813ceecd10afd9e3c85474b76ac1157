@@ -16,6 +16,24 @@
       "message": "what is devboard in this context? is it GSC chip details or devboard to test gsc?",
       "revId": "e60a87844813ceecd10afd9e3c85474b76ac1157",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204ea159_e7903707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-10T17:56:41Z",
+      "side": 1,
+      "message": "It is a device with gsc chip onboard to test gsc, not gsc chip details in a CrOS dut.",
+      "parentUuid": "5bc10fb5_a5aa0449",
+      "revId": "e60a87844813ceecd10afd9e3c85474b76ac1157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
