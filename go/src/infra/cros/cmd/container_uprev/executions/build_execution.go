@@ -28,7 +28,7 @@ import (
 var UpdateShaStorage = internal.UpdateShaStorage
 
 // LuciBuildExecution represents build executions.
-func LuciBuildExecution() {
+func LuciBuildExecution(targetConfigs []string) {
 	build.RegisterInputProperty[*struct{}]("")
 	build.Main(
 		func(ctx context.Context, args []string, st *build.State) error {
@@ -45,7 +45,8 @@ func LuciBuildExecution() {
 				label = common.LabelProd
 			}
 			vars.BBID = fmt.Sprint(st.Build().GetId())
-			err := executeContainerUprev(ctx, dockerKeyFile, label, label, []string{})
+			// Populate this with the passed in list
+			err := executeContainerUprev(ctx, dockerKeyFile, label, label, targetConfigs)
 			if err != nil {
 				logging.Infof(ctx, "error found: %s", err)
 				st.SetSummaryMarkdown(err.Error())

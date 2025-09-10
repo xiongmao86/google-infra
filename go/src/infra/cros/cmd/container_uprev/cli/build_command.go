@@ -8,6 +8,7 @@ package cli
 import (
 	"flag"
 	"log"
+	"strings"
 
 	"go.chromium.org/infra/cros/cmd/container_uprev/executions"
 )
@@ -16,6 +17,11 @@ import (
 // recipes invocation.
 type BuildCommand struct {
 	flagSet *flag.FlagSet
+	args    *buildCliArgs
+}
+
+type buildCliArgs struct {
+	targetConfig string
 }
 
 func NewBuildCommand() *BuildCommand {
@@ -36,6 +42,9 @@ func (cc *BuildCommand) Name() string {
 }
 
 func (cc *BuildCommand) Init(args []string) error {
+	a := buildCliArgs{}
+	cc.args = &a
+	cc.flagSet.StringVar(&a.targetConfig, "target", "", "define config name to reduce build to particular config")
 	err := cc.flagSet.Parse(args)
 	if err != nil {
 		return err
@@ -47,8 +56,15 @@ func (cc *BuildCommand) Init(args []string) error {
 // Run runs the commands to publish test results
 func (cc *BuildCommand) Run() error {
 	log.Printf("Running build Mode:")
+	targets := []string{}
+	if cc.args.targetConfig == "all" {
+		log.Printf("Building all configs.")
+	} else if cc.args.targetConfig != "" {
+		targets = strings.Split(cc.args.targetConfig, ",")
+		log.Printf("Building provided configs: %s", targets)
+	}
 	// execute hw tests.
-	executions.LuciBuildExecution()
+	executions.LuciBuildExecution(targets)
 
 	return nil
 }
