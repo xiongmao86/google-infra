@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc2be07f_3f051739",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-10T08:06:51Z",
+      "side": 1,
+      "message": "I think the wrapIf is perfect I would just return rather than break.\n```suggestion\n\t\t\treturn nil, errors.WrapIf(err, \"failed to fetch android labels\")\n\t\t}\n```",
+      "parentUuid": "74bb2681_cf4fdb0f",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e6cbeb98_d7ca0a5b",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
         "patchSetId": 1
