@@ -64,7 +64,7 @@ func (r *jsonRun) validate() (err error) {
 	if r.artifactDir == "" {
 		return fmt.Errorf("-artifact-directory is required")
 	}
-	if r.scheme != "" && r.scheme != gtestScheme {
+	if r.scheme != "" && isKnownScheme(r.scheme) {
 		return fmt.Errorf("unsupported scheme for json subcommand: %q", r.scheme)
 	}
 	return r.baseRun.validate()
