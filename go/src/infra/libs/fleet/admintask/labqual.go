@@ -29,7 +29,7 @@ type LabqualTaskRequest struct {
 
 // ScheduleLabqualTask creates a buildbucket task to run labqual for a specific DUT and send back the taskURL in the response.
 func (c *Client) ScheduleLabqualTask(ctx context.Context, t *LabqualTaskRequest) (result *ScheduleTaskResult, err error) {
-	builderName := string(buildbucket.Labqual)
+	builderName := ""
 	taskName := string(buildbucket.Labqual)
 
 	hive := ufsUtil.GetHiveForDut(t.UnitName, getHive(ctx, c.UFSClient, t.UnitName))
