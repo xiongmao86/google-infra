@@ -49,7 +49,7 @@ var LabqualCmd = &subcommands.Command{
 		c.Flags.BoolVar(&c.latestVersion, "latest", false, "Use latest version of CIPD when scheduling. By default use prod.")
 		c.Flags.StringVar(&c.firmware, "firmware", "", "Firmware image to use for qualification.")
 		c.Flags.StringVar(&c.os, "os", "", "OS version to use for qualification.")
-		c.Flags.StringVar(&c.bbBuilder, "builder", "labqual", "Buildbucket builder to use.")
+		c.Flags.StringVar(&c.bbBuilder, "builder", "", "Buildbucket builder to use.")
 		c.Flags.StringVar(&c.bbBucket, "bucket", "labpack_runner", "Buildbucket bucket to use.")
 		return c
 	},
