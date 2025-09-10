@@ -33,6 +33,24 @@
       "message": "What about using sort.Slice and slices.Equal instead of a bespoke implementation?",
       "revId": "60df1bbf2e49cf2ac1014eba03f51e105eb1b311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889ad5af_56141329",
+        "filename": "go/src/infra/cmd/shivas/utils/csv_input.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-10T15:37:38Z",
+      "side": 1,
+      "message": "I\u0027ll just delete it. `MapHeaders()` performs basically the same checks.",
+      "parentUuid": "783f863b_0755cbd1",
+      "revId": "60df1bbf2e49cf2ac1014eba03f51e105eb1b311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
