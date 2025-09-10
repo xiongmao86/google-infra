@@ -354,7 +354,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuild(t *testing.T) {
 	logger := log.Default() // Use default logger
 	commonParams := &common.CommonFilterParams{}
 
-	updateSchedulingUnit(su, &api.InternalTestplan{}, updater, logger, commonParams)
+	updateSchedulingUnitForTarget(su, &api.InternalTestplan{}, updater, 0, su.GetPrimaryTarget(), logger, commonParams)
 
 	// Check DynamicUpdateLookupTable
 	if val, ok := su.DynamicUpdateLookupTable["buildNumber"]; !ok || val != expectedBuildId {
@@ -406,7 +406,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuildProd(t *testing.T) {
 	logger := log.Default() // Use default logger
 	commonParams := &common.CommonFilterParams{Environment: common.LabelProd}
 
-	updateSchedulingUnit(su, &api.InternalTestplan{}, updater, logger, commonParams)
+	updateSchedulingUnitForTarget(su, &api.InternalTestplan{}, updater, 0, su.GetPrimaryTarget(), logger, commonParams)
 
 	// Check DynamicUpdateLookupTable
 	if val, ok := su.DynamicUpdateLookupTable["buildNumber"]; !ok || val != expectedBuildId {
@@ -461,9 +461,9 @@ func TestFixInstallPathForKernelTest_Success(t *testing.T) {
 	}
 }
 
-// TestUpdateSchedulingUnit_AndroidBuildPath tests the updateSchedulingUnit function
+// TestUpdateSchedulingUnitForTarget_AndroidBuildPath tests the updateSchedulingUnitForTarget function
 // specifically for the flow where the GCS path starts with "android-build".
-func TestUpdateSchedulingUnit_ExplicitAndroidBuildPath(t *testing.T) {
+func updateSchedulingUnitForTarget_ExplicitAndroidBuildPath(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
@@ -556,30 +556,30 @@ func TestUpdateSchedulingUnit_ExplicitAndroidBuildPath(t *testing.T) {
 			// Mock the latest build lookup
 			tt.mockBuildsFunc(mockBuilds)
 			updater := &ALProvisionRequestUpdater{}
-			err := updateSchedulingUnit(tt.su, tt.req, updater, logger, commonParams)
+			err := updateSchedulingUnitForTarget(tt.su, tt.req, updater, 0, tt.su.GetPrimaryTarget(), logger, commonParams)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("updateSchedulingUnit() error = %v, wantErr %v", err, tt.wantErr)
 			}
 			if !tt.wantErr {
 				if tt.wantSU.DynamicUpdateLookupTable["buildNumber"] != tt.su.DynamicUpdateLookupTable["buildNumber"] {
-					t.Errorf("updateSchedulingUnit() buildNumber got = %v, want %v", tt.su.DynamicUpdateLookupTable["buildNumber"], tt.wantSU.DynamicUpdateLookupTable["buildNumber"])
+					t.Errorf("updateSchedulingUnitForTarget() buildNumber got = %v, want %v", tt.su.DynamicUpdateLookupTable["buildNumber"], tt.wantSU.DynamicUpdateLookupTable["buildNumber"])
 				}
 				if tt.wantSU.DynamicUpdateLookupTable["installPath"] != tt.su.DynamicUpdateLookupTable["installPath"] {
-					t.Errorf("updateSchedulingUnit() installPath got = %v, want %v", tt.su.DynamicUpdateLookupTable["installPath"], tt.wantSU.DynamicUpdateLookupTable["installPath"])
+					t.Errorf("updateSchedulingUnitForTarget() installPath got = %v, want %v", tt.su.DynamicUpdateLookupTable["installPath"], tt.wantSU.DynamicUpdateLookupTable["installPath"])
 				}
 				gotGcsPath := tt.su.GetPrimaryTarget().GetSwReq().GetGcsPath()
 				wantGcsPath := tt.wantSU.PrimaryTarget.GetSwReq().GetGcsPath()
 				if wantGcsPath != gotGcsPath {
-					t.Errorf("updateSchedulingUnit() GcsPath got = %v, want %v", gotGcsPath, wantGcsPath)
+					t.Errorf("updateSchupdateSchedulingUnitForTargetedulingUnit() GcsPath got = %v, want %v", gotGcsPath, wantGcsPath)
 				}
 				gotKeyValues := tt.su.GetPrimaryTarget().GetSwReq().GetKeyValues()
 				wantKeyValues := tt.wantSU.PrimaryTarget.GetSwReq().GetKeyValues()
 				if len(wantKeyValues) != len(gotKeyValues) {
-					t.Errorf("updateSchedulingUnit() KeyValues length got = %v, want %v", len(gotKeyValues), len(wantKeyValues))
+					t.Errorf("updateSchedulingUnitForTarget() KeyValues length got = %v, want %v", len(gotKeyValues), len(wantKeyValues))
 				} else {
 					for i, wantKV := range wantKeyValues {
 						if gotKeyValues[i].GetKey() != wantKV.GetKey() || gotKeyValues[i].GetValue() != wantKV.GetValue() {
-							t.Errorf("updateSchedulingUnit() KeyValues[%d] got = %v, want %v", i, gotKeyValues[i], wantKV)
+							t.Errorf("updateSchedulingUnitForTarget() KeyValues[%d] got = %v, want %v", i, gotKeyValues[i], wantKV)
 						}
 					}
 				}

@@ -20,6 +20,7 @@ import (
 	dynamic_builders "go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/builders"
 	dynamic_common "go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/common"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/generators"
+	dynamic_helpers "go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/helpers"
 )
 
 var (
@@ -32,10 +33,17 @@ var (
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
 func GenerateDynamicProvisionUpdates(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, commonParams *common.CommonFilterParams) error {
-	if err := modifyProvisionRequest(req, updater, log); err != nil {
-		return err
+	firstSU := req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()[0]
+	targets := append([]*api.Target{firstSU.GetPrimaryTarget()}, firstSU.GetCompanionTargets()...)
+
+	// Need to generate a provision update PER target to handle multi-dut.
+	for i := range targets {
+		if err := modifyProvisionRequest(req, updater, log, i); err != nil {
+			return err
+		}
 	}
-	if err := updateProvisionInstallPath(req, updater, log, commonParams); err != nil {
+
+	if err := updateProvisionInstallPaths(req, updater, log, commonParams); err != nil {
 		return err
 	}
 	return nil
@@ -43,23 +51,32 @@ func GenerateDynamicProvisionUpdates(req *api.InternalTestplan, updater *ALProvi
 
 // modifyProvisionRequest adds dynamic updates to the InternalTestplan request
 // to configure provisioning containers and associated metadata.
-func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger) error {
+func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, targetPos int) error {
 	log.Printf("Adding AL provisioning dynamic updates...")
 	if updater.ProvisionPath == "" {
 		return nil
 	}
 
-	servodId := dynamic_common.NewTaskIdentifier(common.ServoNexus).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())
-	taskID := dynamic_common.NewTaskIdentifier(common.CrosProvision).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())
+	deviceID := dynamic_common.NewPrimaryDeviceIdentifier()
+
+	// For the non-primary devices, generate companion device identifiers instead.
+	if targetPos > 0 {
+		deviceID = dynamic_common.NewCompanionDeviceIdentifier(dynamic_helpers.Board.WithIndex(targetPos).AsPlaceholder())
+	}
+
+	servodID := dynamic_common.NewTaskIdentifier(common.ServoNexus).AddDeviceId(deviceID)
+	taskID := dynamic_common.NewTaskIdentifier(common.CrosProvision).AddDeviceId(deviceID)
+
 	newTaskID := dynamic_common.NewTaskIdentifier(common.FoilProvision).AddDeviceId(dynamic_common.NewPrimaryDeviceIdentifier())
 	generator := generators.NewModifyGenerator(
 		dynamic_common.FindByDynamicIdentifier(
 			taskID.Id))
 
 	servodContainerBuilder := dynamic_builders.NewContainerBuilder(
-		servodId.Id, common.ServoNexus, updater.ServoPath,
+		servodID.Id, common.ServoNexus, updater.ServoPath,
 		"/tmp/servod", "cros-servod server -server_port 0",
 	)
+
 	provisionContainerBuilder := dynamic_builders.NewContainerBuilder(
 		newTaskID.Id, common.FoilProvision, updater.ProvisionPath,
 		"/tmp/provisionservice", "foil-provision server -port 0")
@@ -187,8 +204,8 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	return nil
 }
 
-// updateProvisionInstallPath sets the install path that will be used for scheduling.
-func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, commonParams *common.CommonFilterParams) error {
+// updateProvisionInstallPaths sets the install path that will be used for scheduling.
+func updateProvisionInstallPaths(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, commonParams *common.CommonFilterParams) error {
 	log.Printf("Updating provision install path...")
 
 	suiteInfo := req.GetSuiteInfo()
@@ -200,9 +217,14 @@ func updateProvisionInstallPath(req *api.InternalTestplan, updater *ALProvisionR
 		log.Printf("suite Metadata found nil")
 	}
 
+	// Iteratate over every scheduling unit.
 	for _, schedulingUnit := range getAllSchedulingUnits(suiteMetadata) {
-		if err := updateSchedulingUnit(schedulingUnit, req, updater, log, commonParams); err != nil {
-			return err
+		// Extract each target dut from the scheduling unit
+		targets := append([]*api.Target{schedulingUnit.GetPrimaryTarget()}, schedulingUnit.GetCompanionTargets()...)
+		for i, target := range targets {
+			if err := updateSchedulingUnitForTarget(schedulingUnit, req, updater, i, target, log, commonParams); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
@@ -224,17 +246,19 @@ func getAllSchedulingUnits(metadata *api.SuiteMetadata) []*api.SchedulingUnit {
 	return combined
 }
 
-// updateSchedulingUnit sets the SchedulingUnit's install path and associated metadata.
-func updateSchedulingUnit(su *api.SchedulingUnit, req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, commonParams *common.CommonFilterParams) error {
-	var buildId, buildTarget, installPath, branch string
+// updateSchedulingUnitForTarget sets the SchedulingUnit's install path and associated metadata for a given target.
+func updateSchedulingUnitForTarget(su *api.SchedulingUnit, req *api.InternalTestplan, updater *ALProvisionRequestUpdater, targetIndex int, target *api.Target, log *log.Logger, commonParams *common.CommonFilterParams) error {
+	var buildId, board, branch, buildTarget, installPath string
 	var err error
-	// Look up board information. Exit early if not found.
-	board, ok := su.GetDynamicUpdateLookupTable()["board"]
+
+	board, ok := su.GetDynamicUpdateLookupTable()[dynamic_helpers.Board.WithIndex(targetIndex).AsKey()]
 	if !ok {
-		return fmt.Errorf("board information not found")
+		log.Printf("board not found")
 	}
+
+	// Look up board information. Exit early if not found.
 	buildApi := androidapi.AndroidBuildFactory()
-	gcsPath := su.GetPrimaryTarget().GetSwReq().GetGcsPath()
+	gcsPath := target.GetSwReq().GetGcsPath()
 	if strings.HasPrefix(gcsPath, "android-build") {
 		buildId, buildTarget = extractBuildInfoFromInstallPath(gcsPath)
 		targetType := strings.Replace(buildTarget, board, "", 1)
@@ -246,7 +270,7 @@ func updateSchedulingUnit(su *api.SchedulingUnit, req *api.InternalTestplan, upd
 			log.Printf("Got branch %s from android api for build number: %s\n", branch, buildId)
 		}
 	} else {
-		branch = getBranch(su, log, commonParams)
+		branch = getBranch(target, log, commonParams)
 		targetType := "-trunk_staging-userdebug"
 		var latestGreenBuild int
 		var err error
@@ -273,10 +297,12 @@ func updateSchedulingUnit(su *api.SchedulingUnit, req *api.InternalTestplan, upd
 		}
 	}
 	// Make sure the buildId and installPath are consistent in all expected locations.
-	su.DynamicUpdateLookupTable["buildNumber"] = buildId
-	su.DynamicUpdateLookupTable["installPath"] = installPath
-	applyBuildInfoToTarget(buildId, buildTarget, branch, su.GetPrimaryTarget())
-	su.GetPrimaryTarget().GetSwReq().GcsPath = installPath
+	if installPath != "" && buildId != "" {
+		su.DynamicUpdateLookupTable[dynamic_helpers.LookupKey("buildNumber").WithIndex(targetIndex).AsKey()] = buildId
+		su.DynamicUpdateLookupTable[dynamic_helpers.InstallPath.WithIndex(targetIndex).AsKey()] = installPath
+		applyBuildInfoToTarget(buildId, buildTarget, branch, su.GetPrimaryTarget())
+		target.GetSwReq().GcsPath = installPath
+	}
 	return nil
 }
 
@@ -355,8 +381,8 @@ func buildGetReq(board string, branch string, buildID string, targetType string)
 }
 
 // getBranch returns the branch used by a SchedulingUnit.
-func getBranch(su *api.SchedulingUnit, log *log.Logger, commonParams *common.CommonFilterParams) string {
-	kvs := su.GetPrimaryTarget().GetSwReq().GetKeyValues()
+func getBranch(target *api.Target, log *log.Logger, commonParams *common.CommonFilterParams) string {
+	kvs := target.GetSwReq().GetKeyValues()
 	if kvs == nil {
 		log.Printf("KeyValues found nil")
 	}
