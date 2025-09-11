@@ -22,6 +22,30 @@
       },
       "revId": "3ed44ff103ef86740904d5f5dfe7b732a95f347c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed56024c_ab778b94",
+        "filename": "go/src/infra/cros/cmd/dt-converter/internal/converter/converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:29:20Z",
+      "side": 1,
+      "message": "sorry merged before i noticed the comment.",
+      "parentUuid": "10c48d0f_9683653a",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "3ed44ff103ef86740904d5f5dfe7b732a95f347c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
