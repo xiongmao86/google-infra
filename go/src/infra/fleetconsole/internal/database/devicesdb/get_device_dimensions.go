@@ -19,17 +19,12 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
-type DimensionValue struct {
-	Name   string
-	Values []string
-}
-
 // GetLabels gets all the dynamic labels and their possible values
-func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
+func GetLabels(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
 	defer func(start time.Time) {
 		logging.Infof(ctx, "GetLabels took %s", time.Since(start))
 	}(time.Now())
-	query, err := buildGetUnnestedLabelsQuery(ctx, realms)
+	query, err := buildGetUnnestedLabelsQuery(ctx, table, realms)
 	if err != nil {
 		return nil, err
 	}
@@ -85,18 +80,22 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string
 }
 
 // GetBaseDimensions gets all the base dimensions and their possible values
-func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
+func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
 	defer func(start time.Time) {
 		logging.Infof(ctx, "GetBaseDimensions took %s", time.Since(start))
 	}(time.Now())
 	results := map[string]*LabelValuesDAO{}
 
-	for _, column := range DevicesTable.Columns {
+	for _, column := range table.Columns {
 		if column == RealmColumn || column.Type == queryutils.ColumnTypeJSONB {
 			continue
 		}
 
-		query, err := buildGetColumnQuery(ctx, true, column, realms)
+		sqlFunc := ""
+		if column.Type == queryutils.ColumnTypeArray {
+			sqlFunc = "UNNEST"
+		}
+		query, err := buildGetColumnQuery(ctx, true, sqlFunc, table, column, realms)
 		if err != nil {
 			return nil, err
 		}

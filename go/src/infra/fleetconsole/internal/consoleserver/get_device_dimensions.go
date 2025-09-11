@@ -7,49 +7,50 @@ package consoleserver
 import (
 	"context"
 
-	"google.golang.org/protobuf/types/known/emptypb"
-
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
 // GetDeviceDimensions returns dimensions of all devices
-func (frontend *FleetConsoleFrontend) GetDeviceDimensions(ctx context.Context, req *emptypb.Empty) (_ *fleetconsolerpc.GetDeviceDimensionsResponse, err error) {
+func (frontend *FleetConsoleFrontend) GetDeviceDimensions(ctx context.Context, req *fleetconsolerpc.GetDeviceDimensionsRequest) (_ *fleetconsolerpc.GetDeviceDimensionsResponse, err error) {
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 
-	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
-	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch user realms: %w", err))
+	var labels map[string]*fleetconsolerpc.LabelValues
+	var baseDimensions map[string]*fleetconsolerpc.LabelValues
+
+	switch req.Platform {
+	case fleetconsolerpc.Platform_ANDROID:
+		labels, err = androiddevicedb.GetLabels(ctx, sqldb.MustGetDB(ctx), nil)
+		if err != nil {
+			return nil, errors.WrapIf(err, "failed to fetch android labels")
 		}
-
-		logging.Errorf(ctx, "failed to fetch user realms: %s", err)
-		return nil, err
-	}
-
-	labels, err := devicesdb.GetLabels(ctx, sqldb.MustGetDB(ctx), realms)
-	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch label values: %w", err))
+		baseDimensions, err = androiddevicedb.GetBaseDimensions(ctx, sqldb.MustGetDB(ctx), nil)
+		if err != nil {
+			return nil, errors.WrapIf(err, "failed to fetch android base dimensions")
 		}
-
-		logging.Errorf(ctx, "failed to fetch label values: %s", err)
-		return nil, err
-	}
-
-	baseDimensions, err := devicesdb.GetBaseDimensions(ctx, sqldb.MustGetDB(ctx), realms)
-	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch base dimension values: %w", err))
+	case fleetconsolerpc.Platform_CHROMEOS, fleetconsolerpc.Platform_UNSPECIFIED:
+		var realms []string
+		realms, err = devicesdb.GetUserRealms(ctx, frontend.cloudProject)
+		if err != nil {
+			return nil, errors.WrapIf(err, "failed to fetch user realms")
 		}
-
-		logging.Errorf(ctx, "failed to fetch base dimension values: %s", err)
-		return nil, err
+		labels, err = chromeosdevicedb.GetLabels(ctx, sqldb.MustGetDB(ctx), realms)
+		if err != nil {
+			return nil, errors.WrapIf(err, "failed to fetch labels")
+		}
+		baseDimensions, err = chromeosdevicedb.GetBaseDimensions(ctx, sqldb.MustGetDB(ctx), realms)
+		if err != nil {
+			return nil, errors.WrapIf(err, "failed to fetch base dimensions")
+		}
+	default:
+		return nil, utils.PlatformNotSupportedError(req.Platform)
 	}
 
 	return &fleetconsolerpc.GetDeviceDimensionsResponse{

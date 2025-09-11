@@ -8,7 +8,6 @@ package fleetconsole;
 
 import "go.chromium.org/infra/fleetconsole/api/fleetconsolerpc/common_types.proto";
 import "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub.proto";
-import "google/protobuf/empty.proto";
 
 option go_package = "go.chromium.org/infra/fleetconsole/api/fleetconsolerpc;fleetconsolerpc";
 
@@ -38,7 +37,7 @@ service FleetConsole {
 
   // GetDeviceDimensions provides overview of devices dimensions and their
   // values
-  rpc GetDeviceDimensions(google.protobuf.Empty)
+  rpc GetDeviceDimensions(GetDeviceDimensionsRequest)
       returns (GetDeviceDimensionsResponse);
 
   // CountDevices provides a count of the devices
@@ -213,6 +212,10 @@ message ListDevicesResponse {
 message DeviceSpec {
   // A map for labels used to request a matching device.
   map<string, LabelValues> labels = 1;
+}
+
+message GetDeviceDimensionsRequest {
+  Platform platform = 1;
 }
 
 message GetDeviceDimensionsResponse {

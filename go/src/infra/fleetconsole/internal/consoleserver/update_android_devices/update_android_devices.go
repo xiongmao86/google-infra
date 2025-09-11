@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
+	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
 
@@ -99,7 +100,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			LabName:   labName,
 			Hostname:  hostname,
 			HostGroup: hostGroup,
-			Labels:    make(map[string]*androiddevicedb.LabelValuesDAO),
+			Labels:    make(map[string]*devicesdb.LabelValuesDAO),
 		}
 
 		for _, attr := range d.Attribute {
@@ -113,7 +114,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			if label, ok := device.Labels[attr.Name]; ok {
 				label.Values = append(label.Values, attr.Value)
 			} else {
-				device.Labels[attr.Name] = &androiddevicedb.LabelValuesDAO{Values: []string{attr.Value}}
+				device.Labels[attr.Name] = &devicesdb.LabelValuesDAO{Values: []string{attr.Value}}
 			}
 		}
 
