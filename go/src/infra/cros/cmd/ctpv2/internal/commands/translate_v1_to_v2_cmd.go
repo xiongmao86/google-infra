@@ -27,6 +27,11 @@ import (
 	"go.chromium.org/infra/cros/cmd/ctpv2/data"
 )
 
+const (
+	// Enforce a max of 10 retries
+	maxRetries = 10
+)
+
 // TranslateV1ToV2Cmd represents v1 to v2 translation cmd.
 type TranslateV1ToV2Cmd struct {
 	*interfaces.AbstractSingleCmdByNoExecutor
@@ -425,9 +430,8 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 					return nil, err
 				}
 
-				// Enforce a max of 10 retries
-				if retryCount > int64(10) {
-					retryCount = 10
+				if retryCount > maxRetries {
+					retryCount = int64(maxRetries)
 				}
 			} else if arg.Key == "max_in_shard" {
 				// max_in_shard should have exactly one value.
@@ -479,6 +483,10 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 					dddSuite = true
 				}
 			} else {
+				// Check for args with empty values
+				if arg.Values == nil {
+					executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: fmt.Sprintf("driverArg:%s", strings.TrimSpace(arg.Key)), Value: ""})
+				}
 				for _, value := range arg.Values {
 					// add each value separately since we don't wanna enforce any parsing rule for downstream
 					if arg.Key == "exclude_filters" {
@@ -489,7 +497,11 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 						continue
 					}
 					// directly plumb through any other args
-					executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: fmt.Sprintf("driverArg:%s", strings.TrimSpace(arg.Key)), Value: strings.TrimSpace(value)})
+					otherArg := &api.Arg{
+						Flag:  fmt.Sprintf("driverArg:%s", strings.TrimSpace(arg.Key)),
+						Value: strings.TrimSpace(value),
+					}
+					executionMetadata.Args = append(executionMetadata.Args, otherArg)
 				}
 			}
 		}
@@ -505,22 +517,23 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 
 	// we want dev and staging tests to pick up latest prod build (through al filter) and hence not providing these intentionally
 	if common.IsProd(buildState.Build().GetBuilder()) {
-		if testType == common.KernelTestType {
+		switch testType {
+		case common.KernelTestType:
 			// For kernel test configs, primary build is kernel build. extraBuild[0] is OS and extraBuild[1] is testSuites.
 			populateKernelBuildInfo(testJobMsg.Build, executionMetadata)
 			if len(testJobMsg.ExtraBuilds) == 2 { // For kernel tests we expect exactly 2 extra builds
 				populatePrimaryBuildInfo(testJobMsg.ExtraBuilds[0], executionMetadata)
 				populateExtraBuildInfo(testJobMsg.ExtraBuilds[1], executionMetadata)
 			} else {
-				return nil, fmt.Errorf("for %s test-type, exactly 2 extra builds are expected, found %d.", testType, len(testJobMsg.ExtraBuilds))
+				return nil, fmt.Errorf("for %s test-type, exactly 2 extra builds are expected, found %d", testType, len(testJobMsg.ExtraBuilds))
 			}
-		} else if testType == common.OSTestType {
+		case common.OSTestType:
 			// For OS test configs, primary build is OS, extraBuild[0] is testSuites.
 			populatePrimaryBuildInfo(testJobMsg.Build, executionMetadata)
 			if len(testJobMsg.ExtraBuilds) == 1 { // For OS tests we expect exactly 1 extra build
 				populateExtraBuildInfo(testJobMsg.ExtraBuilds[0], executionMetadata)
 			} else {
-				return nil, fmt.Errorf("for %s test-type, exactly 1 extra build is expected, found %d.", testType, len(testJobMsg.ExtraBuilds))
+				return nil, fmt.Errorf("for %s test-type, exactly 1 extra build is expected, found %d", testType, len(testJobMsg.ExtraBuilds))
 			}
 		}
 	}
@@ -900,17 +913,18 @@ func getTriggerType(testJobMsg *common.TestJobMessage) ATPTriggerType {
 			if len(eachVal.Values) == 0 {
 				return retVal
 			}
-			triggerVal := eachVal.Values[0]
+
 			// Currently we don't know which is presubmit blocking and which is warning;
 			// Considering all presubmit to be blocking for now.
-			if triggerVal == "WORK_NODE" {
+			switch eachVal.Values[0] {
+			case "WORK_NODE":
 				return PresubmitBlocking
-			} else if triggerVal == "BUILD" {
+			case "BUILD":
 				// this actually means that run was created by build trigger type
 				// we still don't know if this was blocking or info/warning
 				// Considering all as BVT blocking for now.
 				return PostsubmitBlocking
-			} else if triggerVal == "CRON" {
+			case "CRON":
 				return Cron
 			}
 		}
