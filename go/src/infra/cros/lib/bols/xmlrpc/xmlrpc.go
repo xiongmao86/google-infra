@@ -52,8 +52,7 @@ func GetServodVersion(ctx context.Context, cl *xmlrpc.XMLRpc) (*bols.GetServodVe
 }
 
 // EchoServod calls the Servo echo method.
-func EchoServod(ctx context.Context, host string, port int32, echo string) (*bols.EchoServodResponse, error) {
-	cl := xmlrpc.New(host, int(port))
+func EchoServod(ctx context.Context, cl *xmlrpc.XMLRpc, echo string) (*bols.EchoServodResponse, error) {
 	var val string
 	err := cl.Run(ctx, xmlrpc.NewCall("echo", echo), &val)
 	if err != nil {

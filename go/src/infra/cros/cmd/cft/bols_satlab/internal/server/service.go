@@ -647,33 +647,64 @@ func (s *service) DocServod(ctx context.Context, req *bols.DocServodRequest) (*b
 
 func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	s.logger.Println("Receive GetServod Request")
+	totalStartTime := time.Now()
+	var step1Duration, step2Duration time.Duration
+
+	step1StartTime := time.Now()
 	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
+	step1Duration = time.Since(step1StartTime)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
+
+	step2StartTime := time.Now()
 	rpsn, err := xmlrpc.GetServod(ctx, cl, req.GetControl())
+	step2Duration = time.Since(step2StartTime)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to send get %s request to servod at port %d: %w",
 			req.GetControl(), req.GetStationId().GetServodPort(), err)
 	}
+
+	totalDuration := time.Since(totalStartTime)
+	if totalDuration > 0 {
+		s.logger.Printf("PERF_LOG: GetServod finished in %v", totalDuration)
+		s.logger.Printf("PERF_LOG:   - Step 1 (xmlrpcClient): %v (%.2f%%)", step1Duration, float64(step1Duration)/float64(totalDuration)*100)
+		s.logger.Printf("PERF_LOG:   - Step 2 (xmlrpc.GetServod): %v (%.2f%%)", step2Duration, float64(step2Duration)/float64(totalDuration)*100)
+	}
+
 	s.logger.Println("Served GetServod Request Successfully")
 	return rpsn, nil
 }
 
 func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
 	s.logger.Println("Receive SetServod Request")
+	totalStartTime := time.Now()
+	var step1Duration, step2Duration time.Duration
+
+	step1StartTime := time.Now()
 	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
+	step1Duration = time.Since(step1StartTime)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
 	control := req.GetControl()
 	value := req.GetValue()
 
+	step2StartTime := time.Now()
 	rpsn, err := xmlrpc.SetServod(ctx, cl, control, value)
+	step2Duration = time.Since(step2StartTime)
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to send set %s request to servod at port %d: %w",
 			control, req.GetStationId().GetServodPort(), err)
 	}
+
+	totalDuration := time.Since(totalStartTime)
+	if totalDuration > 0 {
+		s.logger.Printf("PERF_LOG: SetServod finished in %v", totalDuration)
+		s.logger.Printf("PERF_LOG:   - Step 1 (xmlrpcClient): %v (%.2f%%)", step1Duration, float64(step1Duration)/float64(totalDuration)*100)
+		s.logger.Printf("PERF_LOG:   - Step 2 (xmlrpc.SetServod): %v (%.2f%%)", step2Duration, float64(step2Duration)/float64(totalDuration)*100)
+	}
+
 	s.logger.Println("Served SetServod Request Successfully")
 	return rpsn, nil
 }
@@ -695,24 +726,19 @@ func (s *service) GetServodVersion(ctx context.Context, req *bols.GetServodVersi
 
 func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (*bols.EchoServodResponse, error) {
 	s.logger.Println("Receive EchoServod Request")
-	containerName := req.GetStationId().GetContainerName()
-	port := req.GetStationId().GetServodPort()
 	echo := req.GetEcho()
-	c, err := s.dockerClient(ctx, containerName)
+
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to create docker client: %w", err)
+		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
 
-	ipAddress, err := c.IPAddress(ctx, containerName)
+	rpsn, err := xmlrpc.EchoServod(ctx, cl, echo)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to get IP address for container %q: %w", containerName, err)
+		return nil, s.logAndReturnErrorf("failed to send echo request to servod at port %d: %w",
+			req.GetStationId().GetServodPort(), err)
 	}
 
-	rpsn, err := xmlrpc.EchoServod(ctx, ipAddress, port, echo)
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to send echo request to servod at %s:%d: %w",
-			ipAddress, port, err)
-	}
 	s.logger.Println("Served EchoServod Request Successfully")
 	return rpsn, nil
 }
