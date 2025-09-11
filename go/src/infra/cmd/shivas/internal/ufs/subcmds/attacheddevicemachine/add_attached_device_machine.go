@@ -55,7 +55,6 @@ func addADMCommandRun() subcommands.CommandRun {
 	c.Flags.StringVar(&c.deviceType, "devicetype", "", "The device type for this attached device machine. "+cmdhelp.AttachedDeviceTypeHelpText)
 	c.Flags.StringVar(&c.buildTarget, "build-target", "", "The build target for this attached device machine.")
 	c.Flags.StringVar(&c.model, "model", "", "The model for this attached device machine.")
-	c.Flags.StringVar(&c.phase, "phase", "", "The phase for this attached device machine.")
 	c.Flags.StringVar(&c.revision, "revision", "", "The revision for this attached device machine.")
 	c.Flags.StringVar(&c.chipId, "chip-id", "", "The chip id for this attached device machine.")
 	c.Flags.StringVar(&c.imei1, "imei1", "", "IMEI 1 for this attached device machine.")
@@ -87,7 +86,6 @@ type addAttachedDeviceMachine struct {
 	deviceType    string
 	buildTarget   string
 	model         string
-	phase         string
 	revision      string
 	chipId        string
 	imei1         string
@@ -179,7 +177,6 @@ func (c *addAttachedDeviceMachine) parseArgs(req *ufsAPI.MachineRegistrationRequ
 				DeviceType:    ufsUtil.ToUFSAttachedDeviceType(c.deviceType),
 				BuildTarget:   c.buildTarget,
 				Model:         c.model,
-				Phase:         c.phase,
 				Revision:      c.revision,
 				ChipId:        c.chipId,
 				Imei1:         c.imei1,
@@ -226,9 +223,6 @@ func (c *addAttachedDeviceMachine) validateArgs() error {
 		}
 		if len(c.tags) > 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-tags' cannot be specified at the same time.")
-		}
-		if c.phase != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-phase' cannot be specified at the same time.")
 		}
 		if c.revision != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-revision' cannot be specified at the same time.")
