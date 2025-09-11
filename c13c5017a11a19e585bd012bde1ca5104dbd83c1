@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0490614_f679ab10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:16:51Z",
+      "side": 1,
+      "message": "please split the cl to smaller one if possible, for example:\n- proto changes\n- change in UFS\n- change in shivas",
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22c78386_582e0955",
         "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
         "patchSetId": 5
