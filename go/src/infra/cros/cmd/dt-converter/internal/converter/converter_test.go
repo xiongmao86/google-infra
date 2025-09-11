@@ -191,9 +191,15 @@ func TestConvert_Run(t *testing.T) {
 
 func TestGenerateTFConfig(t *testing.T) {
 	t.Parallel()
-	c := &convert{
-		allDuts: []*labapi.Dut{
-			{
+	testCases := []struct {
+		name     string
+		dut      *labapi.Dut
+		lsNexus  lsnexusFlag
+		expected []string
+	}{
+		{
+			name: "dut without servo",
+			dut: &labapi.Dut{
 				Id: &labapi.Dut_Id{Value: "dut1"},
 				DutType: &labapi.Dut_Chromeos{
 					Chromeos: &labapi.Dut_ChromeOS{
@@ -201,24 +207,67 @@ func TestGenerateTFConfig(t *testing.T) {
 					},
 				},
 			},
+			lsNexus: lsnexusFlag{"dut1": "localhost:9101"},
+			expected: []string{
+				"-s 192.168.1.1:5555",
+				"--invocation-data lsnexus_primary.host=localhost",
+				"--invocation-data lsnexus_primary.port=9101",
+			},
 		},
-		lSNexusMap: lsnexusFlag{"dut1": "localhost:9101"},
+		{
+			name: "dut with servo",
+			dut: &labapi.Dut{
+				Id: &labapi.Dut_Id{Value: "dut2"},
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						Ssh: &labapi.IpEndpoint{Address: "192.168.1.2", Port: 22},
+						Servo: &labapi.Servo{
+							Present:       true,
+							ServodAddress: &labapi.IpEndpoint{Address: "192.168.1.10", Port: 9999},
+						},
+					},
+				},
+			},
+			lsNexus: lsnexusFlag{"dut2": "localhost:9102"},
+			expected: []string{
+				"-s 192.168.1.2:5555",
+				"--invocation-data lsnexus_primary.host=localhost",
+				"--invocation-data lsnexus_primary.port=9102",
+				"--invocation-data servo.host=192.168.1.10",
+				"--invocation-data servo.port=9999",
+			},
+		},
 	}
-	params, err := c.generateTFConfig()
-	if err != nil {
-		t.Fatalf("generateTFConfig failed: %v", err)
-	}
-	if len(params) == 0 {
-		t.Errorf("generateTFConfig returned no params")
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			c := &convert{
+				allDuts:    []*labapi.Dut{tc.dut},
+				lSNexusMap: tc.lsNexus,
+			}
+			params, err := c.generateTFConfig()
+			if err != nil {
+				t.Fatalf("generateTFConfig failed: %v", err)
+			}
+			if diff := cmp.Diff(tc.expected, params); diff != "" {
+				t.Errorf("generateTFConfig %s: content mismatch (-want +got):\n%s", tc.name, diff)
+			}
+		})
 	}
 }
-
 func TestGenerateMHConfig(t *testing.T) {
 	t.Parallel()
 	tmpDir := t.TempDir()
-	c := &convert{
-		allDuts: []*labapi.Dut{
-			{
+
+	testCases := []struct {
+		name        string
+		dut         *labapi.Dut
+		lsNexus     lsnexusFlag
+		wantContent string
+	}{
+		{
+			name: "dut without servo",
+			dut: &labapi.Dut{
 				Id: &labapi.Dut_Id{Value: "my-test-dut"},
 				DutType: &labapi.Dut_Chromeos{
 					Chromeos: &labapi.Dut_ChromeOS{
@@ -236,32 +285,8 @@ func TestGenerateMHConfig(t *testing.T) {
 					},
 				},
 			},
-		},
-		lSNexusMap:   lsnexusFlag{"my-test-dut": "localhost:9100"},
-		resultDir:    tmpDir,
-		mhConfigName: "test_config.yml",
-	}
-	logFile, err := createLogFile(tmpDir)
-	if err != nil {
-		t.Fatalf("failed to create log file: %v", err)
-	}
-	defer logFile.Close()
-	logger := newLogger(logFile)
-	configPath, err := c.generateMHConfig(logger)
-	if err != nil {
-		t.Fatalf("generateMHConfig failed: %v", err)
-	}
-	if configPath == "" {
-		t.Errorf("generateMHConfig returned empty config path")
-	}
-
-	// Verify the content of the generated file.
-	content, err := os.ReadFile(configPath)
-	if err != nil {
-		t.Fatalf("failed to read generated config file: %v", err)
-	}
-
-	wantContent := `TestBeds:
+			lsNexus: lsnexusFlag{"my-test-dut": "localhost:9100"},
+			wantContent: `TestBeds:
 - Name: LocalTestBed
   TestParams:
     lsnexus_my-test-dut: localhost:9100
@@ -285,8 +310,68 @@ func TestGenerateMHConfig(t *testing.T) {
     ChameleonDevice:
     - chameleon_ip: my-test-dut-chameleon
       chameleon_xmlrpc_port: "9992"
-`
-	if diff := cmp.Diff(wantContent, string(content)); diff != "" {
-		t.Errorf("config file content mismatch (-want +got):\n%s", diff)
+`,
+		},
+		{
+			name: "dut with servo",
+			dut: &labapi.Dut{
+				Id: &labapi.Dut_Id{Value: "my-test-dut2"},
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						Ssh:  &labapi.IpEndpoint{Address: "my-test-dut2", Port: 22},
+						Name: "my-test-dut2",
+						Servo: &labapi.Servo{
+							Present:       true,
+							ServodAddress: &labapi.IpEndpoint{Address: "192.168.1.10", Port: 9999},
+						},
+					},
+				},
+			},
+			lsNexus: lsnexusFlag{"my-test-dut2": "localhost:9102"},
+			wantContent: `TestBeds:
+- Name: LocalTestBed
+  TestParams:
+    lsnexus_my-test-dut2: localhost:9102
+    servod_my-test-dut2: 192.168.1.10:9999
+  Controllers:
+    AndroidDevice:
+    - serial: my-test-dut2:5555
+      role: source_device
+`,
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			c := &convert{
+				allDuts:      []*labapi.Dut{tc.dut},
+				lSNexusMap:   tc.lsNexus,
+				resultDir:    tmpDir,
+				mhConfigName: "test_config.yml",
+			}
+			logFile, err := createLogFile(tmpDir)
+			if err != nil {
+				t.Fatalf("failed to create log file: %v", err)
+			}
+			defer logFile.Close()
+			logger := newLogger(logFile)
+			configPath, err := c.generateMHConfig(logger)
+			if err != nil {
+				t.Fatalf("generateMHConfig failed: %v", err)
+			}
+			if configPath == "" {
+				t.Errorf("generateMHConfig returned empty config path")
+			}
+
+			// Verify the content of the generated file.
+			content, err := os.ReadFile(configPath)
+			if err != nil {
+				t.Fatalf("failed to read generated config file: %v", err)
+			}
+
+			if diff := cmp.Diff(tc.wantContent, string(content)); diff != "" {
+				t.Errorf("config file content mismatch (-want +got):\n%s", diff)
+			}
+		})
 	}
 }

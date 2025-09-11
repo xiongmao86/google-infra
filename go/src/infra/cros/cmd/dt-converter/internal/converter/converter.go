@@ -123,7 +123,14 @@ func (c *convert) generateTFConfig() ([]string, error) {
 		}
 		lsnIps = append(lsnIps, ip)
 	}
-	tfc := duttopology.NewTradefedConfig(serials, lsnIps)
+	var servos []*labapi.Servo
+	for _, dut := range c.allDuts {
+		servo := dut.GetChromeos().GetServo()
+		if servo != nil {
+			servos = append(servos, servo)
+		}
+	}
+	tfc := duttopology.NewTradefedConfig(serials, lsnIps, servos)
 	return tfc.CombinedParams, nil
 }
 
@@ -136,6 +143,14 @@ func (c *convert) generateMHConfig(logger *log.Logger) (string, error) {
 	testParams := make(map[string]string)
 	for dutName, lsNexusAddr := range c.lSNexusMap {
 		testParams[fmt.Sprintf("lsnexus_%s", dutName)] = lsNexusAddr
+	}
+	for _, dut := range c.allDuts {
+		servo := dut.GetChromeos().GetServo()
+		if servo != nil && servo.GetPresent() {
+			dutName := dut.GetId().GetValue()
+			servodAddr := fmt.Sprintf("%s:%d", servo.GetServodAddress().GetAddress(), servo.GetServodAddress().GetPort())
+			testParams[fmt.Sprintf("servod_%s", dutName)] = servodAddr
+		}
 	}
 	moblyConfigPath := filepath.Join(c.resultDir, c.mhConfigName)
 	mhc := duttopology.NewMoblyConfig(logger, serials, metadata, c.allDuts, testParams)
