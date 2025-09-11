@@ -504,8 +504,6 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 			oldMachine.GetAttachedDevice().BuildTarget = machine.GetAttachedDevice().GetBuildTarget()
 		case util.AttachedDeviceModelPath, util.AdmModelPath:
 			oldMachine.GetAttachedDevice().Model = machine.GetAttachedDevice().GetModel()
-		case util.AttachedDevicePhasePath:
-			oldMachine.GetAttachedDevice().Phase = machine.GetAttachedDevice().GetPhase()
 		case util.AttachedDeviceRevisionPath:
 			oldMachine.GetAttachedDevice().Revision = machine.GetAttachedDevice().GetRevision()
 		case util.AttachedDeviceChipIdPath:
@@ -536,6 +534,8 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 				d.Board = &ufspb.Devboard_Andreiboard{Andreiboard: b}
 			}
 			b.UltradebugSerial = machine.GetDevboard().GetAndreiboard().GetUltradebugSerial()
+		case util.AttachedDevicePhasePath:
+			// Depreacted field
 		}
 	}
 	// For partial update, validate kvm interface just before updating in case
