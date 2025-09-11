@@ -161,6 +161,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418920d3_699e6e35",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/get_device_dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-09-11T05:28:03Z",
+      "side": 1,
+      "message": "uh okay, now I got what you mean )) Indeed, I thought the logging below is doing something, but I check and it is redundant, so I removed it and also removed the break\u0027s. Thanks",
+      "parentUuid": "cc2be07f_3f051739",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "0cf54a8baeb3711386ca7600d3265c98c2b3b0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cbeb98_d7ca0a5b",
