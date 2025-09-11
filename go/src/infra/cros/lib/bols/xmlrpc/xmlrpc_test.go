@@ -297,7 +297,8 @@ func TestEchoServod(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to get host/port information: %v", err)
 	}
-	rspn, err := EchoServod(context.Background(), host, int32(port), msg)
+	cl := xmlrpc.New(host, port)
+	rspn, err := EchoServod(context.Background(), cl, msg)
 	if err != nil {
 		t.Fatalf("failed to call EchoServod: %v", err)
 	}
