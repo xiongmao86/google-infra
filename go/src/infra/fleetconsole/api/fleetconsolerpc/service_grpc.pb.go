@@ -15,7 +15,6 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
-	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -70,7 +69,7 @@ type FleetConsoleClient interface {
 	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
 	// values
-	GetDeviceDimensions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetDeviceDimensionsResponse, error)
+	GetDeviceDimensions(ctx context.Context, in *GetDeviceDimensionsRequest, opts ...grpc.CallOption) (*GetDeviceDimensionsResponse, error)
 	// CountDevices provides a count of the devices
 	CountDevices(ctx context.Context, in *CountDevicesRequest, opts ...grpc.CallOption) (*CountDevicesResponse, error)
 	// RepopulateCache repopulates the cache, meant to be triggered by cron.
@@ -170,7 +169,7 @@ func (c *fleetConsoleClient) ListDevices(ctx context.Context, in *ListDevicesReq
 	return out, nil
 }
 
-func (c *fleetConsoleClient) GetDeviceDimensions(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*GetDeviceDimensionsResponse, error) {
+func (c *fleetConsoleClient) GetDeviceDimensions(ctx context.Context, in *GetDeviceDimensionsRequest, opts ...grpc.CallOption) (*GetDeviceDimensionsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetDeviceDimensionsResponse)
 	err := c.cc.Invoke(ctx, FleetConsole_GetDeviceDimensions_FullMethodName, in, out, cOpts...)
@@ -352,7 +351,7 @@ type FleetConsoleServer interface {
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
 	// values
-	GetDeviceDimensions(context.Context, *emptypb.Empty) (*GetDeviceDimensionsResponse, error)
+	GetDeviceDimensions(context.Context, *GetDeviceDimensionsRequest) (*GetDeviceDimensionsResponse, error)
 	// CountDevices provides a count of the devices
 	CountDevices(context.Context, *CountDevicesRequest) (*CountDevicesResponse, error)
 	// RepopulateCache repopulates the cache, meant to be triggered by cron.
@@ -410,7 +409,7 @@ func (UnimplementedFleetConsoleServer) LogFrontend(context.Context, *LogFrontend
 func (UnimplementedFleetConsoleServer) ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListDevices not implemented")
 }
-func (UnimplementedFleetConsoleServer) GetDeviceDimensions(context.Context, *emptypb.Empty) (*GetDeviceDimensionsResponse, error) {
+func (UnimplementedFleetConsoleServer) GetDeviceDimensions(context.Context, *GetDeviceDimensionsRequest) (*GetDeviceDimensionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetDeviceDimensions not implemented")
 }
 func (UnimplementedFleetConsoleServer) CountDevices(context.Context, *CountDevicesRequest) (*CountDevicesResponse, error) {
@@ -588,7 +587,7 @@ func _FleetConsole_ListDevices_Handler(srv interface{}, ctx context.Context, dec
 }
 
 func _FleetConsole_GetDeviceDimensions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
+	in := new(GetDeviceDimensionsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -600,7 +599,7 @@ func _FleetConsole_GetDeviceDimensions_Handler(srv interface{}, ctx context.Cont
 		FullMethod: FleetConsole_GetDeviceDimensions_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FleetConsoleServer).GetDeviceDimensions(ctx, req.(*emptypb.Empty))
+		return srv.(FleetConsoleServer).GetDeviceDimensions(ctx, req.(*GetDeviceDimensionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

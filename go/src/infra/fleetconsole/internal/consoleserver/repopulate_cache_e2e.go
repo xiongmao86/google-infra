@@ -11,6 +11,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	ufsmodel "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
@@ -50,7 +51,7 @@ func EnsureNoNilValuesInDb(ctx context.Context) error {
 	deviceDAO := devicesdb.FromUfsDevice(d, "THIS IS A TEST")
 	saveDevices(ctx, db, []*devicesdb.DeviceDAO{deviceDAO})
 
-	_, err = devicesdb.GetLabels(ctx, db, nil)
+	_, err = chromeosdevicedb.GetLabels(ctx, db, nil)
 	if err != nil {
 		return err
 	}
