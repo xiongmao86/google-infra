@@ -106,8 +106,12 @@ message Labstation {
   string hive = 5;
 }
 
-// Next Tag: 3
+// Next Tag: 5
 message Devboard {
-  Servo servo = 1;
+  Servo servo = 1 [deprecated = true];
   repeated string pools = 2;
+  // USB serial number of debugger (for ex. hyperdebug) attached to the shield.
+  string debugger = 3;
+  // GSC serial of the chip in the shield board.
+  string gsc = 4;
 }
