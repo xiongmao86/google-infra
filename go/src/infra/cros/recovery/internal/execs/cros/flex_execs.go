@@ -21,7 +21,7 @@ import (
 var biosVersionMap = map[string]string{
 	// The nuc13 has a different vendor (SimplyNUC).
 	"nuc13": "1.07",
-	"nuc11": "TNTGLV57.0064.2022.0217.1533",
+	"nuc11": "TNTGLV57.0077.2024.0508.1835",
 	"nuc14": "RVMTLV57.0049.2025.0429.1756",
 }
 
