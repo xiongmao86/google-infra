@@ -964,27 +964,35 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 				}
 			}
 		}
+
+		// Check the DUT is pingable. If it is, then check the DUT is installed Android
+		e.IsPingable = s.dutService.IsPingable(ctx, address)
+		if e.IsPingable {
+			e.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, address)
+			e.HasTestImage = !e.HasAndroidDesktopImage
+		}
+
 		// Set the swarming bot status information for the DUT
 		if botList != nil && botList.Items != nil {
 			botInfo, err := getBotStatusInfo(ctx, botList.Items, dut.Hostname)
 			if err == nil && botInfo != nil {
+				e.BotInfo = botInfo
+
 				// We can use the swarming dimensions
 				// to determine the os.
 				// If the DUT is not pingable, it is more accuracy.
-				for _, v := range botInfo.Dimensions {
-					if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
-						e.HasAndroidDesktopImage = true
-						break
+				if !e.IsPingable {
+					for _, v := range botInfo.Dimensions {
+						if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
+							e.HasAndroidDesktopImage = true
+							break
+						}
 					}
+					e.HasTestImage = !e.HasAndroidDesktopImage
 				}
-				e.BotInfo = botInfo
 			} else {
 				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting", dut.Hostname, err)
 			}
-		} else {
-			// If we can't get the bot info, we check the OS
-			// by using command.
-			e.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, e.Address)
 		}
 
 		res = append(res, e)
@@ -1055,8 +1063,6 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	for _, dut := range duts {
 		for _, device := range connectedDevices {
 			if dut.Address == device.IP {
-				dut.IsPingable = device.IsPingable
-				dut.HasTestImage = device.HasTestImage && !dut.HasAndroidDesktopImage
 				dut.MacAddress = device.MACAddress
 				enrolledIPs = append(enrolledIPs, dut.Address)
 				dut.CcdStatus = device.CCDStatus

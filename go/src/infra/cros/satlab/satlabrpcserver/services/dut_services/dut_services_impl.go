@@ -227,7 +227,7 @@ func (d *DUTServicesImpl) pingDUTs(ctx context.Context, potentialIPs []string) (
 
 	// Use `Output` instead of `CombinedOutput` here
 	// because we need to get error code from error.
-	out, err := d.commandExecutor.Output(exec.Command(paths.Fping, args...))
+	out, err := d.commandExecutor.Output(exec.CommandContext(ctx, paths.Fping, args...))
 
 	if err != nil {
 		xerr, ok := err.(*exec.ExitError)
@@ -295,7 +295,7 @@ func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error)
 
 	for _, r := range inactiveIPs {
 		macAddress := ipToMACMap[r]
-		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, HasADImage: false, MACAddress: macAddress})
+		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, HasADImage: false, MACAddress: macAddress, CCDStatus: unknownCCDStatus})
 	}
 
 	return result, nil
@@ -466,6 +466,14 @@ func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string, hasA
 func (d *DUTServicesImpl) CheckAndroidDesktop(ctx context.Context, address string) bool {
 	out, err := d.RunADBShellCommandOnIP(ctx, address, "getprop ro.hardware")
 	if err == nil && strings.Contains(out, "android-desktop") {
+		return true
+	}
+	return false
+}
+
+// IsPingable checks if the IP is pingable
+func (d *DUTServicesImpl) IsPingable(ctx context.Context, address string) bool {
+	if res, err := d.pingDUTs(ctx, []string{address}); err == nil && len(res) == 1 {
 		return true
 	}
 	return false

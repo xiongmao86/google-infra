@@ -57,4 +57,7 @@ type IDUTServices interface {
 
 	// CheckAndroidDesktop checks if there is Android Desktop installed on the DUT
 	CheckAndroidDesktop(ctx context.Context, address string) bool
+
+	// IsPingable checks if the IP is pingable
+	IsPingable(ctx context.Context, address string) bool
 }
