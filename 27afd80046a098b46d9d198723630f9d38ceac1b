@@ -16,6 +16,23 @@
       "message": "(Enabling autosubmit, so that others can submit this CL while I\u0027m OOO as needed to resolve http://b/437885587) \n\nCCing @polarczyk since he was randomly assigned to http://b/437885587 - if all goes well, fixing this issue should mostly be a matter of submitting this CL and using the instructions in http://b/437885587#comment11 to run it. \n\nHowever, we may want to do some local testing of this first just to make sure this won\u0027t cause any issues with our prod data.",
       "revId": "27afd80046a098b46d9d198723630f9d38ceac1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac67d098_606a9456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-11T21:46:03Z",
+      "side": 1,
+      "message": "Please address the comment about the function naming.",
+      "revId": "27afd80046a098b46d9d198723630f9d38ceac1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
