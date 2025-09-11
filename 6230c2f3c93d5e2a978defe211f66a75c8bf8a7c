@@ -51,6 +51,24 @@
       "parentUuid": "769eee2f_a765a902",
       "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4563ca83_f14f89d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-09-11T04:05:27Z",
+      "side": 1,
+      "message": "It would be preferred, though in this case we can\u0027t build rust code so unless upstream provide pretbuilt wheel.",
+      "parentUuid": "5af92a95_e39d3d04",
+      "revId": "6230c2f3c93d5e2a978defe211f66a75c8bf8a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
