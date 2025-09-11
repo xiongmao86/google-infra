@@ -22,6 +22,30 @@
       },
       "revId": "ef14725a03027cb225b898c6ce8dbda3a14439f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55902ef_94059657",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-11T22:46:59Z",
+      "side": 0,
+      "message": "right servo is not used for devboards.",
+      "parentUuid": "7cdb8fe6_5c9a5af9",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 142
+      },
+      "revId": "ef14725a03027cb225b898c6ce8dbda3a14439f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
