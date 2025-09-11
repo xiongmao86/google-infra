@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22d7440_bf459230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T16:20:39Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4a0370c5a46faf001a9a57381a20175bcadced32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba7877f_bdcb5ee2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T16:20:39Z",
+      "side": 1,
+      "message": "please pass timeout as a param and a arg in the exec with default values. in this way if can be adjusted later as needed.",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 591,
+        "endChar": 31
+      },
+      "revId": "4a0370c5a46faf001a9a57381a20175bcadced32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32ccb28_e48d44b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T16:20:39Z",
+      "side": 1,
+      "message": "i think args can be provided as `\"ntpd\", \"-dnq\", \"-p\", ntpServer)` so no need the fmt here.",
+      "range": {
+        "startLine": 593,
+        "startChar": 58,
+        "endLine": 593,
+        "endChar": 94
+      },
+      "revId": "4a0370c5a46faf001a9a57381a20175bcadced32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
