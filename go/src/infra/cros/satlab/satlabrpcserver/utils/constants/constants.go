@@ -23,8 +23,8 @@ const SSHUser = "root"
 // SSHPort the port of DUT
 const SSHPort = "22"
 
-// SSHConnectionTimeout timeout of ssh connection
-const SSHConnectionTimeout = time.Second * 3
+// ConnectionTimeout timeout of ssh connection
+const ConnectionTimeout = time.Second * 3
 
 // SSHRetryDelay retry delay of ssh
 const SSHRetryDelay = time.Millisecond * 300

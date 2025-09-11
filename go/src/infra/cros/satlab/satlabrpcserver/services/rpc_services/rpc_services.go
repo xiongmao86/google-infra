@@ -941,54 +941,69 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 	}
 
 	res := []*pb.Dut{}
+	// use wait group here for run the command on DUT parallel
+	var wg sync.WaitGroup
 
-	for _, dut := range duts {
-		e := &pb.Dut{
-			Name:          dut.Name,
-			Hostname:      dut.Hostname,
-			Pools:         dut.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools,
-			ServoSerial:   dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoSerial(),
-			ServoType:     dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoType(),
-			ServoPort:     dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoPort(),
-			State:         dutstate.ConvertFromUFSState(dut.GetResourceState()).String(),
-			HasPermission: true,
-		}
-
-		address := HostMap[dut.Hostname]
-		e.Address = address
-		for _, asset := range assets {
-			if len(dut.Machines) > 0 {
-				if asset.Name == dut.Machines[0] {
-					e.Model = asset.Model
-					e.Board = asset.Info.BuildTarget
-				}
+	for _, d := range duts {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			r := &pb.Dut{
+				Name:          d.Name,
+				Hostname:      d.Hostname,
+				Pools:         d.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools,
+				ServoSerial:   d.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoSerial(),
+				ServoType:     d.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoType(),
+				ServoPort:     d.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().GetServoPort(),
+				State:         dutstate.ConvertFromUFSState(d.GetResourceState()).String(),
+				HasPermission: true,
 			}
-		}
-		// Set the swarming bot status information for the DUT
-		if botList != nil && botList.Items != nil {
-			botInfo, err := getBotStatusInfo(ctx, botList.Items, dut.Hostname)
-			if err == nil && botInfo != nil {
-				// We can use the swarming dimensions
-				// to determine the os.
-				// If the DUT is not pingable, it is more accuracy.
-				for _, v := range botInfo.Dimensions {
-					if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
-						e.HasAndroidDesktopImage = true
-						break
+
+			address := HostMap[d.Hostname]
+			r.Address = address
+			for _, a := range assets {
+				if len(d.Machines) > 0 {
+					if a.Name == d.Machines[0] {
+						r.Model = a.Model
+						r.Board = a.Info.BuildTarget
 					}
 				}
-				e.BotInfo = botInfo
-			} else {
-				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting", dut.Hostname, err)
 			}
-		} else {
-			// If we can't get the bot info, we check the OS
-			// by using command.
-			e.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, e.Address)
-		}
 
-		res = append(res, e)
+			// Check the DUT is pingable. If it is, then check the DUT is installed Android
+			r.IsPingable = s.dutService.IsPingable(ctx, address)
+			if r.IsPingable {
+				r.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, address)
+				r.HasTestImage = !r.HasAndroidDesktopImage
+			}
+
+			// Set the swarming bot status information for the DUT
+			if botList != nil && botList.Items != nil {
+				botInfo, err := getBotStatusInfo(ctx, botList.Items, d.Hostname)
+				if err == nil && botInfo != nil {
+					r.BotInfo = botInfo
+
+					// We can use the swarming dimensions
+					// to determine the os.
+					// If the DUT is not pingable, it is more accuracy.
+					if !r.IsPingable {
+						for _, v := range botInfo.Dimensions {
+							if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
+								r.HasAndroidDesktopImage = true
+								break
+							}
+						}
+						r.HasTestImage = !r.HasAndroidDesktopImage
+					}
+				} else {
+					logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting, %v", d.Hostname, err)
+				}
+			}
+
+			res = append(res, r)
+		}()
 	}
+	wg.Wait()
 
 	return res, nil
 }
@@ -1055,8 +1070,6 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 	for _, dut := range duts {
 		for _, device := range connectedDevices {
 			if dut.Address == device.IP {
-				dut.IsPingable = device.IsPingable
-				dut.HasTestImage = device.HasTestImage && !dut.HasAndroidDesktopImage
 				dut.MacAddress = device.MACAddress
 				enrolledIPs = append(enrolledIPs, dut.Address)
 				dut.CcdStatus = device.CCDStatus
