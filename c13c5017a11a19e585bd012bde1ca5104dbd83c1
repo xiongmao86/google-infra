@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c78386_582e0955",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "please specify that all pools will be replaced with a provided value.",
+      "range": {
+        "startLine": 60,
+        "startChar": 147,
+        "endLine": 60,
+        "endChar": 148
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d565329_f38bb40a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "nits: maybe split as if one is provided it can confuse user.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105cd6bf_a4be5963",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "please add description of the field for readers to understand. i also do not underdtand what does debugger mean here.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 17
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd91839_155f81e7",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "please add description to explain abrivations for readers.",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 14
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdbc3e1b_d90e60d2",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "please add description here and below.\n\ndoes `gsc` refer to serial and `debugger` refer to the debugger type? what are examples of the values?",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 277,
+        "endChar": 17
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e8722c_b0ce5d76",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "nits: i think that is time to convert it to switch for better readability.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 141
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15fde50_7d3448c6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/asset.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "nits: switch here too and below.",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 141
+      },
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a881f36_b27e0d7c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/devboard.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T17:15:52Z",
+      "side": 1,
+      "message": "echoyang@ as one of the UFS maintainer.\n- do we have something already fro that in UFS? \n- is it look right for you?",
+      "revId": "c13c5017a11a19e585bd012bde1ca5104dbd83c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
