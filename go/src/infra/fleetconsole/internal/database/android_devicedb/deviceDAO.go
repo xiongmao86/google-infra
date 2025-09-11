@@ -4,7 +4,10 @@
 
 package androiddevicedb
 
-import "go.chromium.org/infra/fleetconsole/internal/database/queryutils"
+import (
+	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
+)
 
 // DeviceDAO represents a device as saved in AlloyDB
 type DeviceDAO struct {
@@ -14,11 +17,7 @@ type DeviceDAO struct {
 	State     string
 	HostGroup []string
 	RunTarget string
-	Labels    map[string]*LabelValuesDAO
-}
-
-type LabelValuesDAO struct {
-	Values []string
+	Labels    map[string]*devicesdb.LabelValuesDAO
 }
 
 func (device *DeviceDAO) DeviceAsDBArguments() []any {

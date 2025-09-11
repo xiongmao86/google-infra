@@ -66,7 +66,7 @@ func (builder *InsertBuilder) Build() (*Query, error) {
 
 	var sb strings.Builder
 	sb.WriteString("INSERT INTO \"")
-	sb.WriteString(builder.table.name)
+	sb.WriteString(builder.table.Name)
 	sb.WriteString("\" ( ")
 
 	for i, c := range builder.columns {
