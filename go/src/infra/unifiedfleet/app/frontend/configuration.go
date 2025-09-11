@@ -507,6 +507,11 @@ func (fs *FleetServerImpl) DeleteVlan(ctx context.Context, req *ufsAPI.DeleteVla
 	return &empty.Empty{}, err
 }
 
+// FixVlan fixes a vlan with incorrect IP address allocations.
+func (fs *FleetServerImpl) FixVlan(ctx context.Context, req *ufsAPI.FixVlanRequest) (*ufsAPI.FixVlanResponse, error) {
+	return controller.FixVlan(ctx, req)
+}
+
 // ImportOSVlans imports the ChromeOS vlans, ips and dhcp configs.
 func (fs *FleetServerImpl) ImportOSVlans(ctx context.Context, req *ufsAPI.ImportOSVlansRequest) (response *status.Status, err error) {
 	es, err := external.GetServerInterface(ctx)

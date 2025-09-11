@@ -368,6 +368,74 @@ func ReplaceVlan(ctx context.Context, oldVlan *ufspb.Vlan, newVlan *ufspb.Vlan) 
 	return nil, nil
 }
 
+// FixVlan fixes a list of vlans with incomplete IP address allocations.
+// See b/437885587 for context.
+func FixVlan(ctx context.Context, req *ufsAPI.FixVlanRequest) (*ufsAPI.FixVlanResponse, error) {
+	res := &ufsAPI.FixVlanResponse{}
+	for _, vlanName := range req.GetNames() {
+		if err := fixSingleVlan(ctx, vlanName); err != nil {
+			res.Results = append(res.Results, &ufsAPI.VlanFixResult{
+				Name:   vlanName,
+				Status: status.Convert(err).Proto(),
+			})
+		} else {
+			res.Results = append(res.Results, &ufsAPI.VlanFixResult{
+				Name: vlanName,
+			})
+		}
+	}
+	return res, nil
+}
+
+// fixSingleVlan fixes a vlan with incomplete IP address allocations.
+func fixSingleVlan(ctx context.Context, vlanName string) error {
+	vlan, err := configuration.GetVlan(ctx, vlanName)
+	if err != nil {
+		return errors.Fmt("error getting vlan %s: %w", vlanName, err)
+	}
+	if err := util.CheckPermission(ctx, util.NetworksUpdate, vlan.GetRealm()); err != nil {
+		return err
+	}
+	allIPs, _, _, _, _, err := util.ParseVlan(
+		vlan.GetName(),
+		vlan.GetVlanAddress(),
+		stringOr(vlan.GetFreeStartIp(), vlan.GetFreeStartIpv4Str()),
+		stringOr(vlan.GetFreeEndIp(), vlan.GetFreeEndIpv4Str()),
+	)
+	if err != nil {
+		return errors.Fmt("error parsing vlan %s: %w", vlanName, err)
+	}
+	existingIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"vlan": vlanName})
+	if err != nil {
+		return errors.Fmt("error getting existing ips for vlan %s: %w", vlanName, err)
+	}
+
+	// Ensure that we don't overwrite existing IPs in a VLAN.
+	existingIPMap := make(map[string]bool)
+	for _, ip := range existingIPs {
+		existingIPMap[ip.GetId()] = true
+	}
+	var newIPs []*ufspb.IP
+	for _, ip := range allIPs {
+		if !existingIPMap[ip.GetId()] {
+			newIPs = append(newIPs, ip)
+		}
+	}
+	if len(newIPs) == 0 {
+		return nil
+	}
+
+	for i := 0; i < len(newIPs); i += util.OperationPageSize {
+		end := util.Min(i+util.OperationPageSize, len(newIPs))
+		chunk := newIPs[i:end]
+		_, err := configuration.BatchUpdateIPs(ctx, chunk)
+		if err != nil {
+			return errors.Fmt("error updating ips for vlan %s in chunk [%d:%d]: %w", vlanName, i, end, err)
+		}
+	}
+	return nil
+}
+
 // validateCreateVlan validates if a vlan can be created
 func validateCreateVlan(ctx context.Context, vlan *ufspb.Vlan) error {
 	if err := util.CheckPermission(ctx, util.NetworksCreate, vlan.GetRealm()); err != nil {
