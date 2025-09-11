@@ -1008,6 +1008,20 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'ruff',
+            '0.13.0',
+            packaged=[
+                'mac-arm64-py3.11',
+                'manylinux-x64-py3.11',
+                'windows-x64-py3.11',
+            ],
+            skip_plat=[
+                'linux-armv6-py3.11',
+                'linux-arm64-py3.11',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'yarl',
             '1.8.1',
             packaged=(),
