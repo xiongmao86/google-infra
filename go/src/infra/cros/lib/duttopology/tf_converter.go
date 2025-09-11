@@ -19,7 +19,7 @@ type TradefedConfig struct {
 	CombinedParams []string
 }
 
-func NewTradefedConfig(serials []string, lsnexuses []*labapi.IpEndpoint) *TradefedConfig {
+func NewTradefedConfig(serials []string, lsnexuses []*labapi.IpEndpoint, servos []*labapi.Servo) *TradefedConfig {
 	tr := &TradefedConfig{
 		CMDParams:      []string{},
 		CombinedParams: []string{},
@@ -41,6 +41,21 @@ func NewTradefedConfig(serials []string, lsnexuses []*labapi.IpEndpoint) *Tradef
 		tr.CombinedParams = append(tr.CombinedParams,
 			fmt.Sprintf("%s lsnexus_primary.host=%s", invocationDataParam, lsnexus.GetAddress()),
 			fmt.Sprintf("%s lsnexus_primary.port=%d", invocationDataParam, lsnexus.GetPort()),
+		)
+	}
+	// Servo is provided temporarily as testing is planned to be moved to LsNexus.
+	for _, servo := range servos {
+		addr := servo.GetServodAddress()
+		if addr.GetAddress() == "" || addr.GetPort() == 0 {
+			continue
+		}
+		tr.CMDParams = append(tr.CMDParams,
+			invocationDataParam, fmt.Sprintf("servo.host=%s", addr.GetAddress()),
+			invocationDataParam, fmt.Sprintf("servo.port=%d", addr.GetPort()),
+		)
+		tr.CombinedParams = append(tr.CombinedParams,
+			fmt.Sprintf("%s servo.host=%s", invocationDataParam, addr.GetAddress()),
+			fmt.Sprintf("%s servo.port=%d", invocationDataParam, addr.GetPort()),
 		)
 	}
 	return tr

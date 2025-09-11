@@ -6,7 +6,6 @@
 package driver
 
 import (
-	"fmt"
 	"log"
 	"strings"
 
@@ -47,15 +46,7 @@ func BuildCustomTestCommand(logger *log.Logger, testType string, tests []*api.Te
 	if servo != nil && servo.GetState() != labapi.PeripheralState_BROKEN {
 		lsnexuses = append(lsnexuses, lsnexus)
 	}
-	tf := duttopology.NewTradefedConfig(serials, lsnexuses)
+	tf := duttopology.NewTradefedConfig(serials, lsnexuses, []*labapi.Servo{servo})
 	cmd = append(cmd, tf.CMDParams...)
-
-	// Servo is provided temporarily as testing is planned to be moved to LsNexus.
-	if servo != nil && servo.ServodAddress != nil && servo.ServodAddress.Address != "" && servo.ServodAddress.Port != 0 {
-		cmd = append(cmd,
-			"--invocation-data", fmt.Sprintf("servo.host=%s", servo.ServodAddress.Address),
-			"--invocation-data", fmt.Sprintf("servo.port=%d", servo.ServodAddress.Port),
-		)
-	}
 	return cmd
 }
