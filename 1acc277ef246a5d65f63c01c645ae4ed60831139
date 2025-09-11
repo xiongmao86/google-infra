@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d681799e_f28e23f6",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-11T19:21:06Z",
+      "side": 1,
+      "message": "nit: the function is little bit long, suggest creating some helpers to improve readability.",
+      "revId": "1acc277ef246a5d65f63c01c645ae4ed60831139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3d5534_e90a47fc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/vlan.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-11T19:21:06Z",
+      "side": 1,
+      "message": "The name could be more specific, e.g. FixVlanIPs",
+      "revId": "1acc277ef246a5d65f63c01c645ae4ed60831139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74179e03_db27a389",
