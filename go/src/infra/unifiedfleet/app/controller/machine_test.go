@@ -1076,7 +1076,6 @@ func TestUpdateMachine(t *testing.T) {
 						Manufacturer:  "test-man",
 						BuildTarget:   "test-target",
 						Model:         "test-model",
-						Phase:         "test-phase",
 						Revision:      "test-revision",
 						ChipId:        "test-chip-id",
 						Imei1:         "test-imei1",
@@ -1106,7 +1105,6 @@ func TestUpdateMachine(t *testing.T) {
 						Manufacturer:  "test-man-1",
 						BuildTarget:   "test-target-1",
 						Model:         "test-model-1",
-						Phase:         "test-phase-1",
 						Revision:      "test-revision-1",
 						ChipId:        "test-chip-id-1",
 						Imei1:         "test-imei1-1",
@@ -1130,7 +1128,6 @@ func TestUpdateMachine(t *testing.T) {
 				"admDeviceType",
 				"admBuildTarget",
 				"admModel",
-				"attached_device.phase",
 				"attached_device.revision",
 				"attached_device.chip_id",
 				"attached_device.imei1",
@@ -1147,7 +1144,6 @@ func TestUpdateMachine(t *testing.T) {
 			assert.That(t, resp.GetAttachedDevice().GetManufacturer(), should.Equal("test-man-1"))
 			assert.That(t, resp.GetAttachedDevice().GetBuildTarget(), should.Equal("test-target-1"))
 			assert.That(t, resp.GetAttachedDevice().GetModel(), should.Equal("test-model-1"))
-			assert.That(t, resp.GetAttachedDevice().GetPhase(), should.Equal("test-phase-1"))
 			assert.That(t, resp.GetAttachedDevice().GetRevision(), should.Equal("test-revision-1"))
 			assert.That(t, resp.GetAttachedDevice().GetChipId(), should.Equal("test-chip-id-1"))
 			assert.That(t, resp.GetAttachedDevice().GetImei1(), should.Equal("test-imei1-1"))

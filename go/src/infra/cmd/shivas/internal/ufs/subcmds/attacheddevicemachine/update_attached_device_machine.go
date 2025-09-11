@@ -55,7 +55,6 @@ func updateADMCommandRun() subcommands.CommandRun {
 	c.Flags.StringVar(&c.deviceType, "devicetype", "", "The device type for this attached device machine. "+cmdhelp.AttachedDeviceTypeHelpText)
 	c.Flags.StringVar(&c.buildTarget, "build-target", "", "The build target for this attached device machine. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.model, "model", "", "The model for this attached device machine. "+cmdhelp.ClearFieldHelpText)
-	c.Flags.StringVar(&c.phase, "phase", "", "The phase for this attached device machine. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.revision, "revision", "", "The revision for this attached device machine. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.chipId, "chip-id", "", "The chip id for this attached device machine. "+cmdhelp.ClearFieldHelpText)
 	c.Flags.StringVar(&c.imei1, "imei1", "", "IMEI 1 for this attached device machine. "+cmdhelp.ClearFieldHelpText)
@@ -88,7 +87,6 @@ type updateAttachedDeviceMachine struct {
 	deviceType    string
 	buildTarget   string
 	model         string
-	phase         string
 	revision      string
 	chipId        string
 	imei1         string
@@ -163,7 +161,6 @@ func (c *updateAttachedDeviceMachine) innerRun(a subcommands.Application, args [
 			"devicetype":     ufsUtil.AttachedDeviceDeviceTypePath,
 			"build-target":   ufsUtil.AttachedDeviceBuildTargetPath,
 			"model":          ufsUtil.AttachedDeviceModelPath,
-			"phase":          ufsUtil.AttachedDevicePhasePath,
 			"revision":       ufsUtil.AttachedDeviceRevisionPath,
 			"chip-id":        ufsUtil.AttachedDeviceChipIdPath,
 			"imei1":          ufsUtil.AttachedDeviceImei1Path,
@@ -234,11 +231,6 @@ func (c *updateAttachedDeviceMachine) parseArgs(machine *ufspb.Machine) {
 		machine.GetAttachedDevice().Model = ""
 	} else {
 		machine.GetAttachedDevice().Model = c.model
-	}
-	if c.phase == utils.ClearFieldValue {
-		machine.GetAttachedDevice().Phase = ""
-	} else {
-		machine.GetAttachedDevice().Phase = c.phase
 	}
 	if c.revision == utils.ClearFieldValue {
 		machine.GetAttachedDevice().Revision = ""
@@ -319,9 +311,6 @@ func (c *updateAttachedDeviceMachine) validateArgs() error {
 		if len(c.tags) > 0 {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-tags' cannot be specified at the same time.")
 		}
-		if c.phase != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-phase' cannot be specified at the same time.")
-		}
 		if c.revision != "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nThe JSON mode is specified. '-revision' cannot be specified at the same time.")
 		}
@@ -357,7 +346,7 @@ func (c *updateAttachedDeviceMachine) validateArgs() error {
 		if c.zoneName == "" && c.manufacturer == "" && c.serialNumber == "" &&
 			c.deviceType == "" && c.buildTarget == "" && c.model == "" &&
 			c.rackName == "" && c.state == "" && len(c.tags) == 0 &&
-			c.phase == "" && c.revision == "" && c.chipId == "" &&
+			c.revision == "" && c.chipId == "" &&
 			c.imei1 == "" && c.imei2 == "" && c.batteryStatus == "" &&
 			c.storageMan == "" && c.storageCap == "" && len(c.simTypes) == 0 &&
 			c.simEid == "" && c.state == "" {
