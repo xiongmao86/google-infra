@@ -21,6 +21,7 @@ func TestIsKnownScheme(t *testing.T) {
 			assert.Loosely(t, isKnownScheme(gtestScheme), should.BeTrue)
 			assert.Loosely(t, isKnownScheme(pyunitScheme), should.BeTrue)
 			assert.Loosely(t, isKnownScheme(deqpScheme), should.BeTrue)
+			assert.Loosely(t, isKnownScheme(xctestScheme), should.BeTrue)
 			assert.Loosely(t, isKnownScheme(flatScheme), should.BeTrue)
 			assert.Loosely(t, isKnownScheme(singleScheme), should.BeTrue)
 		})
@@ -115,6 +116,24 @@ func TestParseTestIDAsScheme(t *testing.T) {
 				testID := "test_package.GenerateCodeCacheTest"
 				_, err := parseTestIDAsScheme(testID, pyunitScheme)
 				assert.Loosely(t, err, should.ErrLike("python unit test ID \"test_package.GenerateCodeCacheTest\" does not match expected format"))
+			})
+		})
+
+		t.Run("xctest scheme", func(t *ftt.Test) {
+			t.Run("valid", func(t *ftt.Test) {
+				testID := "ToolbarTestCase/testToolbarOmniboxTyping"
+				expected := &sinkpb.TestIdentifier{
+					FineName:           "ToolbarTestCase",
+					CaseNameComponents: []string{"testToolbarOmniboxTyping"},
+				}
+				actual, err := parseTestIDAsScheme(testID, xctestScheme)
+				assert.NoErr(t, err)
+				assert.Loosely(t, actual, should.Match(expected))
+			})
+			t.Run("invalid", func(t *ftt.Test) {
+				testID := "ToolbarTestCase/A/testToolbarOmniboxTyping"
+				_, err := parseTestIDAsScheme(testID, xctestScheme)
+				assert.Loosely(t, err, should.ErrLike("xctext test ID \"ToolbarTestCase/A/testToolbarOmniboxTyping\" does not match expected format"))
 			})
 		})
 
