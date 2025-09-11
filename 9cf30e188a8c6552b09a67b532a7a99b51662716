@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22e7c91_029fc05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-11T09:10:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00c01f79_4dbe1ab6",
+      "revId": "9cf30e188a8c6552b09a67b532a7a99b51662716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e73e5c_6a1361dc",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-10T17:19:24Z",
       "side": 1,
       "message": "please add description to explain what does function do for reader.",
+      "revId": "9cf30e188a8c6552b09a67b532a7a99b51662716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1b59c7_24dcaa99",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-11T09:10:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e73e5c_6a1361dc",
       "revId": "9cf30e188a8c6552b09a67b532a7a99b51662716",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
