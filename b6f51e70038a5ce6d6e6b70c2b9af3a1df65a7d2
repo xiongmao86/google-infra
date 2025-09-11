@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d368073_d508530d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T09:10:55Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b6f51e70038a5ce6d6e6b70c2b9af3a1df65a7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0ffd1d_37edcb93",
+        "filename": "infra/tools/dockerbuild/wheels.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-09-11T09:10:55Z",
+      "side": 1,
+      "message": "same again: it seems newer wheels only provide manylinux for arm.",
+      "revId": "b6f51e70038a5ce6d6e6b70c2b9af3a1df65a7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
