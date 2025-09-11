@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c48d0f_9683653a",
+        "filename": "go/src/infra/cros/cmd/dt-converter/internal/converter/converter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-11T17:22:54Z",
+      "side": 1,
+      "message": "nit:\n\n    if servo :\u003d dut.GetChromeos().GetServo(); servo !\u003d nil {\n        ....\n    }",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "3ed44ff103ef86740904d5f5dfe7b732a95f347c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
