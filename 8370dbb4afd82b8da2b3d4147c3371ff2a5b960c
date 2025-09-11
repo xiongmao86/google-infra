@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf955d7_ed6da5ce",
+        "filename": "3pp/nodejs-static/install.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-09-11T17:07:50Z",
+      "side": 1,
+      "message": "@fancl@chromium.org Hey Chenlin, I\u0027m trying to build nodejs but I seem to run into unending issues with the docker image being to old to build nodejs either (about 10 CFLAGS defines in I gave up). You mentioned in the [doc](https://docs.google.com/document/d/1qj0g4V93UySD15x0ltWeS56TZFfQLBUZkoxTSxczaQw/edit?disco\u003dAAABpX-m3IY) that you might be able to get no_docker_env working again. Is that still a possibility?",
+      "revId": "8370dbb4afd82b8da2b3d4147c3371ff2a5b960c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
