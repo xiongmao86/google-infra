@@ -16,6 +16,7 @@ const (
 	gtestScheme  = "gtest"
 	pyunitScheme = "pyunit"
 	deqpScheme   = "deqp"
+	xctestScheme = "xctest"
 	flatScheme   = "flat"
 	singleScheme = "single"
 )
@@ -28,7 +29,7 @@ var pythonTestIDRE = regexp.MustCompile(`^(.+)\.([^.]+)\.([^.]+)$`)
 // knows to parse.
 func isKnownScheme(scheme string) bool {
 	switch scheme {
-	case gtestScheme, pyunitScheme, deqpScheme, flatScheme, singleScheme:
+	case gtestScheme, pyunitScheme, deqpScheme, xctestScheme, flatScheme, singleScheme:
 		return true
 	default:
 		return false
@@ -56,6 +57,12 @@ func parseTestIDAsScheme(testID string, scheme string) (*sinkpb.TestIdentifier, 
 		structuredTestID, err = parsePythonUnitTestID(testID)
 		if err != nil {
 			return nil, fmt.Errorf("parsing Python unit test ID: %w", err)
+		}
+	case xctestScheme:
+		var err error
+		structuredTestID, err = parseXCTestID(testID)
+		if err != nil {
+			return nil, fmt.Errorf("parsing xctext test ID: %w", err)
 		}
 	case flatScheme:
 		structuredTestID = asFlatTestID(testID)
@@ -118,6 +125,24 @@ func parsePythonUnitTestID(testID string) (*sinkpb.TestIdentifier, error) {
 
 	return nil, fmt.Errorf("python unit test ID %q does not match expected format %s", testID, pythonTestIDRE)
 
+}
+
+// parseXCTestID converts a raw test ID to one suitable for the ResultDB scheme "xctest"
+// (for XCode tests).
+func parseXCTestID(testID string) (*sinkpb.TestIdentifier, error) {
+	parts := strings.Split(testID, "/")
+	if len(parts) != 2 {
+		return nil, fmt.Errorf("xctext test ID %q does not match expected format", testID)
+	}
+
+	className := parts[0]
+	methodName := parts[1]
+
+	structuredID := &sinkpb.TestIdentifier{
+		FineName:           className,
+		CaseNameComponents: []string{methodName},
+	}
+	return structuredID, nil
 }
 
 // asFlatTestID converts a raw test ID to one suitable for the scheme "flat".
