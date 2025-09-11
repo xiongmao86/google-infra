@@ -2845,7 +2845,9 @@ plans:
             - name: Is OpenWrt ('wifi_router_device_type_in_list') (RUN_ONCE)
           dependencies:
             - name: Fetch OpenWrt OS image build info from device ('wifi_router_openwrt_fetch_build_info')
-            - name: Fetch OpenWrt image config from GCS ('wifi_router_openwrt_fetch_config') (RUN_ONCE)
+            - name: Fetch OpenWrt image config from GCS ('wifi_router_openwrt_fetch_config')
+              recoveries:
+                - name: Sync time on device ('wifi_router_openwrt_sync_time')
             - name: Identify expected OS image for this OpenWrt device ('wifi_router_openwrt_identify_expected_image') (RUN_ONCE)
             - name: Device has expected OpenWrt OS image ('wifi_router_openwrt_has_expected_image')
               recoveries:
