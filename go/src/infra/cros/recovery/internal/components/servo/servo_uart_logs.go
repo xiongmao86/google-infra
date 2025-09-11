@@ -94,7 +94,7 @@ func SaveUartStreamToFiles(ctx context.Context, servod components.Servod, dirPat
 			log.Debugf(ctx, "UART console %q is not applicable.", uartConsole)
 			continue
 		}
-		contextFile := fmt.Sprintf("%s_uart.content", uartConsole)
+		contextFile := fmt.Sprintf("%s_uart.txt", uartConsole)
 		filePath := filepath.Join(dirPath, contextFile)
 		log.Debugf(ctx, "Content of stream for %q", uartConsole)
 		if err := saveUARTConsoleContext(ctx, content, filePath); err != nil {
