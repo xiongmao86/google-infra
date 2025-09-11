@@ -376,7 +376,7 @@ This metadata is used to connect things in the generated file to the thing
 in the Mojom file which generated it. This is made possible by annotations
 added to the generated file by the Mojo compiler.
 
-&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#501)(self, copy, revision, kzip_path=None, ignore=None):**
+&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#500)(self, copy, revision, kzip_path=None, ignore=None):**
 
 Check out the generated files repo and sync the generated files
    into this checkout.
@@ -410,11 +410,11 @@ Args:
   checkout_dir: The directory where code is checked out. If not specified,
     use checkout_dir initialized in path module by default
 
-&mdash; **def [clone\_clang\_tools](/recipes/recipe_modules/codesearch/api.py#210)(self, clone_dir):**
+&mdash; **def [clone\_clang\_tools](/recipes/recipe_modules/codesearch/api.py#209)(self, clone_dir):**
 
 Clone chromium/src clang tools.
 
-&mdash; **def [create\_and\_upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#313)(self, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
+&mdash; **def [create\_and\_upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#312)(self, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
 
 Create the kythe index pack and upload it to google storage.
 Legacy wrapper around create_kythe_index_pack and upload_kythe_index_pack.
@@ -433,7 +433,7 @@ Args:
 Returns:
   Path to the generated index pack.
 
-&mdash; **def [create\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#349)(self, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
+&mdash; **def [create\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#348)(self, clang_target_arch: Optional[str]=None, checkout_dir: Optional[config_types.Path]=None):**
 
 Create the kythe index pack.
 
@@ -457,7 +457,7 @@ using cipd and returns its root directory.
 
 &mdash; **def [get\_config\_defaults](/recipes/recipe_modules/codesearch/api.py#26)(self):**
 
-&mdash; **def [run\_clang\_tool](/recipes/recipe_modules/codesearch/api.py#219)(self, clang_dir: Optional[config_types.Path]=None, run_dirs: Optional[Iterable[config_types.Path]]=None, target_architecture: Optional[str]=None):**
+&mdash; **def [run\_clang\_tool](/recipes/recipe_modules/codesearch/api.py#218)(self, clang_dir: Optional[config_types.Path]=None, run_dirs: Optional[Iterable[config_types.Path]]=None, target_architecture: Optional[str]=None):**
 
 Download and run the clang tool.
 
@@ -466,7 +466,7 @@ Args:
   run_dirs: Dirs in which to run the clang tool.
   target_architecture: If given, the architecture to transpile for.
 
-&mdash; **def [run\_kzip\_merge](/recipes/recipe_modules/codesearch/api.py#181)(self, \*kzip_inputs):**
+&mdash; **def [run\_kzip\_merge](/recipes/recipe_modules/codesearch/api.py#180)(self, \*kzip_inputs):**
 
 Merges multiple kzips into a single kzip.
 The kzips are assumed to all be protobuf-encoded.
@@ -477,12 +477,12 @@ adequate, as the merge will be performed as a discrete serial step.
 Args:
   kzip_inputs: Paths to kzip files to merge.
 
-&mdash; **def [run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/api.py#115)(self, source_dir: config_types.Path):**
+&mdash; **def [run\_rust\_project\_extractor](/recipes/recipe_modules/codesearch/api.py#114)(self, source_dir: config_types.Path):**
 
 Runs the kythe rust-project.json extractor.
     
 
-&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#408)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
+&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#407)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
 
 Upload the given kythe index pack to google storage.
 
