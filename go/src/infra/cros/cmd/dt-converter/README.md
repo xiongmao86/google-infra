@@ -49,6 +49,47 @@ dt-converter convert -unit <unit_name> -labservice <labservice_address> [-mh] [-
 dt-converter convert -unit chromeos8-row28-rack17-host6 -labservice localhost:1485 -tf -mh -lsnexus chromeos8-row28-rack17-host6=localhost:9100 -logdir /tmp -config_name=my.ha 2>/dev/null
 ```
 
+Expected output like
+
+```bash
+-s chromeos8-row28-rack17-host6:5555
+--invocation-data lsnexus_primary.host=localhost
+--invocation-data lsnexus_primary.port=9100
+--invocation-data servo.host=chromeos8-row28-rack17-labstation
+--invocation-data servo.port=9906
+-c /tmp/my.ha
+```
+
+And content of `/tmp/my.ha` is.
+
+```yaml
+TestBeds:
+- Name: LocalTestBed
+  TestParams:
+    lsnexus_chromeos8-row28-rack17-host6: localhost:9100
+    servod_chromeos8-row28-rack17-host6: chromeos8-row28-rack17-labstation:9906
+  Controllers:
+    OpenWrtDevice:
+    - hostname: chromeos8-row28-rack17-host6-router
+    - hostname: chromeos8-row28-rack17-host6-pcap
+    AndroidDevice:
+    - serial: chromeos8-row28-rack17-host6:5555
+      role: source_device
+    BtReferenceDevice:
+    - hostname: chromeos8-row28-rack17-host6-btpeer1
+      username: root
+      password: test0000
+    - hostname: chromeos8-row28-rack17-host6-btpeer2
+      username: root
+      password: test0000
+    - hostname: chromeos8-row28-rack17-host6-btpeer3
+      username: root
+      password: test0000
+    - hostname: chromeos8-row28-rack17-host6-btpeer4
+      username: root
+      password: test0000
+```
+
 ## Push to prod
 
 ```bash
