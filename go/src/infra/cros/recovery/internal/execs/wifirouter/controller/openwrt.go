@@ -583,3 +583,13 @@ func (c *OpenWrtRouterController) validateImageArchivePath(imageArchiveGCSPath s
 	}
 	return nil
 }
+
+// SyncTime syncs the time on the OpenWrt router to the NTP server.
+// Required for the router to be able to communicate with Google services.
+func (c *OpenWrtRouterController) SyncTime(ctx context.Context, ntpServer string, timeout time.Duration) error {
+	log.Infof(ctx, "Syncing time on OpenWrt router with NTP server %q", ntpServer)
+	if _, err := c.sshRunner.Run(ctx, timeout, "ntpd", "-dnq", "-p", ntpServer); err != nil {
+		return errors.Annotate(err, "failed to sync time on OpenWrt router").Err()
+	}
+	return nil
+}
