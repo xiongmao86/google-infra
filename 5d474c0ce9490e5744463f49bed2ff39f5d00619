@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b26f4ca_d343d2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-09-11T19:10:37Z",
+      "side": 1,
+      "message": "I have b/439858344 open to make configuration of this value external to PARIS.",
+      "revId": "5d474c0ce9490e5744463f49bed2ff39f5d00619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
