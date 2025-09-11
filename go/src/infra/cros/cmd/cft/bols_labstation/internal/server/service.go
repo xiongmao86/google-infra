@@ -550,15 +550,13 @@ func (s *service) GetServodVersion(ctx context.Context, req *bols.GetServodVersi
 // EchoServod calls echo method of servod.
 func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (*bols.EchoServodResponse, error) {
 	s.logger.Println("Receive EchoServod Request")
-	port := req.GetStationId().GetServodPort()
 	echo := req.GetEcho()
-	// Per requirement, labstation always communicates with servod on localhost.
-	host := "localhost"
-	rpsn, err := xmlrpc.EchoServod(ctx, host, port, echo)
+	cl := xmlrpcClient(req.GetStationId())
+	rpsn, err := xmlrpc.EchoServod(ctx, cl, echo)
 	if err != nil {
 		return nil, s.logAndReturnErr(
 			fmt.Errorf("failed to send echo request to servod at port %d: %w",
-				port, err))
+				req.GetStationId().GetServodPort(), err))
 	}
 	s.logger.Println("Served EchoServod Request Successfully")
 	return rpsn, nil

@@ -651,11 +651,13 @@ func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*b
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
+
 	rpsn, err := xmlrpc.GetServod(ctx, cl, req.GetControl())
 	if err != nil {
 		return nil, s.logAndReturnErrorf("failed to send get %s request to servod at port %d: %w",
 			req.GetControl(), req.GetStationId().GetServodPort(), err)
 	}
+
 	s.logger.Println("Served GetServod Request Successfully")
 	return rpsn, nil
 }
@@ -674,6 +676,7 @@ func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*b
 		return nil, s.logAndReturnErrorf("failed to send set %s request to servod at port %d: %w",
 			control, req.GetStationId().GetServodPort(), err)
 	}
+
 	s.logger.Println("Served SetServod Request Successfully")
 	return rpsn, nil
 }
@@ -695,24 +698,19 @@ func (s *service) GetServodVersion(ctx context.Context, req *bols.GetServodVersi
 
 func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (*bols.EchoServodResponse, error) {
 	s.logger.Println("Receive EchoServod Request")
-	containerName := req.GetStationId().GetContainerName()
-	port := req.GetStationId().GetServodPort()
 	echo := req.GetEcho()
-	c, err := s.dockerClient(ctx, containerName)
+
+	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to create docker client: %w", err)
+		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
 	}
 
-	ipAddress, err := c.IPAddress(ctx, containerName)
+	rpsn, err := xmlrpc.EchoServod(ctx, cl, echo)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to get IP address for container %q: %w", containerName, err)
+		return nil, s.logAndReturnErrorf("failed to send echo request to servod at port %d: %w",
+			req.GetStationId().GetServodPort(), err)
 	}
 
-	rpsn, err := xmlrpc.EchoServod(ctx, ipAddress, port, echo)
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to send echo request to servod at %s:%d: %w",
-			ipAddress, port, err)
-	}
 	s.logger.Println("Served EchoServod Request Successfully")
 	return rpsn, nil
 }
