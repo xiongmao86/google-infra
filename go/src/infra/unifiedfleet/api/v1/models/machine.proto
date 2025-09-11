@@ -164,6 +164,7 @@ enum ChromeOSDeviceType {
     DEVICE_CHROMEBOOK = 1;
     DEVICE_LABSTATION = 2;
     DEVICE_SERVO = 3;
+    DEVICE_DEVBOARD = 4;
 }
 
 // AttachedDevice refers to attached devices in the labs.
@@ -232,12 +233,18 @@ enum AttachedDeviceType {
 
 // Devboard refers to development boards for component firmware testing.
 //
-// Next Tag: 2
+// Next Tag: 7
 message Devboard {
   oneof board {
     Andreiboard andreiboard = 1;
     Icetower icetower = 2;
     Dragonclaw dragonclaw = 3;
+    // GSC Dauntless
+    Dt dt = 4;
+    // GSC Nuovotitan
+    Nt nt = 5;
+    // GSC H1
+    H1 h1 = 6;
   }
 }
 
@@ -264,6 +271,33 @@ message Icetower {
 message Dragonclaw {
   // Fingerprint module ID.
   string fingerprint_id = 1;
+}
+
+// GSC dt devboard
+// Next Tag: 3
+message Dt {
+  // Debugger serial
+  string debugger = 1;
+  // GSC serial
+  string gsc = 2;
+}
+
+// GSC nt devboard
+// Next Tag: 3
+message Nt {
+  // Debugger serial
+  string debugger = 1;
+  // GSC serial
+  string gsc = 2;
+}
+
+// GSC h1 devboard
+// Next Tag: 3
+message H1 {
+  // Debugger serial
+  string debugger = 1;
+  // GSC serial
+  string gsc = 2;
 }
 
 // ServerMachine refers to a host device that connects to many testing devices.
