@@ -67,6 +67,18 @@ func CreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *
 				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called CreateLabstation. Hostname: %s", z, machinelse.GetHostname())
 				machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hostname = machinelse.GetHostname()
 				return CreateLabstation(ctx, machinelse)
+			case *ufspb.ChromeOSDeviceLSE_Devboard:
+				// The machinelse update is of type chromeos dut
+				logging.Debugf(ctx, "CreateMachineLSE[%T]: Called createDevboard", z)
+				// Capture results for Pub/Sub publishing attempt. Err is not handled here
+				// as it will be handled by the caller.
+				machineLSE, err := CreateDevboard(ctx, machinelse)
+
+				if err == nil {
+					publishLSEsEvent(ctx, "CreateMachineLSE", machineLSE)
+				}
+
+				return machineLSE, err
 			case nil:
 				logging.Errorf(ctx, "CreateMachineLSE[%T]: Expected ChromeOSDeviceLSE to be set", y)
 				return nil, status.Error(codes.InvalidArgument, "Unexpected ChromeOSDeviceLSE type. ChromeOSDeviceLSE is nil")
@@ -1538,6 +1550,11 @@ func validateUpdateMachineLSEPoolNames(ctx context.Context, machinelse *ufspb.Ma
 		pools = machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()
 	}
 
+	// If its a Devboard
+	if machinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
+		pools = machinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetPools()
+	}
+
 	for _, poolName := range pools {
 		if poolName != "" && !util.PoolNameRegex.MatchString(poolName) {
 			return status.Errorf(codes.InvalidArgument, "Invalid Pool Name %s", poolName)
@@ -2546,6 +2563,10 @@ func processUpdateMachineLSEDevboardUpdateMask(ctx context.Context, oldMachineLs
 				oldPools = util.RemoveStringEntry(oldPools, p)
 			}
 			oldDevboard.Pools = oldPools
+		case util.DevboardDtDebuggerPath, util.DevboardNtDebuggerPath, util.DevboardH1DebuggerPath:
+			oldDevboard.Debugger = newDevboard.Debugger
+		case util.DevboardDtGscPath, util.DevboardNtGscPath, util.DevboardH1GscPath:
+			oldDevboard.Gsc = newDevboard.Gsc
 		}
 	}
 	// return existing/old machinelse with new updated values.
