@@ -69,7 +69,7 @@ func TestSSHConnectionShouldWork(t *testing.T) {
 			cssh.Password(fake.Password),
 		},
 		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
+		Timeout:         constants.ConnectionTimeout,
 	}
 
 	sshConnector := New(0, time.Second)
@@ -133,7 +133,7 @@ func TestSSHConnectionShouldFailWhenReachContextTimeout(t *testing.T) {
 			cssh.Password(fake.Password),
 		},
 		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         constants.SSHConnectionTimeout,
+		Timeout:         constants.ConnectionTimeout,
 	}
 
 	sshConnector := New(0, time.Second)

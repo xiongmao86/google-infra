@@ -82,3 +82,9 @@ func (m *MockDUTServices) RunADBShellCommandOnIP(ctx context.Context, IP string,
 	args := m.Called(ctx, IP)
 	return args.String(0), args.Error(1)
 }
+
+// IsPingable checks if the IP is pingable
+func (m *MockDUTServices) IsPingable(ctx context.Context, address string) bool {
+	args := m.Called(ctx, address)
+	return args.Get(0).(bool)
+}

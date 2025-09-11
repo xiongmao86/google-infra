@@ -1162,6 +1162,7 @@ func TestListEnrolledDutsShouldSuccess(t *testing.T) {
 	s := createMockServer(t)
 	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(nil, nil)
 	s.dutService.(*mk.MockDUTServices).On("CheckAndroidDesktop", ctx, mock.Anything).Return(false)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, mock.Anything).Return(false)
 
 	s.commandExecutor = shivasTestHelper(true)
 	req := &pb.ListEnrolledDutsRequest{}
@@ -1236,6 +1237,7 @@ func TestListConnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 	s.dutService.(*mk.MockDUTServices).On("GetServoSerial", ctx, "192.168.231.2", mock.Anything, mock.Anything).Return(true, "SERVOSERIAL", nil)
 	s.buildService.(*build_service.MockBuildService).On("ListBuildTargets", ctx).Return([]string{}, nil)
 	s.dutService.(*mk.MockDUTServices).On("CheckAndroidDesktop", ctx, mock.Anything).Return(false)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, mock.Anything).Return(true)
 
 	s.commandExecutor = shivasTestHelper(true)
 
@@ -1315,6 +1317,7 @@ func TestListDisconnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 	s.dutService.(*mk.MockDUTServices).On("GetServoSerial", ctx, "192.168.231.2", mock.Anything, mock.Anything).Return(true, "SERVO_SERIAL", nil)
 	s.dutService.(*mk.MockDUTServices).On("GetServoSerial", ctx, "192.168.231.222", mock.Anything, mock.Anything).Return(false, "", nil)
 	s.dutService.(*mk.MockDUTServices).On("CheckAndroidDesktop", ctx, mock.Anything).Return(false)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, mock.Anything).Return(false)
 
 	s.commandExecutor = shivasTestHelper(true)
 
@@ -1539,6 +1542,8 @@ func TestListConnectedAndEnrolledDutsWithoutGetBoardAndModelInformationShouldSuc
 	s.dutService.(*mk.MockDUTServices).On("GetServoSerial", ctx, "192.168.231.2", mock.Anything, mock.Anything).Return(true, "SERVOSERIAL", nil)
 	s.buildService.(*build_service.MockBuildService).On("ListBuildTargets", ctx).Return([]string{}, nil)
 	s.dutService.(*mk.MockDUTServices).On("CheckAndroidDesktop", ctx, mock.Anything).Return(false)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, "192.168.231.222").Return(true)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, "192.168.231.2").Return(true)
 
 	s.commandExecutor = shivasTestHelper(true)
 	req := &pb.ListDutsRequest{}
@@ -2190,6 +2195,7 @@ func TestListConnectedAndEnrolledDutsShouldSuccessWithBotInfo(t *testing.T) {
 	s.dutService.(*mk.MockDUTServices).On("GetServoSerial", ctx, "192.168.231.2", mock.Anything, mock.Anything).Return(true, "SERVOSERIAL", nil)
 	s.dutService.(*mk.MockDUTServices).On("CheckAndroidDesktop", ctx, mock.Anything).Return(false)
 	s.buildService.(*build_service.MockBuildService).On("ListBuildTargets", ctx).Return([]string{}, nil)
+	s.dutService.(*mk.MockDUTServices).On("IsPingable", ctx, mock.Anything).Return(true)
 
 	s.commandExecutor = shivasTestHelper(true)
 

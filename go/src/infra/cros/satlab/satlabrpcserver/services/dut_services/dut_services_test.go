@@ -199,6 +199,7 @@ func Test_GetConnectedIPsAreNotPingableAndWithoutTestImageShouldWork(t *testing.
 			IsPingable:   false,
 			HasTestImage: false,
 			MACAddress:   "00:14:3d:14:c4:02",
+			CCDStatus:    unknownCCDStatus,
 		},
 	}
 	if diff := cmp.Diff(res, expected); diff != "" {

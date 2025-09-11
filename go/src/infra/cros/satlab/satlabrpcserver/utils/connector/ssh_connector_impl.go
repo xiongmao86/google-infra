@@ -32,7 +32,7 @@ func New(retry int, retryDelay time.Duration) *SSHConnector {
 
 func (s *SSHConnector) Connect(ctx context.Context, addr string, config *ssh.ClientConfig) (*ssh.Client, error) {
 	// use the timeout from constant value because we don't want to wait forever.
-	timeout := constants.SSHConnectionTimeout
+	timeout := constants.ConnectionTimeout
 	// Check if the timeout was set and use it.
 	if config.Timeout.Abs().Microseconds() > 0 {
 		timeout = config.Timeout
