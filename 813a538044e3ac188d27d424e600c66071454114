@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0281b854_02ea3ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-09-11T20:52:56Z",
+      "side": 1,
+      "message": "Ah shoot looks like the single DUT test broke provisioning: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8704079135195596273/overview",
+      "revId": "813a538044e3ac188d27d424e600c66071454114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
