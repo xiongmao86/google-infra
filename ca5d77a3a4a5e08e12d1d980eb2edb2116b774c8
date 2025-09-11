@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb17d16_348440d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9017c2aa_aa138105",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b01af0_ab6be0c1",
+        "filename": "go/src/go.chromium.org/chromiumos/infra/proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23da896_3043a338",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9b8d76_174bec54",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "i think it makes add_devboard_machine.go absolute?",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133bfd19_53bc0e1d",
+        "filename": "luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-11T23:53:48Z",
+      "side": 1,
+      "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
