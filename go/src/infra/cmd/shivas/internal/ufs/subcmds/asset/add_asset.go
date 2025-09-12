@@ -33,7 +33,7 @@ import (
 // AddAssetCmd add an asset to database
 var AddAssetCmd = &subcommands.Command{
 	UsageLine: "asset [options...]",
-	ShortDesc: "Add an asset(Chromebook, Servo, Labstation)",
+	ShortDesc: "Add an asset(Chromebook, Servo, Labstation, Devboard)",
 	LongDesc:  cmdhelp.AddAssetLongDesc,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addAsset{}

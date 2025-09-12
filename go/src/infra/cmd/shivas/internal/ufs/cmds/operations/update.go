@@ -85,7 +85,6 @@ func (c updateApp) GetCommands() []*subcommands.Command {
 		machine.UpdateMachineCmd,
 		attacheddevicemachine.UpdateAttachedDeviceMachineCmd,
 		attacheddevicemachine.UpdateADMCmd,
-		devboard.UpdateDevboardMachineCmd,
 		devboard.UpdateDevboardLSECmd,
 		host.UpdateHostCmd,
 		attacheddevicehost.UpdateAttachedDeviceHostCmd,

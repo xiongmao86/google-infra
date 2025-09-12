@@ -86,7 +86,6 @@ func (c deleteApp) GetCommands() []*subcommands.Command {
 		machine.DeleteMachineCmd,
 		attacheddevicemachine.DeleteAttachedDeviceMachineCmd,
 		attacheddevicemachine.DeleteADMCmd,
-		devboard.DeleteDevboardMachineCmd,
 		host.DeleteHostCmd,
 		attacheddevicehost.DeleteAttachedDeviceHostCmd,
 		attacheddevicehost.DeleteADHCmd,

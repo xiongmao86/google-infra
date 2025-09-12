@@ -81,7 +81,6 @@ func (c getApp) GetCommands() []*subcommands.Command {
 		asset.GetAssetCmd,
 		dut.GetDutCmd,
 		defaultwifi.GetDefaultWifiCmd,
-		devboard.GetDevboardMachineCmd,
 		devboard.GetDevboardLSECmd,
 		cachingservice.GetCachingServiceCmd,
 		schedulingunit.GetSchedulingUnitCmd,
