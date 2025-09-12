@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1dcaa5_e84e45b6",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T20:49:48Z",
+      "side": 1,
+      "message": "Yes, it is necessary because we will not try to reuse the IP address in the try.",
+      "parentUuid": "0043b112_738a2a9b",
+      "range": {
+        "startLine": 1191,
+        "startChar": 0,
+        "endLine": 1199,
+        "endChar": 2
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5acba5f_6ebb57c0",
@@ -104,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c72cef1_9d997106",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T20:49:48Z",
+      "side": 1,
+      "message": "\u003e 1) check if IP is in the cache, if yes then allow retry.\n\nIt already does, that is what the newIP is file.\n\nWe didn\u0027t hide any logic.\n\nIf the xmlrpcClient uses a new IP address, it will not retry.\nIf the xmlrpcClient reuse an IP address, it will retry..\n\nIt is just that simple.",
+      "parentUuid": "061d3698_aa5f05b7",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cb7feb_67039219",
@@ -121,6 +163,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c85580_7d3b1e9b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T20:49:48Z",
+      "side": 1,
+      "message": "It is not necessary the IP address fault. The servod may return the error. Also, it is not necessary to replace now. The next one will find it out. If it happens in the retry, it is unlikely the problem with the container has a new IP address.",
+      "parentUuid": "93cb7feb_67039219",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b665a1d4_949e7edc",
@@ -134,6 +194,24 @@
       "writtenOn": "2025-09-12T18:30:10Z",
       "side": 1,
       "message": "i think it used only once so it can be implemented in place.",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74fc2ab_f17c3bb3",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T20:49:48Z",
+      "side": 1,
+      "message": "This function is specific for  action tha thas not return value. I  think it will keep the runXMLRPCOpWithRetry deal with the action that has return value. In future, we can use if we need another servo operation that does not return value. Also, it can keep all servo related function structurally similar. I think we should keep this.",
+      "parentUuid": "b665a1d4_949e7edc",
       "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
