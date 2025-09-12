@@ -421,7 +421,7 @@ func (c *Run) setTags(ctx context.Context) map[string]string {
 	}
 
 	if c.TestTarget != "" {
-		tags["label-extra-build-flavor"] = c.TestTarget
+		tags["extra-build-flavor"] = c.TestTarget
 	}
 
 	// Get satlab ID set by user, defaulting to the current box id.
