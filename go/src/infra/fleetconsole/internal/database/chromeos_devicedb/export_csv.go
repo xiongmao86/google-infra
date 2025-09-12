@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package devicesdb
+package chromeosdevicedb
 
 import (
 	"bytes"
@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb/chromeosdevicetable"
+	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
@@ -22,7 +24,7 @@ import (
 const allRecords = -1
 
 func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.Column, filter, orderby string, ids []string, realms []string) (string, error) {
-	query, err := buildListDevicesQuery(ctx, 0, allRecords, filter, orderby, ids, realms)
+	query, err := devicesdb.BuildListDevicesQuery(ctx, chromeosdevicetable.DevicesTable, 0, allRecords, filter, orderby, ids, realms)
 	if err != nil {
 		return "", utils.BadRequest(err, "failed to construct the query")
 	}
@@ -69,7 +71,7 @@ func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.C
 			return "", errors.Fmt("ExportCSV: %w", err)
 		}
 
-		labels := make(map[string]*LabelValuesDAO)
+		labels := make(map[string]*devicesdb.LabelValuesDAO)
 		err = json.Unmarshal(labelsJSON, &labels)
 		if err != nil {
 			return "", errors.Fmt("ExportCSV: %w", err)
@@ -77,17 +79,17 @@ func ExportCSV(ctx context.Context, dbConn *sql.DB, columns []*fleetconsolerpc.C
 
 		for _, column := range columns {
 			switch column.Name {
-			case IdColumn.ExternalName:
+			case chromeosdevicetable.IdColumn.ExternalName:
 				row = append(row, id)
-			case DutIdColumn.ExternalName:
+			case chromeosdevicetable.DutIdColumn.ExternalName:
 				row = append(row, dutId)
-			case HostColumn.ExternalName:
+			case chromeosdevicetable.HostColumn.ExternalName:
 				row = append(row, host)
-			case PortColumn.ExternalName:
+			case chromeosdevicetable.PortColumn.ExternalName:
 				row = append(row, port)
-			case TypeColumn.ExternalName:
+			case chromeosdevicetable.TypeColumn.ExternalName:
 				row = append(row, deviceType)
-			case StateColumn.ExternalName:
+			case chromeosdevicetable.StateColumn.ExternalName:
 				row = append(row, strings.TrimPrefix(state, "DEVICE_STATE_"))
 			// assume it is a label
 			default:
