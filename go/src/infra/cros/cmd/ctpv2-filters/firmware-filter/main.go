@@ -82,6 +82,24 @@ var badFirmwareImageArchiveVersions = map[string]bool{
 	"12930.947.0": true,
 }
 
+// Bad files in gs://chromeos-image-archive/firmware-*
+var badChromeOSFirmwareArchiveVersions = map[string]bool{
+	// TODO(b/444691039): If these files get deleted, then remove this workaround.
+	"13606.474.0": true,
+	"13606.475.0": true,
+	"13606.476.0": true,
+	"13606.477.0": true,
+	"13606.478.0": true,
+	"13606.479.0": true,
+	"13606.480.0": true,
+	"13606.481.0": true,
+	"13606.482.0": true,
+	"13606.483.0": true,
+	"13606.484.0": true,
+	"13606.485.0": true,
+	"13606.486.0": true,
+}
+
 func (specs *FirmwareSpecs) Init(fs *flag.FlagSet, args []string) error {
 	fs.StringVar(&specs.Ro, "ro", "", "Comma separated list of specs for firmware RO")
 	fs.StringVar(&specs.Rw, "rw", "", "Comma separated list of specs for firmware RW")
@@ -359,50 +377,56 @@ WHERE
 			}
 		}
 
-		// 3) The branch artifacts in chromeos-image-archive
-		// gs://chromeos-image-archive/firmware-zork-13434.B-branch/R87-13434.907.0-1-8719078507287215105/zork/firmware_from_source.tar.bz2
-		// gs://chromeos-image-archive/firmware-zork-13434.B-branch-firmware/R87-13434.636.0/firmware_from_source.tar.bz2
+		_, skipChromeOSImageArchive := badChromeOSFirmwareArchiveVersions[version]
 
-		bucket := client.Bucket(bucketName)
-		log.Printf("Listing gs://%s/%s", bucketName, branchPrefix)
-		dirIter := bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
-		for {
-			attrs, err := dirIter.Next()
-			if err == iterator.Done {
-				break
-			}
-			if err != nil {
-				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, branchPrefix, err)
-			}
-			log.Printf("Found directory gs://%s/%s", bucketName, attrs.Prefix)
-			verPrefix := attrs.Prefix + release + version
-			log.Printf("Listing gs://%s/%s", bucketName, verPrefix)
-			verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+		if skipChromeOSImageArchive {
+			log.Printf("Not checking gs://%s/%s. Version %s is known to be bad.", bucketName, branchPrefix, version)
+		} else {
+			// 3) The branch artifacts in chromeos-image-archive
+			// gs://chromeos-image-archive/firmware-zork-13434.B-branch/R87-13434.907.0-1-8719078507287215105/zork/firmware_from_source.tar.bz2
+			// gs://chromeos-image-archive/firmware-zork-13434.B-branch-firmware/R87-13434.636.0/firmware_from_source.tar.bz2
+
+			bucket := client.Bucket(bucketName)
+			log.Printf("Listing gs://%s/%s", bucketName, branchPrefix)
+			dirIter := bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
 			for {
-				verAttrs, err := verIter.Next()
+				attrs, err := dirIter.Next()
 				if err == iterator.Done {
 					break
 				}
 				if err != nil {
-					return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, verPrefix, err)
+					return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, branchPrefix, err)
 				}
-				log.Printf("Found version dir %s", verAttrs.Prefix)
-				matches := verRe.FindStringSubmatch(verAttrs.Prefix)
-				if matches != nil && matches[2] == version {
-					log.Printf("Found matching version %s", verAttrs.Prefix)
-					fileAttrs, err := bucket.Object(verAttrs.Prefix + suffix).Attrs(ctx)
-					if err == nil {
-						return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
+				log.Printf("Found directory gs://%s/%s", bucketName, attrs.Prefix)
+				verPrefix := attrs.Prefix + release + version
+				log.Printf("Listing gs://%s/%s", bucketName, verPrefix)
+				verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+				for {
+					verAttrs, err := verIter.Next()
+					if err == iterator.Done {
+						break
 					}
-					if !errors.Is(err, storage.ErrObjectNotExist) {
-						return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+suffix, err)
+					if err != nil {
+						return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, verPrefix, err)
 					}
-					fileAttrs, err = bucket.Object(verAttrs.Prefix + "firmware_from_source.tar.bz2").Attrs(ctx)
-					if err == nil {
-						return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
-					}
-					if !errors.Is(err, storage.ErrObjectNotExist) {
-						return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+"firmware_from_source.tar.bz2", err)
+					log.Printf("Found version dir %s", verAttrs.Prefix)
+					matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+					if matches != nil && matches[2] == version {
+						log.Printf("Found matching version %s", verAttrs.Prefix)
+						fileAttrs, err := bucket.Object(verAttrs.Prefix + suffix).Attrs(ctx)
+						if err == nil {
+							return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
+						}
+						if !errors.Is(err, storage.ErrObjectNotExist) {
+							return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+suffix, err)
+						}
+						fileAttrs, err = bucket.Object(verAttrs.Prefix + "firmware_from_source.tar.bz2").Attrs(ctx)
+						if err == nil {
+							return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
+						}
+						if !errors.Is(err, storage.ErrObjectNotExist) {
+							return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+"firmware_from_source.tar.bz2", err)
+						}
 					}
 				}
 			}
@@ -410,9 +434,9 @@ WHERE
 
 		// 4) Old firmware builds
 		// gs://chromeos-image-archive/zork-firmware/R87-13434.283.0/firmware_from_source.tar.bz2
-		bucket = client.Bucket(bucketName)
+		bucket := client.Bucket(bucketName)
 		log.Printf("Listing gs://%s/%s", bucketName, fmt.Sprintf("%s-firmware", board))
-		dirIter = bucket.Objects(ctx, &storage.Query{Prefix: fmt.Sprintf("%s-firmware", board), Delimiter: "/"})
+		dirIter := bucket.Objects(ctx, &storage.Query{Prefix: fmt.Sprintf("%s-firmware", board), Delimiter: "/"})
 		for {
 			attrs, err := dirIter.Next()
 			if err == iterator.Done {
