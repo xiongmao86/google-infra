@@ -1008,6 +1008,20 @@ SPECS.update({
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
+            'ruff',
+            '0.13.0',
+            packaged=[
+                'mac-arm64-py3.11',
+                'manylinux-x64-py3.11',
+                'windows-x64-py3.11',
+            ],
+            skip_plat=[
+                'linux-armv6-py3.11',
+                'linux-arm64-py3.11',
+            ],
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
             'yarl',
             '1.8.1',
             packaged=(),
@@ -1295,6 +1309,7 @@ SPECS.update({
         UniversalSource('perfetto', '0.10.0', pyversions=['py3']),
         UniversalSource('perfetto', '0.11.0', pyversions=['py3']),
         UniversalSource('perfetto', '0.13.1', pyversions=['py3']),
+        UniversalSource('perfetto', '0.14.0', pyversions=['py3']),
         UniversalSource('pg8000', '1.29.4', pyversions=['py3']),
         UniversalSource('ply', '3.8'),
         UniversalSource('portpicker', '1.3.0'),
