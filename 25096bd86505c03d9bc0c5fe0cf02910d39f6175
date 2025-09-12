@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4e42aa_a91b7232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T03:27:56Z",
+      "side": 1,
+      "message": "This CL improved the performance of servod related operation in bols_satlab. We have seen 60% improvement in EchoServod.",
+      "revId": "25096bd86505c03d9bc0c5fe0cf02910d39f6175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
