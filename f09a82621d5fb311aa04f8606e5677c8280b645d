@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32121e57_6cbc156f",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T16:49:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: unparam\n\ngenerateBpiOpenWrtDevices - logger is unused\n\nLinter: unparam\n\ngenerateBpiOpenWrtDevices - logger is unused",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 0
+      },
+      "revId": "f09a82621d5fb311aa04f8606e5677c8280b645d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0b1e32_be2f9417",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T16:49:09Z",
+      "side": 1,
+      "message": "please make sure that tests are cover a new changes. as if we will changes anything we need to be sure we have good coverage.",
+      "revId": "f09a82621d5fb311aa04f8606e5677c8280b645d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
