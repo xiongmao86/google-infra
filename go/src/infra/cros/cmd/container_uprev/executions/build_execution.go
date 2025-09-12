@@ -7,11 +7,13 @@ package executions
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"log"
 	"os"
 	"path"
 	"slices"
+	"strings"
 	"sync"
 
 	"go.chromium.org/luci/auth"
@@ -27,25 +29,41 @@ import (
 
 var UpdateShaStorage = internal.UpdateShaStorage
 
+type buildArgs struct {
+	isProd  bool
+	targets string
+}
+
 // LuciBuildExecution represents build executions.
 func LuciBuildExecution() {
 	build.RegisterInputProperty[*struct{}]("")
 	build.Main(
 		func(ctx context.Context, args []string, st *build.State) error {
-			isProd := false
-			for _, arg := range args {
-				if arg == "-prod" {
-					isProd = true
-				}
+			bArgs := buildArgs{}
+			flagSet := flag.NewFlagSet("build", flag.ContinueOnError)
+			flagSet.BoolVar(&bArgs.isProd, "prod", false, "set if the environment is production.")
+			flagSet.StringVar(&bArgs.targets, "target", "", "define a comma separated list of config names to build.")
+			err := flagSet.Parse(args)
+			if err != nil {
+				logging.Infof(ctx, "error while parsing args: %s", err)
+				st.SetSummaryMarkdown(err.Error())
+				return err
 			}
 			log.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
 			dockerKeyFile := common.VMLabDockerKeyFileLocation
 			label := common.LabelStaging
-			if isProd {
+			if bArgs.isProd {
 				label = common.LabelProd
 			}
+			targets := []string{}
+			if bArgs.targets == "all" {
+				logging.Infof(ctx, "Building all configs.")
+			} else if bArgs.targets != "" {
+				targets = strings.Split(bArgs.targets, ",")
+				logging.Infof(ctx, "Building provided configs: %s", targets)
+			}
 			vars.BBID = fmt.Sprint(st.Build().GetId())
-			err := executeContainerUprev(ctx, dockerKeyFile, label, label, []string{})
+			err = executeContainerUprev(ctx, dockerKeyFile, label, label, targets)
 			if err != nil {
 				logging.Infof(ctx, "error found: %s", err)
 				st.SetSummaryMarkdown(err.Error())
