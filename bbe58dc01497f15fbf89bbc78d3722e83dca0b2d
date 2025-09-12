@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0ed597_8c3da3bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:49:25Z",
+      "side": 1,
+      "message": "defer to echoyang@ as i will be OOO next week.",
+      "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd431dad_f9be0878",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:49:25Z",
+      "side": 1,
+      "message": "When will the other sumcommand issues be resolved? i am ok to merge as it is and fix them with following cls.",
+      "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
