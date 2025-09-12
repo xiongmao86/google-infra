@@ -253,6 +253,7 @@ func TestGenerateConfigsNoMetadata(t *testing.T) {
 			{
 				Name: "LocalTestBed",
 				Controllers: &Controllers{
+					BpiOpenWrtDevices: []*BpiOpenWrtDevice{},
 					OpenWrtDevices:    []*OpenWrtDevice{},
 					AndroidDevices:    []*AndroidDevice{},
 					BtReferenceDevice: []*BtReferenceDevice{},

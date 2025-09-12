@@ -58,6 +58,7 @@ type TestParams struct {
 }
 
 type Controllers struct {
+	BpiOpenWrtDevices []*BpiOpenWrtDevice  `yaml:"BpiOpenWrtDevice,omitempty"`
 	OpenWrtDevices    []*OpenWrtDevice     `yaml:"OpenWrtDevice,omitempty"`
 	AndroidDevices    []*AndroidDevice     `yaml:"AndroidDevice,omitempty"`
 	BtReferenceDevice []*BtReferenceDevice `yaml:"BtReferenceDevice,omitempty"`
@@ -75,6 +76,10 @@ type AndroidDevice struct {
 type OpenWrtDevice struct {
 	Hostname string   `yaml:"hostname"`
 	Params   paramMap `yaml:",inline"`
+}
+
+type BpiOpenWrtDevice struct {
+	OpenWrtDevice `yaml:",inline"`
 }
 
 type BtReferenceDevice struct {
@@ -164,6 +169,8 @@ type ConfigParams struct {
 	ChameleonParams paramMap
 	// Keyed by `starfish-params` and `starfish.carrier`
 	StarfishParams paramMap
+	// Keyed by `bpi-openwrt-params`
+	BpiOpenWrtParams []deviceParams
 }
 
 func NewMoblyConfig(
@@ -193,6 +200,11 @@ func NewMoblyConfig(
 			logger.Println(d, k, v)
 		}
 	}
+	for _, d := range configParams.BpiOpenWrtParams {
+		for k, v := range d.params {
+			logger.Println(d, k, v)
+		}
+	}
 	for _, d := range configParams.BtReferenceParams {
 		for k, v := range d.params {
 			logger.Println(d, k, v)
@@ -210,6 +222,7 @@ func NewMoblyConfig(
 	Controllers := &Controllers{
 		AndroidDevices:    generateAndroidDevices(serials, configParams.AndroidParams),
 		OpenWrtDevices:    generateOpenWrtDevices(serials, devices, configParams.OpenWrtParams),
+		BpiOpenWrtDevices: generateBpiOpenWrtDevices(logger, serials, devices, configParams.BpiOpenWrtParams),
 		BtReferenceDevice: generateBtReferenceDevices(serials, devices, configParams.BtReferenceParams),
 		PassportHost:      generatePassportHost(devices, configParams.PassportParams),
 		ChameleonDevice:   generateChameleonDevices(devices, configParams.ChameleonParams),
@@ -438,6 +451,72 @@ func generateOpenWrtDevices(serials []string, duts []*labapi.Dut, openWrtParams 
 	return devices
 }
 
+func generateBpiOpenWrtDevices(logger *log.Logger, serials []string, duts []*labapi.Dut, bpiOpenWrtParams []deviceParams) []*BpiOpenWrtDevice {
+	devices := []*BpiOpenWrtDevice{}
+	if len(bpiOpenWrtParams) == 0 {
+		return devices
+	}
+
+	deviceKeyToSerial := map[string]string{}
+	for i, serial := range serials {
+		if i == 0 {
+			deviceKeyToSerial["primary"] = strings.TrimSuffix(serial, ":5555")
+		} else {
+			deviceKeyToSerial["secondary"] = strings.TrimSuffix(serial, ":5555")
+		}
+	}
+	paramsForEachDevice := paramMap{}
+	for _, device := range bpiOpenWrtParams {
+		if device.deviceId == "all" {
+			paramsForEachDevice = device.params
+			break
+		}
+	}
+
+	// First copy all from infra.
+	seen := make(map[string]*BpiOpenWrtDevice)
+	for _, dut := range duts {
+		if dut.GetChromeos() == nil {
+			continue
+		}
+		for _, ap := range dut.GetChromeos().GetWifi().GetWifiRouters() {
+			hostname := ap.GetHostname()
+			device := &BpiOpenWrtDevice{
+				OpenWrtDevice: OpenWrtDevice{
+					Hostname: hostname,
+					Params:   combinedParamMap(paramsForEachDevice),
+				},
+			}
+			seen[device.Hostname] = device
+			devices = append(devices, device)
+		}
+	}
+
+	for _, device := range bpiOpenWrtParams {
+		deviceKey := device.deviceId
+		deviceParams := device.params
+		if deviceKey == "all" {
+			continue
+		}
+
+		deviceKey = strings.ReplaceAll(deviceKey, "primary", deviceKeyToSerial["primary"])
+		deviceKey = strings.ReplaceAll(deviceKey, "secondary", deviceKeyToSerial["secondary"])
+
+		if val, ok := seen[deviceKey]; ok {
+			val.Params = combinedParamMap(val.Params, deviceParams)
+		} else {
+			devices = append(devices, &BpiOpenWrtDevice{
+				OpenWrtDevice: OpenWrtDevice{
+					Hostname: deviceKey,
+					Params:   combinedParamMap(paramsForEachDevice, deviceParams),
+				},
+			})
+		}
+	}
+
+	return devices
+}
+
 func generateAndroidDevices(serials []string, androidParams []deviceParams) []*AndroidDevice {
 	devices := []*AndroidDevice{}
 
@@ -488,6 +567,9 @@ func parseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
 		case "openwrt-params":
 			logger.Println("openwrt-params")
 			configParams.OpenWrtParams = parseDeviceArg(logger, arg)
+		case "bpi-openwrt-params":
+			logger.Println("bpi-openwrt-params")
+			configParams.BpiOpenWrtParams = parseDeviceArg(logger, arg)
 		case "btreference-params":
 			logger.Println("btreference-params")
 			configParams.BtReferenceParams = parseDeviceArg(logger, arg)
