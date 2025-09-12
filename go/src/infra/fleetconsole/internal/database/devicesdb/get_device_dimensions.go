@@ -7,11 +7,11 @@ package devicesdb
 import (
 	"context"
 	"database/sql"
-	"fmt"
 	"slices"
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -30,7 +30,7 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, rea
 	}
 	rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read labels: %w", err)
+		return nil, errors.Fmt("failed to read labels: %w", err)
 	}
 	defer rows.Close()
 
@@ -46,7 +46,7 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, rea
 		)
 
 		if err != nil {
-			return nil, fmt.Errorf("GetLabels: %w", err)
+			return nil, errors.Fmt("GetLabels: %w", err)
 		}
 
 		if _, ok := results[key]; !ok {
@@ -58,11 +58,11 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, rea
 	}
 
 	if err := rows.Close(); err != nil {
-		return nil, fmt.Errorf("GetLabels: %w", err)
+		return nil, errors.Fmt("GetLabels: %w", err)
 	}
 
 	if err := rows.Err(); err != nil {
-		return nil, fmt.Errorf("GetLabels: %w", err)
+		return nil, errors.Fmt("GetLabels: %w", err)
 	}
 
 	return utils.ConvertMapValues(results, func(in utils.Set[string]) *fleetconsolerpc.LabelValues {
@@ -102,7 +102,7 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Ta
 
 		rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 		if err != nil {
-			return nil, fmt.Errorf("failed to read base dimensions: %w", err)
+			return nil, errors.Fmt("failed to read base dimensions: %w", err)
 		}
 		defer rows.Close()
 
@@ -117,7 +117,7 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Ta
 			)
 
 			if err != nil {
-				return nil, fmt.Errorf("GetBaseDimensions: %w", err)
+				return nil, errors.Fmt("GetBaseDimensions: %w", err)
 			}
 
 			if value != "" && (column != PortColumn || value != "0") {
@@ -126,11 +126,11 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Ta
 		}
 
 		if err := rows.Close(); err != nil {
-			return nil, fmt.Errorf("GetBaseDimensions: %w", err)
+			return nil, errors.Fmt("GetBaseDimensions: %w", err)
 		}
 
 		if err := rows.Err(); err != nil {
-			return nil, fmt.Errorf("GetBaseDimensions: %w", err)
+			return nil, errors.Fmt("GetBaseDimensions: %w", err)
 		}
 
 		if len(values) > 0 {
