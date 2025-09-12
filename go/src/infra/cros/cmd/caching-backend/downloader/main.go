@@ -55,7 +55,7 @@ import (
 )
 
 var (
-	credentialFile       = flag.String("credential-file", "", "credential json file. Example: ./service-credential.json")
+	credentialFile       = flag.String("credential-file", "", "credential json file. Example: ./service-credential.json. If not provided, application default credentials will be used.")
 	authScopes           = flag.String("auth-scopes", "", "Comma-separated list of OAuth scope for the credential")
 	archiveServerAddress = flag.String("address", ":8080", "archive server address with listening port.")
 	cacheServerURL       = flag.String("cache-server-url", "http://127.0.0.1:8082", "cache-server url.")
@@ -132,11 +132,7 @@ func innerMain() error {
 	svr := http.Server{Addr: *archiveServerAddress, Handler: otelMux}
 	ctx = cancelOnSignals(ctx, &svr, *shutdownGracePeriod)
 
-	opts := []option.ClientOption{option.WithCredentialsFile(*credentialFile)}
-	if *authScopes != "" {
-		opts = append(opts, option.WithScopes(strings.Split(*authScopes, ",")...))
-	}
-	if err := c.rotateClient(ctx, *clientRotationPeriod, *shutdownGracePeriod, *androidBuildAPI, opts...); err != nil {
+	if err := c.rotateClient(ctx, *clientRotationPeriod, *shutdownGracePeriod, *androidBuildAPI); err != nil {
 		log.Fatalf("Failed to initiate download client: %s", err)
 	}
 	defer c.gsClient.close()
@@ -149,9 +145,21 @@ func innerMain() error {
 	return err
 }
 
+func getClientOptions() []option.ClientOption {
+	var opts []option.ClientOption
+	if *credentialFile != "" {
+		opts = append(opts, option.WithCredentialsFile(*credentialFile))
+	}
+	if *authScopes != "" {
+		opts = append(opts, option.WithScopes(strings.Split(*authScopes, ",")...))
+	}
+	return opts
+}
+
 // rotateClient updates client every rotationPeriod. It loads credPath file.
 // It will then close the old client after oldClientGracePeriod duration.
-func (c *archiveServer) rotateClient(ctx context.Context, rotationPeriod, oldClientGracePeriod time.Duration, androidBuildAPI string, opts ...option.ClientOption) error {
+func (c *archiveServer) rotateClient(ctx context.Context, rotationPeriod, oldClientGracePeriod time.Duration, androidBuildAPI string) error {
+	opts := getClientOptions()
 	client, err := newRealClient(ctx, androidBuildAPI, opts...)
 	if err != nil {
 		return fmt.Errorf("google storage client error: %w", err)
@@ -165,6 +173,7 @@ func (c *archiveServer) rotateClient(ctx context.Context, rotationPeriod, oldCli
 			select {
 			case <-t.C:
 				if oldClient == nil {
+					opts := getClientOptions()
 					gsClient, err := newRealClient(ctx, androidBuildAPI, opts...)
 					if err != nil {
 						log.Printf("Rotating new client failed, will retry in 10min: %s", err)
@@ -180,8 +189,6 @@ func (c *archiveServer) rotateClient(ctx context.Context, rotationPeriod, oldCli
 					// Close old client and reset timer for next rotation.
 					if err := oldClient.close(); err != nil {
 						log.Printf("Error closing old client: %s", err)
-					} else {
-						log.Printf("Old client closed")
 					}
 					oldClient = nil
 					t.Reset(rotationPeriod)
