@@ -17,7 +17,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 
-	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/site"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
@@ -71,9 +71,9 @@ func (c *compareDevicesCommand) innerRun(ctx context.Context, a subcommands.Appl
 		return err
 	}
 
-	dmDevicesMap := make(map[string]*devicesdb.DeviceDAO)
+	dmDevicesMap := make(map[string]*chromeosdevicedb.DeviceDAO)
 	for _, d := range dmDevices {
-		dbDevice := devicesdb.FromDeviceManagerDevice(d)
+		dbDevice := chromeosdevicedb.FromDeviceManagerDevice(d)
 		dmDevicesMap[dbDevice.Id] = dbDevice
 	}
 
@@ -86,9 +86,9 @@ func (c *compareDevicesCommand) innerRun(ctx context.Context, a subcommands.Appl
 		return err
 	}
 
-	ufsDevicesMap := make(map[string]*devicesdb.DeviceDAO)
+	ufsDevicesMap := make(map[string]*chromeosdevicedb.DeviceDAO)
 	for _, d := range ufsDevices {
-		dbDevice := devicesdb.FromUfsDevice(d, "")
+		dbDevice := chromeosdevicedb.FromUfsDevice(d, "")
 		ufsDevicesMap[dbDevice.Id] = dbDevice
 	}
 
@@ -103,9 +103,9 @@ func (c *compareDevicesCommand) innerRun(ctx context.Context, a subcommands.Appl
 		return err
 	}
 
-	swarmingDevicesMap := make(map[string]*devicesdb.DeviceDAO)
+	swarmingDevicesMap := make(map[string]*chromeosdevicedb.DeviceDAO)
 	for _, b := range swarmingBots {
-		if swarmingDevice, err := devicesdb.FromSwarmingBots(b); err == nil {
+		if swarmingDevice, err := chromeosdevicedb.FromSwarmingBots(b); err == nil {
 			swarmingDevicesMap[swarmingDevice.Id] = swarmingDevice
 		}
 	}
@@ -209,7 +209,7 @@ var ignoreDiffs = []string{
 	"version_info_os",
 }
 
-func compareDevice(swarmingDevice, ufsDevice *devicesdb.DeviceDAO) string {
+func compareDevice(swarmingDevice, ufsDevice *chromeosdevicedb.DeviceDAO) string {
 	diffs := ""
 
 	diffs += diffString("DutId", swarmingDevice.DutId, ufsDevice.DutId)
@@ -284,6 +284,6 @@ func diffString(label string, s1, s2 any) string {
 	return fmt.Sprintf("%s: %v\t | \t %v\n", label, s1, s2)
 }
 
-func hasLabels(d *devicesdb.DeviceDAO) bool {
+func hasLabels(d *chromeosdevicedb.DeviceDAO) bool {
 	return len(d.DeviceSpec.Labels) > 0
 }

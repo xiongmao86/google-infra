@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/metrics"
@@ -92,7 +92,7 @@ func publishMetrics(ctx context.Context, project string) {
 	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "ufs_devices_processed")
 }
 
-func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client) ([]*devicesdb.DeviceDAO, error) {
+func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client) ([]*chromeosdevicedb.DeviceDAO, error) {
 	var wg sync.WaitGroup
 
 	wg.Add(1)
@@ -126,16 +126,16 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w", dmErr, ufsErr)
 	}
 
-	devices := make([]*devicesdb.DeviceDAO, len(devicesUfs))
+	devices := make([]*chromeosdevicedb.DeviceDAO, len(devicesUfs))
 	for i, d := range devicesUfs {
-		state := states[devicesdb.IdFromUfsName(d.Name)].String()
-		devices[i] = devicesdb.FromUfsDevice(d, state)
+		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
+		devices[i] = chromeosdevicedb.FromUfsDevice(d, state)
 	}
 
 	return devices, nil
 }
 
-func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) {
+func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) {
 	q := `INSERT INTO "Devices" (
 			id,
 			dut_id,
@@ -158,7 +158,7 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb
 		`
 
 	for devicesChunk := range slices.Chunk(devices, maxQueryParametersCount/parametersPerDevice) {
-		args := utils.FlatMap(devicesChunk, func(d *devicesdb.DeviceDAO) []any { return d.DeviceAsDBArguments() })
+		args := utils.FlatMap(devicesChunk, func(d *chromeosdevicedb.DeviceDAO) []any { return d.AsDBArguments() })
 
 		result, err := dbConnection.ExecContext(ctx,
 			fmt.Sprintf(q, queryutils.ValuesString(len(args), parametersPerDevice)),
@@ -176,7 +176,7 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb
 	}
 }
 
-func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*devicesdb.DeviceDAO) error {
+func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) error {
 	if len(devices) > maxQueryParametersCount {
 		return fmt.Errorf("cannot perform delete with more than %d devices, got %d", maxQueryParametersCount, len(devices))
 	}

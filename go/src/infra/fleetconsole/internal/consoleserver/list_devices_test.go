@@ -56,6 +56,14 @@ func TestListDevices(t *testing.T) {
 				LIMIT 3
 				OFFSET 0;`)).WithArgs("").WillReturnRows(rows)
 
+		mock.ExpectQuery(regexp.QuoteMeta(`
+			SELECT COUNT(*) AS v0
+                FROM "Devices"
+                WHERE (realm IN ($1) OR realm IS NULL)
+			`)).WithArgs("").WillReturnRows(
+			sqlmock.NewRows([]string{"v0"}).AddRow("1"),
+		)
+
 		response, err := consoleFrontend.ListDevices(ctx, &fleetconsolerpc.ListDevicesRequest{
 			PageSize: 2,
 		})
@@ -101,6 +109,7 @@ func TestListDevices(t *testing.T) {
 					},
 				},
 			},
+			TotalSize:     1,
 			NextPageToken: "CAISDTMzbmlpaHpqNHV4NDU",
 		}))
 	})

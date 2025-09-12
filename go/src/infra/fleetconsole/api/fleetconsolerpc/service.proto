@@ -198,6 +198,8 @@ message ListDevicesRequest {
 
   // See: AIP-160 (https://google.aip.dev/160) for the syntax
   string filter = 4;
+
+  Platform platform = 5;
 }
 
 message ListDevicesResponse {
@@ -207,6 +209,7 @@ message ListDevicesResponse {
   // A token, which can be sent as `page_token` to retrieve the next page. If
   // this field is omitted, there are no subsequent pages.
   string next_page_token = 2;
+  int32 total_size = 3;
 }
 
 message DeviceSpec {

@@ -9,12 +9,13 @@ import (
 	"fmt"
 	"regexp"
 
+	chromeostable "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb/chromeosdevicetable"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
-func buildListDevicesQuery(ctx context.Context, offset, pageSize int, filter, orderby string, ids []string, realms []string) (*queryutils.Query, error) {
-	q, err := queryutils.NewQueryBuilder(DevicesTable).WithSelectAllClause(RealmColumn).WithFromClause().WithSpecificIdsFilter(ids).WithWhereClause(filter, nil)
+func BuildListDevicesQuery(ctx context.Context, table *queryutils.Table, offset, pageSize int, filter, orderby string, ids []string, realms []string) (*queryutils.Query, error) {
+	q, err := queryutils.NewQueryBuilder(table).WithSelectAllClause(chromeostable.RealmColumn).WithFromClause().WithSpecificIdsFilter(ids).WithWhereClause(filter, nil)
 	if err != nil {
 		return nil, utils.InvalidFilterError(err)
 	}
@@ -67,7 +68,7 @@ func buildGetUnnestedLabelsQuery(ctx context.Context, table *queryutils.Table, r
 }
 
 func buildCountDevicesQuery(ctx context.Context, filter string, realms []string) (*queryutils.Query, error) {
-	q, err := queryutils.NewQueryBuilder(DevicesTable).WithRawSelectClause(`SELECT
+	q, err := queryutils.NewQueryBuilder(chromeostable.DevicesTable).WithRawSelectClause(`SELECT
 			COUNT(*) AS total,
 			COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
 			COUNT(CASE WHEN state = 'DEVICE_STATE_AVAILABLE' THEN 1 ELSE NULL END) AS available,
