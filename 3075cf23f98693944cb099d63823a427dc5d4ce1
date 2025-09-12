@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97a72b48_595e6c48",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:08:09Z",
+      "side": 1,
+      "message": "please add more deatils why the logic here and how it works",
+      "range": {
+        "startLine": 1184,
+        "startChar": 0,
+        "endLine": 1184,
+        "endChar": 91
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0043b112_738a2a9b",
         "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
         "patchSetId": 2
@@ -90,6 +113,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d3db6b0_e4b0abeb",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:08:09Z",
+      "side": 1,
+      "message": "that should be false, right?",
+      "range": {
+        "startLine": 1208,
+        "startChar": 14,
+        "endLine": 1208,
+        "endChar": 18
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5acba5f_6ebb57c0",
         "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
         "patchSetId": 2
@@ -106,6 +152,53 @@
         "startChar": 1,
         "endLine": 1209,
         "endChar": 2
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6da5733_ac951a4d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:08:09Z",
+      "side": 1,
+      "message": "resolved offline.",
+      "parentUuid": "b5acba5f_6ebb57c0",
+      "range": {
+        "startLine": 1206,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 2
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e874b00_13c66350",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T21:08:09Z",
+      "side": 1,
+      "message": "please describe where cache is managed to tell that it is in client creation and this function just manipulate when to use it.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 92
       },
       "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
