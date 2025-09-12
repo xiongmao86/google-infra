@@ -52,6 +52,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f6d238_00d2d376",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21639b8_676b280d",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1638bd42_e855f073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Those are part of the device_lse",
+      "parentUuid": "5788067a_063c91ee",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9017c2aa_aa138105",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-09-11T23:53:48Z",
       "side": 1,
       "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6184c3e0_65893274",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9017c2aa_aa138105",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c053450d_7d63a40b",
+        "filename": "go/src/go.chromium.org/chromiumos/infra/proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24b01af0_ab6be0c1",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23da896_3043a338",
@@ -99,6 +171,24 @@
       "writtenOn": "2025-09-11T23:53:48Z",
       "side": 1,
       "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566f3478_1931a93b",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23da896_3043a338",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1be110_4774bf13",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9b8d76_174bec54",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46eb748_dd2e21c6",
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b669153f_8154509a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46eb748_dd2e21c6",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "133bfd19_53bc0e1d",
@@ -150,6 +276,24 @@
       "writtenOn": "2025-09-11T23:53:48Z",
       "side": 1,
       "message": "not sure they should be here.",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45029dcd_9faabb9f",
+        "filename": "luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-12T21:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133bfd19_53bc0e1d",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
