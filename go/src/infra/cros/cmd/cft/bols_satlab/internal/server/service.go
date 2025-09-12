@@ -550,6 +550,8 @@ func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest)
 		}
 		if reuseExisting && servodStatus == bols.ServodStatus_SERVOD_RUNNING {
 			s.logger.Printf("Reusing existing container %q", containerName)
+			// Proactively cache the IP on reuse.
+			s.cacheContainerIP(ctx, c, containerName)
 			return &bols.StartServodResponse{}, nil
 		}
 		// 3. If it is up and bols.StartServodRequest.ReuseExisting is false, call stopServod
@@ -564,6 +566,10 @@ func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest)
 	if err := s.startServod(ctx, containerName, req.GetBoard(), req.GetModel(), req.GetStationId().GetServoSerial(), req.GetConfig(), req.GetRecoveryMode(), req.GetStationId().GetServodPort()); err != nil {
 		return nil, s.logAndReturnErrorf("fail to start servod: %w", err)
 	}
+
+	// After a successful start, get the new IP address and cache it.
+	s.cacheContainerIP(ctx, c, containerName)
+
 	s.logger.Println("Served StartServod Request Successfully")
 	return &bols.StartServodResponse{}, nil
 }
@@ -608,18 +614,17 @@ func (s *service) GetServodStatus(ctx context.Context, req *bols.GetServodStatus
 	return &bols.GetServodStatusResponse{Status: statusVal}, nil
 }
 
-// HWInitServod calls hwinit of servod by delegating to the xmlrpc package.
+// HWInitServod calls hwinit of servod.
 func (s *service) HWInitServod(ctx context.Context, req *bols.HWInitServodRequest) (*bols.HWInitServodResponse, error) {
 	s.logger.Println("Receive HWInitServod Request")
-
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
+	err := runXMLRPCActionWithRetry(s, ctx, req.GetStationId(),
+		func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) error {
+			return xmlrpc.HWInitServod(ctx, cl)
+		},
+	)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
+		return nil, s.logAndReturnErrorf("HWInitServod failed after retries: %w", err)
 	}
-	if err := xmlrpc.HWInitServod(ctx, cl); err != nil {
-		return nil, s.logAndReturnErrorf("failed to execute hwinit on servod via xmlrpc client: %w", err)
-	}
-
 	s.logger.Println("Served HWInitServod Request Successfully")
 	return &bols.HWInitServodResponse{}, nil
 }
@@ -627,87 +632,73 @@ func (s *service) HWInitServod(ctx context.Context, req *bols.HWInitServodReques
 // DocServod reads a servod control documentation.
 func (s *service) DocServod(ctx context.Context, req *bols.DocServodRequest) (*bols.DocServodResponse, error) {
 	s.logger.Printf("Receive DocServod Request for control %q", req.GetControl())
-	control := req.GetControl()
-
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
+	docString, err := runXMLRPCOpWithRetry(s, ctx, req.GetStationId(),
+		func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (string, error) {
+			return xmlrpc.DocServod(ctx, req.GetControl(), cl)
+		},
+	)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
+		return nil, s.logAndReturnErrorf("DocServod failed after retries for control %q: %w", req.GetControl(), err)
 	}
-	docString, err := xmlrpc.DocServod(ctx, control, cl)
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to get doc for control %q from servod: %w", control, err)
-	}
-
 	s.logger.Println("Served DocServod Request Successfully")
 	return &bols.DocServodResponse{
-		Control:     control,
+		Control:     req.GetControl(),
 		Description: docString,
 	}, nil
 }
 
+// GetServod gets a servod control value.
 func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	s.logger.Println("Receive GetServod Request")
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
+	op := func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (*bols.GetServodResponse, error) {
+		return xmlrpc.GetServod(ctx, cl, req.GetControl())
 	}
-	rpsn, err := xmlrpc.GetServod(ctx, cl, req.GetControl())
+	rpsn, err := runXMLRPCOpWithRetry(s, ctx, req.GetStationId(), op)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to send get %s request to servod at port %d: %w",
-			req.GetControl(), req.GetStationId().GetServodPort(), err)
+		return nil, s.logAndReturnErrorf("GetServod failed after retries: %w", err)
 	}
 	s.logger.Println("Served GetServod Request Successfully")
 	return rpsn, nil
 }
 
+// SetServod sets a servod control value.
 func (s *service) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
 	s.logger.Println("Receive SetServod Request")
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
+	op := func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (*bols.SetServodResponse, error) {
+		return xmlrpc.SetServod(ctx, cl, req.GetControl(), req.GetValue())
 	}
-	control := req.GetControl()
-	value := req.GetValue()
-
-	rpsn, err := xmlrpc.SetServod(ctx, cl, control, value)
+	rpsn, err := runXMLRPCOpWithRetry(s, ctx, req.GetStationId(), op)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to send set %s request to servod at port %d: %w",
-			control, req.GetStationId().GetServodPort(), err)
+		return nil, s.logAndReturnErrorf("SetServod failed after retries: %w", err)
 	}
 	s.logger.Println("Served SetServod Request Successfully")
 	return rpsn, nil
 }
 
+// GetServodVersion gets the servod version.
 func (s *service) GetServodVersion(ctx context.Context, req *bols.GetServodVersionRequest) (*bols.GetServodVersionResponse, error) {
 	s.logger.Println("Receive GetServodVersion Request")
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed create xmlrpc client: %w", err)
+	op := func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (*bols.GetServodVersionResponse, error) {
+		return xmlrpc.GetServodVersion(ctx, cl)
 	}
-	rpsn, err := xmlrpc.GetServodVersion(ctx, cl)
+	rpsn, err := runXMLRPCOpWithRetry(s, ctx, req.GetStationId(), op)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to get version of servod at port %d: %w",
-			req.GetStationId().GetServodPort(), err)
+		return nil, s.logAndReturnErrorf("GetServodVersion failed after retries: %w", err)
 	}
 	s.logger.Println("Served GetServodVersion Request Successfully")
 	return rpsn, nil
 }
 
+// EchoServod sends an echo request to servod.
 func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (*bols.EchoServodResponse, error) {
 	s.logger.Println("Receive EchoServod Request")
-	echo := req.GetEcho()
-
-	cl, err := s.xmlrpcClient(ctx, req.GetStationId())
-	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to create xmlrpc client: %w", err)
+	op := func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (*bols.EchoServodResponse, error) {
+		return xmlrpc.EchoServod(ctx, cl, req.GetEcho())
 	}
-
-	rpsn, err := xmlrpc.EchoServod(ctx, cl, echo)
+	rpsn, err := runXMLRPCOpWithRetry(s, ctx, req.GetStationId(), op)
 	if err != nil {
-		return nil, s.logAndReturnErrorf("failed to send echo request to servod at port %d: %w",
-			req.GetStationId().GetServodPort(), err)
+		return nil, s.logAndReturnErrorf("EchoServod failed after retries: %w", err)
 	}
-
 	s.logger.Println("Served EchoServod Request Successfully")
 	return rpsn, nil
 }
@@ -966,6 +957,8 @@ func (s *service) stopContainer(ctx context.Context, c docker.Client, containerN
 	if err := c.Remove(ctx, containerName, true); err != nil {
 		return fmt.Errorf("failed to remove container %q: %w", containerName, err)
 	}
+	// After removing the container, also remove its IP from the cache.
+	s.ipCache.Delete(containerName)
 	return nil
 }
 
@@ -1187,46 +1180,124 @@ func parseDirInfo(output string) ([]*bols.FileStat, error) {
 	return stats, nil
 }
 
-func (s *service) xmlrpcClient(ctx context.Context, stationID *bols.StationIdentifier) (*servod_xmlrpc.XMLRpc, error) {
+// xmlrpcClient gets a client for servod's XML-RPC interface.
+// It uses a thread-safe, in-memory cache to avoid excessive calls to get the container IP.
+func (s *service) xmlrpcClient(ctx context.Context, stationID *bols.StationIdentifier, reuseIPAddrIfAvail bool) (client *servod_xmlrpc.XMLRpc, isNewIP bool, err error) {
 	containerName := stationID.GetContainerName()
 	if containerName == "" {
-		return nil, errors.New("container name is required for servod host")
+		return nil, false, errors.New("container name is required for servod host")
 	}
 	port := int(stationID.GetServodPort())
+
+	if reuseIPAddrIfAvail {
+		ipAddress, found := s.ipCache.Get(containerName)
+		if found {
+			s.logger.Printf("Using in-memory cached IP address %s for container %s", ipAddress, containerName)
+			client = servod_xmlrpc.New(ipAddress, port)
+			return client, false, nil
+		}
+	}
+
 	c, err := s.dockerClient(ctx, containerName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create docker client: %w", err)
+		return nil, false, fmt.Errorf("failed to create docker client: %w", err)
 	}
 
 	ipAddress, err := c.IPAddress(ctx, containerName)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get IP address for container %q: %w", containerName, err)
+		return nil, true, fmt.Errorf("failed to get IP address for container %q: %w", containerName, err)
 	}
 
-	return servod_xmlrpc.New(ipAddress, port), nil
+	s.logger.Printf("Fetched new IP address %s for container %s", ipAddress, containerName)
+	s.ipCache.Set(containerName, ipAddress)
+
+	client = servod_xmlrpc.New(ipAddress, port)
+	return client, true, nil
+}
+
+// runXMLRPCOpWithRetry is a generic helper to execute an XML-RPC operation with a retry mechanism.
+// It first tries with a cached IP. If that fails, it gets a new IP and tries exactly one more time.
+// It will not retry if the first attempt already used a new IP (e.g., from an empty cache).
+func runXMLRPCOpWithRetry[T any](
+	s *service,
+	ctx context.Context,
+	stationID *bols.StationIdentifier,
+	op func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (T, error),
+) (T, error) {
+	var zero T // Zero value for the response type T
+
+	// First attempt, using cached IP if available.
+	cl, isNewIP, err := s.xmlrpcClient(ctx, stationID, true)
+	if err != nil {
+		return zero, fmt.Errorf("failed to create xmlrpc client on first attempt: %w", err)
+	}
+	response, opErr := op(ctx, cl)
+	if opErr == nil {
+		return response, nil // Success on the first try
+	}
+
+	// If the first attempt failed but we were already using a new IP, there's no point retrying.
+	if isNewIP {
+		return zero, fmt.Errorf("operation failed on first attempt with a new IP, not retrying: %w", opErr)
+	}
+
+	s.logger.Printf("XML-RPC op failed with cached IP, retrying with a fresh IP: %v", opErr)
+
+	// Second attempt, forcing a new IP address lookup.
+	cl, _, err = s.xmlrpcClient(ctx, stationID, false)
+	if err != nil {
+		return zero, fmt.Errorf("failed to create xmlrpc client on second attempt: %w", err)
+	}
+	response, opErr = op(ctx, cl)
+	if opErr != nil {
+		return zero, fmt.Errorf("operation failed on second attempt: %w", opErr)
+	}
+
+	return response, nil
+}
+
+// runXMLRPCActionWithRetry is a wrapper around the generic helper for operations that only return an error.
+func runXMLRPCActionWithRetry(
+	s *service,
+	ctx context.Context,
+	stationID *bols.StationIdentifier,
+	action func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) error,
+) error {
+	op := func(ctx context.Context, cl *servod_xmlrpc.XMLRpc) (struct{}, error) {
+		return struct{}{}, action(ctx, cl)
+	}
+	_, err := runXMLRPCOpWithRetry(s, ctx, stationID, op)
+	return err
+}
+
+// cacheContainerIP is a helper to fetch and cache the IP of a running container.
+func (s *service) cacheContainerIP(ctx context.Context, c docker.Client, containerName string) {
+	ipAddress, err := c.IPAddress(ctx, containerName)
+	if err != nil {
+		s.logger.Printf("Warning: failed to get IP address for container %q to update cache: %v", containerName, err)
+		return
+	}
+	s.logger.Printf("Ensuring IP address is cached for container %q: %s", containerName, ipAddress)
+	s.ipCache.Set(containerName, ipAddress)
 }
 
 // logAndReturnErrorf logs an error with the caller's function name and returns it.
 func (s *service) logAndReturnErrorf(format string, a ...interface{}) error {
 	err := fmt.Errorf(format, a...)
 	if s.logger == nil {
-		// If logger is not initialized, just return the error.
-		// This might happen if an error occurs before logger setup in Run.
 		return err
 	}
 	prefix := ""
-	pc, _, _, ok := runtime.Caller(1) // Skip 1 frame to get the caller (e.g., GetFileStat)
+	pc, _, _, ok := runtime.Caller(1)
 	if ok {
 		funcInfo := runtime.FuncForPC(pc)
 		if funcInfo != nil {
-			// Extract only the function name, not the full path
 			parts := strings.Split(funcInfo.Name(), ".")
 			funcName := parts[len(parts)-1]
-			// Add service name prefix if it's a method
 			if strings.HasPrefix(funcInfo.Name(), "go.chromium.org/infra/cros/cmd/cft/bols_satlab/internal/server.(*service).") {
 				prefix = fmt.Sprintf("%s:", funcName)
 			} else {
-				prefix = fmt.Sprintf("%s:", funcInfo.Name()) // Fallback to full name if not a service method
+				prefix = fmt.Sprintf("%s:", funcInfo.Name())
 			}
 		}
 	}
@@ -1234,8 +1305,7 @@ func (s *service) logAndReturnErrorf(format string, a ...interface{}) error {
 	return err
 }
 
-// createTempDir creates a new temporary directory in the default temporary directory.
-// The caller is responsible for cleaning up the directory using os.RemoveAll.
+// createTempDir creates a new temporary directory.
 func createTempDir(pattern string) (string, error) {
 	dir, err := os.MkdirTemp("", pattern)
 	if err != nil {
