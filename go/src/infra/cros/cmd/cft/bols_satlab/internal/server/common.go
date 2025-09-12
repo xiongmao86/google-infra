@@ -37,6 +37,10 @@ type service struct {
 	port    int
 	devMode bool
 
+	// Thread-safe in-memory cache for IP addresses
+	ipCache      map[string]string
+	ipCacheMutex sync.RWMutex
+
 	// Initialized later.
 	logger    *log.Logger
 	executors map[string]bols.CommandExecutor
@@ -50,6 +54,7 @@ func New(ctx context.Context, logPath string, port int, devMode bool) (Server, e
 		port:      port,
 		devMode:   devMode,
 		executors: make(map[string]bols.CommandExecutor),
+		ipCache:   make(map[string]string),
 	}
 
 	return a, nil
