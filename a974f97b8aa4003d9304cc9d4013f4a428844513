@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "046ec9d9_d11b379d",
+        "filename": "go/src/infra/fleetconsole/internal/database/chromeos_devicedb/chromeosdevicetable/table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-12T10:03:19Z",
+      "side": 1,
+      "message": "Had to move the table/column definition in it\u0027s own package to avoid circular dependencies with `devicesdb`",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "a974f97b8aa4003d9304cc9d4013f4a428844513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
