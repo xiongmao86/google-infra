@@ -44,7 +44,7 @@ func NewBisectionServiceClient(c context.Context, host string) (bisectionpb.Anal
 	if err != nil {
 		return nil, err
 	}
-	return bisectionpb.NewAnalysesPRPCClient(
+	return bisectionpb.NewAnalysesClient(
 		&prpc.Client{
 			C:       &http.Client{Transport: t},
 			Host:    host,

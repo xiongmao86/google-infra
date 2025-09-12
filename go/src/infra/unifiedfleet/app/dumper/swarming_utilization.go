@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 
 	"go.chromium.org/infra/cros/lab_inventory/utilization"
 	"go.chromium.org/infra/unifiedfleet/app/config"
@@ -42,7 +43,7 @@ type swarmingClient interface {
 }
 
 type swarmingClientImpl struct {
-	botsClient swarmingv2.BotsClient
+	botsClient swarminggrpcpb.BotsClient
 }
 
 // newSwarmingClient returns a swarmingClient for interaction with the Swarming
@@ -61,7 +62,7 @@ func newSwarmingClient(c context.Context, host string) (swarmingClient, error) {
 			UserAgent: "unifiedfleetsystem",
 		},
 	}
-	botsClient := swarmingv2.NewBotsClient(prpcClient)
+	botsClient := swarminggrpcpb.NewBotsClient(prpcClient)
 	return &swarmingClientImpl{
 		botsClient: botsClient,
 	}, nil

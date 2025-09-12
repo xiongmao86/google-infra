@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 
 	fleet "go.chromium.org/infra/appengine/crosskylabadmin/api/fleet/v1"
 )
@@ -118,9 +119,9 @@ type SwarmingCreateTaskArgs struct {
 }
 
 type swarmingClientImpl struct {
-	botsClient     swarmingv2.BotsClient
-	swarmingClient swarmingv2.SwarmingClient
-	tasksClient    swarmingv2.TasksClient
+	botsClient     swarminggrpcpb.BotsClient
+	swarmingClient swarminggrpcpb.SwarmingClient
+	tasksClient    swarminggrpcpb.TasksClient
 }
 
 // NewSwarmingClient returns a SwarmingClient for interaction with the Swarming
@@ -139,9 +140,9 @@ func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
 			UserAgent: "crosskylabadmin",
 		},
 	}
-	swarmingClient := swarmingv2.NewSwarmingClient(prpcClient)
-	botsClient := swarmingv2.NewBotsClient(prpcClient)
-	tasksClient := swarmingv2.NewTasksClient(prpcClient)
+	swarmingClient := swarminggrpcpb.NewSwarmingClient(prpcClient)
+	botsClient := swarminggrpcpb.NewBotsClient(prpcClient)
+	tasksClient := swarminggrpcpb.NewTasksClient(prpcClient)
 	return &swarmingClientImpl{
 		botsClient:     botsClient,
 		swarmingClient: swarmingClient,
