@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2135859d_e5f27e3e",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T17:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d068dd52_4357f1db",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "25096bd86505c03d9bc0c5fe0cf02910d39f6175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f14d026_d8c841ff",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-09-12T04:10:36Z",
       "side": 1,
       "message": "as these changes related to cache?",
+      "range": {
+        "startLine": 635,
+        "startChar": 1,
+        "endLine": 639,
+        "endChar": 2
+      },
+      "revId": "25096bd86505c03d9bc0c5fe0cf02910d39f6175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cecd2e6e_f246b058",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-12T17:08:45Z",
+      "side": 1,
+      "message": "Yes, it is because the cache can be outdated. We added a retry. To avoid having too many duplicate code, the code was rearrange a bit.",
+      "parentUuid": "1f14d026_d8c841ff",
       "range": {
         "startLine": 635,
         "startChar": 1,
