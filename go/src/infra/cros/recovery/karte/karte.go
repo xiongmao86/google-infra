@@ -71,6 +71,20 @@ func (c *client) Create(ctx context.Context, action *metrics.Action) error {
 	return errors.WrapIf(err, "create")
 }
 
+// RegisterFailure creates a new failure in Karte.
+func (c *client) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	if c == nil {
+		return errors.Reason("create failure: client cannot be nil").Err()
+	}
+	_, err := c.impl.CreateFailure(
+		ctx,
+		&kartepb.CreateFailureRequest{
+			Failure: convertFailureToKarteFailure(failure),
+		},
+	)
+	return errors.Annotate(err, "create failure").Err()
+}
+
 // createObservations creates observations in karte.
 func (c *client) createObservations(ctx context.Context, actionName string, observations ...*metrics.Observation) error {
 	if actionName == "" {
@@ -132,4 +146,34 @@ func (c *client) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryRe
 		PageToken: karteResp.GetNextPageToken(),
 		Actions:   actions,
 	}, nil
+}
+
+// convertFailureToKarteFailure converts a metrics failure to a karte failure.
+func convertFailureToKarteFailure(failure *metrics.Failure) *kartepb.Failure {
+	if failure == nil {
+		return nil
+	}
+	return &kartepb.Failure{
+		SwarmingTaskId: failure.SwarmingTaskID,
+		BuildbucketId:  failure.BuildbucketID,
+		DeviceModel:    failure.DeviceModel,
+		DeviceBoard:    failure.DeviceBoard,
+		DeviceOsType:   failure.DeviceOsType,
+		DeviceOsBuild:  failure.DeviceOsBuild,
+		DeviceState:    failure.DeviceState,
+		CreatedTime:    convertTimeToProtobufTimestamp(failure.FailureTime),
+		FailureType:    convertFailureTypeToKarteFailureType(failure.FailureType),
+	}
+}
+
+func convertFailureTypeToKarteFailureType(failureType metrics.FailureType) kartepb.Failure_FailureType {
+	switch failureType {
+	case metrics.FailureTypeUnspecified:
+		return kartepb.Failure_FAILURE_TYPE_UNSPECIFIED
+	case metrics.FailureTypeProvisioning:
+		return kartepb.Failure_FAILURE_TYPE_PROVISIONING
+	case metrics.FailureTypeRepair:
+		return kartepb.Failure_FAILURE_TYPE_REPAIR
+	}
+	return kartepb.Failure_FAILURE_TYPE_UNSPECIFIED
 }

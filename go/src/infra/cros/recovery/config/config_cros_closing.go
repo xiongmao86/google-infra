@@ -385,5 +385,13 @@ func crosRepairClosingActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
+		"Register repair failure if needed": {
+			Docs: []string{
+				"If the DUT started as Ready or NeedsRepair and ended as RepairFailed, record a failure metric in Karte.",
+			},
+			ExecName: "check_and_register_repair_failure",
+			// This should run even if other actions failed, so we might need a specific RunControl setting.
+			// It should also probably run late in the closing plan.
+		},
 	}
 }

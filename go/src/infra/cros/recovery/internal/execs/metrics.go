@@ -7,6 +7,7 @@ package execs
 import (
 	"time"
 
+	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
 )
 
@@ -49,4 +50,26 @@ func (a *RunArgs) NewMetricsAction(kind string) *metrics.Action {
 // GetAdditionalMetrics returns additional metrics created by execs.
 func (ei *ExecInfo) GetAdditionalMetrics() []*metrics.Action {
 	return ei.additionalMetrics
+}
+
+func (ei *ExecInfo) NewFailure() metrics.Failure {
+	metric := ei.runArgs.NewFailureMetric()
+	ei.NewLogger().Debugf("Created new failure metric for exec %q: %#v", ei.name, metric)
+	return metric
+}
+
+func (a *RunArgs) NewFailureMetric() metrics.Failure {
+	failure := &metrics.Failure{
+		DeviceName:     a.DUT.Name,
+		FailureType:    metrics.FailureTypeRepair,
+		DeviceBoard:    a.DUT.GetBoard(),
+		DeviceModel:    a.DUT.GetModel(),
+		DeviceState:    dutstate.RepairFailed.String(),
+		SwarmingTaskID: a.SwarmingTaskID,
+		BuildbucketID:  a.BuildbucketID,
+		DeviceOsBuild:  a.DUT.VersionInfo.Os,
+		DeviceOsType:   a.DUT.VersionInfo.OsType.String(),
+		FailureTime:    time.Now(),
+	}
+	return *failure
 }

@@ -61,6 +61,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	}
 	log.Infof(ctx, "Unit %q contains resources: %v", args.UnitName, resources)
 	args.initMetricSaver(ctx)
+	args.initFailureSaver(ctx)
 	if args.metricSaver != nil {
 		taskMetric := args.newMetric(args.UnitName, metrics.RunLibraryKind)
 		defer (func() {
@@ -117,7 +118,7 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
 	dutCopy, err := deepCopyDUT(dut)
-	if err != nil {
+	if err == nil {
 		scopes.PutConfigParam(ctx, "original_dut_info", dutCopy)
 	}
 	if runMetric != nil {
@@ -454,6 +455,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 		SwarmingTaskID: args.SwarmingTaskID,
 		BuildbucketID:  args.BuildbucketID,
 		LogRoot:        args.LogRoot,
+		FailureSaver:   args.failureSaver,
 		// JumpHost: -- We explicitly do NOT pass the jump host to execs directly.
 	}
 	// As port 22 to connect to the lab is closed and there is work around to
@@ -663,6 +665,8 @@ type RunArgs struct {
 	DevHostProxyAddresses map[string]string
 	// MetricSaver provides ability to save a metric with original context.
 	metricSaver metrics.MetricSaver
+	// FailureSaver provides ability to save a failure metric with original context.
+	failureSaver metrics.FailureSaver
 }
 
 // GetEnableRecovery returns whether recovery is enabled.
@@ -725,6 +729,20 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 		metric.BuildbucketID = a.BuildbucketID
 		err := a.Metrics.Create(ctx, metric)
 		return errors.WrapIf(err, "metric saver")
+	}
+}
+
+// initFailureSaver creates failureSaver implementation to save failures with the original context.
+func (a *RunArgs) initFailureSaver(ctx context.Context) {
+	if a == nil || a.Metrics == nil {
+		return
+	}
+	a.failureSaver = func(failure *metrics.Failure) error {
+		if failure == nil {
+			return nil
+		}
+		err := a.Metrics.RegisterFailure(ctx, failure)
+		return errors.WrapIf(err, "failure saver")
 	}
 }
 

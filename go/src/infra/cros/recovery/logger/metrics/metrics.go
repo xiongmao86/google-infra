@@ -254,6 +254,9 @@ type QueryResult struct {
 // MetricSaver a function to provide contextless saver of metrics.
 type MetricSaver func(action *Action) error
 
+// FailureSaver a function to provide contextless saver of failures.
+type FailureSaver func(failure *Failure) error
+
 // Metrics is a simple interface for logging
 // structured events and metrics.
 type Metrics interface {
@@ -261,6 +264,9 @@ type Metrics interface {
 	// On success, it updates its action argument to reflect the Karte state.
 	// Local versions of Create should emulate this.
 	Create(ctx context.Context, action *Action) error
+
+	// RegisterFailure takes a failure and creates it on the Karte side.
+	RegisterFailure(ctx context.Context, failure *Failure) error
 
 	// Search lists all the actions matching a set of constraints, up to
 	// a limit on the number of returned actions.

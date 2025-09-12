@@ -8,12 +8,14 @@ import (
 	"context"
 	"regexp"
 	"strings"
+	"time"
 
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/scopes"
 	"go.chromium.org/infra/cros/recovery/tlw"
 	ufsProto "go.chromium.org/infra/unifiedfleet/api/v1/models"
@@ -147,6 +149,39 @@ func isChromeOSHWExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// checkAndRegisterRepairFailureExec checks if a repair failure has occurred and
+// registers a failure metric if it has.
+func checkAndRegisterRepairFailureExec(ctx context.Context, info *execs.ExecInfo) error {
+	dut := info.GetDut()
+	if dut == nil {
+		return errors.Reason("check and register repair failure: dut not found").Err()
+	}
+	originalRaw, ok := scopes.GetParam(ctx, "original_dut_info")
+	if !ok {
+		return errors.Reason("check and register repair failure: original dut info not found in scope").Err()
+	}
+	originalDUT, ok := originalRaw.(*tlw.Dut)
+	if !ok {
+		return errors.Reason("check and register repair failure: failed to cast original dut info to tlw.Dut").Err()
+	}
+	if (dut.State == dutstate.RepairFailed) && (originalDUT.State == dutstate.Ready || originalDUT.State == dutstate.NeedsRepair) {
+		failure := &metrics.Failure{
+			DeviceName:    dut.Name,
+			FailureType:   metrics.FailureTypeRepair,
+			DeviceBoard:   dut.GetBoard(),
+			DeviceModel:   dut.GetModel(),
+			DeviceState:   dutstate.RepairFailed.String(),
+			DeviceOsBuild: dut.VersionInfo.Os,
+			DeviceOsType:  dut.VersionInfo.OsType.String(),
+			FailureTime:   time.Now(),
+		}
+		if err := info.GetFailureSaver()(failure); err != nil {
+			return errors.Annotate(err, "check and register repair failure").Err()
+		}
+	}
+	return nil
+}
+
 func init() {
 	execs.Register("dut_has_name", hasDutNameActionExec)
 	execs.Register("dut_regex_name_match", regexNameMatchExec)
@@ -156,4 +191,5 @@ func init() {
 	execs.Register("dut_reset_state_reason", resetDutStateReasonExec)
 	execs.Register("dut_state_reason_is_empty", isDutStateReasonEmptyExec)
 	execs.Register("dut_state_reason_set_from_tags", setDutStateReasonFromTaskTagsExec)
+	execs.Register("check_and_register_repair_failure", checkAndRegisterRepairFailureExec)
 }

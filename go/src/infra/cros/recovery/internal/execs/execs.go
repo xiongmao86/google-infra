@@ -64,6 +64,8 @@ type RunArgs struct {
 	BuildbucketID string
 	// LogRoot is an absolute path to a directory that contains logs.
 	LogRoot string
+	// FailureSaver provides ability to save a failure metric with original context.
+	FailureSaver metrics.FailureSaver
 }
 
 // ExecInfo holds all data required to run exec.
@@ -80,6 +82,8 @@ type ExecInfo struct {
 	metric *metrics.Action
 	// Additional metrics created by the exec.
 	additionalMetrics []*metrics.Action
+	// Failure metric created by the exec
+	failureMetric *metrics.Failure
 }
 
 // NewExecInfo creates new instance of ExecInfo.
@@ -143,6 +147,11 @@ func (ei *ExecInfo) GetExecTimeout() time.Duration {
 // GetAccess returns access to main interface.
 func (ei *ExecInfo) GetAccess() tlw.Access {
 	return ei.runArgs.Access
+}
+
+// GetFailureSaver returns the failure saver.
+func (ei *ExecInfo) GetFailureSaver() metrics.FailureSaver {
+	return ei.runArgs.FailureSaver
 }
 
 // Run runs exec function provided by this package by name.

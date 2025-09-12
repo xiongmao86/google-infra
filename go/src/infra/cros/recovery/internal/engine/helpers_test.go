@@ -17,6 +17,7 @@ import (
 //	It does NOT emulate the real semantics of update.
 type fakeMetrics struct {
 	actions []*metrics.Action
+	failure *metrics.Failure
 }
 
 // Check that fakeMetrics satisfies the metrics interface.
@@ -30,6 +31,12 @@ func newFakeMetrics() *fakeMetrics {
 // Create a new action by appending it.
 func (m *fakeMetrics) Create(ctx context.Context, action *metrics.Action) error {
 	m.actions = append(m.actions, action)
+	return nil
+}
+
+// Create a new action by appending it.
+func (m *fakeMetrics) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	m.failure = failure
 	return nil
 }
 
