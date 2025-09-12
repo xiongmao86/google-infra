@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3723f8b4_694d199f",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-12T15:57:12Z",
+      "side": 0,
+      "message": "You can keep this as one line and use `GetSubrailConfig()`, which handles any nil checks.",
+      "revId": "c9e41625a2e31030e9cdbd91907e0ee7429429e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
