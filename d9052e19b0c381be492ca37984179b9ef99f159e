@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fe97fd_9916f59f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-09-12T23:57:29Z",
+      "side": 1,
+      "message": "Had to dig a bit to determine the codepath for auth when credfile option was not provided; looks to be default behavior for storage client and all seems well.",
+      "revId": "d9052e19b0c381be492ca37984179b9ef99f159e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
