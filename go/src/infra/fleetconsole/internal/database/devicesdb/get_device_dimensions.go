@@ -12,6 +12,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -30,7 +31,7 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, table *queryutils.Table, rea
 	}
 	rows, err := dbConn.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read labels: %w", err)
+		return nil, errors.Fmt("failed to read labels: %w", err)
 	}
 	defer rows.Close()
 
