@@ -50,7 +50,7 @@ func (s *Setup) StartSetup(ctx context.Context) error {
 
 	var err error
 	defer func() {
-		// We decided to clean up the boto file when we
+		// We decided to clean up the boto file & service account when we
 		// encountered an error because it uses boto to check
 		// if the user has been logged in or not
 		//
@@ -59,9 +59,11 @@ func (s *Setup) StartSetup(ctx context.Context) error {
 		// just `log` the error message
 		if err != nil {
 			logging.Errorf(ctx, "logging with boto file failed. got an error: %v", err)
-			e := s.removeBotoIfExist()
-			if e != nil {
-				logging.Errorf(ctx, "tried to delete the boto file and that failed too with error: %v", e)
+			if e := s.removeBotoIfExist(); e != nil {
+				logging.Errorf(ctx, "tried to delete the boto file failed with error: %v", e)
+			}
+			if e := s.removeServiceAccountIfExist(); e != nil {
+				logging.Errorf(ctx, "tried to delete the service account failed with error: %v", e)
 			}
 		}
 	}()
@@ -231,6 +233,12 @@ func (s *Setup) downloadConfigGsutil() error {
 func (s *Setup) removeBotoIfExist() error {
 	botoCfg := site.GetBotoPath()
 	return os.Remove(botoCfg)
+}
+
+// removeServiceAccountIfExist remove the service account
+func (s *Setup) removeServiceAccountIfExist() error {
+	account := site.GetServiceAccountPath()
+	return os.Remove(account)
 }
 
 // runCmd is a wrapper to run a cmd with/without sudo.
