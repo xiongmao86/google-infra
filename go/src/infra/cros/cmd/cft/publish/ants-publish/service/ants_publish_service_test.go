@@ -196,6 +196,18 @@ func TestArtifactMetadata(t *testing.T) {
 			wantPath:  "test/tf/result.xml",
 			wantTypes: []string{"text/xml"},
 		},
+		{
+			name:      "perfetto-trace",
+			path:      "foo.perfetto-trace",
+			wantPath:  "foo.perfetto-trace",
+			wantTypes: []string{"application/octet-stream"},
+		},
+		{
+			name:      "zip",
+			path:      "abc/foo.tar.gz",
+			wantPath:  "abc/foo.tar.gz",
+			wantTypes: []string{"application/gzip"},
+		},
 	}
 	aps := &AntsPublishService{
 		metadata: &metadata.PublishAntsMetadata{
@@ -215,6 +227,7 @@ func TestArtifactMetadata(t *testing.T) {
 		})
 	}
 }
+
 func TestArtifactType(t *testing.T) {
 	testCases := []struct {
 		name     string
@@ -245,6 +258,16 @@ func TestArtifactType(t *testing.T) {
 			name:     "xml",
 			path:     "tf_result.xml.gz",
 			wantType: "xml",
+		},
+		{
+			name:     "javaCoverage",
+			path:     "abc.ec",
+			wantType: "COVERAGE",
+		},
+		{
+			name:     "nativeCoverage",
+			path:     "foo.profdata",
+			wantType: "CLANG_COVERAGE",
 		},
 	}
 	for _, tc := range testCases {

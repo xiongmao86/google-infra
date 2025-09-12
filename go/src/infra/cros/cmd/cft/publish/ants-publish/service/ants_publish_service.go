@@ -32,7 +32,6 @@ import (
 
 const (
 	artifactsDir      = "/tmp/artifacts/"
-	ancestorsPropName = "ancestor_buildbucket_ids"
 	luciInvPropName   = "luci_invocation_id"
 	defaultChunkSize  = 1000
 	internalAccountID = "1"
@@ -490,15 +489,7 @@ func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactM
 // contentType gets the content type for the given file
 // This is as per https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:tools/tradefederation/core/common_util/com/android/tradefed/result/LogDataType.java
 func contentType(path string) string {
-	ext := filepath.Ext(path)
-	// Handle compound extensions first.
-	if strings.HasSuffix(path, ".tar.gz") {
-		return "application/gzip"
-	}
-	if strings.HasSuffix(path, ".perfetto-trace") {
-		return "application/octet-stream"
-	}
-	switch ext {
+	switch filepath.Ext(path) {
 	case ".txt", ".ec", ".profdata", ".textproto", ".atr", ".dat", ".INFO", ".DEBUG":
 		return "text/plain"
 	case ".yaml":
@@ -515,7 +506,7 @@ func contentType(path string) string {
 		return "image/ppm"
 	case ".mp4":
 		return "video/mp4"
-	case ".ear", ".bits", ".hprof", ".pb", ".trace", ".exec", ".cfg", ".log", ".winscope":
+	case ".ear", ".bits", ".hprof", ".pb", ".trace", ".exec", ".cfg", ".log", ".winscope", ".perfetto-trace":
 		return "application/octet-stream"
 	case ".zip":
 		return "application/zip"
@@ -523,6 +514,7 @@ func contentType(path string) string {
 		return "application/x-7z-compressed"
 	case ".jpeg":
 		return "image/jpeg"
+	// Note: This includes all zip files ending with .gz including .tar.gz
 	case ".gz":
 		return "application/gzip"
 	case ".csv":
@@ -538,7 +530,11 @@ func contentType(path string) string {
 // artifactType gets the artifact type for the given file
 func artifactType(path string) string {
 	filename := filepath.Base(path)
-	if strings.Contains(filename, "device_logcat") {
+	if strings.EqualFold(filepath.Ext(filename), ".ec") {
+		return "COVERAGE"
+	} else if strings.EqualFold(filepath.Ext(filename), ".profdata") {
+		return "CLANG_COVERAGE"
+	} else if strings.Contains(filename, "device_logcat") {
 		return "logcat"
 	} else if strings.Contains(filename, "adb_log") {
 		return "adb log"
