@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa7bca2_6faf41e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-12T15:45:26Z",
+      "side": 1,
+      "message": "Please make sure all tests pass with `make test`",
+      "revId": "c9e41625a2e31030e9cdbd91907e0ee7429429e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4e00fe3_91eb3db7",
