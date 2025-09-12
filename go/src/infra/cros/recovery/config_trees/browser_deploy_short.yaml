@@ -2756,7 +2756,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -3176,7 +3176,7 @@ plans:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
         - name: DUT has correct cros image version ('cros_is_on_stable_version')
           conditions:
@@ -3324,7 +3324,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -4112,7 +4112,7 @@ plans:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install OS in DEV mode by USB-drive ('sample_pass') (ALWAYS_RUN)
               conditions:
@@ -4275,7 +4275,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: DUT has expected RW firmware version ('cros_is_on_stable_firmware_version') (ALWAYS_RUN)
               recoveries:
@@ -4361,7 +4361,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
         - name: Deployment checks ('sample_pass')
           conditions:
@@ -4611,7 +4611,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -5073,7 +5073,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -5554,7 +5554,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -5960,7 +5960,7 @@ plans:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
         - name: Has repair-request for re-image by USB-key ('dut_has_any_repair_requests')
           recoveries:
@@ -6128,7 +6128,7 @@ plans:
                     - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                     - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
-                - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -6487,7 +6487,7 @@ plans:
                     - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                 - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                   conditions:
                     - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -6685,7 +6685,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-                - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Install ChromeOS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
               conditions:
@@ -6833,7 +6833,7 @@ plans:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                       dependencies:
                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Update fingerpprint FW from USB drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'16m40s')
               conditions:
@@ -7278,7 +7278,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -7727,7 +7727,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -8176,7 +8176,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -8625,7 +8625,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -9092,7 +9092,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -9554,7 +9554,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -10202,7 +10202,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -11426,7 +11426,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -12071,7 +12071,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -12630,7 +12630,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -12828,7 +12828,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Quick provision OS ('sample_pass')
                   conditions:
@@ -13011,7 +13011,7 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -13336,7 +13336,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -14029,7 +14029,7 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -14565,7 +14565,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -15349,7 +15349,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -16638,7 +16638,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -17473,7 +17473,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -18482,7 +18482,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -18950,7 +18950,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -19418,7 +19418,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -19896,7 +19896,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -20374,7 +20374,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -20855,7 +20855,7 @@ plans:
                                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                           dependencies:
                                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -21334,7 +21334,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -21811,7 +21811,7 @@ plans:
                                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                           dependencies:
                                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -22287,7 +22287,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -22740,7 +22740,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -23211,7 +23211,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -23664,7 +23664,7 @@ plans:
                                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                           dependencies:
                                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                                 - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                                   conditions:
@@ -24138,7 +24138,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -24595,7 +24595,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -25044,7 +25044,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -25497,7 +25497,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -25967,7 +25967,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -26561,7 +26561,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: RO Firmware version matches the recovery-version (Allow to fail) ('cros_is_on_stable_firmware_version')
               conditions:
@@ -26714,7 +26714,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -27308,7 +27308,7 @@ plans:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                           dependencies:
                             - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                    - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Verify servo keyboard firmware (Allow to fail) ('cros_run_shell_command')
               conditions:
@@ -27524,7 +27524,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -28002,7 +28002,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -29005,7 +29005,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -29464,7 +29464,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -30051,7 +30051,7 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Has light-provision image ('dut_check_board') (RUN_ONCE)
@@ -30079,7 +30079,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -30160,7 +30160,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -30387,7 +30387,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -30892,7 +30892,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:
@@ -31459,7 +31459,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -31916,7 +31916,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -32365,7 +32365,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -32814,7 +32814,7 @@ plans:
                                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                   dependencies:
                                     - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                            - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                         - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                           conditions:
@@ -33263,7 +33263,7 @@ plans:
                                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                                       dependencies:
                                         - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                                - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                             - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                               conditions:
@@ -33826,7 +33826,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -34005,7 +34005,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -34127,7 +34127,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -34255,7 +34255,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
                   conditions:
@@ -34368,7 +34368,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -34566,7 +34566,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Quick provision OS ('sample_pass')
                   conditions:
@@ -34749,7 +34749,7 @@ plans:
                         - name: Call servod to download image to USB-key ('servo_download_image_to_usb') (ALWAYS_RUN) (time:'50m0s')
                         - name: Remove UPDATE_USBKEY_IMAGE repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Boot DUT in recovery and install from USB-drive ('cros_install_in_recovery_mode') (ALWAYS_RUN) (time:'2h13m20s')
-                    - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) ('cros_access') (ALWAYS_RUN) (time:'5m5s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Install OS in recovery mode by booting from servo USB-drive (Flex with AMT) ('sample_pass') (ALWAYS_RUN)
@@ -34977,7 +34977,7 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Install Android OS by booting from servo USB-drive ('sample_pass') (ALWAYS_RUN)
                   conditions:
                     - name: Has light-provision image ('dut_check_board') (RUN_ONCE)
@@ -35005,7 +35005,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')
@@ -35086,7 +35086,7 @@ plans:
                         - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Call servod to download provision image to USB-key ('servo_download_provision_image_to_usb') (ALWAYS_RUN) (time:'10m0s')
                     - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
-                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                     - name: ADB reconnect ('ctr_adb_connect') (ALWAYS_RUN)
                       conditions:
                         - name: Is Android based on previous DUT OS ('cros_is_previous_android_os_type')

@@ -173,7 +173,7 @@ plans:
                             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
                               dependencies:
                                 - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
-                        - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                         - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                     - name: Try fake disconnect and wait to be access ('sample_pass') (ALWAYS_RUN)
                       conditions:

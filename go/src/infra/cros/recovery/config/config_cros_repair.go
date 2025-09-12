@@ -477,7 +477,7 @@ func crosRepairActions() map[string]*Action {
 				"Boot DUT from USB in DEV mode",
 				"Run install after boot from USB-drive",
 				"Cold reset DUT by servo and wait to boot",
-				"Wait to be accessible",
+				"Wait to be accessible (long)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 			},
 			ExecName:   "sample_pass",
@@ -2902,6 +2902,17 @@ func crosRepairActions() map[string]*Action {
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
+		"Wait to be accessible (long)": {
+			// No recovery actions as that is help action.
+			Docs: []string{
+				"Try to wait device to be acccesable (SSH or ADB).",
+				"Waiting time 5 minutes but giving 5 extra seconds.",
+			},
+			ExecName:      "cros_access",
+			ExecTimeout:   &durationpb.Duration{Seconds: 305},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
 		"Wait to be SSHable (short waiting)": {
 			// No recovery actions as that is help action.
 			Docs: []string{
@@ -2928,10 +2939,10 @@ func crosRepairActions() map[string]*Action {
 			// No recovery actions as that is help action.
 			Docs: []string{
 				"Wait DUT to be pingable after some action on it.",
-				"Waiting time 300 seconds.",
+				"Waiting time 5 minutes + 5 seconds just in case.",
 			},
 			ExecName:      "cros_ping",
-			ExecTimeout:   &durationpb.Duration{Seconds: 300},
+			ExecTimeout:   &durationpb.Duration{Seconds: 305},
 			RunControl:    RunControl_ALWAYS_RUN,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
@@ -3257,7 +3268,7 @@ func crosRepairActions() map[string]*Action {
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Boot DUT in recovery and install from USB-drive",
-				"Wait to be accessible",
+				"Wait to be accessible (long)",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 				"Remove REFLASH_FW repair-request",
 			},
@@ -4011,7 +4022,7 @@ func crosRepairActions() map[string]*Action {
 				"Sleep 120 seconds",
 				"Disable software write protection via servo",
 				"Flash AP (FW) by servo with GBB (dev mode + USB boot)",
-				"Wait to be pingable (normal boot)",
+				"Wait to be pingable (long boot)",
 				"Remove REFLASH_FW repair-request",
 			},
 			ExecName: "sample_pass",

@@ -757,11 +757,11 @@ plans:
                             - 'mode. In some cases RO FW is not allowed to boot in '
                             - 'recovery mode with active PD, so we will change it to '
                             - sink-mode if required.
-                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 300 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: ADB reconnect (ALWAYS_RUN)
                           exec_name: ctr_adb_connect
                           exec_args:
@@ -1168,11 +1168,11 @@ plans:
                               docs:
                                 - Wait DUT to be pingable after some action on it.
                                 - Waiting time 150 seconds.
-                        - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_access
                           docs:
                             - Try to wait device to be acccesable (SSH or ADB).
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes but giving 5 extra seconds.
                         - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -9136,11 +9136,11 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                   exec_name: cros_ping
                   docs:
                     - Wait DUT to be pingable after some action on it.
-                    - Waiting time 150 seconds.
+                    - Waiting time 5 minutes + 5 seconds just in case.
                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                   exec_name: dut_remove_repair_requests
                   exec_args:
@@ -9727,11 +9727,11 @@ plans:
                     - 'mode. In some cases RO FW is not allowed to boot in '
                     - 'recovery mode with active PD, so we will change it to '
                     - sink-mode if required.
-                - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                   exec_name: cros_access
                   docs:
                     - Try to wait device to be acccesable (SSH or ADB).
-                    - Waiting time 150 seconds.
+                    - Waiting time 5 minutes but giving 5 extra seconds.
                 - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                   exec_name: dut_remove_repair_requests
                   exec_args:
@@ -10870,11 +10870,11 @@ plans:
                     - 'mode. In some cases RO FW is not allowed to boot in '
                     - 'recovery mode with active PD, so we will change it to '
                     - sink-mode if required.
-                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                   exec_name: cros_ping
                   docs:
                     - Wait DUT to be pingable after some action on it.
-                    - Waiting time 300 seconds.
+                    - Waiting time 5 minutes + 5 seconds just in case.
                 - name: ADB reconnect (ALWAYS_RUN)
                   exec_name: ctr_adb_connect
                   exec_args:
@@ -11524,11 +11524,11 @@ plans:
                       docs:
                         - Wait DUT to be pingable after some action on it.
                         - Waiting time 150 seconds.
-                - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                   exec_name: cros_access
                   docs:
                     - Try to wait device to be acccesable (SSH or ADB).
-                    - Waiting time 150 seconds.
+                    - Waiting time 5 minutes but giving 5 extra seconds.
                 - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                   exec_name: dut_remove_repair_requests
                   exec_args:
@@ -12046,11 +12046,11 @@ plans:
                           exec_name: has_stable_version_service_path
                           docs:
                             - Verify if we have access to the service provided access to the stable version
-                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                   exec_name: cros_ping
                   docs:
                     - Wait DUT to be pingable after some action on it.
-                    - Waiting time 150 seconds.
+                    - Waiting time 5 minutes + 5 seconds just in case.
                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                   exec_name: dut_remove_repair_requests
                   exec_args:
@@ -13563,11 +13563,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -15096,11 +15096,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -16629,11 +16629,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -18162,11 +18162,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -19792,11 +19792,11 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -21378,11 +21378,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -23598,11 +23598,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -27848,11 +27848,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -30049,11 +30049,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -31978,11 +31978,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -32632,11 +32632,11 @@ plans:
                           docs:
                             - Wait DUT to be pingable after some action on it.
                             - Waiting time 150 seconds.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -33278,11 +33278,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -34350,11 +34350,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -36756,11 +36756,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -38553,11 +38553,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -41239,11 +41239,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -45690,11 +45690,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -48577,11 +48577,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -52075,11 +52075,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -53656,11 +53656,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -55238,11 +55238,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -56849,11 +56849,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -58458,11 +58458,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -60080,11 +60080,11 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                       exec_name: cros_ping
                                       docs:
                                         - Wait DUT to be pingable after some action on it.
-                                        - Waiting time 150 seconds.
+                                        - Waiting time 5 minutes + 5 seconds just in case.
                                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                       exec_name: dut_remove_repair_requests
                                       exec_args:
@@ -61691,11 +61691,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -63298,11 +63298,11 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                       exec_name: cros_ping
                                       docs:
                                         - Wait DUT to be pingable after some action on it.
-                                        - Waiting time 150 seconds.
+                                        - Waiting time 5 minutes + 5 seconds just in case.
                                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                       exec_name: dut_remove_repair_requests
                                       exec_args:
@@ -64906,11 +64906,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -66451,11 +66451,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -68045,11 +68045,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -69590,11 +69590,11 @@ plans:
                                               exec_name: has_stable_version_service_path
                                               docs:
                                                 - Verify if we have access to the service provided access to the stable version
-                                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                       exec_name: cros_ping
                                       docs:
                                         - Wait DUT to be pingable after some action on it.
-                                        - Waiting time 150 seconds.
+                                        - Waiting time 5 minutes + 5 seconds just in case.
                                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                       exec_name: dut_remove_repair_requests
                                       exec_args:
@@ -71191,11 +71191,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -72759,11 +72759,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -74297,11 +74297,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -75845,11 +75845,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -77481,11 +77481,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -79521,11 +79521,11 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -80043,11 +80043,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -82083,11 +82083,11 @@ plans:
                               exec_name: has_stable_version_service_path
                               docs:
                                 - Verify if we have access to the service provided access to the stable version
-                    - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -82827,11 +82827,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -84439,11 +84439,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -87924,11 +87924,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -89489,11 +89489,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -91532,11 +91532,11 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                 - name: Install Android OS by booting from servo USB-drive (ALWAYS_RUN)
                   exec_name: sample_pass
                   docs:
@@ -91641,11 +91641,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -91951,11 +91951,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -92742,11 +92742,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -94483,11 +94483,11 @@ plans:
                                   exec_name: has_stable_version_service_path
                                   docs:
                                     - Verify if we have access to the service provided access to the stable version
-                        - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                        - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
                             - Wait DUT to be pingable after some action on it.
-                            - Waiting time 150 seconds.
+                            - Waiting time 5 minutes + 5 seconds just in case.
                         - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                           exec_name: dut_remove_repair_requests
                           exec_args:
@@ -96434,11 +96434,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -97997,11 +97997,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -99530,11 +99530,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -101063,11 +101063,11 @@ plans:
                                       exec_name: has_stable_version_service_path
                                       docs:
                                         - Verify if we have access to the service provided access to the stable version
-                            - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                            - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                               exec_name: cros_ping
                               docs:
                                 - Wait DUT to be pingable after some action on it.
-                                - Waiting time 150 seconds.
+                                - Waiting time 5 minutes + 5 seconds just in case.
                             - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                               exec_name: dut_remove_repair_requests
                               exec_args:
@@ -102596,11 +102596,11 @@ plans:
                                           exec_name: has_stable_version_service_path
                                           docs:
                                             - Verify if we have access to the service provided access to the stable version
-                                - name: Wait to be pingable (normal boot) (ALWAYS_RUN) (time:'2m30s')
+                                - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                                   exec_name: cros_ping
                                   docs:
                                     - Wait DUT to be pingable after some action on it.
-                                    - Waiting time 150 seconds.
+                                    - Waiting time 5 minutes + 5 seconds just in case.
                                 - name: Remove REFLASH_FW repair-request (ALWAYS_RUN)
                                   exec_name: dut_remove_repair_requests
                                   exec_args:
@@ -104530,11 +104530,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -105094,11 +105094,11 @@ plans:
                           docs:
                             - Wait DUT to be pingable after some action on it.
                             - Waiting time 150 seconds.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -105529,11 +105529,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -105940,11 +105940,11 @@ plans:
                           docs:
                             - Wait DUT to be pingable after some action on it.
                             - Waiting time 150 seconds.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -106386,11 +106386,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -107040,11 +107040,11 @@ plans:
                           docs:
                             - Wait DUT to be pingable after some action on it.
                             - Waiting time 150 seconds.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -107686,11 +107686,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
+                    - name: Wait to be accessible (long) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_access
                       docs:
                         - Try to wait device to be acccesable (SSH or ADB).
-                        - Waiting time 150 seconds.
+                        - Waiting time 5 minutes but giving 5 extra seconds.
                     - name: Remove REIMAGE_BY_USBKEY repair-request (ALWAYS_RUN)
                       exec_name: dut_remove_repair_requests
                       exec_args:
@@ -108443,11 +108443,11 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                 - name: Install Android OS by booting from servo USB-drive (ALWAYS_RUN)
                   exec_name: sample_pass
                   docs:
@@ -108552,11 +108552,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
@@ -108862,11 +108862,11 @@ plans:
                         - 'mode. In some cases RO FW is not allowed to boot in '
                         - 'recovery mode with active PD, so we will change it to '
                         - sink-mode if required.
-                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m0s')
+                    - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                       exec_name: cros_ping
                       docs:
                         - Wait DUT to be pingable after some action on it.
-                        - Waiting time 300 seconds.
+                        - Waiting time 5 minutes + 5 seconds just in case.
                     - name: ADB reconnect (ALWAYS_RUN)
                       exec_name: ctr_adb_connect
                       exec_args:
