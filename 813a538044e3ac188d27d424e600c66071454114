@@ -16,6 +16,24 @@
       "message": "Ah shoot looks like the single DUT test broke provisioning: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8704079135195596273/overview",
       "revId": "813a538044e3ac188d27d424e600c66071454114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49739aa_01522369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-09-12T03:38:30Z",
+      "side": 1,
+      "message": "Well, I was having trouble interpreting that run so I ran a stripped down single DUT test and it seems to have passed: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8703990342575031377/infra",
+      "parentUuid": "0281b854_02ea3ba6",
+      "revId": "813a538044e3ac188d27d424e600c66071454114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
