@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 )
 
@@ -28,7 +29,7 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 		return nil, err
 	}
 
-	csvData, err := devicesdb.ExportCSV(ctx, sqldb.MustGetDB(ctx), req.GetColumns(), req.GetFilter(), req.GetOrderBy(), req.GetIds(), realms)
+	csvData, err := chromeosdevicedb.ExportCSV(ctx, sqldb.MustGetDB(ctx), req.GetColumns(), req.GetFilter(), req.GetOrderBy(), req.GetIds(), realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to export devices to CSV: %w", err))

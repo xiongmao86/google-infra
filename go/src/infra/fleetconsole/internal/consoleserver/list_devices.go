@@ -6,6 +6,7 @@ package consoleserver
 
 import (
 	"context"
+	"fmt"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -13,7 +14,8 @@ import (
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
+	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
+	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
 )
 
 const maxPageSize int = 1000
@@ -33,24 +35,27 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 		pageSize = min(int(req.PageSize), maxPageSize)
 	}
 
-	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
-	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to get user realms: %w", err))
+	var devices []*fleetconsolerpc.Device
+	var hasMoreData bool
+	var total int32
+
+	fmt.Printf("req.Filter: %v\n", req.Filter)
+
+	switch req.Platform {
+	case fleetconsolerpc.Platform_UNSPECIFIED, fleetconsolerpc.Platform_CHROMEOS:
+		devices, hasMoreData, err = chromeosdevicedb.List(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize, frontend.cloudProject)
+		if err != nil {
+			return nil, err
 		}
 
-		logging.Errorf(ctx, "failed to get user realms: %s", err)
-		return nil, err
-	}
-
-	results, hasMoreData, err := devicesdb.List(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize, realms)
-	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list devices: %w", err))
+	case fleetconsolerpc.Platform_ANDROID:
+		devices, hasMoreData, err = androiddevicedb.List(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
+		if err != nil {
+			return nil, err
 		}
 
-		logging.Errorf(ctx, "failed to list devices: %s", err)
-		return nil, err
+	default:
+		return nil, errors.WrapIf(err, "Unsupported platoform")
 	}
 
 	var nextPageToken string
@@ -63,7 +68,8 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	}
 
 	return &fleetconsolerpc.ListDevicesResponse{
-		Devices:       results,
+		Devices:       devices,
 		NextPageToken: nextPageToken,
+		TotalSize:     total,
 	}, nil
 }

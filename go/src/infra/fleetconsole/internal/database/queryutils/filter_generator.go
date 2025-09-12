@@ -30,10 +30,14 @@ type ComparableOverride = func(*aip160.Comparable) (string, bool)
 // comparableOverride can be used to have a custom SQL translation for given Comparable. This can be extended in future to allow custom translations
 // of other AST entities.
 func (q *QueryBuilder) WithWhereClause(filter string, comparableOverride *ComparableOverride) (*QueryBuilder, error) {
+	fmt.Printf("filter: %v\n", filter)
 	ast, err := aip160.ParseFilter(filter)
 	if err != nil {
+		fmt.Printf("FAILING ParseFilter")
 		return q, err
 	}
+
+	fmt.Printf("ast: %v\n", ast)
 
 	if ast.Expression == nil {
 		return q, nil
@@ -248,6 +252,13 @@ func (q *QueryBuilder) resolveQueryColumnName(restriction *aip160.Restriction, c
 func (q *QueryBuilder) getColumnFromRestriction(externalName string) (*Column, error) {
 	column, ok := q.table.columnByExternalName[externalName]
 	if !ok {
+		if strings.HasPrefix(externalName, "labels.") {
+			column, ok := q.table.columnByExternalName["labels"]
+			if ok {
+				return column, nil
+			}
+		}
+
 		return nil, fmt.Errorf("column `%s` doesn't exist", externalName)
 	}
 	return column, nil

@@ -968,7 +968,8 @@ type ListDevicesRequest struct {
 	PageToken string `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	OrderBy   string `protobuf:"bytes,3,opt,name=order_by,json=orderBy,proto3" json:"order_by,omitempty"`
 	// See: AIP-160 (https://google.aip.dev/160) for the syntax
-	Filter        string `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Filter        string   `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	Platform      Platform `protobuf:"varint,5,opt,name=platform,proto3,enum=fleetconsole.Platform" json:"platform,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1031,6 +1032,13 @@ func (x *ListDevicesRequest) GetFilter() string {
 	return ""
 }
 
+func (x *ListDevicesRequest) GetPlatform() Platform {
+	if x != nil {
+		return x.Platform
+	}
+	return Platform_UNSPECIFIED
+}
+
 type ListDevicesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of devices to be returned.
@@ -1038,6 +1046,7 @@ type ListDevicesResponse struct {
 	// A token, which can be sent as `page_token` to retrieve the next page. If
 	// this field is omitted, there are no subsequent pages.
 	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	TotalSize     int32  `protobuf:"varint,3,opt,name=total_size,json=totalSize,proto3" json:"total_size,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1084,6 +1093,13 @@ func (x *ListDevicesResponse) GetNextPageToken() string {
 		return x.NextPageToken
 	}
 	return ""
+}
+
+func (x *ListDevicesResponse) GetTotalSize() int32 {
+	if x != nil {
+		return x.TotalSize
+	}
+	return 0
 }
 
 type DeviceSpec struct {
@@ -3961,16 +3977,19 @@ const file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_
 	"deviceSpec\"7\n" +
 	"\rDeviceAddress\x12\x12\n" +
 	"\x04host\x18\x01 \x01(\tR\x04host\x12\x12\n" +
-	"\x04port\x18\x02 \x01(\x05R\x04port\"\x83\x01\n" +
+	"\x04port\x18\x02 \x01(\x05R\x04port\"\xb7\x01\n" +
 	"\x12ListDevicesRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x19\n" +
 	"\border_by\x18\x03 \x01(\tR\aorderBy\x12\x16\n" +
-	"\x06filter\x18\x04 \x01(\tR\x06filter\"m\n" +
+	"\x06filter\x18\x04 \x01(\tR\x06filter\x122\n" +
+	"\bplatform\x18\x05 \x01(\x0e2\x16.fleetconsole.PlatformR\bplatform\"\x8c\x01\n" +
 	"\x13ListDevicesResponse\x12.\n" +
 	"\adevices\x18\x01 \x03(\v2\x14.fleetconsole.DeviceR\adevices\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xa0\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x1d\n" +
+	"\n" +
+	"total_size\x18\x03 \x01(\x05R\ttotalSize\"\xa0\x01\n" +
 	"\n" +
 	"DeviceSpec\x12<\n" +
 	"\x06labels\x18\x01 \x03(\v2$.fleetconsole.DeviceSpec.LabelsEntryR\x06labels\x1aT\n" +
@@ -4378,107 +4397,108 @@ var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_de
 	0,  // 2: fleetconsole.Device.type:type_name -> fleetconsole.DeviceType
 	1,  // 3: fleetconsole.Device.state:type_name -> fleetconsole.DeviceState
 	21, // 4: fleetconsole.Device.device_spec:type_name -> fleetconsole.DeviceSpec
-	17, // 5: fleetconsole.ListDevicesResponse.devices:type_name -> fleetconsole.Device
-	63, // 6: fleetconsole.DeviceSpec.labels:type_name -> fleetconsole.DeviceSpec.LabelsEntry
-	2,  // 7: fleetconsole.GetDeviceDimensionsRequest.platform:type_name -> fleetconsole.Platform
-	64, // 8: fleetconsole.GetDeviceDimensionsResponse.base_dimensions:type_name -> fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
-	65, // 9: fleetconsole.GetDeviceDimensionsResponse.labels:type_name -> fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
-	2,  // 10: fleetconsole.CountDevicesRequest.platform:type_name -> fleetconsole.Platform
-	29, // 11: fleetconsole.CountDevicesResponse.task_state:type_name -> fleetconsole.TaskStateCounts
-	30, // 12: fleetconsole.CountDevicesResponse.device_state:type_name -> fleetconsole.DeviceStateCounts
-	27, // 13: fleetconsole.CountDevicesResponse.chromeos_count:type_name -> fleetconsole.ChromeOSCount
-	28, // 14: fleetconsole.CountDevicesResponse.android_count:type_name -> fleetconsole.AndroidCount
-	29, // 15: fleetconsole.ChromeOSCount.task_state:type_name -> fleetconsole.TaskStateCounts
-	30, // 16: fleetconsole.ChromeOSCount.device_state:type_name -> fleetconsole.DeviceStateCounts
-	38, // 17: fleetconsole.ExportDevicesToCSVRequest.columns:type_name -> fleetconsole.Column
-	4,  // 18: fleetconsole.ScheduleAutorepairRequest.flags:type_name -> fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
-	41, // 19: fleetconsole.ScheduleAutorepairResponse.results:type_name -> fleetconsole.ScheduleAutorepairResult
-	47, // 20: fleetconsole.ListResourceRequestsResponse.resource_requests:type_name -> fleetconsole.ResourceRequest
-	68, // 21: fleetconsole.ResourceRequest.procurement_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 22: fleetconsole.ResourceRequest.procurement_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 23: fleetconsole.ResourceRequest.procurement_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 24: fleetconsole.ResourceRequest.procurement_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 25: fleetconsole.ResourceRequest.build_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 26: fleetconsole.ResourceRequest.build_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 27: fleetconsole.ResourceRequest.build_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 28: fleetconsole.ResourceRequest.build_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 29: fleetconsole.ResourceRequest.qa_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 30: fleetconsole.ResourceRequest.qa_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 31: fleetconsole.ResourceRequest.qa_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 32: fleetconsole.ResourceRequest.qa_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 33: fleetconsole.ResourceRequest.config_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 34: fleetconsole.ResourceRequest.config_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 35: fleetconsole.ResourceRequest.config_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 36: fleetconsole.ResourceRequest.config_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 37: fleetconsole.ResourceRequest.expected_eta:type_name -> fleetconsole.DateOnly
-	5,  // 38: fleetconsole.ResourceRequest.fulfillment_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 39: fleetconsole.ResourceRequest.material_sourcing_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 40: fleetconsole.ResourceRequest.build_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 41: fleetconsole.ResourceRequest.qa_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 42: fleetconsole.ResourceRequest.config_status:type_name -> fleetconsole.ResourceRequest.Status
-	68, // 43: fleetconsole.ResourceRequest.resource_request_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 44: fleetconsole.ResourceRequest.resource_request_target_delivery_date:type_name -> fleetconsole.DateOnly
-	5,  // 45: fleetconsole.ResourceRequest.resource_request_status:type_name -> fleetconsole.ResourceRequest.Status
-	69, // 46: fleetconsole.UpdateAndroidDevicesRequest.host:type_name -> mobileharness.infra.monitoring.MonitoredRecord
-	2,  // 47: fleetconsole.ListRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
-	6,  // 48: fleetconsole.RepairMetric.priority:type_name -> fleetconsole.RepairMetric.Priority
-	55, // 49: fleetconsole.ListRepairMetricsResponse.repair_metrics:type_name -> fleetconsole.RepairMetric
-	2,  // 50: fleetconsole.CountRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
-	2,  // 51: fleetconsole.GetRepairMetricsDimensionsRequest.platform:type_name -> fleetconsole.Platform
-	67, // 52: fleetconsole.GetRepairMetricsDimensionsResponse.dimensions:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
-	24, // 53: fleetconsole.DeviceSpec.LabelsEntry.value:type_name -> fleetconsole.LabelValues
-	24, // 54: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry.value:type_name -> fleetconsole.LabelValues
-	24, // 55: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry.value:type_name -> fleetconsole.LabelValues
-	66, // 56: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry.value:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.Values
-	7,  // 57: fleetconsole.FleetConsole.Ping:input_type -> fleetconsole.PingRequest
-	9,  // 58: fleetconsole.FleetConsole.PingBigQuery:input_type -> fleetconsole.PingBigQueryRequest
-	11, // 59: fleetconsole.FleetConsole.PingDeviceManager:input_type -> fleetconsole.PingDeviceManagerRequest
-	13, // 60: fleetconsole.FleetConsole.PingUfs:input_type -> fleetconsole.PingUfsRequest
-	15, // 61: fleetconsole.FleetConsole.LogFrontend:input_type -> fleetconsole.LogFrontendRequest
-	19, // 62: fleetconsole.FleetConsole.ListDevices:input_type -> fleetconsole.ListDevicesRequest
-	22, // 63: fleetconsole.FleetConsole.GetDeviceDimensions:input_type -> fleetconsole.GetDeviceDimensionsRequest
-	25, // 64: fleetconsole.FleetConsole.CountDevices:input_type -> fleetconsole.CountDevicesRequest
-	31, // 65: fleetconsole.FleetConsole.RepopulateCache:input_type -> fleetconsole.RepopulateCacheRequest
-	33, // 66: fleetconsole.FleetConsole.PingDB:input_type -> fleetconsole.PingDBRequest
-	35, // 67: fleetconsole.FleetConsole.CleanExit:input_type -> fleetconsole.CleanExitRequest
-	37, // 68: fleetconsole.FleetConsole.ExportDevicesToCSV:input_type -> fleetconsole.ExportDevicesToCSVRequest
-	40, // 69: fleetconsole.FleetConsole.ScheduleAutorepair:input_type -> fleetconsole.ScheduleAutorepairRequest
-	43, // 70: fleetconsole.FleetConsole.UpdateAndroidMetrics:input_type -> fleetconsole.UpdateAndroidMetricsRequest
-	45, // 71: fleetconsole.FleetConsole.ListResourceRequests:input_type -> fleetconsole.ListResourceRequestsRequest
-	48, // 72: fleetconsole.FleetConsole.CountResourceRequests:input_type -> fleetconsole.CountResourceRequestsRequest
-	50, // 73: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:input_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
-	52, // 74: fleetconsole.FleetConsole.UpdateAndroidDevices:input_type -> fleetconsole.UpdateAndroidDevicesRequest
-	54, // 75: fleetconsole.FleetConsole.ListRepairMetrics:input_type -> fleetconsole.ListRepairMetricsRequest
-	57, // 76: fleetconsole.FleetConsole.CountRepairMetrics:input_type -> fleetconsole.CountRepairMetricsRequest
-	59, // 77: fleetconsole.FleetConsole.GetRepairMetricsDimensions:input_type -> fleetconsole.GetRepairMetricsDimensionsRequest
-	61, // 78: fleetconsole.FleetConsole.ScheduleBuild:input_type -> fleetconsole.ScheduleBuildRequest
-	8,  // 79: fleetconsole.FleetConsole.Ping:output_type -> fleetconsole.PingResponse
-	10, // 80: fleetconsole.FleetConsole.PingBigQuery:output_type -> fleetconsole.PingBigQueryResponse
-	12, // 81: fleetconsole.FleetConsole.PingDeviceManager:output_type -> fleetconsole.PingDeviceManagerResponse
-	14, // 82: fleetconsole.FleetConsole.PingUfs:output_type -> fleetconsole.PingUfsResponse
-	16, // 83: fleetconsole.FleetConsole.LogFrontend:output_type -> fleetconsole.LogFrontendResponse
-	20, // 84: fleetconsole.FleetConsole.ListDevices:output_type -> fleetconsole.ListDevicesResponse
-	23, // 85: fleetconsole.FleetConsole.GetDeviceDimensions:output_type -> fleetconsole.GetDeviceDimensionsResponse
-	26, // 86: fleetconsole.FleetConsole.CountDevices:output_type -> fleetconsole.CountDevicesResponse
-	32, // 87: fleetconsole.FleetConsole.RepopulateCache:output_type -> fleetconsole.RepopulateCacheResponse
-	34, // 88: fleetconsole.FleetConsole.PingDB:output_type -> fleetconsole.PingDBResponse
-	36, // 89: fleetconsole.FleetConsole.CleanExit:output_type -> fleetconsole.CleanExitResponse
-	39, // 90: fleetconsole.FleetConsole.ExportDevicesToCSV:output_type -> fleetconsole.ExportDevicesToCSVResponse
-	42, // 91: fleetconsole.FleetConsole.ScheduleAutorepair:output_type -> fleetconsole.ScheduleAutorepairResponse
-	44, // 92: fleetconsole.FleetConsole.UpdateAndroidMetrics:output_type -> fleetconsole.UpdateAndroidMetricsResponse
-	46, // 93: fleetconsole.FleetConsole.ListResourceRequests:output_type -> fleetconsole.ListResourceRequestsResponse
-	49, // 94: fleetconsole.FleetConsole.CountResourceRequests:output_type -> fleetconsole.CountResourceRequestsResponse
-	51, // 95: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:output_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
-	53, // 96: fleetconsole.FleetConsole.UpdateAndroidDevices:output_type -> fleetconsole.UpdateAndroidDevicesResponse
-	56, // 97: fleetconsole.FleetConsole.ListRepairMetrics:output_type -> fleetconsole.ListRepairMetricsResponse
-	58, // 98: fleetconsole.FleetConsole.CountRepairMetrics:output_type -> fleetconsole.CountRepairMetricsResponse
-	60, // 99: fleetconsole.FleetConsole.GetRepairMetricsDimensions:output_type -> fleetconsole.GetRepairMetricsDimensionsResponse
-	62, // 100: fleetconsole.FleetConsole.ScheduleBuild:output_type -> fleetconsole.ScheduleBuildResponse
-	79, // [79:101] is the sub-list for method output_type
-	57, // [57:79] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	2,  // 5: fleetconsole.ListDevicesRequest.platform:type_name -> fleetconsole.Platform
+	17, // 6: fleetconsole.ListDevicesResponse.devices:type_name -> fleetconsole.Device
+	63, // 7: fleetconsole.DeviceSpec.labels:type_name -> fleetconsole.DeviceSpec.LabelsEntry
+	2,  // 8: fleetconsole.GetDeviceDimensionsRequest.platform:type_name -> fleetconsole.Platform
+	64, // 9: fleetconsole.GetDeviceDimensionsResponse.base_dimensions:type_name -> fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
+	65, // 10: fleetconsole.GetDeviceDimensionsResponse.labels:type_name -> fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
+	2,  // 11: fleetconsole.CountDevicesRequest.platform:type_name -> fleetconsole.Platform
+	29, // 12: fleetconsole.CountDevicesResponse.task_state:type_name -> fleetconsole.TaskStateCounts
+	30, // 13: fleetconsole.CountDevicesResponse.device_state:type_name -> fleetconsole.DeviceStateCounts
+	27, // 14: fleetconsole.CountDevicesResponse.chromeos_count:type_name -> fleetconsole.ChromeOSCount
+	28, // 15: fleetconsole.CountDevicesResponse.android_count:type_name -> fleetconsole.AndroidCount
+	29, // 16: fleetconsole.ChromeOSCount.task_state:type_name -> fleetconsole.TaskStateCounts
+	30, // 17: fleetconsole.ChromeOSCount.device_state:type_name -> fleetconsole.DeviceStateCounts
+	38, // 18: fleetconsole.ExportDevicesToCSVRequest.columns:type_name -> fleetconsole.Column
+	4,  // 19: fleetconsole.ScheduleAutorepairRequest.flags:type_name -> fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
+	41, // 20: fleetconsole.ScheduleAutorepairResponse.results:type_name -> fleetconsole.ScheduleAutorepairResult
+	47, // 21: fleetconsole.ListResourceRequestsResponse.resource_requests:type_name -> fleetconsole.ResourceRequest
+	68, // 22: fleetconsole.ResourceRequest.procurement_target_start_date:type_name -> fleetconsole.DateOnly
+	68, // 23: fleetconsole.ResourceRequest.procurement_actual_start_date:type_name -> fleetconsole.DateOnly
+	68, // 24: fleetconsole.ResourceRequest.procurement_target_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 25: fleetconsole.ResourceRequest.procurement_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 26: fleetconsole.ResourceRequest.build_target_start_date:type_name -> fleetconsole.DateOnly
+	68, // 27: fleetconsole.ResourceRequest.build_actual_start_date:type_name -> fleetconsole.DateOnly
+	68, // 28: fleetconsole.ResourceRequest.build_target_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 29: fleetconsole.ResourceRequest.build_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 30: fleetconsole.ResourceRequest.qa_target_start_date:type_name -> fleetconsole.DateOnly
+	68, // 31: fleetconsole.ResourceRequest.qa_actual_start_date:type_name -> fleetconsole.DateOnly
+	68, // 32: fleetconsole.ResourceRequest.qa_target_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 33: fleetconsole.ResourceRequest.qa_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 34: fleetconsole.ResourceRequest.config_target_start_date:type_name -> fleetconsole.DateOnly
+	68, // 35: fleetconsole.ResourceRequest.config_actual_start_date:type_name -> fleetconsole.DateOnly
+	68, // 36: fleetconsole.ResourceRequest.config_target_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 37: fleetconsole.ResourceRequest.config_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 38: fleetconsole.ResourceRequest.expected_eta:type_name -> fleetconsole.DateOnly
+	5,  // 39: fleetconsole.ResourceRequest.fulfillment_status:type_name -> fleetconsole.ResourceRequest.Status
+	5,  // 40: fleetconsole.ResourceRequest.material_sourcing_status:type_name -> fleetconsole.ResourceRequest.Status
+	5,  // 41: fleetconsole.ResourceRequest.build_status:type_name -> fleetconsole.ResourceRequest.Status
+	5,  // 42: fleetconsole.ResourceRequest.qa_status:type_name -> fleetconsole.ResourceRequest.Status
+	5,  // 43: fleetconsole.ResourceRequest.config_status:type_name -> fleetconsole.ResourceRequest.Status
+	68, // 44: fleetconsole.ResourceRequest.resource_request_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	68, // 45: fleetconsole.ResourceRequest.resource_request_target_delivery_date:type_name -> fleetconsole.DateOnly
+	5,  // 46: fleetconsole.ResourceRequest.resource_request_status:type_name -> fleetconsole.ResourceRequest.Status
+	69, // 47: fleetconsole.UpdateAndroidDevicesRequest.host:type_name -> mobileharness.infra.monitoring.MonitoredRecord
+	2,  // 48: fleetconsole.ListRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
+	6,  // 49: fleetconsole.RepairMetric.priority:type_name -> fleetconsole.RepairMetric.Priority
+	55, // 50: fleetconsole.ListRepairMetricsResponse.repair_metrics:type_name -> fleetconsole.RepairMetric
+	2,  // 51: fleetconsole.CountRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
+	2,  // 52: fleetconsole.GetRepairMetricsDimensionsRequest.platform:type_name -> fleetconsole.Platform
+	67, // 53: fleetconsole.GetRepairMetricsDimensionsResponse.dimensions:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
+	24, // 54: fleetconsole.DeviceSpec.LabelsEntry.value:type_name -> fleetconsole.LabelValues
+	24, // 55: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry.value:type_name -> fleetconsole.LabelValues
+	24, // 56: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry.value:type_name -> fleetconsole.LabelValues
+	66, // 57: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry.value:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.Values
+	7,  // 58: fleetconsole.FleetConsole.Ping:input_type -> fleetconsole.PingRequest
+	9,  // 59: fleetconsole.FleetConsole.PingBigQuery:input_type -> fleetconsole.PingBigQueryRequest
+	11, // 60: fleetconsole.FleetConsole.PingDeviceManager:input_type -> fleetconsole.PingDeviceManagerRequest
+	13, // 61: fleetconsole.FleetConsole.PingUfs:input_type -> fleetconsole.PingUfsRequest
+	15, // 62: fleetconsole.FleetConsole.LogFrontend:input_type -> fleetconsole.LogFrontendRequest
+	19, // 63: fleetconsole.FleetConsole.ListDevices:input_type -> fleetconsole.ListDevicesRequest
+	22, // 64: fleetconsole.FleetConsole.GetDeviceDimensions:input_type -> fleetconsole.GetDeviceDimensionsRequest
+	25, // 65: fleetconsole.FleetConsole.CountDevices:input_type -> fleetconsole.CountDevicesRequest
+	31, // 66: fleetconsole.FleetConsole.RepopulateCache:input_type -> fleetconsole.RepopulateCacheRequest
+	33, // 67: fleetconsole.FleetConsole.PingDB:input_type -> fleetconsole.PingDBRequest
+	35, // 68: fleetconsole.FleetConsole.CleanExit:input_type -> fleetconsole.CleanExitRequest
+	37, // 69: fleetconsole.FleetConsole.ExportDevicesToCSV:input_type -> fleetconsole.ExportDevicesToCSVRequest
+	40, // 70: fleetconsole.FleetConsole.ScheduleAutorepair:input_type -> fleetconsole.ScheduleAutorepairRequest
+	43, // 71: fleetconsole.FleetConsole.UpdateAndroidMetrics:input_type -> fleetconsole.UpdateAndroidMetricsRequest
+	45, // 72: fleetconsole.FleetConsole.ListResourceRequests:input_type -> fleetconsole.ListResourceRequestsRequest
+	48, // 73: fleetconsole.FleetConsole.CountResourceRequests:input_type -> fleetconsole.CountResourceRequestsRequest
+	50, // 74: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:input_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
+	52, // 75: fleetconsole.FleetConsole.UpdateAndroidDevices:input_type -> fleetconsole.UpdateAndroidDevicesRequest
+	54, // 76: fleetconsole.FleetConsole.ListRepairMetrics:input_type -> fleetconsole.ListRepairMetricsRequest
+	57, // 77: fleetconsole.FleetConsole.CountRepairMetrics:input_type -> fleetconsole.CountRepairMetricsRequest
+	59, // 78: fleetconsole.FleetConsole.GetRepairMetricsDimensions:input_type -> fleetconsole.GetRepairMetricsDimensionsRequest
+	61, // 79: fleetconsole.FleetConsole.ScheduleBuild:input_type -> fleetconsole.ScheduleBuildRequest
+	8,  // 80: fleetconsole.FleetConsole.Ping:output_type -> fleetconsole.PingResponse
+	10, // 81: fleetconsole.FleetConsole.PingBigQuery:output_type -> fleetconsole.PingBigQueryResponse
+	12, // 82: fleetconsole.FleetConsole.PingDeviceManager:output_type -> fleetconsole.PingDeviceManagerResponse
+	14, // 83: fleetconsole.FleetConsole.PingUfs:output_type -> fleetconsole.PingUfsResponse
+	16, // 84: fleetconsole.FleetConsole.LogFrontend:output_type -> fleetconsole.LogFrontendResponse
+	20, // 85: fleetconsole.FleetConsole.ListDevices:output_type -> fleetconsole.ListDevicesResponse
+	23, // 86: fleetconsole.FleetConsole.GetDeviceDimensions:output_type -> fleetconsole.GetDeviceDimensionsResponse
+	26, // 87: fleetconsole.FleetConsole.CountDevices:output_type -> fleetconsole.CountDevicesResponse
+	32, // 88: fleetconsole.FleetConsole.RepopulateCache:output_type -> fleetconsole.RepopulateCacheResponse
+	34, // 89: fleetconsole.FleetConsole.PingDB:output_type -> fleetconsole.PingDBResponse
+	36, // 90: fleetconsole.FleetConsole.CleanExit:output_type -> fleetconsole.CleanExitResponse
+	39, // 91: fleetconsole.FleetConsole.ExportDevicesToCSV:output_type -> fleetconsole.ExportDevicesToCSVResponse
+	42, // 92: fleetconsole.FleetConsole.ScheduleAutorepair:output_type -> fleetconsole.ScheduleAutorepairResponse
+	44, // 93: fleetconsole.FleetConsole.UpdateAndroidMetrics:output_type -> fleetconsole.UpdateAndroidMetricsResponse
+	46, // 94: fleetconsole.FleetConsole.ListResourceRequests:output_type -> fleetconsole.ListResourceRequestsResponse
+	49, // 95: fleetconsole.FleetConsole.CountResourceRequests:output_type -> fleetconsole.CountResourceRequestsResponse
+	51, // 96: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:output_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
+	53, // 97: fleetconsole.FleetConsole.UpdateAndroidDevices:output_type -> fleetconsole.UpdateAndroidDevicesResponse
+	56, // 98: fleetconsole.FleetConsole.ListRepairMetrics:output_type -> fleetconsole.ListRepairMetricsResponse
+	58, // 99: fleetconsole.FleetConsole.CountRepairMetrics:output_type -> fleetconsole.CountRepairMetricsResponse
+	60, // 100: fleetconsole.FleetConsole.GetRepairMetricsDimensions:output_type -> fleetconsole.GetRepairMetricsDimensionsResponse
+	62, // 101: fleetconsole.FleetConsole.ScheduleBuild:output_type -> fleetconsole.ScheduleBuildResponse
+	80, // [80:102] is the sub-list for method output_type
+	58, // [58:80] is the sub-list for method input_type
+	58, // [58:58] is the sub-list for extension type_name
+	58, // [58:58] is the sub-list for extension extendee
+	0,  // [0:58] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_init() }
