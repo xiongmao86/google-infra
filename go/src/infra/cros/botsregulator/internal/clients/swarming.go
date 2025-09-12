@@ -10,6 +10,7 @@ import (
 	"google.golang.org/grpc"
 
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 )
 
 // MockSwarmingClientKey is used for testing.
@@ -27,7 +28,7 @@ func NewSwarmingClient(ctx context.Context, host string) (SwarmingClient, error)
 	if err != nil {
 		return nil, err
 	}
-	ic := apipb.NewBotsClient(pc)
+	ic := swarminggrpcpb.NewBotsClient(pc)
 	return &swarmingService{
 		client: ic,
 	}, nil
@@ -35,7 +36,7 @@ func NewSwarmingClient(ctx context.Context, host string) (SwarmingClient, error)
 
 // ufsService is used in non-test environments.
 type swarmingService struct {
-	client apipb.BotsClient
+	client swarminggrpcpb.BotsClient
 }
 
 func (u *swarmingService) ListBots(ctx context.Context, in *apipb.BotsRequest, opts ...grpc.CallOption) (*apipb.BotInfoListResponse, error) {

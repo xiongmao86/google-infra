@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 
 	"go.chromium.org/infra/cmd/crosfleet/internal/site"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
@@ -21,12 +22,12 @@ import (
 )
 
 // newSwarmingBotClient returns a new bot client service to interact with.
-func newSwarmingBotsClient(ctx context.Context, swarmingHost string, authFlags *authcli.Flags) (swarmingapi.BotsClient, error) {
+func newSwarmingBotsClient(ctx context.Context, swarmingHost string, authFlags *authcli.Flags) (swarminggrpcpb.BotsClient, error) {
 	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
 	if err != nil {
 		return nil, err
 	}
-	return swarmingapi.NewBotsClient(&prpc.Client{
+	return swarminggrpcpb.NewBotsClient(&prpc.Client{
 		C:       httpClient,
 		Options: site.DefaultPRPCOptions,
 		Host:    swarmingHost,
@@ -35,7 +36,7 @@ func newSwarmingBotsClient(ctx context.Context, swarmingHost string, authFlags *
 }
 
 // hostnameToBotID returns the bot ID for a given DUT hostname.
-func hostnameToBotID(ctx context.Context, swarmingBotsClient swarmingapi.BotsClient, hostname string) (string, error) {
+func hostnameToBotID(ctx context.Context, swarmingBotsClient swarminggrpcpb.BotsClient, hostname string) (string, error) {
 	botsListReply, err := swarmingBotsClient.ListBots(ctx, &swarmingapi.BotsRequest{
 		Limit: 1,
 		Dimensions: []*swarmingapi.StringPair{
@@ -56,7 +57,7 @@ func hostnameToBotID(ctx context.Context, swarmingBotsClient swarmingapi.BotsCli
 }
 
 // hostnameToPool returns the pool for a given DUT hostname.
-func hostnameToPool(ctx context.Context, swarmingBotsClient swarmingapi.BotsClient, hostname string) (string, string, error) {
+func hostnameToPool(ctx context.Context, swarmingBotsClient swarminggrpcpb.BotsClient, hostname string) (string, string, error) {
 	botsListReply, err := swarmingBotsClient.ListBots(ctx, &swarmingapi.BotsRequest{
 		Limit: 1,
 		Dimensions: []*swarmingapi.StringPair{
@@ -99,7 +100,7 @@ func hostnameToPool(ctx context.Context, swarmingBotsClient swarmingapi.BotsClie
 
 // countBotsWithDims returns the number of Swarming bots satisfying the given
 // Swarming dimensions.
-func countBotsWithDims(ctx context.Context, s swarmingapi.BotsClient, dimsMap map[string]string) (*swarmingapi.BotsCount, error) {
+func countBotsWithDims(ctx context.Context, s swarminggrpcpb.BotsClient, dimsMap map[string]string) (*swarmingapi.BotsCount, error) {
 	var dims []*swarmingapi.StringPair
 	for key, val := range dimsMap {
 		dims = append(dims, &swarmingapi.StringPair{Key: key, Value: val})

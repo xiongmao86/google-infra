@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	apipb "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 )
 
 // SwarmingClient is a Swarming API wrapper for drone-queen specific usage.
@@ -25,7 +26,7 @@ type SwarmingClient interface {
 
 // swarmingServiceImpl for use in real production envs.
 type swarmingServiceImpl struct {
-	BotsClient apipb.BotsClient
+	BotsClient swarminggrpcpb.BotsClient
 }
 
 // Ensure swarmingClientImpl implements SwarmingClient.
@@ -49,7 +50,7 @@ func NewSwarmingClient(ctx context.Context, host string, project string) (Swarmi
 		Host: host,
 	}
 	return &swarmingServiceImpl{
-		BotsClient: apipb.NewBotsClient(&prpcClient),
+		BotsClient: swarminggrpcpb.NewBotsClient(&prpcClient),
 	}, nil
 }
 
