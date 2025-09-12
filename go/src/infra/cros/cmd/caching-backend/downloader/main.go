@@ -55,7 +55,7 @@ import (
 )
 
 var (
-	credentialFile       = flag.String("credential-file", "", "credential json file. Example: ./service-credential.json")
+	credentialFile       = flag.String("credential-file", "", "credential json file. Example: ./service-credential.json. If not provided, application default credentials will be used.")
 	authScopes           = flag.String("auth-scopes", "", "Comma-separated list of OAuth scope for the credential")
 	archiveServerAddress = flag.String("address", ":8080", "archive server address with listening port.")
 	cacheServerURL       = flag.String("cache-server-url", "http://127.0.0.1:8082", "cache-server url.")
@@ -132,7 +132,10 @@ func innerMain() error {
 	svr := http.Server{Addr: *archiveServerAddress, Handler: otelMux}
 	ctx = cancelOnSignals(ctx, &svr, *shutdownGracePeriod)
 
-	opts := []option.ClientOption{option.WithCredentialsFile(*credentialFile)}
+	var opts []option.ClientOption
+	if *credentialFile != "" {
+		opts = append(opts, option.WithCredentialsFile(*credentialFile))
+	}
 	if *authScopes != "" {
 		opts = append(opts, option.WithScopes(strings.Split(*authScopes, ",")...))
 	}
