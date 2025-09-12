@@ -16,6 +16,149 @@
       "message": "Feedback has been addressed. Please review. Thanks.",
       "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68dac6e_de155b1f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "just put it as defer before calling is it up and cache if there is no errors.",
+      "range": {
+        "startLine": 553,
+        "startChar": 3,
+        "endLine": 554,
+        "endChar": 44
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0043b112_738a2a9b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "i think no need for `reuseIPAddrIfAvail` as if cache has ip then we should use it. if ip is wrong then we should delete it from cache",
+      "range": {
+        "startLine": 1191,
+        "startChar": 0,
+        "endLine": 1199,
+        "endChar": 2
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5acba5f_6ebb57c0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "i think we should put IP address only if we succeed with call and it should be outside this function.",
+      "range": {
+        "startLine": 1206,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 2
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061d3698_aa5f05b7",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "i think this function should follow steps:\n\nthe function need to manage if retry is needed so the name need to be like `runServodCallWithRetryIfNeeded`\n\n1) check if IP is in the cache, if yes then allow retry.\n2) create client\n3) call servod\n   - if failed\n       - if ip caches, then remove and retry\n       - if no ip before, then just failed.\n    - if success, \n        - if cache present then return response\n        - if cache is not present, then update cache and return response.\n4) run retry (if applicable)\n   - if failed, then return\n   - if success, \n        - if cache present then return response\n        - if cache is not present, then update cache and return response.\n\n\n\nplease do no not hide logic to work with cache.",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cb7feb_67039219",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "please call remove Delete IP address from the cache",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b665a1d4_949e7edc",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "i think it used only once so it can be implemented in place.",
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ad5ce33_a81339f1",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-12T18:30:10Z",
+      "side": 1,
+      "message": "please remove IP address if failed to get it.",
+      "range": {
+        "startLine": 1278,
+        "startChar": 2,
+        "endLine": 1278,
+        "endChar": 8
+      },
+      "revId": "3075cf23f98693944cb099d63823a427dc5d4ce1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
