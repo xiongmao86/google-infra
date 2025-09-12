@@ -25,6 +25,44 @@ import (
 	"go.chromium.org/infra/cros/lib/bols"
 )
 
+// ipCacheManager provides a thread-safe cache for storing container IP addresses.
+type ipCacheManager struct {
+	// mu protects the ips map from concurrent access.
+	// It's a RWMutex to allow multiple concurrent readers for better performance.
+	mu sync.RWMutex
+	// ips maps a container name to its last known IP address.
+	ips map[string]string
+}
+
+// NewIPCacheManager creates and initializes a new ipCacheManager.
+func NewIPCacheManager() *ipCacheManager {
+	return &ipCacheManager{
+		ips: make(map[string]string),
+	}
+}
+
+// Get safely retrieves an IP address from the cache for a given container name.
+func (c *ipCacheManager) Get(containerName string) (string, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	ip, found := c.ips[containerName]
+	return ip, found
+}
+
+// Set safely adds or updates an IP address in the cache.
+func (c *ipCacheManager) Set(containerName, ipAddress string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.ips[containerName] = ipAddress
+}
+
+// Delete safely removes a container's IP address from the cache.
+func (c *ipCacheManager) Delete(containerName string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	delete(c.ips, containerName)
+}
+
 // Server to run service.
 type Server interface {
 	Run(ctx context.Context) error
@@ -36,6 +74,9 @@ type service struct {
 	logPath string
 	port    int
 	devMode bool
+
+	// ipCache manages the in-memory cache of container IP addresses.
+	ipCache *ipCacheManager
 
 	// Initialized later.
 	logger    *log.Logger
@@ -50,6 +91,7 @@ func New(ctx context.Context, logPath string, port int, devMode bool) (Server, e
 		port:      port,
 		devMode:   devMode,
 		executors: make(map[string]bols.CommandExecutor),
+		ipCache:   NewIPCacheManager(),
 	}
 
 	return a, nil
