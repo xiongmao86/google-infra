@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	swarmingapi "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 
 	"go.chromium.org/infra/cros/satlab/common/site"
 )
@@ -108,7 +109,7 @@ type TasksClient interface {
 // SwarmingService is the implementation of ISwarmingService
 type SwarmingService struct {
 	// Swarming Bot Client
-	client swarmingapi.BotsClient
+	client swarminggrpcpb.BotsClient
 	// Swarming Tasks Client
 	tasksClient TasksClient //swarmingapi.TasksClient
 }
@@ -123,13 +124,13 @@ func NewSwarmingService(ctx context.Context) (ISwarmingService, error) {
 		return nil, err
 	}
 
-	client := swarmingapi.NewBotsClient(&prpc.Client{
+	client := swarminggrpcpb.NewBotsClient(&prpc.Client{
 		C:       c,
 		Options: site.DefaultPRPCOptions,
 		Host:    site.SwarmingServiceHost,
 	})
 
-	taskClient := swarmingapi.NewTasksClient(&prpc.Client{
+	taskClient := swarminggrpcpb.NewTasksClient(&prpc.Client{
 		C:       c,
 		Options: site.DefaultPRPCOptions,
 		Host:    site.SwarmingServiceHost,

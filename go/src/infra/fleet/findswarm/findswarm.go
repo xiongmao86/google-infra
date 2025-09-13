@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 )
 
 type stringList []string
@@ -97,8 +98,8 @@ func isTerminateTask(taskName, botName string) bool {
 
 type swarmingClient struct {
 	addr  string
-	bots  swarmingv2.BotsClient
-	tasks swarmingv2.TasksClient
+	bots  swarminggrpcpb.BotsClient
+	tasks swarminggrpcpb.TasksClient
 }
 
 func (sc *swarmingClient) IsSwarming(ctx context.Context, bot string) (bool, error) {
@@ -361,8 +362,8 @@ func main() {
 		}
 		swarmingClients[server] = &swarmingClient{
 			addr:  server,
-			bots:  swarmingv2.NewBotsClient(p),
-			tasks: swarmingv2.NewTasksClient(p),
+			bots:  swarminggrpcpb.NewBotsClient(p),
+			tasks: swarminggrpcpb.NewTasksClient(p),
 		}
 	}
 
