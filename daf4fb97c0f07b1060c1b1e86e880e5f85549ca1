@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14a6452_71741900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-15T10:14:29Z",
+      "side": 1,
+      "message": "Hi, Xixuan Wu, can you pls take a look at CL? Looks like Otabek is on vacation.",
+      "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
