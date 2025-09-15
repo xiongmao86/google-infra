@@ -37,11 +37,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 
 	results, hasMoreData, err := queryDbListRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list repair metrics: %w", err))
-		}
-		logging.Errorf(ctx, "failed to list repair metrics: %w", err)
-		return nil, err
+		return nil, errors.Fmt("failed to list repair metrics: %w", err)
 	}
 
 	var nextPageToken string
