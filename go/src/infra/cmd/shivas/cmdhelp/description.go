@@ -950,7 +950,9 @@ shivas update host -i
 Updates a host by reading input through interactive mode.`
 
 	// MachineLSEFileText description for machinelse/host file input
-	MachineLSEFileText string = `[JSON mode] Path to a file containing host specification in JSON format.
+	MachineLSEFileText string = `[JSON/MCSV mode] Path to a file containing host specification.
+
+[JSON mode] Path to a file containing host specification in JSON format.
 This file must contain one machine deployment JSON message
 
 Example host for a browser machine:
@@ -1107,6 +1109,17 @@ Example host(Dev server/VM server) for an OS machine:
         }
     }
 }
+
+
+[MCSV Mode]
+The file may have multiple or one host csv record.
+
+The header format and sequence should be: [%s]
+Example mcsv format:
+hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags
+host-1,server-1,vlan-1,nic-1,,switch-1,9999,b/123,android:prototype,freebsd,,pluggable,bios,kernel,testhost
+host-2,server-1,,nic-2,ip-2,,,b/123,browser:no-vm,debian,12,,,,testhost
+
 
 The protobuf definition of a deployed machine is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto`
