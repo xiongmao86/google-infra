@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d01b905c_aae40843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Just to double-check, I\u0027m aware that you set them in here: https://chromium-review.googlesource.com/c/infra/infra/+/6941566/3/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto\n\nbut what about here? https://chromium-review.googlesource.com/c/infra/infra/+/6941566/3/go/src/infra/unifiedfleet/api/v1/models/machine.proto",
+      "parentUuid": "4d455773_1f17b29c",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9017c2aa_aa138105",
         "filename": "go/src/go.chromium.org/chromiumos/config",
         "patchSetId": 8
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "Marked as unresolved.",
       "parentUuid": "6184c3e0_65893274",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84290401_c60a4454",
+        "filename": "go/src/go.chromium.org/chromiumos/config",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c4f0902_89c139a1",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07eafee8_b80ce6e6",
+        "filename": "go/src/go.chromium.org/chromiumos/infra/proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f677176_7a3f0552",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23da896_3043a338",
@@ -261,6 +315,24 @@
       "side": 1,
       "message": "Marked as unresolved.",
       "parentUuid": "566f3478_1931a93b",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dce43cb_2bde598c",
+        "filename": "go/src/go.chromium.org/luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b62bcc5_dd0dddd2",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -384,6 +456,24 @@
       "side": 1,
       "message": "still here!",
       "parentUuid": "45029dcd_9faabb9f",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effd7e05_832a2c9d",
+        "filename": "luci",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5faf9e9_6491aedb",
       "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

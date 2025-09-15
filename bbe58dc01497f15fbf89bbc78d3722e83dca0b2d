@@ -33,6 +33,23 @@
       "message": "When will the other sumcommand issues be resolved? i am ok to merge as it is and fix them with following cls.",
       "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb626e5_ce96f273",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-15T19:00:42Z",
+      "side": 1,
+      "message": "Please make sure these flags match the ones you specified. This should be `-debugger-serial`, and the one below should be `-gsc-serial`.",
+      "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
