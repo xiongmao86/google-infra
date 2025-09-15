@@ -1174,15 +1174,15 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
-                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
-                          exec_name: cros_flex_check_bios_version
-                          docs:
-                            - Make sure that AMT auto-repair has been tested with this BIOS.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
+                          exec_name: cros_flex_check_bios_version
+                          docs:
+                            - Make sure that AMT auto-repair has been tested with this BIOS.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
