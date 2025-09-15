@@ -16,6 +16,24 @@
       "message": "LGTM % please merge only after manual testing in the field.",
       "revId": "56703c95d73d4caa7f71241b5d1cd51a01bd20ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875eaace_a4090b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-15T13:59:52Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/chromeos/builders/labpack_runner/repair-latest/b8703655265472095633/overview Here is an example run with newly added Recovery Action. \nwifi_router step hit an error during Fetch expected image from GCS, and recover action been triggered successfully.",
+      "parentUuid": "d81c1792_d51fbede",
+      "revId": "56703c95d73d4caa7f71241b5d1cd51a01bd20ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
