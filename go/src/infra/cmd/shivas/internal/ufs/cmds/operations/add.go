@@ -84,7 +84,6 @@ func (c addApp) GetCommands() []*subcommands.Command {
 		dut.AddDUTCmd,
 		defaultwifi.AddDefaultWifiCmd,
 		devboard.AddDevboardLSECmd,
-		devboard.AddDevboardMachineCmd,
 		labstation.AddLabstationCmd,
 		cachingservice.AddCachingServiceCmd,
 		schedulingunit.AddSchedulingUnitCmd,
