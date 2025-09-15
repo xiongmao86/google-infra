@@ -29,7 +29,7 @@ func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, re
 		if errors.Is(err, context.Canceled) {
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
 		}
-		logging.Errorf(ctx, "failed to Count repair metrics: %s", err)
+		logging.Errorf(ctx, "failed to Count repair metrics: %w", err)
 		return nil, err
 	}
 

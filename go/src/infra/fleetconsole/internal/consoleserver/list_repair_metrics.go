@@ -26,7 +26,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 
 	offset, err := pageTokenToOffset(req.PageToken, req.Filter, req.OrderBy)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %s", err)
+		logging.Errorf(ctx, "failed to extract page token: %w", err)
 		return nil, err
 	}
 
@@ -40,7 +40,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 		if errors.Is(err, context.Canceled) {
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list repair metrics: %w", err))
 		}
-		logging.Errorf(ctx, "failed to list repair metrics: %s", err)
+		logging.Errorf(ctx, "failed to list repair metrics: %w", err)
 		return nil, err
 	}
 
@@ -48,7 +48,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	if hasMoreData {
 		nextPageToken, err = offsetToPageToken(offset+pageSize, req.Filter, req.OrderBy)
 		if err != nil {
-			logging.Errorf(ctx, "failed to encode next page token: %s", err)
+			logging.Errorf(ctx, "failed to encode next page token: %w", err)
 			return nil, err
 		}
 	}
@@ -58,7 +58,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 		if errors.Is(err, context.Canceled) {
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
 		}
-		logging.Errorf(ctx, "failed to count repair metrics: %s", err)
+		logging.Errorf(ctx, "failed to count repair metrics: %w", err)
 		return nil, err
 	}
 

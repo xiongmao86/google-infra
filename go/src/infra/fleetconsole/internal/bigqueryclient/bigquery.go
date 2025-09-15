@@ -27,7 +27,7 @@ func NewBQClient(ctx context.Context, cloudProject string) (*bigquery.Client, er
 		option.WithTokenSource(tokenSource),
 	)
 	if err != nil {
-		logging.Errorf(ctx, "NewBQClient: cannot set up BigQuery client: %s", err)
+		logging.Errorf(ctx, "NewBQClient: cannot set up BigQuery client: %w", err)
 		return nil, err
 	}
 	return client, nil
