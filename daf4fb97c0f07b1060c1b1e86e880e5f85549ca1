@@ -16,6 +16,46 @@
       "message": "Hi, Xixuan Wu, can you pls take a look at CL? Looks like Otabek is on vacation.",
       "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf296a3_3c1c187d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-09-15T11:44:55Z",
+      "side": 1,
+      "message": "cc Bryan for FYI.",
+      "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df4b76c_4062bba3",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-09-15T11:44:55Z",
+      "side": 1,
+      "message": "the length is always 2? do we need to add check here?",
+      "range": {
+        "startLine": 251,
+        "startChar": 24,
+        "endLine": 251,
+        "endChar": 31
+      },
+      "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
