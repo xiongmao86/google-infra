@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2aef26_34d3256d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-09-15T18:13:43Z",
+      "side": 1,
+      "message": "Greetings @gregorynisbet@google.com! I noticed Otabek was out this week so I sent this CL and another CL over to you. PTAL when you get the chance, and if you get some extra time LMK if you agree that http://go/stable_version is a good place to put this sort of thing moving forward. Thanks!",
+      "revId": "8364da404ba88ca3d6b90c4e534be2abdfb58796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
