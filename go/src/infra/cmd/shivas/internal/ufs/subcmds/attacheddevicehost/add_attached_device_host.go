@@ -7,6 +7,8 @@ package attacheddevicehost
 import (
 	"context"
 	"fmt"
+	"strconv"
+	"strings"
 
 	"github.com/maruel/subcommands"
 
@@ -46,7 +48,7 @@ func addADHCommandRun() subcommands.CommandRun {
 	c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 	c.envFlags.Register(&c.Flags)
 	c.commonFlags.Register(&c.Flags)
-	c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.AttachedDeviceMachineLSEFileText)
+	c.Flags.StringVar(&c.newSpecsFile, "f", "", fmt.Sprintf(cmdhelp.AttachedDeviceMachineLSEFileText, strings.Join(mcsvFields, ",")))
 
 	c.Flags.StringVar(&c.hostName, "name", "", "name of the host")
 	c.Flags.StringVar(&c.machineName, "machine", "", "name of the machine to associate the host")
@@ -83,6 +85,20 @@ type addAttachedDeviceHost struct {
 	tags          []string
 }
 
+var mcsvFields = []string{
+	"hostName",
+	"machineName",
+	"manufacturer",
+	"osVersion",
+	"associatedHostname",
+	"associatedHostPort",
+	"wlanMac",
+	"sim1",
+	"sim2",
+	"schedulable",
+	"tags",
+}
+
 func (c *addAttachedDeviceHost) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
@@ -116,29 +132,44 @@ func (c *addAttachedDeviceHost) innerRun(a subcommands.Application, args []strin
 	})
 
 	var machinelse ufspb.MachineLSE
+	var reqs []*ufsAPI.CreateMachineLSERequest
 	if c.newSpecsFile != "" {
-		if err = utils.ParseJSONFile(c.newSpecsFile, &machinelse); err != nil {
-			return err
+		if utils.IsCSVFile(c.newSpecsFile) {
+			if reqs, err = c.parseMCSV(ctx, ic); err != nil {
+				return err
+			}
+		} else {
+			if err = utils.ParseJSONFile(c.newSpecsFile, &machinelse); err != nil {
+				return err
+			}
+			if err = c.validateAttachedDeviceLse(ctx, ic, &machinelse); err != nil {
+				return err
+			}
+			reqs = append(reqs, &ufsAPI.CreateMachineLSERequest{
+				MachineLSE:   &machinelse,
+				MachineLSEId: machinelse.GetName(),
+			})
 		}
 	} else {
 		c.parseArgs(&machinelse)
+		if err = c.validateAttachedDeviceLse(ctx, ic, &machinelse); err != nil {
+			return err
+		}
+		reqs = append(reqs, &ufsAPI.CreateMachineLSERequest{
+			MachineLSE:   &machinelse,
+			MachineLSEId: machinelse.GetName(),
+		})
 	}
 
-	if err = c.validateAttachedDeviceLse(ctx, ic, &machinelse); err != nil {
-		return err
+	for _, r := range reqs {
+		res, err := ic.CreateMachineLSE(ctx, r)
+		if err != nil {
+			fmt.Printf("Failed to add attached device host %s: %s", r.MachineLSE.Name, err)
+			continue
+		}
+		res.Name = ufsUtil.RemovePrefix(res.Name)
+		c.printRes(ctx, ic, res)
 	}
-
-	req := &ufsAPI.CreateMachineLSERequest{
-		MachineLSE:   &machinelse,
-		MachineLSEId: machinelse.GetName(),
-	}
-
-	res, err := ic.CreateMachineLSE(ctx, req)
-	if err != nil {
-		return err
-	}
-	res.Name = ufsUtil.RemovePrefix(res.Name)
-	c.printRes(ctx, ic, res)
 	return nil
 }
 
@@ -237,4 +268,74 @@ func (c *addAttachedDeviceHost) validateArgs() error {
 		}
 	}
 	return nil
+}
+
+// parseMCSV parses the MCSV file and returns machinelse requests
+func (c *addAttachedDeviceHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []*ufsAPI.CreateMachineLSERequest, err error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	header := records[0]
+	headerMap, err := utils.MapHeaders(mcsvFields, header)
+	if err != nil {
+		return nil, errors.WrapIf(err, "Error reading CSV header")
+	}
+	for i, rec := range records[1:] {
+		req := &ufsAPI.CreateMachineLSERequest{
+			MachineLSE: &ufspb.MachineLSE{
+				Lse: &ufspb.MachineLSE_AttachedDeviceLse{
+					AttachedDeviceLse: &ufspb.AttachedDeviceLSE{
+						OsVersion: &ufspb.OSVersion{},
+					},
+				},
+			},
+		}
+		for _, name := range mcsvFields {
+			value := rec[headerMap[name]]
+			switch name {
+			case "hostname":
+				req.MachineLSE.Name = value
+				req.MachineLSE.Hostname = value
+				req.MachineLSEId = value
+			case "machinename":
+				req.MachineLSE.Machines = []string{value}
+			case "manufacturer":
+				req.MachineLSE.Manufacturer = value
+			case "osversion":
+				req.MachineLSE.GetAttachedDeviceLse().OsVersion.Value = value
+			case "associatedhostname":
+				req.MachineLSE.GetAttachedDeviceLse().AssociatedHostname = value
+			case "associatedhostport":
+				req.MachineLSE.GetAttachedDeviceLse().AssociatedHostPort = value
+			case "wlanmac":
+				req.MachineLSE.GetAttachedDeviceLse().WlanMacAddress = value
+			case "sim1":
+				req.MachineLSE.GetAttachedDeviceLse().Sim1 = value
+			case "sim2":
+				req.MachineLSE.GetAttachedDeviceLse().Sim2 = value
+			case "schedulable":
+				schedulable := false
+				if value != "" {
+					var err error
+					schedulable, err = strconv.ParseBool(value)
+					if err != nil {
+						return nil, errors.Fmt("Error in line %d.\nCould not parse 'schedulable' value %s: %w", i, value, err)
+					}
+				}
+				req.MachineLSE.Schedulable = schedulable
+			case "tags":
+				tags := strings.Fields(value)
+				if !ufsUtil.ValidateTags(tags) {
+					return nil, errors.Fmt("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+				}
+				req.MachineLSE.Tags = tags
+			}
+		}
+		if err = c.validateAttachedDeviceLse(ctx, ic, req.MachineLSE); err != nil {
+			return nil, errors.Fmt("Error in line %d.\n: %w", i, err)
+		}
+		reqs = append(reqs, req)
+	}
+	return reqs, nil
 }
