@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65577050_8883bdb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-15T23:39:33Z",
+      "side": 1,
+      "message": "Do I need to duplicate the debugger and gsc serial fields in the machine proto?  For example servo serial is not duplicated in machine proto.",
+      "parentUuid": "d01b905c_aae40843",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9017c2aa_aa138105",
         "filename": "go/src/go.chromium.org/chromiumos/config",
         "patchSetId": 8

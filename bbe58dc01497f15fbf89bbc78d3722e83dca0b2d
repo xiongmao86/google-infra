@@ -50,6 +50,24 @@
       "message": "Please make sure these flags match the ones you specified. This should be `-debugger-serial`, and the one below should be `-gsc-serial`.",
       "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab26d286_2177dfb7",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/add_devboard_lse.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-15T23:39:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb626e5_ce96f273",
+      "revId": "bbe58dc01497f15fbf89bbc78d3722e83dca0b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "4eebd2c5_7a96a978",
       "revId": "c9e41625a2e31030e9cdbd91907e0ee7429429e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac530b0_5d4d19b6",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-09-15T23:39:33Z",
+      "side": 0,
+      "message": "Ah I see, thanks, done.",
+      "parentUuid": "3b569090_10c1ca88",
+      "revId": "c9e41625a2e31030e9cdbd91907e0ee7429429e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
