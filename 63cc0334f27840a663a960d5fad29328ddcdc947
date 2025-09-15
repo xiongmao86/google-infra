@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e53697e_2df58bcc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-15T21:58:03Z",
+      "side": 1,
+      "message": "This function appears to be factored in such a way that it\u0027s testable. (Pass in a do-nothing fleet client and check the generated request).\n\nIf it is not too much trouble, please write some tests in this or another CL. For this function only. Test coverage for the other stuff has a lower value add.",
+      "revId": "63cc0334f27840a663a960d5fad29328ddcdc947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
