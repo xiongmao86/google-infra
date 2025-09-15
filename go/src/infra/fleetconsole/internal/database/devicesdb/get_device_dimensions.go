@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	chromeosdevicestable "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb/chromeosdevicetable"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
@@ -87,7 +88,7 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Ta
 	results := map[string]*LabelValuesDAO{}
 
 	for _, column := range table.Columns {
-		if column == RealmColumn || column.Type == queryutils.ColumnTypeJSONB {
+		if column == chromeosdevicestable.RealmColumn || column.Type == queryutils.ColumnTypeJSONB {
 			continue
 		}
 
@@ -120,7 +121,7 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, table *queryutils.Ta
 				return nil, errors.Fmt("GetBaseDimensions: %w", err)
 			}
 
-			if value != "" && (column != PortColumn || value != "0") {
+			if value != "" && (column != chromeosdevicestable.PortColumn || value != "0") {
 				values = append(values, value)
 			}
 		}

@@ -12,6 +12,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 
+	"go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb/chromeosdevicetable"
 	"go.chromium.org/infra/fleetconsole/internal/testutils"
 )
 
@@ -88,7 +89,7 @@ func TestBuildListDevicesQuery(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			q, err := buildListDevicesQuery(ctx, tt.offset, tt.pageSize, tt.filter, tt.orderby, tt.ids, tt.realms)
+			q, err := BuildListDevicesQuery(ctx, chromeosdevicetable.DevicesTable, tt.offset, tt.pageSize, tt.filter, tt.orderby, tt.ids, tt.realms)
 
 			assert.NoErr(t, err)
 

@@ -2,11 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package devicesdb
+package chromeosdevicedb
 
 import (
 	"context"
+	"database/sql"
+	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -14,6 +17,7 @@ import (
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	ufsmodel "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
 
@@ -34,23 +38,19 @@ type DeviceAddressDAO struct {
 }
 
 type DeviceSpecDAO struct {
-	Labels map[string]*LabelValuesDAO
-}
-
-type LabelValuesDAO struct {
-	Values []string
+	Labels map[string]*devicesdb.LabelValuesDAO
 }
 
 func FromDeviceManagerDevice(device *api.Device) *DeviceDAO {
 	deviceSpec := &DeviceSpecDAO{
-		Labels: map[string]*LabelValuesDAO{},
+		Labels: map[string]*devicesdb.LabelValuesDAO{},
 	}
 	for k, v := range device.HardwareReqs.SchedulableLabels {
 		if k == "dut_id" {
 			continue
 		}
 
-		deviceSpec.Labels[k] = &LabelValuesDAO{
+		deviceSpec.Labels[k] = &devicesdb.LabelValuesDAO{
 			Values: v.Values,
 		}
 	}
@@ -68,7 +68,7 @@ func FromDeviceManagerDevice(device *api.Device) *DeviceDAO {
 	}
 }
 
-func ToListDevicesDevice(device *DeviceDAO) *fleetconsolerpc.Device {
+func (device *DeviceDAO) ToListDevicesDevice() *fleetconsolerpc.Device {
 	labels := make(map[string]*fleetconsolerpc.LabelValues)
 	for k, v := range device.DeviceSpec.Labels {
 		labels[k] = &fleetconsolerpc.LabelValues{
@@ -90,7 +90,57 @@ func ToListDevicesDevice(device *DeviceDAO) *fleetconsolerpc.Device {
 	}
 }
 
-func (device *DeviceDAO) DeviceAsDBArguments() []any {
+// Reads one row and parses it as a DeviceDAO
+func FromDbRows(rows *sql.Rows) (*DeviceDAO, error) {
+	var (
+		device      DeviceDAO
+		host        string
+		portDB      string
+		deviceType  string
+		deviceState string
+		labelsJSON  []byte
+	)
+	err := rows.Scan(
+		&device.Id,
+		&device.DutId,
+		&host,
+		&portDB,
+		&deviceType,
+		&deviceState,
+		&labelsJSON,
+	)
+
+	if err != nil {
+		return nil, fmt.Errorf("ListDevices: %w", err)
+	}
+
+	port := 0
+	if portDB != "" {
+		port, err = strconv.Atoi(portDB)
+
+		if err != nil {
+			return nil, fmt.Errorf("invalid port value: %s", portDB)
+		}
+	}
+
+	device.Type = deviceType
+	device.State = deviceState
+	device.Address = &DeviceAddressDAO{
+		Host: host,
+		Port: int32(port),
+	}
+	device.DeviceSpec = &DeviceSpecDAO{
+		Labels: make(map[string]*devicesdb.LabelValuesDAO),
+	}
+	err = json.Unmarshal(labelsJSON, &device.DeviceSpec.Labels)
+	if err != nil {
+		return nil, fmt.Errorf("ListDevices: %w", err)
+	}
+
+	return &device, nil
+}
+
+func (device *DeviceDAO) AsDBArguments() []any {
 	var port string
 	var host string
 	if device.Address != nil {
@@ -115,7 +165,7 @@ func (device *DeviceDAO) DeviceAsDBArguments() []any {
 
 func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
 	hardwareReqs := &DeviceSpecDAO{
-		Labels: map[string]*LabelValuesDAO{},
+		Labels: map[string]*devicesdb.LabelValuesDAO{},
 	}
 	d := &DeviceDAO{
 		Id:      IdFromUfsName(device.GetName()),
@@ -133,7 +183,7 @@ func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
 		}
 
 		if values := v.GetLabelValues(); values != nil {
-			hardwareReqs.Labels[k] = &LabelValuesDAO{
+			hardwareReqs.Labels[k] = &devicesdb.LabelValuesDAO{
 				Values: v.GetLabelValues(),
 			}
 		}
@@ -151,22 +201,12 @@ func IdFromUfsName(name string) string {
 	return split[len(split)-1]
 }
 
-func typeFromUFSType(resourceType ufsmodel.ResourceType) string {
-	switch resourceType {
-	case ufsmodel.ResourceType_RESOURCE_TYPE_CHROMEOS_DEVICE:
-		return "DEVICE_TYPE_PHYSICAL"
-	default:
-		return "DEVICE_TYPE_UNSPECIFIED"
-
-	}
-}
-
 func FromSwarmingBots(bot *swarmingv2.BotInfo) (*DeviceDAO, error) {
 	d := &DeviceDAO{
 		Address: nil, // At the moment we are not getting any address (not even from device manager)
 		// Type: deprecated
 		DeviceSpec: &DeviceSpecDAO{
-			Labels: map[string]*LabelValuesDAO{},
+			Labels: map[string]*devicesdb.LabelValuesDAO{},
 		},
 	}
 
@@ -180,7 +220,7 @@ func FromSwarmingBots(bot *swarmingv2.BotInfo) (*DeviceDAO, error) {
 			continue
 		}
 
-		d.DeviceSpec.Labels[key] = &LabelValuesDAO{
+		d.DeviceSpec.Labels[key] = &devicesdb.LabelValuesDAO{
 			Values: values,
 		}
 	}

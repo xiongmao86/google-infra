@@ -7,6 +7,7 @@ package devicesdb
 import (
 	"context"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/auth"
 
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
@@ -21,7 +22,7 @@ func GetUserRealms(ctx context.Context, cloudProject string) ([]string, error) {
 
 	realms, err := auth.QueryRealms(ctx, ufsUtil.InventoriesList, "", nil)
 	if err != nil {
-		return nil, err
+		return nil, errors.Fmt("failed to get user realms: %w", err)
 	}
 	realms = append(realms, "") // Devices with no realms are visible to everyone
 	return realms, nil
