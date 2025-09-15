@@ -19,6 +19,7 @@ import (
 // TODO(b/439858344): Store this in recovery_versions_main.star.
 // biosVersionMap maps the model name to the required BIOS version.
 var biosVersionMap = map[string]string{
+	"lat5420": "1.47.1",
 	// The nuc13 has a different vendor (SimplyNUC).
 	"nuc13": "1.07",
 	"nuc11": "TNTGLV57.0077.2024.0508.1835",
