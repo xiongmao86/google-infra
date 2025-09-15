@@ -435,10 +435,35 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 	start := time.Now()
 	defer timeTrack(start, "Overall artifacts upload")
 
+	// Directory where Tradefed logs are generated.
+	skipPathFragment := "cros-test/results/tradefed/"
+
+	// Check if the TF plugin is enabled
+	shouldSkipTradefedPaths := aps.metadata.GetIsTfPluginEnabled()
+	if shouldSkipTradefedPaths {
+		log.Printf("TF Plugin is enabled, will skip paths containing %s", skipPathFragment)
+	}
+
 	return filepath.Walk(artifactsDir, func(path string, info fs.FileInfo, err error) error {
 		if err != nil {
 			log.Printf("Error walking artifactsDir: %q", err)
 			return err
+		}
+
+		// Skip uploading Tradefed logs from ants-publish, when TF plugin is enabled.
+		// These logs are uploaded by the TF plugin.
+		if shouldSkipTradefedPaths {
+			// Normalize path to use forward slashes for consistent string matching
+			normalizedPath := filepath.ToSlash(path)
+			if strings.Contains(normalizedPath, skipPathFragment) {
+				log.Printf("Skipping: %s", path)
+				if info.IsDir() {
+					// Don't descend into this directory
+					return filepath.SkipDir
+				} else {
+					return nil
+				}
+			}
 		}
 
 		// Skip directories.
