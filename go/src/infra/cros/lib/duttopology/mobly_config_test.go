@@ -80,10 +80,12 @@ func TestGenerateConfigs(t *testing.T) {
 							Wifi: &labapi.Wifi{
 								WifiRouters: []*labapi.WifiRouter{
 									{
-										Hostname: "SERIAL_1-router",
+										Hostname:   "SERIAL_1-router",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
 									},
 									{
-										Hostname: "SERIAL_1-foo",
+										Hostname:   "SERIAL_1-foo",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
 									},
 								},
 							},
@@ -253,6 +255,7 @@ func TestGenerateConfigsNoMetadata(t *testing.T) {
 			{
 				Name: "LocalTestBed",
 				Controllers: &Controllers{
+					BpiOpenWrtDevices: []*BpiOpenWrtDevice{},
 					OpenWrtDevices:    []*OpenWrtDevice{},
 					AndroidDevices:    []*AndroidDevice{},
 					BtReferenceDevice: []*BtReferenceDevice{},
