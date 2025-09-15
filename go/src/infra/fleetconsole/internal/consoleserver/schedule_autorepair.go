@@ -12,6 +12,7 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/grpc/metadata"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
@@ -39,21 +40,21 @@ const (
 func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, req *fleetconsolerpc.ScheduleAutorepairRequest) (_ *fleetconsolerpc.ScheduleAutorepairResponse, err error) {
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	if len(req.UnitNames) == 0 {
-		return nil, fmt.Errorf("at least one unit name is required")
+		return nil, errors.Fmt("at least one unit name is required")
 	}
 
 	if len(req.UnitNames) > maxAutorepairTasks {
-		return nil, fmt.Errorf("cannot schedule more than %d autorepair jobs at once", maxAutorepairTasks)
+		return nil, errors.Fmt("cannot schedule more than %d autorepair jobs at once", maxAutorepairTasks)
 	}
 
 	ufsClient, err := frontend.ufsClient(ctx, frontend.IsProdEnvironment())
 	if err != nil {
-		return nil, fmt.Errorf("failed to get ufs client: %w", err)
+		return nil, errors.Fmt("failed to get ufs client: %w", err)
 	}
 
 	bbclient, err := bbclient.CreateBBClient(ctx)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create bbclient: %w", err)
+		return nil, errors.Fmt("failed to create bbclient: %w", err)
 	}
 
 	adminClient := &admintask.Client{
@@ -104,14 +105,14 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 			pools, err := device.GetPools(callCtx, ufsClient, unitName)
 			if err != nil {
 
-				schedukeErr = fmt.Errorf("failed to get pools for device %s: %w", unitName, err)
+				schedukeErr = errors.Fmt("failed to get pools for device %q: %w", unitName, err)
 			} else if len(pools) == 0 {
-				schedukeErr = fmt.Errorf("no pools found for device %s", unitName)
+				schedukeErr = errors.Fmt("no pools found for device %q", unitName)
 			} else {
 				pool := pools[0]
 				schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
 				if err != nil {
-					schedukeErr = fmt.Errorf("failed to create Scheduke client for device %s: %w", unitName, err)
+					schedukeErr = errors.Fmt("failed to create Scheduke client for device %q: %w", unitName, err)
 				} else {
 					localAdminClient.SchedukeClient = schedukeAPI
 				}

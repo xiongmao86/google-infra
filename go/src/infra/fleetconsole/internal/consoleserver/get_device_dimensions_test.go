@@ -33,13 +33,13 @@ func TestGetDeviceDimensions(t *testing.T) {
 	t.Run("GetDeviceDimensions ChromeOS", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
 		if err != nil {
-			t.Fatalf("an error '%s' was not expected when opening a stub database connection", err)
+			t.Fatalf("an error '%q' was not expected when opening a stub database connection", err)
 		}
 		defer func() {
 			mock.ExpectClose()
 			err = db.Close()
 			if err != nil {
-				t.Fatalf("failed to close db: %s", err)
+				t.Fatalf("failed to close db: %q", err)
 			}
 		}()
 		ctx = sqldb.UseDB(ctx, db)
@@ -134,13 +134,13 @@ func TestGetDeviceDimensions(t *testing.T) {
 	t.Run("GetDeviceDimensions Android", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
 		if err != nil {
-			t.Fatalf("an error '%s' was not expected when opening a stub database connection", err)
+			t.Fatalf("an error '%q' was not expected when opening a stub database connection", err)
 		}
 		defer func() {
 			mock.ExpectClose()
 			err = db.Close()
 			if err != nil {
-				t.Fatalf("failed to close db: %s", err)
+				t.Fatalf("failed to close db: %q", err)
 			}
 		}()
 

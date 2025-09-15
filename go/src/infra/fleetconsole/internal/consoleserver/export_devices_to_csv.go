@@ -25,7 +25,7 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to get user realms: %w", err))
 		}
 
-		logging.Errorf(ctx, "failed to get user realms: %s", err)
+		logging.Errorf(ctx, "failed to get user realms: %w", err)
 		return nil, err
 	}
 
@@ -35,7 +35,7 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to export devices to CSV: %w", err))
 		}
 
-		logging.Errorf(ctx, "failed to export devices to CSV: %s", err)
+		logging.Errorf(ctx, "failed to export devices to CSV: %w", err)
 		return nil, err
 	}
 

@@ -27,7 +27,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 
 	offset, err := pageTokenToOffset(req.PageToken, req.Filter, req.OrderBy)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %s", err)
+		logging.Errorf(ctx, "failed to extract page token: %w", err)
 		return nil, err
 	}
 
@@ -76,7 +76,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	if hasMoreData {
 		nextPageToken, err = offsetToPageToken(offset+pageSize, req.Filter, req.OrderBy)
 		if err != nil {
-			logging.Errorf(ctx, "failed to encode next page token: %s", err)
+			logging.Errorf(ctx, "failed to encode next page token: %w", err)
 			return nil, err
 		}
 	}
