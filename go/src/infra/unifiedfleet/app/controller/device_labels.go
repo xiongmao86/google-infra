@@ -421,6 +421,9 @@ func convertSwarmingDimensionsToDeviceLabels(dims *swarming.Dimensions) *ufspb.D
 		Labels:       make(map[string]*ufspb.DeviceLabelValues),
 	}
 	for k, v := range *dims {
+		if v == nil {
+			v = []string{}
+		}
 		deviceLabels.Labels[k] = &ufspb.DeviceLabelValues{LabelValues: v}
 	}
 	return deviceLabels
