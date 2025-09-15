@@ -602,9 +602,12 @@ SPECS.update({
             'grpcio', '1.59.3', pyversions=['py3'], env_cb=_GrpcEnv),
         SourceOrPrebuilt(
             'grpcio', '1.69.0', pyversions=['py3'], env_cb=_GrpcEnv),
+        SourceOrPrebuilt(
+            'grpcio', '1.74.0', pyversions=['py3'], env_cb=_GrpcEnv),
         SourceOrPrebuilt('grpcio-tools', '1.57.0', pyversions=['py3']),
         SourceOrPrebuilt('grpcio-tools', '1.59.3', pyversions=['py3']),
         SourceOrPrebuilt('grpcio-tools', '1.69.0', pyversions=['py3']),
+        SourceOrPrebuilt('grpcio-tools', '1.74.0', pyversions=['py3']),
         SourceOrPrebuilt(
             'ijson',
             '3.1.4',
@@ -1623,6 +1626,7 @@ SPECS.update({
         Universal('grpcio-status', '1.57.0', pyversions=['py3']),
         Universal('grpcio-status', '1.59.3', pyversions=['py3']),
         Universal('grpcio-status', '1.70.0', pyversions=['py3']),
+        Universal('grpcio-status', '1.74.0', pyversions=['py3']),
         Universal('gunicorn', '20.1.0', pyversions=['py3']),
         Universal('h11', '0.13.0', pyversions=['py3']),
         Universal('h11', '0.14.0', pyversions=['py3']),
@@ -1822,6 +1826,7 @@ SPECS.update({
         Universal('protobuf', '6.30.2', pyversions=['py3']),
         Universal('protobuf', '6.31.0', pyversions=['py3']),
         Universal('protobuf', '6.32.0', pyversions=['py3']),
+        Universal('protobuf', '6.32.1', pyversions=['py3']),
         Universal('pure_eval', '0.2.3', pyversions=['py3']),
         Universal('py', '1.5.3'),
         Universal('py', '1.10.0'),
