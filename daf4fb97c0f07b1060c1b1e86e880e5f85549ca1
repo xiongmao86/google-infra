@@ -56,6 +56,30 @@
       },
       "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a60fb3_8767ea52",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-15T12:05:48Z",
+      "side": 1,
+      "message": "It might be 1, then there will be no `secondary` device. Right now I think there could be no more then 2 devices from lab setup\u0027s. I don\u0027t think that check is needed right now.",
+      "parentUuid": "6df4b76c_4062bba3",
+      "range": {
+        "startLine": 251,
+        "startChar": 24,
+        "endLine": 251,
+        "endChar": 31
+      },
+      "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
