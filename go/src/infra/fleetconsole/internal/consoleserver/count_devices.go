@@ -38,7 +38,7 @@ func countDevicesChromeOS(ctx context.Context, cloudProject string, req *fleetco
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch user realms: %w", err))
 		}
 
-		logging.Errorf(ctx, "failed to fetch user realms: %s", err)
+		logging.Errorf(ctx, "failed to fetch user realms: %w", err)
 		return nil, err
 	}
 
@@ -48,7 +48,7 @@ func countDevicesChromeOS(ctx context.Context, cloudProject string, req *fleetco
 			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count devices: %w", err))
 		}
 
-		logging.Errorf(ctx, "failed to count devices: %s", err)
+		logging.Errorf(ctx, "failed to count devices: %w", err)
 		return nil, err
 	}
 
@@ -72,7 +72,7 @@ func countDevicesAndroid(ctx context.Context, req *fleetconsolerpc.CountDevicesR
 
 	q, err := qBuilder.Build(nil)
 	if err != nil {
-		logging.Errorf(ctx, "failed to construct the query: %s", err)
+		logging.Errorf(ctx, "failed to construct the query: %w", err)
 		return nil, err
 	}
 
@@ -86,7 +86,7 @@ func countDevicesAndroid(ctx context.Context, req *fleetconsolerpc.CountDevicesR
 		&result.MissingDevices,
 	)
 	if err != nil {
-		logging.Errorf(ctx, "failed to execute the query: %s", err)
+		logging.Errorf(ctx, "failed to execute the query: %w", err)
 		return nil, err
 	}
 
