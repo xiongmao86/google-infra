@@ -38,6 +38,10 @@ func TestGenerateConfigs(t *testing.T) {
 					Value: "skip_init_reboot:True,primary-router,primary-pcap",
 				},
 				{
+					Flag:  "bpi-openwrt-params",
+					Value: "skip_init_reboot:False,secondary-router,secondary-pcap",
+				},
+				{
 					Flag:  "btreference-params",
 					Value: "fake_global_param:True,primary-btpeer1,fake_peer1_param:False,primary-btpeer2,primary-btpeer3,primary-btpeer4",
 				},
@@ -80,10 +84,16 @@ func TestGenerateConfigs(t *testing.T) {
 							Wifi: &labapi.Wifi{
 								WifiRouters: []*labapi.WifiRouter{
 									{
-										Hostname: "SERIAL_1-router",
+										Hostname:   "SERIAL_1-router",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
 									},
 									{
-										Hostname: "SERIAL_1-foo",
+										Hostname:   "SERIAL_1-foo",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
+									},
+									{
+										Hostname:   "SERIAL_1-pcap",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
 									},
 								},
 							},
@@ -213,6 +223,26 @@ func TestGenerateConfigs(t *testing.T) {
 						},
 					},
 				},
+				{
+					DutType: &labapi.Dut_Chromeos{
+						Chromeos: &labapi.Dut_ChromeOS{
+							Wifi: &labapi.Wifi{
+								WifiRouters: []*labapi.WifiRouter{
+									{
+										Hostname:   "SERIAL_2-router",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
+										Model:      "Bananapi_BPi-R4",
+									},
+									{
+										Hostname:   "SERIAL_2-pcap",
+										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
+										Model:      "Bananapi_BPi-R4",
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			lsnexues: map[string]string{
 				"lsnexus_device1":         "lsnexus_primary",
@@ -253,6 +283,7 @@ func TestGenerateConfigsNoMetadata(t *testing.T) {
 			{
 				Name: "LocalTestBed",
 				Controllers: &Controllers{
+					BpiOpenWrtDevices: []*BpiOpenWrtDevice{},
 					OpenWrtDevices:    []*OpenWrtDevice{},
 					AndroidDevices:    []*AndroidDevice{},
 					BtReferenceDevice: []*BtReferenceDevice{},
