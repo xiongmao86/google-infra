@@ -11,10 +11,9 @@ import urllib.request
 
 def do_latest():
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/bazelbuild/bazel/releases/latest'))
-      ['tag_name'])
+      urllib.request.urlopen(
+          'https://github.com/bazelbuild/bazel/releases/latest').geturl().split(
+              '/')[-1])
 
 
 _PLATFORMS = {

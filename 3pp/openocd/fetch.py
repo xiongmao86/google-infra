@@ -10,11 +10,9 @@ import urllib.request
 
 def do_latest():
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/xpack-dev-tools/openocd-xpack/'
-              'releases/latest'
-          ))['tag_name'].lstrip('v'))
+      urllib.request.urlopen(
+          'https://github.com/xpack-dev-tools/openocd-xpack/releases/latest')
+      .geturl().split('/')[-1].lstrip('v'))
 
 
 _PLATFORMS = {

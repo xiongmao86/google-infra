@@ -26,10 +26,8 @@ WINDOWS_ASSET_RE = re.compile(r'^cmake-.*-windows-x86_64\.zip$')
 
 def do_latest():
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/Kitware/CMake/releases/latest'))
-      ['tag_name'].lstrip('v'))
+      urllib.request.urlopen('https://github.com/Kitware/CMake/releases/latest')
+      .geturl().split('/')[-1].lstrip('v'))
 
 
 def get_download_url(version):
