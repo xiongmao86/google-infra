@@ -130,7 +130,6 @@ func newMachineEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEn
 		buildTarget = p.GetAttachedDevice().GetBuildTarget()
 		deviceType = p.GetAttachedDevice().GetDeviceType().String()
 		model = strings.ToLower(p.GetAttachedDevice().GetModel())
-		phase = strings.ToLower(p.GetAttachedDevice().GetPhase())
 	} else if p.GetServerMachine() != nil {
 		model = strings.ToLower(p.GetServerMachine().GetModel())
 	} else if p.GetDevboard() != nil {

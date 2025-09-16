@@ -504,8 +504,6 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 			oldMachine.GetAttachedDevice().BuildTarget = machine.GetAttachedDevice().GetBuildTarget()
 		case util.AttachedDeviceModelPath, util.AdmModelPath:
 			oldMachine.GetAttachedDevice().Model = machine.GetAttachedDevice().GetModel()
-		case util.AttachedDevicePhasePath:
-			oldMachine.GetAttachedDevice().Phase = machine.GetAttachedDevice().GetPhase()
 		case util.AttachedDeviceRevisionPath:
 			oldMachine.GetAttachedDevice().Revision = machine.GetAttachedDevice().GetRevision()
 		case util.AttachedDeviceChipIdPath:
@@ -1272,10 +1270,6 @@ func validateMachineUpdateMask(oldMachine, machine *ufspb.Machine, mask *field_m
 			if machine.GetAttachedDevice() == nil {
 				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - attached device machine cannot be empty/nil.")
 			}
-		case util.AttachedDevicePhasePath:
-			if machine.GetAttachedDevice() == nil {
-				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - attached device machine cannot be empty/nil.")
-			}
 		case util.AttachedDeviceRevisionPath:
 			if machine.GetAttachedDevice() == nil {
 				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - attached device machine cannot be empty/nil.")
@@ -1299,6 +1293,7 @@ func validateMachineUpdateMask(oldMachine, machine *ufspb.Machine, mask *field_m
 		case util.AttachedDeviceStorageManufacturerPath:
 			if machine.GetAttachedDevice() == nil {
 				return status.Error(codes.InvalidArgument, "validateMachineUpdateMask - attached device machine cannot be empty/nil.")
+
 			}
 		case util.AttachedDeviceStorageCapacityPath:
 			if machine.GetAttachedDevice() == nil {
@@ -1338,6 +1333,8 @@ func validateMachineUpdateMask(oldMachine, machine *ufspb.Machine, mask *field_m
 		case util.ServerMachineCpuTypePath:
 		case util.ServerMachineDriveModelPath:
 			// valid fields, nothing to validate.
+		case util.AttachedDevicePhasePath:
+			// deprecated field, nothing to validate
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateMachineUpdateMask - unsupported update mask path %q", path)
 		}
