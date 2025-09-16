@@ -16,6 +16,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -95,7 +96,7 @@ func ServerMain(srv *server.Server) error {
 	consoleFrontend := consoleserver.NewFleetConsoleFrontend().(*consoleserver.FleetConsoleFrontend)
 	ConfigureCORS(srv.Context, srv)
 	interceptor := rpcacl.Interceptor(ACLMap)
-	srv.RegisterUnifiedServerInterceptors(interceptor)
+	srv.RegisterUnifiedServerInterceptors(interceptor, tagContextCancelled)
 	consoleserver.SetCloudProject(consoleFrontend, srv.Options.CloudProject)
 	consoleserver.InstallServices(consoleFrontend, srv)
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
@@ -282,4 +283,12 @@ func GetInventoryNamespace(ctx context.Context) (string, error) {
 func GetCIPDVersion(ctx context.Context) (buildbucket.CIPDVersion, error) {
 	logging.Infof(ctx, "parsing CIPD version from flag: %s", *flags.CIPDVersion)
 	return buildbucket.CIPDVersion(*flags.CIPDVersion), nil
+}
+
+func tagContextCancelled(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) error {
+	err := handler(ctx)
+	if err != nil && errors.Is(err, context.Canceled) {
+		return grpcutil.CanceledTag.Apply(err)
+	}
+	return err
 }
