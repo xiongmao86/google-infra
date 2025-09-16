@@ -94,6 +94,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a884f4_61899935",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-16T07:48:09Z",
+      "side": 1,
+      "message": "\u003e we already have a plan (and most of the code) \n\nCan I see the plan and current progress? I\u0027m getting failure alerts frequently due to this now.",
+      "parentUuid": "8fb7752d_aff8b1c4",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
