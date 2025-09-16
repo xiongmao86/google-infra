@@ -142,6 +142,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229b08e3_e6de50a7",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-09-16T08:53:24Z",
+      "side": 1,
+      "message": "Resolving to unblock submission.",
+      "parentUuid": "a4a15e68_c3baaaa4",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
