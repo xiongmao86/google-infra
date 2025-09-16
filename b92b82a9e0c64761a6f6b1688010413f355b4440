@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a829a4_bdae8638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-16T04:53:46Z",
+      "side": 1,
+      "message": "Do we need new execs, can we re-use existing exec functions in Paris to run the labqual job? By having separate exec functions we will have to maintain both parts of the code which reduces the advantage of re-using Paris for labqual. We can always refactor the existing code to suit our purpose. WDYT?",
+      "revId": "b92b82a9e0c64761a6f6b1688010413f355b4440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694a57e8_f64e0a60",
+        "filename": "go/src/infra/cros/recovery/internal/execs/labqual/labqual_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-09-16T04:53:46Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix cros/recovery/internal/execs/labqual` to fix this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "b92b82a9e0c64761a6f6b1688010413f355b4440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
