@@ -41,7 +41,8 @@ to -keep of most recently deployed inactive versions.
 type cmdCleanupRun struct {
 	commandBase
 
-	keep int // -keep flag
+	keep    int    // -keep flag
+	service string // -service flag
 }
 
 func (c *cmdCleanupRun) init() {
@@ -50,6 +51,7 @@ func (c *cmdCleanupRun) init() {
 		dryRun: true,
 	})
 	c.Flags.IntVar(&c.keep, "keep", 5, "How many inactive versions to keep (default is 5).")
+	c.Flags.StringVar(&c.service, "service", "", "Service to cleanup. If not specified, all services will be cleaned up.")
 }
 
 func (c *cmdCleanupRun) exec(ctx context.Context) error {
@@ -59,13 +61,20 @@ func (c *cmdCleanupRun) exec(ctx context.Context) error {
 
 	logging.Infof(ctx, "App ID: %s", c.appID)
 	logging.Infof(ctx, "Keep:   %d", c.keep)
+	if c.service != "" {
+		logging.Infof(ctx, "Service: %q", c.service)
+	}
 
-	mods, err := gcloud.List(ctx, c.appID, "")
+	mods, err := gcloud.List(ctx, c.appID, c.service)
 	if err != nil {
 		return errors.Fmt("failed to list app versions: %w", err)
 	}
 	if len(mods) == 0 {
-		logging.Warningf(ctx, "No GAE modules found, probably a new app")
+		if c.service != "" {
+			logging.Warningf(ctx, "No GAE service %q found", c.service)
+		} else {
+			logging.Warningf(ctx, "No GAE modules found, probably a new app")
+		}
 		return nil
 	}
 
