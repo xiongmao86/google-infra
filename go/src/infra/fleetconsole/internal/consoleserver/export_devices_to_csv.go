@@ -8,8 +8,6 @@ import (
 	"context"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -21,22 +19,12 @@ func (frontend *FleetConsoleFrontend) ExportDevicesToCSV(ctx context.Context, re
 
 	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
 	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to get user realms: %w", err))
-		}
-
-		logging.Errorf(ctx, "failed to get user realms: %w", err)
-		return nil, err
+		return nil, errors.Fmt("failed to get user realms: %w", err)
 	}
 
 	csvData, err := chromeosdevicedb.ExportCSV(ctx, sqldb.MustGetDB(ctx), req.GetColumns(), req.GetFilter(), req.GetOrderBy(), req.GetIds(), realms)
 	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to export devices to CSV: %w", err))
-		}
-
-		logging.Errorf(ctx, "failed to export devices to CSV: %w", err)
-		return nil, err
+		return nil, errors.Fmt("failed to export devices to CSV: %w", err)
 	}
 
 	return &fleetconsolerpc.ExportDevicesToCSVResponse{
