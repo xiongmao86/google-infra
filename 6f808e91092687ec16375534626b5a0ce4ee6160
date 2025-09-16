@@ -166,6 +166,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8dd211_e821d073",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-16T08:54:09Z",
+      "side": 1,
+      "message": "Let\u0027s get this submitted then.\n\nI don\u0027t think it makes sense to leave TODOs in this many places when it sounds like this approach works, let\u0027s just land this as-is and if there is an alternate plan and code please share that for visibility",
+      "parentUuid": "a4a15e68_c3baaaa4",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
