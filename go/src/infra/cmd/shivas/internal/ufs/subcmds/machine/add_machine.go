@@ -314,6 +314,7 @@ func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err
 				}
 				ufsZone := ufsUtil.ToUFSZone(value)
 				req.Machine.Location.Zone = ufsZone
+				req.Machine.Realm = ufsUtil.ToUFSRealm(value)
 				if ufsUtil.IsInBrowserZone(ufsZone.String()) {
 					req.Machine.Device = &ufspb.Machine_ChromeBrowserMachine{
 						ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{
