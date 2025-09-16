@@ -61,7 +61,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			hostGroup = append(hostGroup, attr.Value)
 		}
 	}
-	if hostname == "" || len(hostGroup) == 0 {
+	if hostname == "" {
 		return nil, nil
 	}
 
