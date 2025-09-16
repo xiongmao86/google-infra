@@ -118,6 +118,30 @@
       },
       "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a15e68_c3baaaa4",
+        "filename": "3pp/bazel_bootstrap/fetch.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-09-16T08:51:49Z",
+      "side": 1,
+      "message": "We\u0027ve been using this \"trick\" to parse the HTTP redirect in Bazel\u0027s CI since more than 7 years and it hasn\u0027t failed us a single time - here\u0027s one example: https://github.com/bazelbuild/continuous-integration/commit/ae493a980372a9fbfb6fcc9a2a78b98baa9443ef\n\nIn contrast, the current implementation using the JSON API is failing all the time and I\u0027m already ignoring any alerts fired by 3pp, because I assume it\u0027s probably just a flake.\n\nCan we please get this submitted? It\u0027s of course fine to replace it with an even better solution afterwards, if someone wants to do that. :)",
+      "parentUuid": "24a884f4_61899935",
+      "range": {
+        "startLine": 15,
+        "startChar": 65,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "6f808e91092687ec16375534626b5a0ce4ee6160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
