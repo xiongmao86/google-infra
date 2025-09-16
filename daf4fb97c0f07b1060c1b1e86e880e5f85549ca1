@@ -80,6 +80,30 @@
       },
       "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034703d6_63639953",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-16T13:43:42Z",
+      "side": 1,
+      "message": "I\u0027ve add a panic if there are more then 2 AndroidDevices. Right now lab doesn\u0027t have any setups with more, so it should not be hit, but would higlight a problem if that changed in future.",
+      "parentUuid": "70a60fb3_8767ea52",
+      "range": {
+        "startLine": 251,
+        "startChar": 24,
+        "endLine": 251,
+        "endChar": 31
+      },
+      "revId": "daf4fb97c0f07b1060c1b1e86e880e5f85549ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
