@@ -38,8 +38,7 @@ func BuildListDevicesQuery(ctx context.Context, table *queryutils.Table, offset,
 }
 
 func buildGetColumnQuery(ctx context.Context, distinct bool, sqlTransformFunc string, table *queryutils.Table, column *queryutils.Column, realms []string) (*queryutils.Query, error) {
-	q, _ := queryutils.NewQueryBuilder(table).WithSelectClause(distinct, sqlTransformFunc, column).WithFromClause().Build(realms)
-	return q, nil
+	return queryutils.NewQueryBuilder(table).WithSelectClause(distinct, sqlTransformFunc, column).WithFromClause().Build(realms)
 }
 
 // buildGetUnnestedLabelsQuery constructs a query to retrieve all unique label keys and their possible values.
