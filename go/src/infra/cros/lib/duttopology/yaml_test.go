@@ -38,6 +38,20 @@ var fullConfig = MoblyTestConfig{
 						},
 					},
 				},
+				BpiOpenWrtDevices: []*BpiOpenWrtDevice{
+					{
+						Hostname: "SERIAL_2-router",
+						Params: paramMap{
+							"skip_init_reboot": "False",
+						},
+					},
+					{
+						Hostname: "SERIAL_2-pcap",
+						Params: paramMap{
+							"skip_init_reboot": "False",
+						},
+					},
+				},
 				AndroidDevices: []*AndroidDevice{
 					{
 						Serial: "SERIAL_1",
@@ -249,6 +263,11 @@ var fullConfigYaml = `TestBeds:
     passport_switch_service_host: 10.0.0.2
     passport_switch_service_port: "12345"
   Controllers:
+    BpiOpenWrtDevice:
+    - hostname: SERIAL_2-router
+      skip_init_reboot: "False"
+    - hostname: SERIAL_2-pcap
+      skip_init_reboot: "False"
     OpenWrtDevice:
     - hostname: SERIAL_1-router
       skip_init_reboot: "True"
