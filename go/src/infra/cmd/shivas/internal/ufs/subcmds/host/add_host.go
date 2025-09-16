@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 
 	"github.com/maruel/subcommands"
 	"google.golang.org/protobuf/proto"
@@ -38,7 +40,7 @@ var AddHostCmd = &subcommands.Command{
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.commonFlags.Register(&c.Flags)
-		c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.MachineLSEFileText)
+		c.Flags.StringVar(&c.newSpecsFile, "f", "", fmt.Sprintf(cmdhelp.MachineLSEFileText, strings.Join(mcsvFields, ",")))
 		c.Flags.BoolVar(&c.interactive, "i", false, "enable interactive mode for input")
 
 		c.Flags.StringVar(&c.vlanName, "vlan", "", "name of the vlan to assign this host to")
@@ -87,6 +89,24 @@ type addHost struct {
 	deploymentTicket string
 }
 
+var mcsvFields = []string{
+	"hostname",
+	"machinename",
+	"vlanname",
+	"nicname",
+	"ip",
+	"switchname",
+	"switchport",
+	"deploymentticket",
+	"prototype",
+	"osversion",
+	"vmcapacity",
+	"usbhub",
+	"biosversion",
+	"kernelversion",
+	"tags",
+}
+
 func (c *addHost) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
@@ -120,6 +140,7 @@ func (c *addHost) innerRun(a subcommands.Application, args []string, env subcomm
 	})
 
 	var machinelse *ufspb.MachineLSE
+	var reqs []*ufsAPI.CreateMachineLSERequest
 	if c.interactive {
 		return errors.New("Interactive mode for this " +
 			"command is not yet implemented yet. Use JSON input mode.")
@@ -127,28 +148,40 @@ func (c *addHost) innerRun(a subcommands.Application, args []string, env subcomm
 		//utils.GetMachinelseInteractiveInput(ctx, ic, &machinelse, false)
 	}
 	if c.newSpecsFile != "" {
-		contents, rErr := os.ReadFile(c.newSpecsFile)
-		if rErr != nil {
-			return rErr
-		}
-		machineLSEs, pErr := jsonutil.ParseJSONProto(contents, &ufspb.MachineLSE{})
-		if pErr != nil {
-			return pErr
-		}
-		switch len(machineLSEs) {
-		case 0:
-			return errors.New("specs file contains zero machines")
-		case 1:
-			// `go vet` does not like this change. However, explicit use of cloning makes it safe.
-			machinelse = proto.Clone(machineLSEs[0]).(*ufspb.MachineLSE)
-		default:
-			return fmt.Errorf("batch add not supported %d items provided", len(machineLSEs))
-		}
-		if machinelse.GetMachines() == nil || len(machinelse.GetMachines()) <= 0 {
-			return errors.New("machines field is empty in json. It is a required parameter for json input.")
-		}
-		if machinelse.GetLse() == nil {
-			return errors.New("json must have one of these fields defined: chromeBrowserMachineLse, chromeosMachineLse, attachedDeviceLse, androidHostLse")
+		if utils.IsCSVFile(c.newSpecsFile) {
+			reqs, err = c.parseMCSV(ctx, ic)
+			if err != nil {
+				return err
+			}
+		} else {
+			contents, rErr := os.ReadFile(c.newSpecsFile)
+			if rErr != nil {
+				return rErr
+			}
+			machineLSEs, pErr := jsonutil.ParseJSONProto(contents, &ufspb.MachineLSE{})
+			if pErr != nil {
+				return pErr
+			}
+			switch len(machineLSEs) {
+			case 0:
+				return errors.New("specs file contains zero machines")
+			case 1:
+				// `go vet` does not like this change. However, explicit use of cloning makes it safe.
+				machinelse = proto.Clone(machineLSEs[0]).(*ufspb.MachineLSE)
+			default:
+				return errors.Fmt("json batch add not supported %d items provided", len(machineLSEs))
+			}
+			if machinelse.GetMachines() == nil || len(machinelse.GetMachines()) <= 0 {
+				return errors.New("machines field is empty in json. It is a required parameter for json input.")
+			}
+			if machinelse.GetLse() == nil {
+				return errors.New("json must have one of these fields defined: chromeBrowserMachineLse, chromeosMachineLse, attachedDeviceLse, androidHostLse")
+			}
+			reqs = append(reqs, &ufsAPI.CreateMachineLSERequest{
+				MachineLSE:    machinelse,
+				MachineLSEId:  machinelse.GetName(),
+				NetworkOption: c.parseNetworkOpt(),
+			})
 		}
 	} else {
 		machinelse = &ufspb.MachineLSE{}
@@ -157,24 +190,26 @@ func (c *addHost) innerRun(a subcommands.Application, args []string, env subcomm
 			return errors.New(fmt.Sprintf("Fail to find machine %s", c.machineName))
 		}
 		c.parseArgs(machinelse, machine.GetLocation().GetZone())
+		reqs = append(reqs, &ufsAPI.CreateMachineLSERequest{
+			MachineLSE:    machinelse,
+			MachineLSEId:  machinelse.GetName(),
+			NetworkOption: c.parseNetworkOpt(),
+		})
 	}
 
-	if !ufsUtil.ValidateTags(machinelse.Tags) {
-		return fmt.Errorf("%s", ufsAPI.InvalidTags)
+	for _, r := range reqs {
+		if !ufsUtil.ValidateTags(r.MachineLSE.Tags) {
+			fmt.Printf("Failed to add Host %s: %s", r.MachineLSE.Name, ufsAPI.InvalidTags)
+			continue
+		}
+		res, err := ic.CreateMachineLSE(ctx, r)
+		if err != nil {
+			fmt.Printf("Failed to add Host %s: %s", r.MachineLSE.Name, err)
+			continue
+		}
+		res.Name = ufsUtil.RemovePrefix(res.Name)
+		c.printRes(ctx, ic, res)
 	}
-
-	req := &ufsAPI.CreateMachineLSERequest{
-		MachineLSE:    machinelse,
-		MachineLSEId:  machinelse.GetName(),
-		NetworkOption: c.parseNetworkOpt(),
-	}
-
-	res, err := ic.CreateMachineLSE(ctx, req)
-	if err != nil {
-		return err
-	}
-	res.Name = ufsUtil.RemovePrefix(res.Name)
-	c.printRes(ctx, ic, res)
 	return nil
 }
 
@@ -307,4 +342,125 @@ func (c *addHost) validateArgs() error {
 		}
 	}
 	return nil
+}
+
+// parseMCSV parses the MCSV file and returns machinelse requests
+func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []*ufsAPI.CreateMachineLSERequest, err error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	header := records[0]
+	headerMap, err := utils.MapHeaders(mcsvFields, header)
+	if err != nil {
+		return nil, errors.WrapIf(err, "Error reading CSV header")
+	}
+	for _, rec := range records[1:] {
+		req := &ufsAPI.CreateMachineLSERequest{
+			MachineLSE:    &ufspb.MachineLSE{},
+			NetworkOption: &ufsAPI.NetworkOption{},
+		}
+		for i, name := range mcsvFields {
+			value := rec[headerMap[name]]
+			switch name {
+			case "hostname":
+				req.MachineLSE.Name = value
+				req.MachineLSE.Hostname = value
+				req.MachineLSEId = value
+			case "machinename":
+				machine, err := ic.GetMachine(ctx, &ufsAPI.GetMachineRequest{Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, value)})
+				if err != nil {
+					return nil, errors.Fmt("Fail to find machine %s", c.machineName)
+				}
+				req.MachineLSE.Machines = []string{value}
+				ufsZone := machine.GetLocation().GetZone()
+				if ufsUtil.IsInBrowserZone(ufsZone.String()) {
+					req.MachineLSE.Lse = &ufspb.MachineLSE_ChromeBrowserMachineLse{
+						ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{
+							OsVersion:  &ufspb.OSVersion{},
+							VmCapacity: int32(c.vmCapacity),
+						},
+					}
+				} else if ufsUtil.IsInAndroidZone(ufsZone.String()) {
+					req.MachineLSE.Lse = &ufspb.MachineLSE_AndroidHostLse{
+						AndroidHostLse: &ufspb.AndroidHostLSE{
+							OsVersion:       &ufspb.OSVersion{},
+							SwitchInterface: &ufspb.SwitchInterface{},
+							UsbHub:          ufsUtil.ToUsbHub(c.usbHub),
+							BiosVersion:     c.biosVersion,
+							KernelVersion:   c.kernelVersion,
+						},
+					}
+				} else {
+					req.MachineLSE.Lse = &ufspb.MachineLSE_ChromeosMachineLse{
+						ChromeosMachineLse: &ufspb.ChromeOSMachineLSE{},
+					}
+				}
+			case "vlanname":
+				if req.NetworkOption.Ip == "" {
+					req.NetworkOption.Vlan = value
+				}
+			case "nicname":
+				req.NetworkOption.Nic = value
+			case "ip":
+				if value != "" {
+					req.NetworkOption.Ip = value
+					req.NetworkOption.Vlan = ""
+				}
+			case "switchname":
+				if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().SwitchInterface.Switch = value
+				}
+			case "switchport":
+				if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().SwitchInterface.PortName = value
+				}
+			case "deploymentticket":
+				req.MachineLSE.DeploymentTicket = value
+			case "prototype":
+				req.MachineLSE.MachineLsePrototype = value
+			case "osversion":
+				if req.MachineLSE.GetChromeBrowserMachineLse() != nil {
+					req.MachineLSE.GetChromeBrowserMachineLse().OsVersion.Value = value
+				} else if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().OsVersion.Value = value
+				}
+			case "vmcapacity":
+				if value != "" {
+					vmCapacity, err := strconv.ParseInt(value, 10, 32)
+					if err != nil {
+						return nil, errors.Fmt("Error in line %d.\nCould not parse 'vmcapacity' value %s: %w", i, value, err)
+					}
+					if req.MachineLSE.GetChromeBrowserMachineLse() != nil {
+						req.MachineLSE.GetChromeBrowserMachineLse().VmCapacity = int32(vmCapacity)
+					}
+				}
+			case "usbhub":
+				if value != "" && !ufsUtil.IsUsbHub(value) {
+					return nil, errors.Fmt("Error in line %d.\nInvalid 'usbhub' value %s", i, value)
+				}
+				if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().UsbHub = ufsUtil.ToUsbHub(value)
+				}
+			case "biosversion":
+				if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().BiosVersion = value
+				}
+			case "kernelversion":
+				if req.MachineLSE.GetAndroidHostLse() != nil {
+					req.MachineLSE.GetAndroidHostLse().KernelVersion = value
+				}
+			case "tags":
+				tags := strings.Fields(value)
+				if !ufsUtil.ValidateTags(tags) {
+					return nil, errors.Fmt("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+				}
+				req.MachineLSE.Tags = tags
+			default:
+				return nil, errors.Fmt("Error in line %d.\nUnknown field: %s", i, name)
+			}
+		}
+		reqs = append(reqs, req)
+	}
+	return reqs, nil
 }
