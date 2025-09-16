@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/infra/cros/dutstate"
+	"go.chromium.org/infra/libs/skylab/inventory/swarming"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	"go.chromium.org/infra/unifiedfleet/app/external"
@@ -386,6 +387,21 @@ func TestGetMachineLSELabels(t *testing.T) {
 
 			labels := resp.GetLabels()
 			assert.Loosely(t, labels, should.NotBeEmpty)
+		})
+	})
+}
+
+func TestConvertSwarmingDimensionsToDeviceLabels(t *testing.T) {
+	t.Parallel()
+	ftt.Run("TestConvertSwarmingDimensionsToDeviceLabels", t, func(t *ftt.Test) {
+		t.Run("Test with nil values", func(t *ftt.Test) {
+			dims := &swarming.Dimensions{
+				"label-1": []string{"value-1"},
+				"label-2": nil,
+			}
+			deviceLabels := convertSwarmingDimensionsToDeviceLabels(dims)
+			assert.Loosely(t, deviceLabels.Labels["label-1"].GetLabelValues(), should.Match([]string{"value-1"}))
+			assert.Loosely(t, deviceLabels.Labels["label-2"].GetLabelValues(), should.Match([]string{}))
 		})
 	})
 }
