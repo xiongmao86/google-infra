@@ -3311,10 +3311,10 @@ func crosRepairActions() map[string]*Action {
 				"Is servod running",
 				"Is servo USB key detected",
 				"Device has Intel AMT",
-				"Flex: Is BIOS version supported",
 			},
 			Dependencies: []string{
 				"Mark as ChromeOS based",
+				"Flex: Is BIOS version supported",
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Direct USB-drive to DUT",
