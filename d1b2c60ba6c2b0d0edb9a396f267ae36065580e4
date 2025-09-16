@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4612ed60_d305b887",
+        "filename": "infra/config/subprojects/turboci.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-16T18:02:56Z",
+      "side": 1,
+      "message": "```suggestion\n# Copyright 2025 The Chromium Authors\n# Use of this source code is governed by a BSD-style license that can be\n# found in the LICENSE file.\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "d1b2c60ba6c2b0d0edb9a396f267ae36065580e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
