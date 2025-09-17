@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53f9aae_fe46f370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T02:51:50Z",
+      "side": 1,
+      "message": "chained",
+      "parentUuid": "8bc87d24_d1977652",
+      "revId": "99c30cf2d2ed45fb148d10a143687ceddd56518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8edd7814_c5d81a04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T02:51:50Z",
+      "side": 1,
+      "message": "That was intentional to pick up crrev.com/c/6911419 for satlab cli binary. Now go.mod/sum updates moved to crrev.com/c/6956149",
+      "parentUuid": "227e9591_5255c524",
+      "revId": "99c30cf2d2ed45fb148d10a143687ceddd56518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0cfba6_ce901bb9",
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3047f21b_b76333d1",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T02:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0cfba6_ce901bb9",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "99c30cf2d2ed45fb148d10a143687ceddd56518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a7460cb_d983d17a",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-09-10T16:36:18Z",
       "side": 1,
       "message": "nit. Else not needed, see above comment for style documentation.",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "99c30cf2d2ed45fb148d10a143687ceddd56518a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0125770_882e2290",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T02:51:50Z",
+      "side": 1,
+      "message": "Actually it is needed here. There is no return statement in the above if block.",
+      "parentUuid": "7a7460cb_d983d17a",
       "range": {
         "startLine": 81,
         "startChar": 3,
