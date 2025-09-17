@@ -339,6 +339,61 @@ func TestUpdateSchedulingUnit_LatestGreenBuild(t *testing.T) {
 	latestBuild := 98765
 	expectedBuildId := strconv.Itoa(latestBuild)
 	expectedBuildTarget := board + "-trunk_staging-userdebug"
+<<<<<<< PATCH SET (fc8d49ed160b1fa5bd3f4388142e3864ad2eb3d2 Use git_main-throttled for ATP staging test runs.)
+||||||| BASE      (002f7c67ba5c2dc6f435b7537a7750570b20f52f Roll recipe dependencies (trivial).)
+	expectedBusytownBranch := "git_main-al-dev"
+	expectedCalculatedInstallPath := common.GetABOTAPath(expectedBuildId, expectedBuildTarget, board)
+
+	su := newTestSchedulingUnit(originalGcsPath, nil)
+	su.DynamicUpdateLookupTable["board"] = board
+
+	// Mock the latest build lookup
+	updater := &ALProvisionRequestUpdater{
+		LatestBuildsByBoard: map[string]int{
+			board: latestBuild,
+		},
+	}
+	logger := log.Default() // Use default logger
+	commonParams := &common.CommonFilterParams{}
+
+	updateSchedulingUnit(su, &api.InternalTestplan{}, updater, logger, commonParams)
+
+	// Check DynamicUpdateLookupTable
+	if val, ok := su.DynamicUpdateLookupTable["buildNumber"]; !ok || val != expectedBuildId {
+		t.Errorf("DynamicUpdateLookupTable['buildNumber'] = %q, want %q", val, expectedBuildId)
+	}
+	if val, ok := su.DynamicUpdateLookupTable["installPath"]; !ok || val != expectedCalculatedInstallPath {
+		t.Errorf("DynamicUpdateLookupTable['installPath'] = %q, want %q", val, expectedCalculatedInstallPath)
+	}
+
+	// Check KeyValues were added by applyBuildInfoToTarget
+	expectedKeyValues := []*api.KeyValue{
+		{Key: "al_build_id", Value: expectedBuildId},
+		{Key: "al_build_target", Value: expectedBuildTarget},
+		{Key: "al_build_branch", Value: expectedBusytownBranch},
+	}
+	actualKeyValues := su.PrimaryTarget.SwReq.KeyValues
+	// Handle nil vs empty slice for comparison
+	if len(actualKeyValues) == 0 && len(expectedKeyValues) == 0 {
+		// ok
+	} else if !reflect.DeepEqual(actualKeyValues, expectedKeyValues) {
+		t.Errorf("PrimaryTarget.SwReq.KeyValues = %v, want %v", actualKeyValues, expectedKeyValues)
+	}
+
+	// Check GcsPath WAS modified in this case to the calculated path
+	if su.PrimaryTarget.SwReq.GcsPath != expectedCalculatedInstallPath {
+		t.Errorf("PrimaryTarget.SwReq.GcsPath = %q, want calculated %q", su.PrimaryTarget.SwReq.GcsPath, expectedCalculatedInstallPath)
+	}
+}
+
+// TODO: b/406307693 - Remove this once we get QA builds for git_main-throttled.
+func TestUpdateSchedulingUnit_LatestGreenBuildProd(t *testing.T) {
+	originalGcsPath := "some-other-prefix/board/build/path.zip" // Does not start with android-build
+	board := "test-board"
+	latestBuild := 98765
+	expectedBuildId := strconv.Itoa(latestBuild)
+	expectedBuildTarget := board + "-trunk_staging-userdebug"
+=======
 	expectedBusytownBranch := "git_main-al-dev"
 	expectedCalculatedInstallPath := common.GetABOTAPath(expectedBuildId, expectedBuildTarget, board)
 
@@ -391,6 +446,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuildProd(t *testing.T) {
 	latestBuild := 98765
 	expectedBuildId := strconv.Itoa(latestBuild)
 	expectedBuildTarget := board + "-trunk_staging-userdebug"
+>>>>>>> BASE      (3eb6fb51e85226365488e9c7bb2307ecd40bef8a Roll luci-go from a707fd00fdd3 to 5b06a95669e6 (1 revision))
 	expectedBusytownBranch := "git_main-throttled"
 	expectedCalculatedInstallPath := common.GetABOTAPath(expectedBuildId, expectedBuildTarget, board)
 
@@ -404,7 +460,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuildProd(t *testing.T) {
 		},
 	}
 	logger := log.Default() // Use default logger
-	commonParams := &common.CommonFilterParams{Environment: common.LabelProd}
+	commonParams := &common.CommonFilterParams{}
 
 	updateSchedulingUnitForTarget(su, &api.InternalTestplan{}, updater, 0, su.GetPrimaryTarget(), logger, commonParams)
 
