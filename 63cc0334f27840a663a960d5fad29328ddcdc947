@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf63128_0b3ea8f9",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:30:21Z",
+      "side": 1,
+      "message": "Ah, yes I meant to add tests with gemini CLI. Done.",
+      "parentUuid": "5e53697e_2df58bcc",
+      "revId": "63cc0334f27840a663a960d5fad29328ddcdc947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fabf456b_3db17008",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-15T21:58:57Z",
       "side": 1,
       "message": "Although it would require creating a temporary file. That\u0027s not too bad, though.",
+      "revId": "63cc0334f27840a663a960d5fad29328ddcdc947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517fbb36_1827f12a",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicehost/add_attached_device_host.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fabf456b_3db17008",
       "revId": "63cc0334f27840a663a960d5fad29328ddcdc947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
