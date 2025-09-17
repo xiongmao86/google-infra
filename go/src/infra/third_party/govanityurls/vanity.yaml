@@ -81,6 +81,14 @@ paths:
       https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/main{/dir}
       https://chromium.googlesource.com/chromiumos/platform/tast-tests/+/main{/dir}/{file}#{line}
 
+  /turboci/proto:
+    repo: https://chromium.googlesource.com/infra/turboci/proto
+    vcs: git
+    display: >
+      https://chromium.googlesource.com/infra/turboci/proto
+      https://chromium.googlesource.com/infra/turboci/proto/+/main{/dir}
+      https://chromium.googlesource.com/infra/turboci/proto/+/main{/dir}/{file}#{line}
+
   /webpagereplay:
     repo: https://chromium.googlesource.com/webpagereplay
     vcs: git
