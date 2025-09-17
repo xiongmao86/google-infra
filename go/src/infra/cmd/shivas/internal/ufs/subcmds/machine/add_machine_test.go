@@ -192,6 +192,57 @@ func TestAddMachineParseMCSV(t *testing.T) {
 			assert.Loosely(t, reqs[2].Machine.GetChromeosMachine(), should.NotBeNil)
 			assert.Loosely(t, reqs[2].Machine.Tags, should.Match([]string{"tag4"}))
 		})
+
+		t.Run("parse csv - missing required field", func(t *ftt.Test) {
+			content := []byte("name,zone,rack,serial,assettag,platform,kvm,kvmport,deploymentticket,model,cputype,drivemodel,storage,memory,tags\n" +
+				"machine-1,,rack-1,,,,,,,,,,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addMachine{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV()
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.That(t, err, should.ErrLike("'zone' is required"))
+		})
+
+		t.Run("parse csv - invalid value", func(t *ftt.Test) {
+			content := []byte("name,zone,rack,serial,assettag,platform,kvm,kvmport,deploymentticket,model,cputype,drivemodel,storage,memory,tags\n" +
+				"machine-1,invalid,rack-1,,,,,,,,,,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addMachine{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV()
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.That(t, err, should.ErrLike("is not a valid zone name"))
+		})
+
+		t.Run("parse csv - mismatched header", func(t *ftt.Test) {
+			content := []byte("name,zone,rack,invalid_header\n" +
+				"machine-1,sfo36_os,rack-1,value")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addMachine{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV()
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.That(t, err, should.ErrLike("Error reading CSV header"))
+		})
 	})
 }
 
