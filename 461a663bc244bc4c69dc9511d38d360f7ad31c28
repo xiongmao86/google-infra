@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "856e2cf9_7686076d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e421a97_820bf20d",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5e7860_2d26c56f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-17T08:29:18Z",
       "side": 1,
       "message": "Shouldn\u0027t be `if c.Testplan !\u003d \"\" \u0026\u0026 c.Desktop` here?",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9285a9_c9937658",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5e7860_2d26c56f",
       "range": {
         "startLine": 145,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce28289_ba950cc8",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "This block is executed only for testplan for al run for partners.",
+      "parentUuid": "0d436d59_99cc0e3d",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2490fef4_a800e2f0",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-17T08:29:18Z",
       "side": 1,
       "message": "This is the common logic, for both internal and partner.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1844f748_866ef31f",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "This block is executed only for testplan for al run for partners.",
+      "parentUuid": "2490fef4_a800e2f0",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb6a900_faf1e4fa",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "This block is executed only for testplan for al run for partners and those flags are specific only in this case while `setTags` is a common function.",
+      "parentUuid": "3dccd65c_c60c9b1b",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae9bf404_45dfd015",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-09-17T08:29:18Z",
       "side": 1,
       "message": "`errors.Reason` is deprecated. use `errors.New` instead.",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c417f0_414cac71",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-17T11:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae9bf404_45dfd015",
       "range": {
         "startLine": 103,
         "startChar": 10,
