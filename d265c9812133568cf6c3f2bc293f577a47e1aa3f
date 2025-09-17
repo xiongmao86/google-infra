@@ -22,6 +22,30 @@
       },
       "revId": "d265c9812133568cf6c3f2bc293f577a47e1aa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c78d8_a0bf3605",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcleanup.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-17T00:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45f3146_4384b399",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "d265c9812133568cf6c3f2bc293f577a47e1aa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
