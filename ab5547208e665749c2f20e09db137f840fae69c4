@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce81687_a8ffdd4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T21:58:10Z",
+      "side": 1,
+      "message": "LGTM w/ a comment",
+      "revId": "ab5547208e665749c2f20e09db137f840fae69c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a104ced_c7fb6d8f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T21:58:10Z",
+      "side": 1,
+      "message": "http://go/go-style/decisions#error-strings\n\nThe error message shouldn\u0027t starts w/ an upper case letter. Maybe something like below is enough.\n\n    fmt.Errorf(\"line %d: \u0027name\u0027 is required\", row)",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 362,
+        "endChar": 30
+      },
+      "revId": "ab5547208e665749c2f20e09db137f840fae69c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
