@@ -1994,7 +1994,9 @@ shivas add adm -f admrequest.json
 Creates an attached device machine by reading a JSON file input.`
 
 	// ADMRegistrationFileText description for machine registration file input
-	ADMRegistrationFileText string = `[JSON Mode] Path to a file containing machine request specification in JSON format.
+	ADMRegistrationFileText string = `[JSON/MCSV Mode] Path to a file containing machine request specification.
+
+[JSON Mode] Path to a file containing machine request specification in JSON format.
 This file must contain required machine field.
 
 Example AttachedDevice machine creation request:
@@ -2018,6 +2020,14 @@ Example AttachedDevice machine creation request:
     }
   }
 }
+
+[MCSV Mode]
+The file may have multiple or one machine csv record.
+
+The header format and sequence should be: [%s]
+Example mcsv format:
+name,zone,rack,serial,manufacturer,devicetype,buildtarget,model,revision,chipid,imei1,imei2,batterystatus,storageman,storagecap,simtypes,simeid,tags
+adm-1,at1,rack1,123,google,android_phone,board1,model1,pvt1.0,chip,imei123,imei234,physical,sandisk,1000GB,physical esim,eid123,testadm
 
 
 The protobuf definition can be found here:
