@@ -6,11 +6,13 @@ package attacheddevicemachine
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/grpc/prpc"
 
@@ -45,7 +47,7 @@ func addADMCommandRun() subcommands.CommandRun {
 	c.envFlags.Register(&c.Flags)
 	c.commonFlags.Register(&c.Flags)
 
-	c.Flags.StringVar(&c.newSpecsFile, "f", "", cmdhelp.ADMRegistrationFileText)
+	c.Flags.StringVar(&c.newSpecsFile, "f", "", fmt.Sprintf(cmdhelp.ADMRegistrationFileText, strings.Join(mcsvFields, ",")))
 
 	c.Flags.StringVar(&c.machineName, "name", "", "The name of the attached device machine to add.")
 	c.Flags.StringVar(&c.zoneName, "zone", "", cmdhelp.ZoneHelpText)
@@ -97,6 +99,27 @@ type addAttachedDeviceMachine struct {
 	simEid        string
 }
 
+var mcsvFields = []string{
+	"name",
+	"zone",
+	"rack",
+	"serial",
+	"manufacturer",
+	"devicetype",
+	"buildtarget",
+	"model",
+	"revision",
+	"chipid",
+	"imei1",
+	"imei2",
+	"batterystatus",
+	"storageman",
+	"storagecap",
+	"simtypes",
+	"simeid",
+	"tags",
+}
+
 func (c *addAttachedDeviceMachine) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
 		cmdlib.PrintError(a, err)
@@ -130,29 +153,43 @@ func (c *addAttachedDeviceMachine) innerRun(a subcommands.Application, args []st
 	})
 
 	var machineRegistrationReq ufsAPI.MachineRegistrationRequest
+	var reqs []*ufsAPI.MachineRegistrationRequest
 	if c.newSpecsFile != "" {
-		var machine ufspb.Machine
-		if err := utils.ParseJSONFile(c.newSpecsFile, &machine); err != nil {
-			return err
+		if utils.IsCSVFile(c.newSpecsFile) {
+			reqs, err = c.parseMCSV()
+			if err != nil {
+				return err
+			}
+		} else {
+			var machine ufspb.Machine
+			if err = utils.ParseJSONFile(c.newSpecsFile, &machine); err != nil {
+				return err
+			}
+			ufsZone := machine.GetLocation().GetZone()
+			machine.Realm = ufsUtil.ToUFSRealm(ufsZone.String())
+			machineRegistrationReq.Machine = &machine
+			reqs = append(reqs, &machineRegistrationReq)
 		}
-		ufsZone := machine.GetLocation().GetZone()
-		machine.Realm = ufsUtil.ToUFSRealm(ufsZone.String())
-		machineRegistrationReq.Machine = &machine
 	} else {
 		c.parseArgs(&machineRegistrationReq)
+		reqs = append(reqs, &machineRegistrationReq)
 	}
 
-	if !ufsUtil.ValidateTags(machineRegistrationReq.Machine.Tags) {
-		return fmt.Errorf("%s", ufsAPI.InvalidTags)
+	var errs []error
+	for _, r := range reqs {
+		if !ufsUtil.ValidateTags(r.Machine.Tags) {
+			errs = append(errs, errors.Fmt("Failed to add attached device machine %s: %s\n", r.Machine.GetName(), ufsAPI.InvalidTags))
+			continue
+		}
+		res, err := ic.MachineRegistration(ctx, r)
+		if err != nil {
+			errs = append(errs, errors.Fmt("Failed to add attached device machine %s. %s\n", r.Machine.GetName(), err))
+			continue
+		}
+		utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
+		fmt.Println("Successfully added the attached device machine: ", res.GetName())
 	}
-
-	res, err := ic.MachineRegistration(ctx, &machineRegistrationReq)
-	if err != nil {
-		return err
-	}
-	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
-	fmt.Println("Successfully added the attached device machine: ", res.GetName())
-	return nil
+	return errors.Join(errs...)
 }
 
 func (c *addAttachedDeviceMachine) parseArgs(req *ufsAPI.MachineRegistrationRequest) {
@@ -291,4 +328,120 @@ func (c *addAttachedDeviceMachine) validateArgs() error {
 		}
 	}
 	return nil
+}
+
+// parseMCSV parses the MCSV file and returns machine requests
+func (c *addAttachedDeviceMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err error) {
+	records, err := utils.ParseMCSVFile(c.newSpecsFile)
+	if err != nil {
+		return nil, err
+	}
+	header := records[0]
+	headerMap, err := utils.MapHeaders(mcsvFields, header)
+	if err != nil {
+		return nil, errors.WrapIf(err, "Error reading CSV header")
+	}
+	for i, rec := range records[1:] {
+		req := &ufsAPI.MachineRegistrationRequest{
+			Machine: &ufspb.Machine{
+				Location: &ufspb.Location{},
+				Device: &ufspb.Machine_AttachedDevice{
+					AttachedDevice: &ufspb.AttachedDevice{
+						Storage: &ufspb.AttachedDevice_Storage{},
+						Sim:     &ufspb.AttachedDevice_SIM{},
+					},
+				},
+			},
+		}
+		for _, name := range mcsvFields {
+			value := rec[headerMap[name]]
+			switch name {
+			case "name":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'name' is required ", i)
+				}
+				req.Machine.Name = value
+			case "zone":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'zone' is required ", i)
+				}
+				if !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(value)) {
+					return nil, fmt.Errorf("Error in line %d.\n%s is not a valid zone name. %s", i, value, cmdhelp.ZoneFilterHelpText)
+				}
+				ufsZone := ufsUtil.ToUFSZone(value)
+				req.Machine.Location.Zone = ufsZone
+				req.Machine.Realm = ufsUtil.ToUFSRealm(value)
+			case "rack":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'rack' is required", i)
+				}
+				req.Machine.Location.Rack = value
+			case "serial":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'serial' is required ", i)
+				}
+				req.Machine.SerialNumber = value
+			case "manufacturer":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'manufacturer' is required ", i)
+				}
+				req.Machine.GetAttachedDevice().Manufacturer = value
+			case "devicetype":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'devicetype' is required ", i)
+				}
+				if !ufsUtil.IsAttachedDeviceType(value) {
+					return nil, fmt.Errorf("Error in line %d.\nInvalid 'devicetype' value %s", i, value)
+				}
+				req.Machine.GetAttachedDevice().DeviceType = ufsUtil.ToUFSAttachedDeviceType(value)
+			case "buildtarget":
+				req.Machine.GetAttachedDevice().BuildTarget = value
+			case "model":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'model' is required ", i)
+				}
+				req.Machine.GetAttachedDevice().Model = value
+			case "revision":
+				req.Machine.GetAttachedDevice().Revision = value
+			case "chipid":
+				req.Machine.GetAttachedDevice().ChipId = value
+			case "imei1":
+				req.Machine.GetAttachedDevice().Imei1 = value
+			case "imei2":
+				req.Machine.GetAttachedDevice().Imei2 = value
+			case "batterystatus":
+				if value != "" && !ufsUtil.IsBatteryStatus(value) {
+					return nil, fmt.Errorf("Error in line %d.\nInvalid 'batterystatus' value %s", i, value)
+				}
+				req.Machine.GetAttachedDevice().BatteryStatus = ufsUtil.ToBatteryStatus(value)
+			case "storageman":
+				req.Machine.GetAttachedDevice().Storage.Manufacturer = value
+			case "storagecap":
+				capacityBytes, err := utils.ConvertToBytes(value)
+				if err != nil {
+					return nil, fmt.Errorf("Error in line %d.\nInvalid 'storagecap' value %s: %w", i, value, err)
+				}
+				req.Machine.GetAttachedDevice().Storage.Capacity = capacityBytes
+			case "simtypes":
+				typesStr := strings.Fields(value)
+				types := make([]ufspb.AttachedDevice_SIM_SIMType, 0, len(typesStr))
+				for _, t := range typesStr {
+					types = append(types, ufsUtil.ToAttachedDeviceSimType(t))
+				}
+				req.Machine.GetAttachedDevice().Sim.Types = types
+			case "simeid":
+				req.Machine.GetAttachedDevice().Sim.Eid = value
+			case "tags":
+				tags := strings.Fields(value)
+				if !ufsUtil.ValidateTags(tags) {
+					return nil, fmt.Errorf("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+				}
+				req.Machine.Tags = tags
+			default:
+				return nil, fmt.Errorf("Error in line %d.\nUnknown field: %s", i, name)
+			}
+		}
+		reqs = append(reqs, req)
+	}
+	return reqs, nil
 }
