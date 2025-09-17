@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7784633a_d68ad19e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-17T18:03:31Z",
+      "side": 1,
+      "message": "This CL remove a line of logging which contributed to over 80% of runtime of xmlrpcClient.",
+      "revId": "42902bd8b4085ac3427a03bc8dbb4f10c98a6036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
