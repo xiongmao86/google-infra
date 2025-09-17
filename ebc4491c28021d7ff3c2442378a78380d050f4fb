@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c09627_ef87905c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-17T23:59:50Z",
+      "side": 1,
+      "message": "Please don\u0027t land this CL. It\u0027s a question not really a CL.\n\nAnd that question is `What controls whether a certain type of bot has docker installed or not`?\n\nI was surprised to learn today that the 3pp builder bots (which I was looking at for unrelated reasons) already have docker (or podman masquerading as docker) on them.\n\nThen I started trying to figure out why this was this case and which config files control what software gets installed on what kind of bot.\n\nThat led me here.",
+      "revId": "ebc4491c28021d7ff3c2442378a78380d050f4fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
