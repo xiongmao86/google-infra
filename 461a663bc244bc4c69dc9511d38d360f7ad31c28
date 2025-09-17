@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e421a97_820bf20d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "nit: add a comment about what it is used for.",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 13
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5e7860_2d26c56f",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be `if c.Testplan !\u003d \"\" \u0026\u0026 c.Desktop` here?",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d436d59_99cc0e3d",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "What if we run testplan (tauto, tast) for Classic? Will these variables not be taken into account?",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2490fef4_a800e2f0",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "This is the common logic, for both internal and partner.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dccd65c_c60c9b1b",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "Why this is not changed in the `setTags` function?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9bf404_45dfd015",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/components/run/run_suite_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-17T08:29:18Z",
+      "side": 1,
+      "message": "`errors.Reason` is deprecated. use `errors.New` instead.",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "461a663bc244bc4c69dc9511d38d360f7ad31c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
