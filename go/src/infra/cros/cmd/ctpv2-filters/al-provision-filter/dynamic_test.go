@@ -339,7 +339,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuild(t *testing.T) {
 	latestBuild := 98765
 	expectedBuildId := strconv.Itoa(latestBuild)
 	expectedBuildTarget := board + "-trunk_staging-userdebug"
-	expectedBusytownBranch := "git_main-al-dev"
+	expectedBusytownBranch := "git_main-throttled"
 	expectedCalculatedInstallPath := common.GetABOTAPath(expectedBuildId, expectedBuildTarget, board)
 
 	su := newTestSchedulingUnit(originalGcsPath, nil)
@@ -354,59 +354,7 @@ func TestUpdateSchedulingUnit_LatestGreenBuild(t *testing.T) {
 	logger := log.Default() // Use default logger
 	commonParams := &common.CommonFilterParams{}
 
-	updateSchedulingUnitForTarget(su, &api.InternalTestplan{}, updater, 0, su.GetPrimaryTarget(), logger, commonParams)
-
-	// Check DynamicUpdateLookupTable
-	if val, ok := su.DynamicUpdateLookupTable["buildNumber"]; !ok || val != expectedBuildId {
-		t.Errorf("DynamicUpdateLookupTable['buildNumber'] = %q, want %q", val, expectedBuildId)
-	}
-	if val, ok := su.DynamicUpdateLookupTable["installPath"]; !ok || val != expectedCalculatedInstallPath {
-		t.Errorf("DynamicUpdateLookupTable['installPath'] = %q, want %q", val, expectedCalculatedInstallPath)
-	}
-
-	// Check KeyValues were added by applyBuildInfoToTarget
-	expectedKeyValues := []*api.KeyValue{
-		{Key: "al_build_id", Value: expectedBuildId},
-		{Key: "al_build_target", Value: expectedBuildTarget},
-		{Key: "al_build_branch", Value: expectedBusytownBranch},
-	}
-	actualKeyValues := su.PrimaryTarget.SwReq.KeyValues
-	// Handle nil vs empty slice for comparison
-	if len(actualKeyValues) == 0 && len(expectedKeyValues) == 0 {
-		// ok
-	} else if !reflect.DeepEqual(actualKeyValues, expectedKeyValues) {
-		t.Errorf("PrimaryTarget.SwReq.KeyValues = %v, want %v", actualKeyValues, expectedKeyValues)
-	}
-
-	// Check GcsPath WAS modified in this case to the calculated path
-	if su.PrimaryTarget.SwReq.GcsPath != expectedCalculatedInstallPath {
-		t.Errorf("PrimaryTarget.SwReq.GcsPath = %q, want calculated %q", su.PrimaryTarget.SwReq.GcsPath, expectedCalculatedInstallPath)
-	}
-}
-
-// TODO: b/406307693 - Remove this once we get QA builds for git_main-throttled.
-func TestUpdateSchedulingUnit_LatestGreenBuildProd(t *testing.T) {
-	originalGcsPath := "some-other-prefix/board/build/path.zip" // Does not start with android-build
-	board := "test-board"
-	latestBuild := 98765
-	expectedBuildId := strconv.Itoa(latestBuild)
-	expectedBuildTarget := board + "-trunk_staging-userdebug"
-	expectedBusytownBranch := "git_main-throttled"
-	expectedCalculatedInstallPath := common.GetABOTAPath(expectedBuildId, expectedBuildTarget, board)
-
-	su := newTestSchedulingUnit(originalGcsPath, nil)
-	su.DynamicUpdateLookupTable["board"] = board
-
-	// Mock the latest build lookup
-	updater := &ALProvisionRequestUpdater{
-		LatestBuildsByBoard: map[string]int{
-			board: latestBuild,
-		},
-	}
-	logger := log.Default() // Use default logger
-	commonParams := &common.CommonFilterParams{Environment: common.LabelProd}
-
-	updateSchedulingUnitForTarget(su, &api.InternalTestplan{}, updater, 0, su.GetPrimaryTarget(), logger, commonParams)
+	updateSchedulingUnit(su, &api.InternalTestplan{}, updater, logger, commonParams)
 
 	// Check DynamicUpdateLookupTable
 	if val, ok := su.DynamicUpdateLookupTable["buildNumber"]; !ok || val != expectedBuildId {
@@ -461,9 +409,9 @@ func TestFixInstallPathForKernelTest_Success(t *testing.T) {
 	}
 }
 
-// TestUpdateSchedulingUnitForTarget_AndroidBuildPath tests the updateSchedulingUnitForTarget function
+// TestUpdateSchedulingUnit_AndroidBuildPath tests the updateSchedulingUnit function
 // specifically for the flow where the GCS path starts with "android-build".
-func TestUpdateSchedulingUnitForTarget_ExplicitAndroidBuildPath(t *testing.T) {
+func TestUpdateSchedulingUnit_ExplicitAndroidBuildPath(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
@@ -556,30 +504,30 @@ func TestUpdateSchedulingUnitForTarget_ExplicitAndroidBuildPath(t *testing.T) {
 			// Mock the latest build lookup
 			tt.mockBuildsFunc(mockBuilds)
 			updater := &ALProvisionRequestUpdater{}
-			err := updateSchedulingUnitForTarget(tt.su, tt.req, updater, 0, tt.su.GetPrimaryTarget(), logger, commonParams)
+			err := updateSchedulingUnit(tt.su, tt.req, updater, logger, commonParams)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("updateSchedulingUnit() error = %v, wantErr %v", err, tt.wantErr)
 			}
 			if !tt.wantErr {
 				if tt.wantSU.DynamicUpdateLookupTable["buildNumber"] != tt.su.DynamicUpdateLookupTable["buildNumber"] {
-					t.Errorf("updateSchedulingUnitForTarget() buildNumber got = %v, want %v", tt.su.DynamicUpdateLookupTable["buildNumber"], tt.wantSU.DynamicUpdateLookupTable["buildNumber"])
+					t.Errorf("updateSchedulingUnit() buildNumber got = %v, want %v", tt.su.DynamicUpdateLookupTable["buildNumber"], tt.wantSU.DynamicUpdateLookupTable["buildNumber"])
 				}
 				if tt.wantSU.DynamicUpdateLookupTable["installPath"] != tt.su.DynamicUpdateLookupTable["installPath"] {
-					t.Errorf("updateSchedulingUnitForTarget() installPath got = %v, want %v", tt.su.DynamicUpdateLookupTable["installPath"], tt.wantSU.DynamicUpdateLookupTable["installPath"])
+					t.Errorf("updateSchedulingUnit() installPath got = %v, want %v", tt.su.DynamicUpdateLookupTable["installPath"], tt.wantSU.DynamicUpdateLookupTable["installPath"])
 				}
 				gotGcsPath := tt.su.GetPrimaryTarget().GetSwReq().GetGcsPath()
 				wantGcsPath := tt.wantSU.PrimaryTarget.GetSwReq().GetGcsPath()
 				if wantGcsPath != gotGcsPath {
-					t.Errorf("updateSchedulingUnitForTarget() GcsPath got = %v, want %v", gotGcsPath, wantGcsPath)
+					t.Errorf("updateSchedulingUnit() GcsPath got = %v, want %v", gotGcsPath, wantGcsPath)
 				}
 				gotKeyValues := tt.su.GetPrimaryTarget().GetSwReq().GetKeyValues()
 				wantKeyValues := tt.wantSU.PrimaryTarget.GetSwReq().GetKeyValues()
 				if len(wantKeyValues) != len(gotKeyValues) {
-					t.Errorf("updateSchedulingUnitForTarget() KeyValues length got = %v, want %v", len(gotKeyValues), len(wantKeyValues))
+					t.Errorf("updateSchedulingUnit() KeyValues length got = %v, want %v", len(gotKeyValues), len(wantKeyValues))
 				} else {
 					for i, wantKV := range wantKeyValues {
 						if gotKeyValues[i].GetKey() != wantKV.GetKey() || gotKeyValues[i].GetValue() != wantKV.GetValue() {
-							t.Errorf("updateSchedulingUnitForTarget() KeyValues[%d] got = %v, want %v", i, gotKeyValues[i], wantKV)
+							t.Errorf("updateSchedulingUnit() KeyValues[%d] got = %v, want %v", i, gotKeyValues[i], wantKV)
 						}
 					}
 				}
