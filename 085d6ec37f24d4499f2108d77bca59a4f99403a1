@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e1b7a1_1a325695",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T00:06:45Z",
+      "side": 1,
+      "message": "-module",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "085d6ec37f24d4499f2108d77bca59a4f99403a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d63fa92_d3e41f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T00:06:45Z",
+      "side": 1,
+      "message": "Sorry for back and forth.",
+      "revId": "085d6ec37f24d4499f2108d77bca59a4f99403a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1c1663_9ae7f3c4",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T00:06:45Z",
+      "side": 1,
+      "message": "this is actually already logged in cleanupVersions(...)",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "085d6ec37f24d4499f2108d77bca59a4f99403a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4632540_245952ea",
+        "filename": "go/src/infra/cmd/gaedeploy/cmdcleanup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-17T00:06:45Z",
+      "side": 1,
+      "message": "Looks like there\u0027s a typo here 😞 Please fix while at it \"Module: %q\"",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "085d6ec37f24d4499f2108d77bca59a4f99403a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
