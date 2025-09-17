@@ -297,7 +297,7 @@
       "--path_to_gn_targets",
       "[START_DIR]/infra/out/win-Debug/gn_targets.json",
       "--path_to_archive_output",
-      "[START_DIR]/infra/out/win-Debug/chromium_win.kzip",
+      "[CLEANUP]/tmp_tmp_2",
       "--corpus",
       "chromium-win",
       "--project",
@@ -328,7 +328,7 @@
     "name": "gsutil upload kythe index pack",
     "~followup_annotations": [
       "@@@STEP_TEXT@Pretending to run gsutil command@@@",
-      "@@@STEP_LOG_LINE@command@python3 -u RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py -- RECIPE_REPO[depot_tools]/gsutil.py ---- cp [START_DIR]/infra/out/win-Debug/chromium_win.kzip gs://chrome-codesearch/prod/chromium_win_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@",
+      "@@@STEP_LOG_LINE@command@python3 -u RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py -- RECIPE_REPO[depot_tools]/gsutil.py ---- cp [CLEANUP]/tmp_tmp_2 gs://chrome-codesearch/prod/chromium_win_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@",
       "@@@STEP_LOG_END@command@@@",
       "@@@STEP_LINK@gsutil.upload@https://storage.cloud.google.com/chrome-codesearch/prod/chromium_win_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip@@@",
       "@@@SET_BUILD_PROPERTY@gsutil_urls@{\"gsutil upload kythe index pack\": \"gs://chrome-codesearch/prod/chromium_win_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000_experimental.kzip\"}@@@"

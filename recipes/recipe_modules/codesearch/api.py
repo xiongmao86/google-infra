@@ -360,9 +360,7 @@ class CodesearchApi(recipe_api.RecipeApi):
     Returns:
       Path to the generated index pack.
     """
-    index_pack_kythe_base = '%s_%s' % (self.c.PROJECT, self.c.PLATFORM)
-    index_pack_kythe_name = '%s.kzip' % index_pack_kythe_base
-    index_pack_kythe_path = self.c.out_path / index_pack_kythe_name
+    output_path = self.c.out_path / self.m.path.mkstemp()
 
     # TODO(crbug.com/329113288): Don't use self.m.path.checkout_dir
     checkout_dir = checkout_dir or self.m.path.checkout_dir
@@ -376,7 +374,7 @@ class CodesearchApi(recipe_api.RecipeApi):
         '--path_to_gn_targets',
         self.c.gn_targets_json_file,
         '--path_to_archive_output',
-        index_pack_kythe_path,
+        output_path,
         '--corpus',
         self.c.CORPUS,
         '--project',
@@ -402,7 +400,7 @@ class CodesearchApi(recipe_api.RecipeApi):
     if self.c.BUILD_CONFIG:
       args.extend(['--build_config', self.c.BUILD_CONFIG])
     self.m.step('create kythe index pack', [exec_path] + args)
-    return index_pack_kythe_path
+    return output_path
 
   def upload_kythe_index_pack(
       self,
@@ -426,8 +424,7 @@ class CodesearchApi(recipe_api.RecipeApi):
       Path to the generated index pack.
     """
     experimental_suffix = '_experimental' if self._is_experimental else ''
-    index_pack_kythe_base, _ = self.m.path.splitext(
-        self.m.path.basename(index_pack_kythe_path))
+    index_pack_kythe_base = '%s_%s' % (self.c.PROJECT, self.c.PLATFORM)
     index_pack_kythe_name_with_id = ''
     project_type = self._get_project_type()
     if project_type == self._PROJECT_BROWSER:
