@@ -45,6 +45,9 @@ const (
 	desktopPrefix               = "AL."
 	dummySuiteName              = "TestSuite"
 	partnerCrosTest             = "foil-test-aosp"
+	desktopTestPlanPrefix       = "v2/al-eng"
+	alRunKey                    = "is_al_run"
+	partnerRunKey               = "is_partner_run"
 )
 
 // Run holds the arguments that are needed for the run command.
@@ -87,6 +90,9 @@ type Run struct {
 
 	UploadToCpcon bool
 	MaxInShard    int64
+
+	// Re-used old autotest metadata to indicate al-partner-testplan usecase.
+	AutotestArgs []*api.AutotestExecutionMetadata_Arg
 }
 
 // TriggerRun triggers the Run with the given information
@@ -117,7 +123,19 @@ func (c *Run) TriggerRun(ctx context.Context) (string, error) {
 	return "", nil
 }
 
+func (c *Run) AddTestArg(arg, value string) {
+	autotestArg := api.AutotestExecutionMetadata_Arg{
+		Flag:  arg,
+		Value: value,
+	}
+	c.AutotestArgs = append(c.AutotestArgs, &autotestArg)
+}
+
 func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, error) {
+	if c.Desktop {
+		c.adaptDesktopSuiteName()
+	}
+
 	// Create TestPlan for suite or test
 	tp, err := c.createTestPlan()
 	if err != nil {
@@ -126,6 +144,15 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 	var res []*builder.CTPBuilder
 	// Set tags to pass to ctp and test runner builds
 	tags := c.setTags(ctx)
+	if c.Testplan != "" && c.Desktop && site.IsPartner() {
+		c.AddTestArg("plan", c.Testplan)
+		c.AddTestArg(alRunKey, "true")
+		c.AddTestArg(partnerRunKey, "true")
+
+		tp.GetCft().TestArgs = &api.AutotestExecutionMetadata{Args: c.AutotestArgs}
+		tags["label-suite"] = fmt.Sprintf("%s%s/%s", desktopPrefix, desktopTestPlanPrefix, c.Testplan)
+		tags["test-type"] = "suite"
+	}
 
 	dims := c.AddedDims
 	// Will be nil if not provided by user.
@@ -460,9 +487,6 @@ func (c *Run) setTimeout() int {
 
 func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 	var tp *test_platform.Request_TestPlan
-	if c.Desktop {
-		c.adaptSuiteName()
-	}
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
 		if len(c.TagIncludes) > 0 || len(c.TagExcludes) > 0 || len(c.TestNameIncludes) > 0 || len(c.TestNameExcludes) > 0 {
@@ -616,12 +640,16 @@ func (c *Run) readMixedTestPlan(path string) (*satlabrpcserver.CftMixTestplan, e
 	return mixedTestPlan, nil
 }
 
-// adaptSuiteName ensures that suite has correct name for desktop test.
-func (c *Run) adaptSuiteName() {
-	if c.Suite == "" {
+// adaptDesktopSuiteName ensures that suite has correct name for desktop tests.
+func (c *Run) adaptDesktopSuiteName() {
+	if c.Testplan != "" {
+		c.Suite = fmt.Sprintf("%s%s/%s", desktopPrefix, desktopTestPlanPrefix, c.Testplan)
+		if len(c.TagIncludes) == 0 {
+			c.TagIncludes = []string{0: "suite:dts"}
+		}
+		c.MaxInShard = 10000
+	} else {
 		c.Suite = desktopPrefix + dummySuiteName
-	} else if !strings.HasPrefix(c.Suite, desktopPrefix) {
-		c.Suite = desktopPrefix + c.Suite
 	}
 }
 

@@ -55,6 +55,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 	if c.test != "" {
 		tests = append(tests, c.test)
 	}
+
 	r := &common_run.Run{
 		Image:            c.image,
 		Model:            c.model,
@@ -93,73 +94,83 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 
 func (c *run) validateArgs() error {
 	executionTarget := 0
-	if c.testplan != "" {
+
+	if c.testplan != "" || c.desktop {
 		executionTarget++
 	}
 	if c.testplanLocal != "" {
+		if c.desktop {
+			return errors.New("-testplan_local is unsupported for desktop tests")
+		}
 		executionTarget++
 	}
-	if c.suite != "" || c.desktop {
+	if c.suite != "" {
+		if c.desktop {
+			return errors.New("-suite is unsupported for desktop tests")
+		}
 		executionTarget++
 	}
 	if c.test != "" {
+		if c.desktop {
+			return errors.New("-test is unsupported for desktop tests")
+		}
 		executionTarget++
 	}
 	if executionTarget != 1 {
-		return errors.Reason("Please specify only one of the following: -suite, -test, -testplan, -testplan_local").Err()
+		return errors.New("Please specify only one of the following: -suite, -test, -testplan, -testplan_local")
 	}
 	if c.cft && c.test != "" && c.harness == "" {
-		return errors.Reason("-harness is required for cft test runs").Err()
+		return errors.New("-harness is required for cft test runs")
 	}
 	if !c.cft && c.trv2 {
-		return errors.Reason("-cft is required for test runner v2").Err()
+		return errors.New("-cft is required for test runner v2")
 	}
 	if !c.cft && c.dynamicTrv2 {
-		return errors.Reason("-cft is required for dynamic test runner v2").Err()
+		return errors.New("-cft is required for dynamic test runner v2")
 	}
 	if !c.cft && c.desktop {
-		return errors.Reason("-cft is required for desktop test").Err()
+		return errors.New("-cft is required for desktop test")
 	}
 	if !c.cft && c.maxInShard > 0 {
-		return errors.Reason("-cft is required for -max-in-shard").Err()
+		return errors.New("-cft is required for -max-in-shard")
 	}
 	if !c.desktop {
 		if c.suite == "" && (len(c.tagIncludes) > 0 || len(c.tagExcludes) > 0 || len(c.testNameIncludes) > 0 || len(c.testNameExcludes) > 0) {
-			return errors.Reason("-tags-includes/-tags-excludes/-test-name-includes/-test-name-excludes can run only with -suite").Err()
+			return errors.New("-tags-includes/-tags-excludes/-test-name-includes/-test-name-excludes can run only with -suite")
 		}
 		if c.image == "" {
 			if c.model == "" {
-				return errors.Reason("-model must be specified if -image is not provided").Err()
+				return errors.New("-model must be specified if -image is not provided")
 			}
 			if c.milestone == "" {
-				return errors.Reason("-milestone must be specified if -image is not provided").Err()
+				return errors.New("-milestone must be specified if -image is not provided")
 			}
 			if c.build == "" {
-				return errors.Reason("-build must be specified if -image is not provided").Err()
+				return errors.New("-build must be specified if -image is not provided")
 			}
 
 		}
 	} else {
 		if c.build == "" {
-			return errors.Reason("-build is required").Err()
+			return errors.New("-build is required")
 		}
 	}
 
 	if c.board == "" {
-		return errors.Reason("-board not specified").Err()
+		return errors.New("-board not specified")
 	}
 
 	if c.image != "" && c.build != "" {
-		return errors.Reason("-build can be specified only if -image is not provided").Err()
+		return errors.New("-build can be specified only if -image is not provided")
 	}
 	if c.pool == "" {
-		return errors.Reason("-pool not specified").Err()
+		return errors.New("-pool not specified")
 	}
 	if _, ok := c.addedDims["drone"]; ok {
-		return errors.Reason("-dims cannot include drone (control via -satlabId instead)").Err()
+		return errors.New("-dims cannot include drone (control via -satlabId instead)")
 	}
 	if c.maxTimeout {
-		return errors.Reason("-max-timeout is deprecated").Err()
+		return errors.New("-max-timeout is deprecated")
 	}
 	return nil
 }
