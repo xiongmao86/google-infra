@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34535b1c_75f200d1",
+        "filename": "3pp/rr/fetch.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-17T05:30:10Z",
+      "side": 1,
+      "message": "This may not work for pre-release?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "7c5b72ab09607302f56ac06594c7cef2de77e207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
