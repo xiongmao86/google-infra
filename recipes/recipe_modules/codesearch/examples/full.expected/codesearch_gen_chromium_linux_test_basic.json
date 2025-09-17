@@ -294,7 +294,7 @@
       "--path_to_gn_targets",
       "[START_DIR]/infra/out/Debug/gn_targets.json",
       "--path_to_archive_output",
-      "[START_DIR]/infra/out/Debug/chromium_linux.kzip",
+      "[CLEANUP]/tmp_tmp_2",
       "--corpus",
       "chromium-linux",
       "--project",
@@ -329,7 +329,7 @@
       "RECIPE_REPO[depot_tools]/gsutil.py",
       "----",
       "cp",
-      "[START_DIR]/infra/out/Debug/chromium_linux.kzip",
+      "[CLEANUP]/tmp_tmp_2",
       "gs://chrome-codesearch/prod/chromium_linux_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000.kzip"
     ],
     "infra_step": true,

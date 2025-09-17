@@ -297,7 +297,7 @@
       "--path_to_gn_targets",
       "[START_DIR]/infra/out/win-Debug/gn_targets.json",
       "--path_to_archive_output",
-      "[START_DIR]/infra/out/win-Debug/chromium_win.kzip",
+      "[CLEANUP]/tmp_tmp_2",
       "--corpus",
       "chromium-win",
       "--project",
@@ -332,7 +332,7 @@
       "RECIPE_REPO[depot_tools]/gsutil.py",
       "----",
       "cp",
-      "[START_DIR]/infra/out/win-Debug/chromium_win.kzip",
+      "[CLEANUP]/tmp_tmp_2",
       "gs://chrome-codesearch/prod/chromium_win_123_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa+1337000000.kzip"
     ],
     "infra_step": true,
