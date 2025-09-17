@@ -1,0 +1,21 @@
+#!/bin/bash
+# Copyright 2018 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+set -e
+set -x
+set -o pipefail
+
+PREFIX=$1
+DEPS_PREFIX=$2
+
+# generate configure, using libtool from DEPS_PREFIX
+PATH=$DEPS_PREFIX/bin:$PATH ./autogen.sh
+
+./configure --enable-static --disable-shared \
+  --disable-docs \
+  --host "$CROSS_TRIPLE" \
+  --prefix "$PREFIX"
+make
+make install -j $(nproc)

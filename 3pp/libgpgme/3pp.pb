@@ -1,0 +1,22 @@
+create {
+  platform_re: "linux-.*"
+  source {
+    url {
+      download_url: "https://gnupg.org/ftp/gcrypt/gpgme/gpgme-2.0.0.tar.bz2"
+      version: "3.2.1"
+    }
+  }
+}
+
+create {
+  platform_re: "linux-.*"
+  build {
+    tool: "tools/autoconf"
+    tool: "tools/automake"
+    tool: "tools/libtool"
+    tool: "tools/texinfo"
+    tool: "tools/sed"
+  }
+}
+
+upload { pkg_prefix: "static_libs" }
