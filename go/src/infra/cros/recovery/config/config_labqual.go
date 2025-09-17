@@ -12,10 +12,12 @@ func LabqualConfig() *Configuration {
 	return &Configuration{
 		PlanNames: []string{
 			PlanServo,
+			PlanAndroid,
 			PlanClosing,
 		},
 		Plans: map[string]*Plan{
 			PlanServo:   setAllowFail(servoRepairPlan(), false),
+			PlanAndroid: setAllowFail(mhRepairPlan(), false),
 			PlanClosing: setAllowFail(crosClosePlan(), true),
 		},
 	}
