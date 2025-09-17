@@ -30,6 +30,14 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/connector"
 )
 
+// See b/394325271 for more information. We need a longer timeout in CQ than we do locally, in general.
+// A CQ bot is very heavily loaded.
+//
+// pre-2025-09-17    5 seconds (20 seconds in one location)
+//
+//	2025-09-17   60 seconds
+const testTimeout = 60 * time.Second
+
 func setupDUTServiceTest(t *testing.T, sshResp string, password string, executor executor.IExecCommander) DUTServicesImpl {
 	server := createFakeSSHServer(t, sshResp)
 	config := createSSHConfig(password)
@@ -43,7 +51,7 @@ func createSSHConfig(password string) cssh.ClientConfig {
 			cssh.Password(password),
 		},
 		HostKeyCallback: cssh.InsecureIgnoreHostKey(),
-		Timeout:         time.Second * 20,
+		Timeout:         testTimeout,
 	}
 }
 
@@ -93,7 +101,7 @@ func createFakeSSHServer(t *testing.T, cmdResult string) *fake.SSHServer {
 
 func TestRunCommandOnIpShouldWork(t *testing.T) {
 	expectedResponse := "connect success"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, &executor.FakeCommander{})
 	res, err := dutServices.RunCommandOnIP(ctx, "127.0.0.1", "echo")
@@ -108,7 +116,7 @@ func TestRunCommandOnIpShouldWork(t *testing.T) {
 
 func TestRunCommandOnIpsShouldWork(t *testing.T) {
 	expectedResponse := "connect success"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, &executor.FakeCommander{})
 	res := dutServices.RunCommandOnIPs(ctx, []string{"127.0.0.1"}, "echo")
@@ -186,7 +194,7 @@ func getConnectIPsHelper() executor.IExecCommander {
 
 func Test_GetConnectedIPsAreNotPingableAndWithoutTestImageShouldWork(t *testing.T) {
 	expectedResponse := "connect success"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, getConnectIPsHelper())
 	res, err := dutServices.GetConnectedIPs(ctx)
@@ -209,7 +217,7 @@ func Test_GetConnectedIPsAreNotPingableAndWithoutTestImageShouldWork(t *testing.
 
 func Test_GetConnectedIPsArePingableButWithoutTestImageShouldWork(t *testing.T) {
 	expectedResponse := "connect success"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, getConnectIPsHelper())
 	dutServices.subnetSearchRe = regexp.MustCompile(`(?P<IP>127\.0\.0\.1)`)
@@ -241,7 +249,7 @@ CHROMEOS_RELEASE_VERSION=15709.0.0
 GOOGLE_RELEASE=15709.0.0
 CHROMEOS_RELEASE_UNIBUILD=1
   `
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, getConnectIPsHelper())
 	dutServices.subnetSearchRe = regexp.MustCompile(`(?P<IP>127\.0\.0\.1)`)
@@ -266,7 +274,7 @@ CHROMEOS_RELEASE_UNIBUILD=1
 
 func TestGetConnectedIPsShouldFail(t *testing.T) {
 	expectedResponse := "connect success"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, expectedResponse, fake.Password, &executor.FakeCommander{Err: errors.New("execute command failed")})
 	res, err := dutServices.GetConnectedIPs(ctx)
@@ -280,7 +288,7 @@ func TestGetConnectedIPsShouldFail(t *testing.T) {
 
 func Test_GetBoard(t *testing.T) {
 	sshResponse := "CHROMEOS_RELEASE_BOARD=brya\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	res, err := dutServices.GetBoard(ctx, "127.0.0.1")
@@ -295,7 +303,7 @@ func Test_GetBoard(t *testing.T) {
 
 func Test_GetModel(t *testing.T) {
 	sshResponse := "model\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	res, err := dutServices.GetModel(ctx, "127.0.0.1")
@@ -310,7 +318,7 @@ func Test_GetModel(t *testing.T) {
 
 func Test_GetGSCSerialAndServoUSBCountSuccess(t *testing.T) {
 	sshResponse := "{\n  \"gsc_serial\": \"0880402c-4c1b4b03\",\n  \"servo_usb_count\": 1\n}\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	res, err := dutServices.GetGSCSerialAndServoUSBCount(ctx, "127.0.0.1", false)
@@ -328,7 +336,7 @@ func Test_GetGSCSerialAndServoUSBCountSuccess(t *testing.T) {
 }
 
 func Test_GetGSCSerialAndServoUSBCountCmdError(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	// We fake the command executor
 	e := &executor.FakeCommander{
@@ -347,7 +355,7 @@ func Test_GetGSCSerialAndServoUSBCountCmdError(t *testing.T) {
 }
 
 func Test_GetServoSerialErrorOnGscSerialAndServoCtn(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	// We fake the command executor
 	e := &executor.FakeCommander{
@@ -370,7 +378,7 @@ func Test_GetServoSerialErrorOnGscSerialAndServoCtn(t *testing.T) {
 
 func Test_GetServoSerialGscSerialNotFound(t *testing.T) {
 	sshResponse := "{\n  \"gsc_serial\": \"\",\n  \"servo_usb_count\": 1\n}\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	isServoConnected, res, err := dutServices.GetServoSerial(ctx, "127.0.0.1", []enumeration.USBDevice{}, false)
@@ -387,7 +395,7 @@ func Test_GetServoSerialGscSerialNotFound(t *testing.T) {
 
 func Test_GetServoSerialNoServoConnected(t *testing.T) {
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 0\n}\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	usbdevices := []enumeration.USBDevice{
@@ -413,7 +421,7 @@ func Test_GetServoSerialNoServoConnected(t *testing.T) {
 
 func Test_GetServoSerialServoConnectedButNotDetected(t *testing.T) {
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 1\n}\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	usbdevices := []enumeration.USBDevice{
@@ -445,7 +453,7 @@ func Test_GetServoSerialServoConnectedButNotDetected(t *testing.T) {
 
 func Test_GetServoSerialServoConnectedAndDetected(t *testing.T) {
 	sshResponse := "{\n  \"gsc_serial\": \"dut-serial-1234\",\n  \"servo_usb_count\": 1\n}\n"
-	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
+	ctx, cancel := context.WithTimeout(context.Background(), testTimeout)
 	defer cancel()
 	dutServices := setupDUTServiceTest(t, sshResponse, fake.Password, getConnectIPsHelper())
 	usbdevices := []enumeration.USBDevice{
