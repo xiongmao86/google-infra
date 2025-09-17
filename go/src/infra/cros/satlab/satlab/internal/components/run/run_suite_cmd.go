@@ -55,6 +55,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 	if c.test != "" {
 		tests = append(tests, c.test)
 	}
+
 	r := &common_run.Run{
 		Image:            c.image,
 		Model:            c.model,
@@ -93,16 +94,26 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 
 func (c *run) validateArgs() error {
 	executionTarget := 0
-	if c.testplan != "" {
+
+	if c.testplan != "" || c.desktop {
 		executionTarget++
 	}
 	if c.testplanLocal != "" {
+		if c.desktop {
+			return errors.Reason("-testplan_local is unsupported for desktop tests").Err()
+		}
 		executionTarget++
 	}
-	if c.suite != "" || c.desktop {
+	if c.suite != "" {
+		if c.desktop {
+			return errors.Reason("-suite is unsupported for desktop tests").Err()
+		}
 		executionTarget++
 	}
 	if c.test != "" {
+		if c.desktop {
+			return errors.Reason("-test is unsupported for desktop tests").Err()
+		}
 		executionTarget++
 	}
 	if executionTarget != 1 {
