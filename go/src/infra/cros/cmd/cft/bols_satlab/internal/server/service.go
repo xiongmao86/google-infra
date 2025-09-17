@@ -1198,7 +1198,6 @@ func (s *service) xmlrpcClient(ctx context.Context, stationID *bols.StationIdent
 	if reuseIPAddrIfAvail {
 		ipAddress, found := s.ipCache.Get(containerName)
 		if found {
-			s.logger.Printf("Using in-memory cached IP address %s for container %s", ipAddress, containerName)
 			client = servod_xmlrpc.New(ipAddress, port)
 			return client, false, nil
 		}
