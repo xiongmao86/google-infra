@@ -16,6 +16,80 @@
       "message": "Friendly ping",
       "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165aa10f_e3d6d82b",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T16:28:49Z",
+      "side": 1,
+      "message": "The innerRun function will still return nil at the end, resulting in a success exit code (0) for the shivas command. Suggest to aggregate the errors encountered in the loop. If any errors occurred, return a single, consolidated error at the end.",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02987b4_bf162ebd",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T16:28:49Z",
+      "side": 1,
+      "message": "This is the field index instead of line number.",
+      "range": {
+        "startLine": 378,
+        "startChar": 80,
+        "endLine": 378,
+        "endChar": 81
+      },
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d668c0_929b9fa1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T16:28:49Z",
+      "side": 1,
+      "message": "Suggest to add test cases to cover:\n\n   * A CSV row with a missing required field (like rack).\n   * A CSV row with an invalid value (e.g., an incorrect zone).\n   * A CSV with a mismatched header.",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc34bb9a_5e198394",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-17T16:28:49Z",
+      "side": 1,
+      "message": "Suggest use table driven test for this test case.",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
