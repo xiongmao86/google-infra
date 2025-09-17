@@ -13,12 +13,8 @@ def do_latest():
   # Get all releases (pre-release or not), look at the most recent one, and
   # grab the tag.
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/rr-debugger/rr/releases'
-          )
-      )[0]['tag_name']
-  )
+      urllib.request.urlopen('https://github.com/rr-debugger/rr/releases/latest'
+                            ).geturl().split('/')[-1])
 
 
 def get_download_url(version, platform):
