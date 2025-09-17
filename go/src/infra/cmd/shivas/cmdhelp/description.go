@@ -2106,7 +2106,9 @@ Adds an attached device host by parameters.
 `
 
 	// AttachedDeviceMachineLSEFileText description for an attached device machinelse/host file input
-	AttachedDeviceMachineLSEFileText string = `[JSON mode] Path to a file containing host specification in JSON format.
+	AttachedDeviceMachineLSEFileText string = `[JSON/MCSV mode] Path to a file containing host specification.
+
+[JSON mode] Path to a file containing host specification in JSON format.
 This file must contain one machine deployment JSON message
 
 Example attached device host:
@@ -2127,6 +2129,15 @@ Example attached device host:
 	"tags": [],
 	"schedulable": true
 }
+
+[MCSV Mode]
+The file may have multiple or one host csv record.
+
+The header format and sequence should be: [%s]
+Example mcsv format:
+hostName,machineName,manufacturer,osVersion,associatedHostname,associatedHostPort,wlanMac,sim1,sim2,schedulable,tags
+adh-1,adm-1,google,android15,host-1,20,12:23:34:45:56:67,123123,234234,true,testadh
+
 
 The protobuf definition of a deployed machine is part of
 https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/unifiedfleet/api/v1/models/machine_lse.proto`
