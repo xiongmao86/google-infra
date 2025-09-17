@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afea5902_6841e19b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2025-09-17T21:05:31Z",
+      "side": 1,
+      "message": "Removing auto-submit: Will submit once I see consistent scheduling of tests on git_main-throttled tests in ATP.",
+      "revId": "70173c8660d2ab48a64ba62a33506028929c5ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
