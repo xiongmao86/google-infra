@@ -198,7 +198,7 @@ func extractMetadataFlag(metadata *api.ExecutionMetadata, flagName string) (stri
 			}
 		}
 	}
-	return "", fmt.Errorf("flag %s for found in test metadata", flagName)
+	return "", fmt.Errorf("flag %s not found in test metadata", flagName)
 }
 
 func isAntsPluginEnabled(logger *log.Logger, metadata *api.ExecutionMetadata) bool {
