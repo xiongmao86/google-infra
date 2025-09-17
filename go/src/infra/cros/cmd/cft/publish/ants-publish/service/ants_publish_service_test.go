@@ -454,11 +454,12 @@ func TestResultEntries(t *testing.T) {
 	parentWU := &atp.WorkUnit{Id: "WU1", Name: "Parent WU"}
 	returnWUID := "WUTR123"
 
-	testIdentifierProps := []*atp.Property{
+	moduleParameters := []*atp.Property{
 		{Name: "board", Value: "brya"},
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
+	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: abiKey, Value: "x86"})
 
 	luciInvID := "inv/12345678"
 	trProps := []*atp.Property{
@@ -468,6 +469,7 @@ func TestResultEntries(t *testing.T) {
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
+	trPropsWithAbi := append(slices.Clone(trProps), &atp.Property{Name: abiKey, Value: "x86"})
 
 	executionInfo := &artifact.ExecutionInfo{
 		DutInfo: &artifact.DutInfo{
@@ -510,7 +512,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierProps,
+						ModuleParameters: moduleParameters,
 						TestClass:        parentWU.Name,
 						Method:           "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					},
@@ -535,7 +537,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierProps,
+						ModuleParameters: moduleParameters,
 						TestClass:        parentWU.Name,
 						Method:           "tradefed.cts.CtsWrapWrapNoDebugTestCases",
 					},
@@ -560,7 +562,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierProps,
+						ModuleParameters: moduleParameters,
 						TestClass:        parentWU.Name,
 						Method:           "testmethod",
 					},
@@ -580,6 +582,7 @@ func TestResultEntries(t *testing.T) {
 					Verdict:    &api.TestCaseResult_Pass_{},
 					StartTime:  &timestamppb.Timestamp{Seconds: 1733521299, Nanos: 52000000},
 					Duration:   &durationpb.Duration{Seconds: 421},
+					Tags:       []*api.TestCase_Tag{{Value: "abi:x86"}},
 				},
 				{
 					TestCaseId: &api.TestCase_Id{Value: "testcase#testname2"},
@@ -588,21 +591,26 @@ func TestResultEntries(t *testing.T) {
 				},
 			},
 			expectWU: &atp.WorkUnit{
-				Name:       "testcase",
-				ParentId:   parentWU.Id,
-				Type:       "TF_TEST_RUN",
-				Properties: trProps,
+				Name:         "testcase",
+				ParentId:     parentWU.Id,
+				Type:         "TF_TEST_RUN",
+				Properties:   trProps,
+				ModuleInfo: &atp.ModuleInfo{
+					Name:             "testcase",
+					ModuleParameters: moduleParameters,
+				},
+				RunCount:     1,
 			},
 			wantResults: []*atp.TestResult{
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierProps,
+						ModuleParameters: testIdentifierPropsWithAbi,
 						TestClass:        "testcase",
 						Method:           "test1a#test1b",
 					},
 					TestStatus: "pass",
-					Properties: trProps,
+					Properties: trPropsWithAbi,
 					WorkUnitId: returnWUID,
 					Timing: &atp.Timing{
 						CreationTimestamp: 1733521299052,
@@ -613,7 +621,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierProps,
+						ModuleParameters: moduleParameters,
 						TestClass:        "testcase",
 						Method:           "testname2",
 					},
@@ -636,10 +644,13 @@ func TestResultEntries(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.expectWU != nil {
 				returnWU := &atp.WorkUnit{
-					Name:       tc.expectWU.Name,
-					Id:         returnWUID,
-					ParentId:   tc.expectWU.ParentId,
-					Properties: tc.expectWU.Properties,
+					Name:         tc.expectWU.Name,
+					Id:           returnWUID,
+					ParentId:     tc.expectWU.ParentId,
+					Properties:   tc.expectWU.Properties,
+					ModuleInfo:   tc.expectWU.ModuleInfo,
+					InvocationId: tc.expectWU.InvocationId,
+					RunCount:     tc.expectWU.RunCount,
 				}
 				mockWU.EXPECT().Insert(ctx, tc.expectWU).Return(returnWU, nil)
 			}
@@ -834,6 +845,69 @@ func TestUpdateParentWorkUnitProperties(t *testing.T) {
 			err := aps.updateParentWorkUnitProperties()
 			if tc.wantErr != (err != nil) {
 				t.Errorf("Unexpected error: %v", err)
+			}
+		})
+	}
+}
+
+func TestModuleParametersFromDutInfo(t *testing.T) {
+	testCases := []struct {
+		name      string
+		dut       *labapi.Dut
+		wantProps []*atp.Property
+		wantErr   bool
+	}{
+		{
+			name: "crosDut",
+			dut: &labapi.Dut{
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						DutModel: &labapi.DutModel{
+							BuildTarget: "brya",
+							ModelName:   "mithrax",
+						},
+						Sku: "pujja_10G",
+					},
+				},
+			},
+			wantProps: []*atp.Property{
+				{Name: "board", Value: "brya"},
+				{Name: "model", Value: "mithrax"},
+				{Name: "sku", Value: "pujja_10G"},
+			},
+		},
+		{
+			name: "AndroidDut",
+			dut: &labapi.Dut{
+				DutType: &labapi.Dut_Android_{
+					Android: &labapi.Dut_Android{
+						DutModel: &labapi.DutModel{
+							BuildTarget: "brya",
+							ModelName:   "mithrax",
+						},
+					},
+				},
+			},
+			wantProps: []*atp.Property{
+				{Name: "board", Value: "brya"},
+				{Name: "model", Value: "mithrax"},
+				{Name: "sku", Value: ""},
+			},
+		},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			aps := &AntsPublishService{}
+			dutInfo := &artifact.DutInfo{Dut: tc.dut}
+			gotProps, err := aps.moduleParametersFromDutInfo(dutInfo)
+
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("moduleParametersFromDutInfo() error = %v, wantErr %v", err, tc.wantErr)
+			}
+
+			sortFn := cmpopts.SortSlices(func(m1, m2 *atp.Property) bool { return m1.Name < m2.Name })
+			if diff := cmp.Diff(tc.wantProps, gotProps, protocmp.Transform(), sortFn); diff != "" {
+				t.Errorf("Unexpected properties diff: diff: %s", diff)
 			}
 		})
 	}
