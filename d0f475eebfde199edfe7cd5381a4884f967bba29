@@ -45,6 +45,30 @@
       },
       "revId": "d0f475eebfde199edfe7cd5381a4884f967bba29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975ce48f_66057caa",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-09-17T19:05:20Z",
+      "side": 1,
+      "message": "\u003e In the Go libraries, you\u0027ll find that when an if statement doesn\u0027t flow into the next statement—that is, the body ends in break, continue, goto, or return—the unnecessary else is omitted. \n\nPlease note that the if statement\u0027s body doesn\u0027t end with `return`, so this rule is not applicable here.",
+      "parentUuid": "7a1feab8_12d0350b",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "d0f475eebfde199edfe7cd5381a4884f967bba29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
