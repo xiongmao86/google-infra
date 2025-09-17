@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/api/metadata"
+	"go.chromium.org/chromiumos/config/go/test/artifact"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
 	androidlib "go.chromium.org/infra/cros/cmd/common_lib/android_api"
@@ -115,12 +116,24 @@ func (aps *AntsPublishService) insertModuleWorkUnit(ctx context.Context, name st
 		return nil, err
 	}
 
+	dutInfo := aps.metadata.GetPrimaryExecutionInfo().GetDutInfo()
+	moduleParameters, err := aps.moduleParametersFromDutInfo(dutInfo)
+	if err != nil {
+		return nil, err
+	}
+
 	wu := &atp.WorkUnit{
 		Name:         name,
 		Type:         wuType,
 		ParentId:     parent,
 		InvocationId: aps.metadata.GetAntsInvocationId(),
 		Properties:   dutProps,
+		ModuleInfo: &atp.ModuleInfo{
+			Name:             name,
+			ModuleParameters: moduleParameters,
+		},
+		// Required to indicate that child runs are present.
+		RunCount: 1,
 	}
 
 	return aps.service.WorkUnitService.Insert(ctx, wu)
@@ -368,8 +381,8 @@ func (aps *AntsPublishService) UploadToAnts(ctx context.Context) error {
 	return aps.uploadResults(ctx, entries, defaultChunkSize)
 }
 
-func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*atp.Property, []*atp.Property, error) {
-	dutInfo := aps.metadata.GetPrimaryExecutionInfo().GetDutInfo()
+// moduleParametersFromDutInfo returns the module parameters for the given dutInfo.
+func (aps *AntsPublishService) moduleParametersFromDutInfo(dutInfo *artifact.DutInfo) ([]*atp.Property, error) {
 	var model *labapi.DutModel
 	var sku string
 	switch dutInfo.GetDut().GetDutType().(type) {
@@ -379,13 +392,22 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 		model = dutInfo.GetDut().GetChromeos().GetDutModel()
 		sku = dutInfo.GetDut().GetChromeos().GetSku()
 	default:
-		return nil, nil, fmt.Errorf("unsupported dut type")
+		return nil, fmt.Errorf("unsupported dut type")
 	}
 
-	testIdentifierProps := []*atp.Property{
+	moduleParameters := []*atp.Property{
 		{Name: "board", Value: model.GetBuildTarget()},
 		{Name: "model", Value: model.GetModelName()},
 		{Name: "sku", Value: sku},
+	}
+	return moduleParameters, nil
+}
+
+func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*atp.Property, []*atp.Property, error) {
+	dutInfo := aps.metadata.GetPrimaryExecutionInfo().GetDutInfo()
+	testIdentifierProps, err := aps.moduleParametersFromDutInfo(dutInfo)
+	if err != nil {
+		return nil, nil, err
 	}
 
 	// Get the account id from the metadata, if not set use the
