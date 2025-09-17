@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7742293_ab4cbbe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-17T15:38:24Z",
+      "side": 1,
+      "message": "Removing myself as a reviewer since i don\u0027t know satlab code and my OWNERS approval capabilities for the go.* files is only for very specific use cases.",
+      "revId": "421c146095d2b51bafb67e14e769fd5a4de9a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
