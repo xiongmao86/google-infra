@@ -474,6 +474,9 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 			} else if arg.Key == "skip_provisioning" {
 				// The key being present means the boolean is considered true, otherwise defaults to false.
 				skipProvisioning = true
+			} else if arg.Key == "noskip_provisioning" {
+				// If skip_provisioning = false, the key changes to noskip_provisioning. Ignore to avoid passing as driverArg. See b/445572208.
+				continue
 			} else if arg.Key == "variant_category" {
 				if len(arg.Values) != 1 {
 					return nil, fmt.Errorf("exactly one value is expected for variant_category, found %d", len(arg.Values))
