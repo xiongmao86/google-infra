@@ -137,6 +137,14 @@ def builder(
             pool = pool or "luci.flex.try"
         else:
             pool = pool or "luci.infra.try"
+
+            # No idea if this is correct or not.
+            # The idea here is to just put docker on all the luci.infra.try bots.
+            # The 3pp builder bots already have docker on them for build isolation.
+            # See for example https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8703439222282431201/+/u/build_packages__pkgbuild_/stdout?format=raw,
+            # which ran on a bot with docker already installed.
+            extra_dimensions = extra_dimensions or {}
+            extra_dimensions["role"] = "docker"
         service_account = service_account or infra.SERVICE_ACCOUNT_TRY
         build_numbers = None  # leave it unset in the generated file
     else:
