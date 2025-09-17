@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dc211b_c2916eb0",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-17T15:38:29Z",
+      "side": 1,
+      "message": "unneeded else block. https://go.dev/doc/effective_go#control-structures",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "d0f475eebfde199edfe7cd5381a4884f967bba29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1feab8_12d0350b",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-17T15:38:29Z",
+      "side": 1,
+      "message": "unneeded else block. https://go.dev/doc/effective_go#control-structures",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "d0f475eebfde199edfe7cd5381a4884f967bba29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
