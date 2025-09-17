@@ -518,6 +518,7 @@ var dutPlansCases = []struct {
 		buildbucket.Labqual,
 		[]string{
 			config.PlanServo,
+			config.PlanAndroid,
 			config.PlanClosing},
 		true,
 	},
@@ -527,6 +528,7 @@ var dutPlansCases = []struct {
 		buildbucket.Labqual,
 		[]string{
 			config.PlanServo,
+			config.PlanAndroid,
 			config.PlanClosing},
 		true,
 	},
