@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42653da7_9df3d575",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165aa10f_e3d6d82b",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c02987b4_bf162ebd",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-09-17T16:28:49Z",
       "side": 1,
       "message": "This is the field index instead of line number.",
+      "range": {
+        "startLine": 378,
+        "startChar": 80,
+        "endLine": 378,
+        "endChar": 81
+      },
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557dbbcc_3961d2b1",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:14:42Z",
+      "side": 1,
+      "message": "Ah good catch. Fixed.",
+      "parentUuid": "c02987b4_bf162ebd",
       "range": {
         "startLine": 378,
         "startChar": 80,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f140daf1_b2a98d60",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d668c0_929b9fa1",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc34bb9a_5e198394",
@@ -88,6 +148,24 @@
       "writtenOn": "2025-09-17T16:28:49Z",
       "side": 1,
       "message": "Suggest use table driven test for this test case.",
+      "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4721295f_58fa7bf2",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-17T19:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc34bb9a_5e198394",
       "revId": "43692553221b1397221fe1bdc77b525014e6f8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
