@@ -24,10 +24,7 @@ import (
 
 var (
 	DefaultBranch = "git_main-throttled"
-	// TODO: b/406307693 - Remove staging special casing once QA builds on
-	// git_main-throttled have been created.
-	DefaultStagingBranch = "git_main-al-dev"
-	PDKBranch            = "partner-brya-main-fs"
+	PDKBranch     = "partner-brya-main-fs"
 )
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
@@ -365,10 +362,7 @@ func getBranch(su *api.SchedulingUnit, log *log.Logger, commonParams *common.Com
 			return PDKBranch
 		}
 	}
-	if commonParams.Environment == common.LabelProd || commonParams.Environment == common.Prod.String() {
-		return DefaultBranch
-	}
-	return DefaultStagingBranch
+	return DefaultBranch
 }
 
 // getTestType returns the test-type argument from the test request's ExecutionMetadata.

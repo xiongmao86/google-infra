@@ -1487,12 +1487,7 @@ func geBuildTargetsFromPrimaryDeviceInfo(trHelper *TrV2ReqHelper) (string, strin
 	// default value is necessary.
 	// TODO: b/419002009 - Make the fallback logic more robust.
 	if branch == "" {
-		// TODO: b/406307693 - Remove git_main-al-dev once QA builds are up.
-		if trHelper.envVersion != "prod" {
-			branch = "git_main-al-dev"
-		} else {
-			branch = "git_main-throttled"
-		}
+		branch = "git_main-throttled"
 	}
 
 	if buildID != "" && buildTarget != "" {
