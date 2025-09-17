@@ -24,20 +24,16 @@ def RunSteps(api):
     kythe_commit_hash = None
   if api.properties.get('set_got_revision_cp_to_none'):
     properties.pop('got_revision_cp', 0)
-  project = api.properties.get('project', 'chromium')
-  platform = api.properties.get('platform', 'linux')
   api.codesearch.set_config(
       api.properties.get('codesearch_config', 'chromium'),
-      PROJECT=project,
-      PLATFORM=platform,
+      PROJECT=api.properties.get('project', 'chromium'),
+      PLATFORM=api.properties.get('platform', 'linux'),
       SYNC_GENERATED_FILES=api.properties.get('sync_generated_files', True),
       GEN_REPO_BRANCH=api.properties.get('gen_repo_branch', 'main'),
       CORPUS=api.properties.get('corpus', 'chromium'),
   )
-  basename = '%s_%s.kzip' % (project, platform)
-  index_pack_kythe_path = api.codesearch.c.out_path / basename
   api.codesearch.upload_kythe_index_pack(
-      index_pack_kythe_path=index_pack_kythe_path,
+      index_pack_kythe_path=api.path.mkstemp(),
       commit_hash=kythe_commit_hash,
       commit_timestamp=1337000000,
       commit_position=123,

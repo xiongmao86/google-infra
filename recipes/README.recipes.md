@@ -376,7 +376,7 @@ This metadata is used to connect things in the generated file to the thing
 in the Mojom file which generated it. This is made possible by annotations
 added to the generated file by the Mojo compiler.
 
-&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#500)(self, copy, revision, kzip_path=None, ignore=None):**
+&mdash; **def [checkout\_generated\_files\_repo\_and\_sync](/recipes/recipe_modules/codesearch/api.py#497)(self, copy, revision, kzip_path=None, ignore=None):**
 
 Check out the generated files repo and sync the generated files
    into this checkout.
@@ -482,7 +482,7 @@ Args:
 Runs the kythe rust-project.json extractor.
     
 
-&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#407)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
+&mdash; **def [upload\_kythe\_index\_pack](/recipes/recipe_modules/codesearch/api.py#405)(self, index_pack_kythe_path: config_types.Path, commit_hash: str, commit_timestamp: int, commit_position: Optional[str]=None):**
 
 Upload the given kythe index pack to google storage.
 
