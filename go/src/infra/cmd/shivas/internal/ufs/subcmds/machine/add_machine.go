@@ -297,20 +297,27 @@ func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err
 	if err != nil {
 		return nil, errors.WrapIf(err, "Error reading CSV header")
 	}
-	for _, rec := range records[1:] {
+	for i, rec := range records[1:] {
 		req := &ufsAPI.MachineRegistrationRequest{
 			Machine: &ufspb.Machine{
 				Location: &ufspb.Location{},
 			},
 		}
-		for i, name := range mcsvFields {
+		row := i + 2
+		for _, name := range mcsvFields {
 			value := rec[headerMap[name]]
 			switch name {
 			case "name":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'name' is required", row)
+				}
 				req.Machine.Name = value
 			case "zone":
+				if value == "" {
+					return nil, fmt.Errorf("Error in line %d.\n'zone' is required", row)
+				}
 				if !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(value)) {
-					return nil, fmt.Errorf("Error in line %d.\n%s is not a valid zone name. %s", i, value, cmdhelp.ZoneFilterHelpText)
+					return nil, fmt.Errorf("Error in line %d.\n%s is not a valid zone name. %s", row, value, cmdhelp.ZoneFilterHelpText)
 				}
 				ufsZone := ufsUtil.ToUFSZone(value)
 				req.Machine.Location.Zone = ufsZone
@@ -338,7 +345,7 @@ func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err
 				}
 			case "rack":
 				if value == "" {
-					return nil, fmt.Errorf("Error in line %d.\nNeed rack to create as asset. %s", i, name)
+					return nil, fmt.Errorf("Error in line %d.\nNeed rack to create as asset. %s", row, name)
 				}
 				req.Machine.Location.Rack = value
 			case "serial":
@@ -377,7 +384,7 @@ func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err
 				if req.Machine.GetServerMachine() != nil {
 					storageBytes, err := utils.ConvertToBytes(value)
 					if err != nil {
-						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'storage' value %s: %w", i, value, err)
+						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'storage' value %s: %w", row, value, err)
 					}
 					req.Machine.GetServerMachine().Storage = storageBytes
 				}
@@ -385,18 +392,18 @@ func (c *addMachine) parseMCSV() (reqs []*ufsAPI.MachineRegistrationRequest, err
 				if req.Machine.GetServerMachine() != nil {
 					memoryBytes, err := utils.ConvertToBytes(value)
 					if err != nil {
-						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'memory' value %s: %w", i, value, err)
+						return nil, fmt.Errorf("Error in line %d.\nCould not parse 'memory' value %s: %w", row, value, err)
 					}
 					req.Machine.GetServerMachine().Memory = memoryBytes
 				}
 			case "tags":
 				tags := strings.Fields(value)
 				if !ufsUtil.ValidateTags(tags) {
-					return nil, fmt.Errorf("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+					return nil, fmt.Errorf("Error in line %d.\nCould not parse 'tags' value %s: %s", row, value, ufsAPI.InvalidTags)
 				}
 				req.Machine.Tags = tags
 			default:
-				return nil, fmt.Errorf("Error in line %d.\nUnknown field: %s", i, name)
+				return nil, fmt.Errorf("Error in line %d.\nUnknown field: %s", row, name)
 			}
 		}
 		reqs = append(reqs, req)
