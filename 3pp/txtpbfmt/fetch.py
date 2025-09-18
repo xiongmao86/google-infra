@@ -4,33 +4,19 @@
 # found in the LICENSE file.
 
 import argparse
-import datetime
 import json
 import os
 import urllib.request
 
 _PROJECT_NAME = 'protocolbuffers/txtpbfmt'
-_COMMITS_URL = 'https://api.github.com/repos/{}/commits?per_page=1&until={}'
 _ARCHIVE_URL = 'https://github.com/{}/archive/{}.tar.gz'
 
 
-def get_last_commit_of_the_week():
-  """Returns data of last commit until the end of last week."""
-  # Get a datetime object representing today ignoring time of day.
-  # Use UTC to avoid potential date difference due to timezones.
-  utc_now = datetime.datetime.now(datetime.timezone.utc)
-  utc_today = datetime.datetime.combine(utc_now.date(), datetime.time.min)
-  # Find number of days since last monday.
-  days_since_week_start = utc_today.weekday()
-  # Get time at the start of this week (start of Monday of this week).
-  end_of_last_week = utc_today - datetime.timedelta(days=days_since_week_start)
-  url = _COMMITS_URL.format(_PROJECT_NAME, end_of_last_week.isoformat())
-  # Search for the last commit until the start of this week.
-  return json.load(urllib.request.urlopen(url))[0]
-
-
 def do_latest():
-  print(get_last_commit_of_the_week()['sha'])
+  data = urllib.request.urlopen(
+      'https://chromium.googlesource.com/external/github.com/protocolbuffers/txtpbfmt.git/+log?format=JSON'
+  ).read()[len(')]}\''):]
+  print(json.loads(data)['log'][0]['commit'])
 
 
 def get_download_url(sha):
