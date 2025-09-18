@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
@@ -454,7 +455,7 @@ func (cmd *ScheduleTasksCmd) getATPShardFromCMDState(key string) *androidapi.Wor
 	return nil
 }
 
-func cancelRunningTask(ctx context.Context, scheduledBuild *buildbucketpb.Build, bbClient buildbucketpb.BuildsClient, cancelError error) error {
+func cancelRunningTask(ctx context.Context, scheduledBuild *buildbucketpb.Build, bbClient buildbucketgrpcpb.BuildsClient, cancelError error) error {
 	if scheduledBuild == nil {
 		return nil
 	}
@@ -489,7 +490,7 @@ func cancelRunningTask(ctx context.Context, scheduledBuild *buildbucketpb.Build,
 	return nil
 }
 
-func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int, bbClient buildbucketpb.BuildsClient) {
+func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key string, buildReq *data.BuildRequest, wg *sync.WaitGroup, resultsChan chan<- *data.TestResults, retryNum int, dmc *dm.Client, buildsMapLen int, bbClient buildbucketgrpcpb.BuildsClient) {
 	defer wg.Done()
 	var err error
 
@@ -1034,7 +1035,7 @@ func (cmd *ScheduleTasksCmd) GenerateReqForRetry(ctx context.Context, buildReq *
 	return req, nil
 }
 
-func CheckBuildInfoIfBuildEnded(ctx context.Context, statusReq *buildbucketpb.GetBuildStatusRequest, bbClient buildbucketpb.BuildsClient) (*buildbucketpb.Build, error) {
+func CheckBuildInfoIfBuildEnded(ctx context.Context, statusReq *buildbucketpb.GetBuildStatusRequest, bbClient buildbucketgrpcpb.BuildsClient) (*buildbucketpb.Build, error) {
 	// Check Build status.
 	b, err := bbClient.GetBuildStatus(ctx, statusReq)
 	if err != nil {
@@ -1139,7 +1140,7 @@ func IsTcRetriable(verdict skylab_test_runner.Result_Autotest_TestCase_Verdict) 
 	}
 }
 
-func setTopLevelError(ctx context.Context, step *build.Step, result *data.TestResults, resultsChan chan<- *data.TestResults, err error, attemptNode *androidapi.WorkUnitNode, scheduledBuild *buildbucketpb.Build, bbClient buildbucketpb.BuildsClient) {
+func setTopLevelError(ctx context.Context, step *build.Step, result *data.TestResults, resultsChan chan<- *data.TestResults, err error, attemptNode *androidapi.WorkUnitNode, scheduledBuild *buildbucketpb.Build, bbClient buildbucketgrpcpb.BuildsClient) {
 	logging.Infof(ctx, err.Error())
 	step.SetSummaryMarkdown(err.Error())
 	result.TopLevelError = err

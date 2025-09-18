@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
+	buildbucket_grpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 
@@ -52,7 +53,7 @@ type Client interface {
 
 // ClientImpl is the implementation of the Client interface.
 type clientImpl struct {
-	client buildbucket_pb.BuildsClient
+	client buildbucket_grpcpb.BuildsClient
 }
 
 // NewClient returns a new client to interact with buildbucket builds.
@@ -67,7 +68,7 @@ func NewClient(ctx context.Context, hc *http.Client, options *prpc.Options) (Cli
 	}
 
 	return &clientImpl{
-		client: buildbucket_pb.NewBuildsPRPCClient(pClient),
+		client: buildbucket_grpcpb.NewBuildsClient(pClient),
 	}, nil
 }
 

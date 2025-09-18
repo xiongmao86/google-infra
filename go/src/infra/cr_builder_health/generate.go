@@ -17,6 +17,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
@@ -438,7 +439,7 @@ func scoreExplanation(row Row, srcConfigs map[string]SrcConfig) string {
 	return ""
 }
 
-func bbClient(buildCtx context.Context) (buildbucketpb.BuildersClient, error) {
+func bbClient(buildCtx context.Context) (buildbucketgrpcpb.BuildersClient, error) {
 	var err error
 	step, _ := build.StartStep(buildCtx, "Make BB client")
 	defer func() { step.End(err) }()
@@ -449,7 +450,7 @@ func bbClient(buildCtx context.Context) (buildbucketpb.BuildersClient, error) {
 		return nil, errors.Fmt("Initializing Auth: %w", err)
 	}
 
-	return buildbucketpb.NewBuildersPRPCClient(&prpc.Client{
+	return buildbucketgrpcpb.NewBuildersClient(&prpc.Client{
 		C:    httpClient,
 		Host: "cr-buildbucket.appspot.com",
 	}), nil

@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/strpair"
@@ -50,7 +51,7 @@ func main() {
 		case err != nil:
 			return err
 		}
-		bbClient := bbpb.NewBuildsPRPCClient(&prpc.Client{
+		bbClient := bbgrpcpb.NewBuildsClient(&prpc.Client{
 			C:       httpClient,
 			Host:    "cr-buildbucket-dev.appspot.com",
 			Options: prpc.DefaultOptions(),
@@ -131,7 +132,7 @@ func generateScheduleRequest(builder *bbpb.BuilderID, waitForChildren bool, batc
 	return req
 }
 
-func scheduleOneBatch(ctx context.Context, bbClient bbpb.BuildsClient, idx, batchSize int, cbs *fakebuildpb.ChildBuilds) ([]int64, error) {
+func scheduleOneBatch(ctx context.Context, bbClient bbgrpcpb.BuildsClient, idx, batchSize int, cbs *fakebuildpb.ChildBuilds) ([]int64, error) {
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("schedule children (%d)", idx))
 	defer func() { step.End(nil) }()
 
@@ -164,7 +165,7 @@ func scheduleOneBatch(ctx context.Context, bbClient bbpb.BuildsClient, idx, batc
 	return buildIDs, nil
 }
 
-func scheduleChildBuilds(ctx context.Context, bbClient bbpb.BuildsClient, inputs *fakebuildpb.Inputs) ([]int64, error) {
+func scheduleChildBuilds(ctx context.Context, bbClient bbgrpcpb.BuildsClient, inputs *fakebuildpb.Inputs) ([]int64, error) {
 	cbs := inputs.GetChildBuilds()
 	if cbs == nil {
 		return nil, nil
@@ -213,7 +214,7 @@ func scheduleChildBuilds(ctx context.Context, bbClient bbpb.BuildsClient, inputs
 }
 
 // getBuild gets a build and returns if the build is ended.
-func getBuild(ctx context.Context, bbClient bbpb.BuildsClient, bID int64) (bool, error) {
+func getBuild(ctx context.Context, bbClient bbgrpcpb.BuildsClient, bID int64) (bool, error) {
 	req := &bbpb.GetBuildRequest{
 		Id: bID,
 		Mask: &bbpb.BuildMask{
@@ -234,7 +235,7 @@ func getBuild(ctx context.Context, bbClient bbpb.BuildsClient, bID int64) (bool,
 	return false, nil
 }
 
-func waitOnce(ctx context.Context, bbClient bbpb.BuildsClient, buildIds []int64, cbs *fakebuildpb.ChildBuilds, idx int) ([]int64, error) {
+func waitOnce(ctx context.Context, bbClient bbgrpcpb.BuildsClient, buildIds []int64, cbs *fakebuildpb.ChildBuilds, idx int) ([]int64, error) {
 	step, ctx := build.StartStep(ctx, fmt.Sprintf("wait build (%d)", idx))
 	defer func() { step.End(nil) }()
 	finishedBuilds := make([]int64, 0, len(buildIds))
@@ -258,7 +259,7 @@ func waitOnce(ctx context.Context, bbClient bbpb.BuildsClient, buildIds []int64,
 	return finishedBuilds, nil
 }
 
-func waitChildBuilds(ctx context.Context, bbClient bbpb.BuildsClient, buildIds []int64, inputs *fakebuildpb.Inputs) error {
+func waitChildBuilds(ctx context.Context, bbClient bbgrpcpb.BuildsClient, buildIds []int64, inputs *fakebuildpb.Inputs) error {
 	cbs := inputs.GetChildBuilds()
 	if cbs == nil || !cbs.WaitForChildren || len(buildIds) == 0 {
 		return nil
@@ -279,7 +280,7 @@ func waitChildBuilds(ctx context.Context, bbClient bbpb.BuildsClient, buildIds [
 	return nil
 }
 
-func searchBuildStep(ctx context.Context, stepName string, bbClient bbpb.BuildsClient, req *bbpb.SearchBuildsRequest, sbs *fakebuildpb.SearchBuilds) error {
+func searchBuildStep(ctx context.Context, stepName string, bbClient bbgrpcpb.BuildsClient, req *bbpb.SearchBuildsRequest, sbs *fakebuildpb.SearchBuilds) error {
 	step, ctx := build.StartStep(ctx, stepName)
 	defer func() { step.End(nil) }()
 
@@ -298,7 +299,7 @@ func searchBuildStep(ctx context.Context, stepName string, bbClient bbpb.BuildsC
 }
 
 // searchBuildsByBuildsetTag simulates milo to search related builds by buildset tag.
-func searchBuildsByBuildsetTag(ctx context.Context, bbClient bbpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
+func searchBuildsByBuildsetTag(ctx context.Context, bbClient bbgrpcpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
 	change := rand.Int63n(5000000)
 	patchset := rand.Int63n(20)
 	req := &bbpb.SearchBuildsRequest{
@@ -311,7 +312,7 @@ func searchBuildsByBuildsetTag(ctx context.Context, bbClient bbpb.BuildsClient, 
 }
 
 // SearchBuildsByGerritChange simulates CV to search builds by gerrit change.
-func SearchBuildsByGerritChange(ctx context.Context, bbClient bbpb.BuildsClient, sbs *fakebuildpb.SearchBuilds, idx int) error {
+func SearchBuildsByGerritChange(ctx context.Context, bbClient bbgrpcpb.BuildsClient, sbs *fakebuildpb.SearchBuilds, idx int) error {
 	change := rand.Int63n(5000000)
 	patchset := rand.Int63n(20)
 
@@ -340,7 +341,7 @@ func SearchBuildsByGerritChange(ctx context.Context, bbClient bbpb.BuildsClient,
 	return searchBuildStep(ctx, fmt.Sprintf("search builds (%d)", idx), bbClient, req, sbs)
 }
 
-func searchBuildsByBuilder(ctx context.Context, bbClient bbpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
+func searchBuildsByBuilder(ctx context.Context, bbClient bbgrpcpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
 	req := &bbpb.SearchBuildsRequest{
 		Predicate: &bbpb.BuildPredicate{
 			Builder: &bbpb.BuilderID{
@@ -356,7 +357,7 @@ func searchBuildsByBuilder(ctx context.Context, bbClient bbpb.BuildsClient, sbs 
 	return searchBuildStep(ctx, "search builds by builder", bbClient, req, sbs)
 }
 
-func getMostRecentRootBuild(ctx context.Context, bbClient bbpb.BuildsClient) (int64, error) {
+func getMostRecentRootBuild(ctx context.Context, bbClient bbgrpcpb.BuildsClient) (int64, error) {
 	req := &bbpb.SearchBuildsRequest{
 		Predicate: &bbpb.BuildPredicate{
 			Builder: &bbpb.BuilderID{
@@ -385,7 +386,7 @@ func getMostRecentRootBuild(ctx context.Context, bbClient bbpb.BuildsClient) (in
 	return res.Builds[0].Id, nil
 }
 
-func searchBuildsByAncestor(ctx context.Context, bbClient bbpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
+func searchBuildsByAncestor(ctx context.Context, bbClient bbgrpcpb.BuildsClient, sbs *fakebuildpb.SearchBuilds) error {
 	ancestorID, err := getMostRecentRootBuild(ctx, bbClient)
 	if err != nil {
 		return err
@@ -402,7 +403,7 @@ func searchBuildsByAncestor(ctx context.Context, bbClient bbpb.BuildsClient, sbs
 	return searchBuildStep(ctx, fmt.Sprintf("search builds by ancestor %d", ancestorID), bbClient, req, sbs)
 }
 
-func searchBuilds(ctx context.Context, bbClient bbpb.BuildsClient, inputs *fakebuildpb.Inputs) error {
+func searchBuilds(ctx context.Context, bbClient bbgrpcpb.BuildsClient, inputs *fakebuildpb.Inputs) error {
 	sbs := inputs.GetSearchBuilds()
 	if sbs == nil {
 		return nil
