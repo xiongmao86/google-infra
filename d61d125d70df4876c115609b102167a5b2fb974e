@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f513b27_45542dc1",
+        "filename": "3pp/protobuf-cpp-21/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-09-18T06:50:27Z",
+      "side": 1,
+      "message": "Nit: comment that explains this url corresponds to the frozen release version?",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 109
+      },
+      "revId": "d61d125d70df4876c115609b102167a5b2fb974e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
