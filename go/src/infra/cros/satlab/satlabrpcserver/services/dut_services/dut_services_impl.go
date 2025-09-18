@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"time"
 
 	"golang.org/x/crypto/ssh"
 
@@ -466,7 +467,7 @@ func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string, hasA
 func (d *DUTServicesImpl) CheckAndroidDesktop(ctx context.Context, address string) bool {
 	// Add a small timeout here to prevent that waiting for a long time
 	// on running the `adb` command on ChromeOS.
-	c, cancel := context.WithTimeout(ctx, constants.ConnectionTimeout)
+	c, cancel := context.WithTimeout(ctx, time.Minute)
 	defer cancel()
 	out, err := d.RunADBShellCommandOnIP(c, address, "getprop ro.hardware")
 	if err == nil && strings.Contains(out, "android-desktop") {
