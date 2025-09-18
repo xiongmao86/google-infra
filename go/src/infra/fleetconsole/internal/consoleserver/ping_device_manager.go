@@ -10,14 +10,12 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 )
 
 // PingDeviceManager pings device manager.
 func (frontend *FleetConsoleFrontend) PingDeviceManager(ctx context.Context, req *fleetconsolerpc.PingDeviceManagerRequest) (_ *fleetconsolerpc.PingDeviceManagerResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	deviceManagerClient, err := frontend.deviceManagerClient(ctx, frontend.IsProdEnvironment())
 	if err != nil {
 		return nil, errors.Fmt("ping device manager: %w", err)
