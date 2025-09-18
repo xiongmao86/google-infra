@@ -11,7 +11,6 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -21,8 +20,6 @@ import (
 
 // CountDevices lists devices from the db.
 func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, req *fleetconsolerpc.CountRepairMetricsRequest) (_ *fleetconsolerpc.CountRepairMetricsResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	result, err := queryDbCountRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
 		return nil, errors.Fmt("failed to count repair metrics: %w", err)
