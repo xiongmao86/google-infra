@@ -9,7 +9,6 @@ import (
 	"database/sql"
 	"fmt"
 
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -19,8 +18,6 @@ import (
 
 // GetDeviceDimensions returns dimensions of all devices
 func (frontend *FleetConsoleFrontend) GetRepairMetricsDimensions(ctx context.Context, req *fleetconsolerpc.GetRepairMetricsDimensionsRequest) (_ *fleetconsolerpc.GetRepairMetricsDimensionsResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	db := sqldb.MustGetDB(ctx)
 
 	dimensionsMap := make(map[string]*fleetconsolerpc.GetRepairMetricsDimensionsResponse_Values)
