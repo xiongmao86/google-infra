@@ -47,7 +47,7 @@ func Test_TarFolder(t *testing.T) {
 	createFilesHelper(t)
 
 	out := "out.tar.gz"
-	err = TarGz("./temp", out)
+	err = TarGz("./temp", out, nil)
 	defer os.Remove(out)
 	if err != nil {
 		t.Errorf("can not tar the files")

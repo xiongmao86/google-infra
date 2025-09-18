@@ -1478,7 +1478,7 @@ func (s *SatlabRpcServiceServer) UploadLog(ctx context.Context, _ *pb.UploadLogR
 	filename := fmt.Sprintf("%d.tar.gz", time.Now().Unix())
 	now := time.Now().Format("2006-01-02_15:04:05")
 	out := fmt.Sprintf("/tmp/%s", filename)
-	if err := u.TarGz(constants.LogDirectory, out); err != nil {
+	if err := u.TarGz(constants.LogDirectory, out, &u.TarGzOptions{FilenamePattern: regexp.MustCompile(`[\s\S]+.log`)}); err != nil {
 		return nil, err
 	}
 	// clean up the tar file
@@ -1499,7 +1499,7 @@ func (s *SatlabRpcServiceServer) UploadLog(ctx context.Context, _ *pb.UploadLogR
 func (s *SatlabRpcServiceServer) DownloadLog(_ *pb.DownloadLogRequest, server pb.SatlabRpcService_DownloadLogServer) error {
 	filename := fmt.Sprintf("%d.tar.gz", time.Now().Unix())
 	out := fmt.Sprintf("/tmp/%s", filename)
-	if err := u.TarGz(constants.LogDirectory, out); err != nil {
+	if err := u.TarGz(constants.LogDirectory, out, &u.TarGzOptions{FilenamePattern: regexp.MustCompile(`[\s\S]+.log`)}); err != nil {
 		return err
 	}
 
