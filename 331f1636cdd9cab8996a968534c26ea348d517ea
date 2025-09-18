@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "519d1906_0da6232a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-18T01:57:49Z",
+      "side": 1,
+      "message": "PTAL. Dependencies are still in-flight, but sending this CL anyway to get LGTMs in advance, since there\u0027s couple of OWNERS-protected areas.\n\nTested with \"go test ./...\" locally using \"replace\" in various go.mod\u0027s to point to not yet landed code.",
+      "revId": "331f1636cdd9cab8996a968534c26ea348d517ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34f5afb1_013acbb5",
         "filename": "go/src/infra/go.mod",
         "patchSetId": 1
