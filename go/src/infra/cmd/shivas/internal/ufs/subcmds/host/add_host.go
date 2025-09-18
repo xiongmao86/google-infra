@@ -353,21 +353,28 @@ func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []
 	header := records[0]
 	headerMap, err := utils.MapHeaders(mcsvFields, header)
 	if err != nil {
-		return nil, errors.WrapIf(err, "Error reading CSV header")
+		return nil, errors.WrapIf(err, "error reading CSV header")
 	}
-	for _, rec := range records[1:] {
+	for i, rec := range records[1:] {
 		req := &ufsAPI.CreateMachineLSERequest{
 			MachineLSE:    &ufspb.MachineLSE{},
 			NetworkOption: &ufsAPI.NetworkOption{},
 		}
-		for i, name := range mcsvFields {
+		row := i + 2 // index 0 in the slice == row 2 in the spreadsheet
+		for _, name := range mcsvFields {
 			value := rec[headerMap[name]]
 			switch name {
 			case "hostname":
+				if value == "" {
+					return nil, errors.Fmt("error in line %d. 'hostname' is required", row)
+				}
 				req.MachineLSE.Name = value
 				req.MachineLSE.Hostname = value
 				req.MachineLSEId = value
 			case "machinename":
+				if value == "" {
+					return nil, errors.Fmt("error in line %d. 'machinename' is required", row)
+				}
 				machine, err := ic.GetMachine(ctx, &ufsAPI.GetMachineRequest{Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, value)})
 				if err != nil {
 					return nil, errors.Fmt("Fail to find machine %s", c.machineName)
@@ -418,6 +425,9 @@ func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []
 			case "deploymentticket":
 				req.MachineLSE.DeploymentTicket = value
 			case "prototype":
+				if value == "" {
+					return nil, errors.Fmt("error in line %d. 'prototype' is required", row)
+				}
 				req.MachineLSE.MachineLsePrototype = value
 			case "osversion":
 				if req.MachineLSE.GetChromeBrowserMachineLse() != nil {
@@ -429,7 +439,7 @@ func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []
 				if value != "" {
 					vmCapacity, err := strconv.ParseInt(value, 10, 32)
 					if err != nil {
-						return nil, errors.Fmt("Error in line %d.\nCould not parse 'vmcapacity' value %s: %w", i, value, err)
+						return nil, errors.Fmt("error in line %d. Could not parse 'vmcapacity' value %s: %w", row, value, err)
 					}
 					if req.MachineLSE.GetChromeBrowserMachineLse() != nil {
 						req.MachineLSE.GetChromeBrowserMachineLse().VmCapacity = int32(vmCapacity)
@@ -437,7 +447,7 @@ func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []
 				}
 			case "usbhub":
 				if value != "" && !ufsUtil.IsUsbHub(value) {
-					return nil, errors.Fmt("Error in line %d.\nInvalid 'usbhub' value %s", i, value)
+					return nil, errors.Fmt("error in line %d. Invalid 'usbhub' value %s", row, value)
 				}
 				if req.MachineLSE.GetAndroidHostLse() != nil {
 					req.MachineLSE.GetAndroidHostLse().UsbHub = ufsUtil.ToUsbHub(value)
@@ -453,11 +463,11 @@ func (c *addHost) parseMCSV(ctx context.Context, ic ufsAPI.FleetClient) (reqs []
 			case "tags":
 				tags := strings.Fields(value)
 				if !ufsUtil.ValidateTags(tags) {
-					return nil, errors.Fmt("Error in line %d.\nCould not parse 'tags' value %s: %s", i, value, ufsAPI.InvalidTags)
+					return nil, errors.Fmt("error in line %d. Could not parse 'tags' value %s: %s", row, value, ufsAPI.InvalidTags)
 				}
 				req.MachineLSE.Tags = tags
 			default:
-				return nil, errors.Fmt("Error in line %d.\nUnknown field: %s", i, name)
+				return nil, errors.Fmt("error in line %d. Unknown field: %s", row, name)
 			}
 		}
 		reqs = append(reqs, req)
