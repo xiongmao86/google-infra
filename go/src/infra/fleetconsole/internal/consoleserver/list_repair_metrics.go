@@ -11,7 +11,6 @@ import (
 	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -22,8 +21,6 @@ import (
 
 // ListDevices lists devices from the db.
 func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req *fleetconsolerpc.ListRepairMetricsRequest) (_ *fleetconsolerpc.ListRepairMetricsResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
-
 	offset, err := pageTokenToOffset(req.PageToken, req.Filter, req.OrderBy)
 	if err != nil {
 		logging.Errorf(ctx, "failed to extract page token: %w", err)
@@ -51,11 +48,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 
 	totalSize, err := queryDbCountPlatformRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
-		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
-		}
-		logging.Errorf(ctx, "failed to count repair metrics: %w", err)
-		return nil, err
+		return nil, errors.Fmt("failed to count repair metrics: %w", err)
 	}
 
 	return &fleetconsolerpc.ListRepairMetricsResponse{

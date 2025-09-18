@@ -9,7 +9,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -20,7 +19,6 @@ import (
 )
 
 func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fleetconsolerpc.CountDevicesRequest) (_ *fleetconsolerpc.CountDevicesResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	switch req.Platform {
 	case fleetconsolerpc.Platform_UNSPECIFIED, fleetconsolerpc.Platform_CHROMEOS:
 		return countDevicesChromeOS(ctx, frontend.cloudProject, req)

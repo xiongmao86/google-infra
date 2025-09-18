@@ -96,7 +96,7 @@ func ServerMain(srv *server.Server) error {
 	consoleFrontend := consoleserver.NewFleetConsoleFrontend().(*consoleserver.FleetConsoleFrontend)
 	ConfigureCORS(srv.Context, srv)
 	interceptor := rpcacl.Interceptor(ACLMap)
-	srv.RegisterUnifiedServerInterceptors(interceptor, tagContextCancelled)
+	srv.RegisterUnifiedServerInterceptors(interceptor, parseErrors)
 	consoleserver.SetCloudProject(consoleFrontend, srv.Options.CloudProject)
 	consoleserver.InstallServices(consoleFrontend, srv)
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
@@ -285,10 +285,10 @@ func GetCIPDVersion(ctx context.Context) (buildbucket.CIPDVersion, error) {
 	return buildbucket.CIPDVersion(*flags.CIPDVersion), nil
 }
 
-func tagContextCancelled(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) error {
+func parseErrors(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) error {
 	err := handler(ctx)
 	if err != nil && errors.Is(err, context.Canceled) {
 		return grpcutil.CanceledTag.Apply(err)
 	}
-	return err
+	return grpcutil.GRPCifyAndLogErr(ctx, err)
 }

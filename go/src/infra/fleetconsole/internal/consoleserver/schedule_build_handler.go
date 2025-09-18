@@ -9,7 +9,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/bbclient"
@@ -17,7 +16,6 @@ import (
 )
 
 func (frontend *FleetConsoleFrontend) ScheduleBuild(ctx context.Context, req *fleetconsolerpc.ScheduleBuildRequest) (_ *fleetconsolerpc.ScheduleBuildResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	logging.Infof(ctx, "beginning of bb call")
 
 	bbClient, clientErr := bbclient.CreateBBClient(ctx)
