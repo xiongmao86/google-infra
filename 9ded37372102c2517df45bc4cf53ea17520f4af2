@@ -22,6 +22,30 @@
       },
       "revId": "9ded37372102c2517df45bc4cf53ea17520f4af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db89b180_be5f6b18",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_repair_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-18T14:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a23c192_1f4c64bc",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "9ded37372102c2517df45bc4cf53ea17520f4af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
