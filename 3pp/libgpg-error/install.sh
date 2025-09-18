@@ -24,4 +24,13 @@ fi
 
 sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}" || cat config.log
-make -j"$(nproc || echo 3)" install
+make -j"$(nproc || echo 3)"
+make install
+
+# Install a gpg-error-config script that is relocatable.
+# This thing works by computing the "prefix" relative to where it is installed.
+test -a "$prefix/bin/gpg-error-config" || exit 10
+cat src/gpg-error-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > "$PREFIX"/bin/gpg-error-config
+
+# Test it, just to make sure.
+"$PREFIX"/bin/gpg-error-config
