@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this fixes anything.\n\n@prajnavohra@google.com FYI.\n\n\nTerry the plan names are: `alpe/platform/.*` and `avs/.*`  and [defined in ATP here](https://source.corp.google.com/piper///depot/google3/configs/wireless/android/testing/atp/prod/al-eng/xts/hardware.gcl;l\u003d31-74?q\u003dalpe%2Fplatform%2Fenabled\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental), There may be others added in the future full list is in go/avs-test-plans but those regex style defs above should work I think.",
       "revId": "f16697ae24c10d191b316d00a992dd89784f9bb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ab8012_decacd33",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-09-18T21:31:04Z",
+      "side": 1,
+      "message": "oh I see, because on previous discussion I have been told need to change for `alpe/platform/enabled`, \n`alpe/platform/meets-kpi` and `alpe/platform/stressed` only. \n\nGot it, I will change to detect `\"alpe/platform/.*\"` and `\"avs/.*\"`  soon later, thanks for the clarification.",
+      "parentUuid": "33aea248_f0ab3221",
+      "revId": "f16697ae24c10d191b316d00a992dd89784f9bb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
