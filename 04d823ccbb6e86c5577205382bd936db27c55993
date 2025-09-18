@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01ebc0d_9b2e1e5a",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-18T17:32:46Z",
+      "side": 1,
+      "message": "ants-publish creates two types of modules - TF_MODULE(module) and TF_TEST_RUN(class). The class module holds all the children. Do you want to do this update for both?",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "04d823ccbb6e86c5577205382bd936db27c55993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4ba0fb_fbbf6241",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-18T17:32:46Z",
+      "side": 1,
+      "message": "can we keep this here instead of getting it as an arg?\n`dutInfo :\u003d aps.metadata.GetPrimaryExecutionInfo().GetDutInfo()`",
+      "range": {
+        "startLine": 385,
+        "startChar": 59,
+        "endLine": 385,
+        "endChar": 66
+      },
+      "revId": "04d823ccbb6e86c5577205382bd936db27c55993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da1fb19_579a16ac",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-18T17:32:46Z",
+      "side": 1,
+      "message": "rename to dutProperties? You are adding it to moduleParams, but this function is not about getting that. It only is for getting dutProps",
+      "range": {
+        "startLine": 385,
+        "startChar": 31,
+        "endLine": 385,
+        "endChar": 58
+      },
+      "revId": "04d823ccbb6e86c5577205382bd936db27c55993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b5b165_361be07d",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-18T17:32:46Z",
+      "side": 1,
+      "message": "[nit] you can do return []*atp.Property{...}, nil",
+      "range": {
+        "startLine": 398,
+        "startChar": 1,
+        "endLine": 398,
+        "endChar": 17
+      },
+      "revId": "04d823ccbb6e86c5577205382bd936db27c55993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
