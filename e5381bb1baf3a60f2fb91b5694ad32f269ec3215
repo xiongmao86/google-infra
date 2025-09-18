@@ -16,6 +16,24 @@
       "message": "Can you run a led job to confirm if we are able to part Module name correctly?",
       "revId": "e5381bb1baf3a60f2fb91b5694ad32f269ec3215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "614dea5a_b48aecaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-09-18T01:59:26Z",
+      "side": 1,
+      "message": "Yep, there don\u0027t seem to be any builds that contain the new module name property in `test_metadata.json` \u0026 is scheduled by CTP yet, so will wait for a build that I can run against to check this works.",
+      "parentUuid": "4bebd70e_8da9dd7e",
+      "revId": "e5381bb1baf3a60f2fb91b5694ad32f269ec3215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
