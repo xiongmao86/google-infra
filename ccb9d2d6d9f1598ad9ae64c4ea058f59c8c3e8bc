@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8af1094_4cca68e4",
+        "filename": "go/src/infra/cros/recovery/karte/convert.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-18T18:13:21Z",
+      "side": 1,
+      "message": "Please add a test for this.",
+      "revId": "ccb9d2d6d9f1598ad9ae64c4ea058f59c8c3e8bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
