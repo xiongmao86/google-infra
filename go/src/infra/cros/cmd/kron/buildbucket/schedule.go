@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/buildbucket"
 	bb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpc "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/lucictx"
 
@@ -62,13 +63,13 @@ type Scheduler interface {
 // client implements the Scheduler interface.
 type client struct {
 	ctx               context.Context
-	buildBucketClient bb.BuildsClient
+	buildBucketClient bbgrpc.BuildsClient
 	isProd            bool
 	dryRun            bool
 }
 
 // NewBBClient returns a bb client
-func NewBBClient(ctx context.Context, authOpts *authcli.Flags) (bb.BuildsClient, error) {
+func NewBBClient(ctx context.Context, authOpts *authcli.Flags) (bbgrpc.BuildsClient, error) {
 	httpClient, err := cmdlib.NewHTTPClient(context.Background(), authOpts)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create BuildBucket client: %w", err)
@@ -77,7 +78,7 @@ func NewBBClient(ctx context.Context, authOpts *authcli.Flags) (bb.BuildsClient,
 		C:    httpClient,
 		Host: buildBucketHost,
 	}
-	return bb.NewBuildsClient(pClient), nil
+	return bbgrpc.NewBuildsClient(pClient), nil
 }
 
 // InitScheduler returns an operable Scheduler interface.

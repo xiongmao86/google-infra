@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	swarmingapi "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -91,7 +92,7 @@ type task struct {
 // test_runner as a service.
 type clientImpl struct {
 	swarmingClient swarmingClient
-	bbClient       buildbucketpb.BuildsClient
+	bbClient       buildbucketgrpcpb.BuildsClient
 	recorderClient resultpb.RecorderClient
 	builder        *buildbucketpb.BuilderID
 	// builderGce is the corresponding VMLab version to builder
@@ -146,7 +147,7 @@ func NewClient(ctx context.Context, cfg *config.Config, rdbHost string) (Client,
 	}, nil
 }
 
-func newBBClient(ctx context.Context, cfg *config.Config_Buildbucket) (buildbucketpb.BuildsClient, error) {
+func newBBClient(ctx context.Context, cfg *config.Config_Buildbucket) (buildbucketgrpcpb.BuildsClient, error) {
 	hClient, err := httpClient(ctx)
 	if err != nil {
 		return nil, errors.Fmt("create buildbucket client: %w", err)
@@ -155,7 +156,7 @@ func newBBClient(ctx context.Context, cfg *config.Config_Buildbucket) (buildbuck
 		C:    hClient,
 		Host: cfg.Host,
 	}
-	return buildbucketpb.NewBuildsPRPCClient(pClient), nil
+	return buildbucketgrpcpb.NewBuildsClient(pClient), nil
 }
 
 func newRecorderClient(ctx context.Context, host string) (resultpb.RecorderClient, error) {

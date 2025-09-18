@@ -1,3 +1,7 @@
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package cli
 
 import (
@@ -14,6 +18,7 @@ import (
 	"google.golang.org/protobuf/testing/protocmp"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
@@ -75,13 +80,13 @@ type diffReportLine struct {
 	label, message string
 }
 
-func (dc *diffCmd) newBuildsClient(ctx context.Context) (bbpb.BuildsClient, error) {
+func (dc *diffCmd) newBuildsClient(ctx context.Context) (bbgrpcpb.BuildsClient, error) {
 	httpClient, err := dc.baseCommandRun.httpClient(ctx)
 	if err != nil {
 		return nil, err
 	}
 	rpcOpts := prpc.DefaultOptions()
-	buildsClient := bbpb.NewBuildsPRPCClient(&prpc.Client{
+	buildsClient := bbgrpcpb.NewBuildsClient(&prpc.Client{
 		C:       httpClient,
 		Host:    "cr-buildbucket.appspot.com:443",
 		Options: rpcOpts,

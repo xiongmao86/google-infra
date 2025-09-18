@@ -15,6 +15,7 @@ import (
 	"time"
 
 	buildbucket "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/logging"
 )
 
@@ -257,7 +258,7 @@ func HasExemption(requestKey, taskName string) (bool, error) {
 // CancelTasks sends a BuildBucket Cancel request for each bbid being tracked in
 // the entry. This should only be called when the request has gone past the
 // maximum allowed DUT hour time and it does not have an active exemption.
-func CancelTasks(ctx context.Context, requestKey, taskName string, bbClient buildbucket.BuildsClient) error {
+func CancelTasks(ctx context.Context, requestKey, taskName string, bbClient buildbucketgrpcpb.BuildsClient) error {
 	suiteLimitsTracker.access.Lock()
 	defer suiteLimitsTracker.access.Unlock()
 

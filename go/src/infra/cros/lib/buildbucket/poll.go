@@ -1,3 +1,7 @@
+// Copyright 2022 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package buildbucket
 
 import (
@@ -10,6 +14,7 @@ import (
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -62,7 +67,7 @@ func DefaultPRPCOpts() *prpc.Options {
 // On completion, returns a map from build id -> Build for all of buildIds.
 func PollForOutputProp(
 	ctx context.Context,
-	client bbpb.BuildsClient,
+	client bbgrpcpb.BuildsClient,
 	buildIds []int64,
 	outputProp string,
 	interval time.Duration,

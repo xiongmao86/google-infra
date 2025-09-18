@@ -22,6 +22,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
@@ -62,7 +63,7 @@ func TestBuildUpdater(t *testing.T) {
 	ftt.Run(`buildUpdater`, t, func(c *ftt.Test) {
 		ctrl := gomock.NewController(t)
 		defer ctrl.Finish()
-		client := buildbucketpb.NewMockBuildsClient(ctrl)
+		client := buildbucketgrpcpb.NewMockBuildsClient(ctrl)
 
 		// Ensure tests don't hang.
 		ctx, cancel := context.WithTimeout(context.Background(), time.Second)

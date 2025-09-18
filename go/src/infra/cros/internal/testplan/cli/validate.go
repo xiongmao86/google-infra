@@ -14,7 +14,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/grpc/prpc"
@@ -107,7 +107,7 @@ func (r *validateRun) run(a subcommands.Application, args []string, env subcomma
 		return err
 	}
 
-	bbClient := bbpb.NewBuildsPRPCClient(&prpc.Client{
+	bbClient := bbgrpcpb.NewBuildsClient(&prpc.Client{
 		C:       authedClient,
 		Host:    "cr-buildbucket.appspot.com",
 		Options: buildbucket.DefaultPRPCOpts(),

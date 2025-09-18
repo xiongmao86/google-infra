@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
+	buildbucket_grpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 )
@@ -50,7 +51,7 @@ func NewClient(ctx context.Context) (*Client, error) {
 	}
 
 	return &Client{
-		client: buildbucket_pb.NewBuildsPRPCClient(pClient),
+		client: buildbucket_grpcpb.NewBuildsClient(pClient),
 	}, nil
 }
 
