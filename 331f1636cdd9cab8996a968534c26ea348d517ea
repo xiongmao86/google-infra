@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f5afb1_013acbb5",
+        "filename": "go/src/infra/go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-09-18T01:55:39Z",
+      "side": 1,
+      "message": "I\u0027ll update this when dependencies land.",
+      "range": {
+        "startLine": 422,
+        "startChar": 1,
+        "endLine": 422,
+        "endChar": 125
+      },
+      "revId": "331f1636cdd9cab8996a968534c26ea348d517ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
