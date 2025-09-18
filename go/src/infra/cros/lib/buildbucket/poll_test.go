@@ -15,6 +15,7 @@ import (
 	"gotest.tools/assert"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 
 	"go.chromium.org/infra/cros/lib/buildbucket"
 )
@@ -44,7 +45,7 @@ func TestPollForOutputProp(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
-	client := bbpb.NewMockBuildsClient(ctrl)
+	client := bbgrpcpb.NewMockBuildsClient(ctrl)
 
 	// First call requests all 4 builds.
 	firstReq := &bbpb.BatchRequest{Requests: []*bbpb.BatchRequest_Request{
@@ -168,7 +169,7 @@ func TestPollForOutputPropError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
-	client := bbpb.NewMockBuildsClient(ctrl)
+	client := bbgrpcpb.NewMockBuildsClient(ctrl)
 
 	req := &bbpb.BatchRequest{Requests: []*bbpb.BatchRequest_Request{
 		{Request: &bbpb.BatchRequest_Request_GetBuild{
@@ -200,7 +201,7 @@ func TestPollForOutputPropRetriesTransientError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
-	client := bbpb.NewMockBuildsClient(ctrl)
+	client := bbgrpcpb.NewMockBuildsClient(ctrl)
 
 	req := &bbpb.BatchRequest{Requests: []*bbpb.BatchRequest_Request{
 		{Request: &bbpb.BatchRequest_Request_GetBuild{

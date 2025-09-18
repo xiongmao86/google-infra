@@ -24,6 +24,7 @@ import (
 	testpb "go.chromium.org/chromiumos/config/go/test/api"
 	planpb "go.chromium.org/chromiumos/config/go/test/plan"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	lgs "go.chromium.org/luci/common/gcloud/gs"
@@ -41,7 +42,7 @@ import (
 
 type validator struct {
 	gerritClient                    gerrit.Client
-	bbClient                        bbpb.BuildsClient
+	bbClient                        bbgrpcpb.BuildsClient
 	containerRunner                 *docker.ContainerRunner
 	gsClient                        gs.Client
 	ctfImage                        string
@@ -52,7 +53,7 @@ type validator struct {
 
 // NewValidator returns a validator with default configuration, which can be
 // used to validate ChromeOS test configs in dirmd.Mappings.
-func NewValidator(gerritClient gerrit.Client, bbClient bbpb.BuildsClient, gsClient gs.Client, cmdRunner cmd.CommandRunner) *validator {
+func NewValidator(gerritClient gerrit.Client, bbClient bbgrpcpb.BuildsClient, gsClient gs.Client, cmdRunner cmd.CommandRunner) *validator {
 	return &validator{
 		gerritClient:                    gerritClient,
 		bbClient:                        bbClient,

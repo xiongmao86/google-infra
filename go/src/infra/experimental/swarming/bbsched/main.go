@@ -18,6 +18,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/logging/gologger"
@@ -74,7 +75,7 @@ func run(ctx context.Context) error {
 	}
 
 	prpcC := prpc.Client{C: httpC, Host: *buildbucket}
-	bbC := buildbucketpb.NewBuildsClient(&prpcC)
+	bbC := buildbucketgrpcpb.NewBuildsClient(&prpcC)
 
 	ctx, done := context.WithTimeout(ctx, *duration)
 	defer done()
@@ -109,7 +110,7 @@ func run(ctx context.Context) error {
 	return nil
 }
 
-func sendOneQPS(ctx context.Context, res chan Result, bbC buildbucketpb.BuildsClient, req *buildbucketpb.ScheduleBuildRequest) {
+func sendOneQPS(ctx context.Context, res chan Result, bbC buildbucketgrpcpb.BuildsClient, req *buildbucketpb.ScheduleBuildRequest) {
 	// Randomize start time to desynchronize goroutines.
 	rnd := rand.Int63n(1000)
 	next := time.Now().Add(time.Duration(rnd) * time.Millisecond)

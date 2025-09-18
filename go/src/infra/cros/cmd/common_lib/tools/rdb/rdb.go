@@ -13,13 +13,14 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/lucictx"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // InheritRDBInvocation links the child builders with the current CTP run in
 // RDB. This allows tests results to be displayed at the CTP level in MILO.
-func InheritRDBInvocation(ctx context.Context, buildID int64, bbClient buildbucketpb.BuildsClient, recorderClient resultpb.RecorderClient) {
+func InheritRDBInvocation(ctx context.Context, buildID int64, bbClient buildbucketgrpcpb.BuildsClient, recorderClient resultpb.RecorderClient) {
 	rdbCtx := lucictx.GetResultDB(ctx)
 
 	// Do not attach the resultdb token if it's empty.

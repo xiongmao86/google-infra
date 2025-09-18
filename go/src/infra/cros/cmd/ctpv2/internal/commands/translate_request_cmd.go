@@ -16,7 +16,7 @@ import (
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/auth"
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -308,7 +308,7 @@ func mergeMaps(inputMap map[string][]string, outputMap map[string][]string) {
 	}
 }
 
-func newBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
+func newBBClient(ctx context.Context) (buildbucketgrpcpb.BuildsClient, error) {
 	hClient, err := httpClient(ctx)
 	if err != nil {
 		return nil, errors.Fmt("create buildbucket client: %w", err)
@@ -317,7 +317,7 @@ func newBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
 		C:    hClient,
 		Host: "cr-buildbucket.appspot.com",
 	}
-	return buildbucketpb.NewBuildsPRPCClient(pClient), nil
+	return buildbucketgrpcpb.NewBuildsClient(pClient), nil
 }
 
 func newRDBClient(ctx context.Context, host string) (resultpb.RecorderClient, error) {

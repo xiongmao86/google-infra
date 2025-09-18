@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/luci/buildbucket"
 	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
+	buildbucket_grpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -570,14 +571,14 @@ func TestAbortedTask(t *testing.T) {
 
 type testFixture struct {
 	ctx    context.Context
-	bb     *buildbucket_pb.MockBuildsClient
+	bb     *buildbucket_grpcpb.MockBuildsClient
 	rc     *resultpb.MockRecorderClient
 	skylab *clientImpl
 }
 
 func newTestFixture(t *testing.T) (*testFixture, func()) {
 	ctrl := gomock.NewController(t)
-	bb := buildbucket_pb.NewMockBuildsClient(ctrl)
+	bb := buildbucket_grpcpb.NewMockBuildsClient(ctrl)
 	rc := resultpb.NewMockRecorderClient(ctrl)
 	ctx := context.Background()
 	ctx = lucictx.SetResultDB(ctx, &lucictx.ResultDB{

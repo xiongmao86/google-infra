@@ -11,6 +11,7 @@ import (
 	"google.golang.org/grpc"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
@@ -21,13 +22,13 @@ type BBBuildersClient interface {
 	ListBuilders(c context.Context, in *buildbucketpb.ListBuildersRequest, opts ...grpc.CallOption) (*buildbucketpb.ListBuildersResponse, error)
 }
 
-// BuildersClient returns a buildbucketpb.BuildersClient.
-func BuildersClient(c context.Context) (buildbucketpb.BuildersClient, error) {
+// BuildersClient returns a buildbucketgrpcpb.BuildersClient.
+func BuildersClient(c context.Context) (buildbucketgrpcpb.BuildersClient, error) {
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
 		return nil, err
 	}
-	return buildbucketpb.NewBuildersPRPCClient(&prpc.Client{
+	return buildbucketgrpcpb.NewBuildersClient(&prpc.Client{
 		C:    &http.Client{Transport: t},
 		Host: "cr-buildbucket.appspot.com",
 	}), nil

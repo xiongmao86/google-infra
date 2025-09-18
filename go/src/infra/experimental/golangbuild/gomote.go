@@ -18,6 +18,7 @@ import (
 	"google.golang.org/protobuf/encoding/protojson"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
@@ -274,7 +275,7 @@ func getBuilderInfo(ctx context.Context, builderName string) (*golangbuildpb.Inp
 	if err != nil {
 		return nil, nil, fmt.Errorf("authenticator.Client: %w", err)
 	}
-	bc := bbpb.NewBuildersPRPCClient(&prpc.Client{
+	bc := bbgrpcpb.NewBuildersClient(&prpc.Client{
 		C:       hc,
 		Host:    host,
 		Options: prpc.DefaultOptions(),
@@ -313,7 +314,7 @@ func getBuildInfo(ctx context.Context, buildID string) (*bbpb.Build, *golangbuil
 	if err != nil {
 		return nil, nil, nil, fmt.Errorf("authenticator.Client: %w", err)
 	}
-	bc := bbpb.NewBuildsPRPCClient(&prpc.Client{
+	bc := bbgrpcpb.NewBuildsClient(&prpc.Client{
 		C:       hc,
 		Host:    host,
 		Options: prpc.DefaultOptions(),
@@ -356,7 +357,7 @@ func getChildBuilds(ctx context.Context, buildID string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("authenticator.Client: %w", err)
 	}
-	bc := bbpb.NewBuildsPRPCClient(&prpc.Client{
+	bc := bbgrpcpb.NewBuildsClient(&prpc.Client{
 		C:       hc,
 		Host:    host,
 		Options: prpc.DefaultOptions(),

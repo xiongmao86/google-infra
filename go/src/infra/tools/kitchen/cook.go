@@ -25,6 +25,7 @@ import (
 
 	"go.chromium.org/luci/auth/authctx"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/clock"
@@ -941,7 +942,7 @@ func (c *cookRun) newBuildUpdater() (*buildUpdater, error) {
 		annAddr:    &c.AnnotationURL,
 		buildID:    c.BuildbucketBuildID,
 		buildToken: c.buildSecrets.BuildToken,
-		client: buildbucketpb.NewBuildsPRPCClient(&prpc.Client{
+		client: buildbucketgrpcpb.NewBuildsClient(&prpc.Client{
 			Host: c.BuildbucketHostname,
 			C:    httpClient,
 		}),

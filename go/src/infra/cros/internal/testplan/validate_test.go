@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/plan"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/proto/structmask"
 
 	"go.chromium.org/infra/cros/internal/assert"
@@ -80,7 +81,7 @@ func TestValidateMapping(t *testing.T) {
 		},
 	}
 
-	bbClient := bbpb.NewMockBuildsClient(ctrl)
+	bbClient := bbgrpcpb.NewMockBuildsClient(ctrl)
 
 	foundBuild := &bbpb.Build{
 		Id: 123,
@@ -546,7 +547,7 @@ func TestValidateMappingNoCheckTagCriteriaNonEmpty(t *testing.T) {
 		},
 	}
 
-	validator := NewValidator(gerritClient, bbpb.NewMockBuildsClient(ctrl), gsClient, cmd.FakeCommandRunner{})
+	validator := NewValidator(gerritClient, bbgrpcpb.NewMockBuildsClient(ctrl), gsClient, cmd.FakeCommandRunner{})
 
 	assert.NilError(t, validator.ValidateMapping(ctx, mapping, "./testdata/good_dirmd"))
 }
@@ -591,7 +592,7 @@ func TestValidateMappingErrors(t *testing.T) {
 		},
 	}
 
-	bbClient := bbpb.NewMockBuildsClient(ctrl)
+	bbClient := bbgrpcpb.NewMockBuildsClient(ctrl)
 
 	foundBuild := &bbpb.Build{
 		Id: 123,
@@ -1235,7 +1236,7 @@ func TestValidateMappingCTFErrors(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			bbClient := bbpb.NewMockBuildsClient(ctrl)
+			bbClient := bbgrpcpb.NewMockBuildsClient(ctrl)
 			bbClient.EXPECT().
 				SearchBuilds(gomock.AssignableToTypeOf(ctx), &bbpb.SearchBuildsRequest{
 					Predicate: &bbpb.BuildPredicate{
