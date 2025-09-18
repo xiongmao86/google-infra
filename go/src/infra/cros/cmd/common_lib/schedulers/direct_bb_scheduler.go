@@ -9,6 +9,7 @@ import (
 	"context"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/luciexe/build"
 
 	"go.chromium.org/infra/cros/cmd/common_lib/common"
@@ -20,7 +21,7 @@ import (
 type DirectBBScheduler struct {
 	schedulerType interfaces.SchedulerType
 
-	BBClient *buildbucketpb.BuildsClient
+	BBClient *buildbucketgrpcpb.BuildsClient
 }
 
 func NewDirectBBScheduler() interfaces.SchedulerInterface {

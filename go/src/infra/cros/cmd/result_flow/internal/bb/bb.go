@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/result_flow"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	grpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
@@ -26,14 +27,14 @@ type Client interface {
 }
 
 type resultFlowBBClient struct {
-	client        pb.BuildsClient
+	client        grpcpb.BuildsClient
 	requestFields []string
 	br            *pb.BatchResponse
 }
 
 // NewClient creates a new Client to interact with BuildBucket.
 func NewClient(ctx context.Context, conf *result_flow.BuildbucketConfig, fields []string, h *http.Client) (Client, error) {
-	b := pb.NewBuildsPRPCClient(&prpc.Client{
+	b := grpcpb.NewBuildsClient(&prpc.Client{
 		C:    h,
 		Host: conf.Host,
 	})

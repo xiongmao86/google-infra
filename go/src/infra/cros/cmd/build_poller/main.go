@@ -1,3 +1,7 @@
+// Copyright 2021 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 package main
 
 import (
@@ -14,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
-	bbpb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/text"
 	"go.chromium.org/luci/common/logging"
@@ -132,7 +136,7 @@ func (r *collectRun) doRun(ctx context.Context, args []string) error {
 		return err
 	}
 
-	buildsClient := bbpb.NewBuildsPRPCClient(&prpc.Client{
+	buildsClient := bbgrpcpb.NewBuildsClient(&prpc.Client{
 		C:       httpClient,
 		Host:    r.host,
 		Options: buildbucket.DefaultPRPCOpts(),

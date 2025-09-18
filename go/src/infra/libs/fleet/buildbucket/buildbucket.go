@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/chromiumos/ctp/builder"
 	luciauth "go.chromium.org/luci/auth"
 	bb "go.chromium.org/luci/buildbucket/proto"
+	bbgrpc "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
@@ -83,7 +84,7 @@ func NewBuildBucketClient(ctx context.Context, hclient *http.Client) (*client, e
 	}, nil
 }
 
-func newBuildsClient(ctx context.Context, host string, hclient *http.Client) (bb.BuildsClient, error) {
+func newBuildsClient(ctx context.Context, host string, hclient *http.Client) (bbgrpc.BuildsClient, error) {
 	if hclient == nil {
 		t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 		if err != nil {
@@ -91,7 +92,7 @@ func newBuildsClient(ctx context.Context, host string, hclient *http.Client) (bb
 		}
 		hclient = &http.Client{Transport: t}
 	}
-	return bb.NewBuildsPRPCClient(
+	return bbgrpc.NewBuildsClient(
 		&prpc.Client{
 			C:       hclient,
 			Host:    host,

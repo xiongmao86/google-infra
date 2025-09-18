@@ -13,12 +13,13 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 )
 
 // NewBBClient creates new bb client.
-func NewBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
+func NewBBClient(ctx context.Context) (buildbucketgrpcpb.BuildsClient, error) {
 	hClient, err := HTTPClient(ctx)
 	if err != nil {
 		return nil, errors.Fmt("create buildbucket client: %w", err)
@@ -27,7 +28,7 @@ func NewBBClient(ctx context.Context) (buildbucketpb.BuildsClient, error) {
 		C:    hClient,
 		Host: "cr-buildbucket.appspot.com",
 	}
-	return buildbucketpb.NewBuildsPRPCClient(pClient), nil
+	return buildbucketgrpcpb.NewBuildsClient(pClient), nil
 }
 
 // HTTPClient creates a http client.

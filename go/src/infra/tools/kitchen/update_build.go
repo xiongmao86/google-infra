@@ -1,6 +1,6 @@
-// Copyright 2018 The LUCI Authors. All rights reserved.
-// Use of this source code is governed under the Apache License, Version 2.0
-// that can be found in the LICENSE file.
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
 
 package main
 
@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -38,7 +39,7 @@ type buildUpdater struct {
 	annAddr    *types.StreamAddr
 	buildID    int64
 	buildToken string
-	client     buildbucketpb.BuildsClient
+	client     buildbucketgrpcpb.BuildsClient
 
 	// annotations contains latest state of the build in the form of
 	// binary serialized annopb.Step.

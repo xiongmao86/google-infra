@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
@@ -96,7 +97,7 @@ func NewClient(ctx context.Context, builder *buildbucketpb.BuilderID, bbService 
 	}
 
 	return &client{
-		client:    buildbucketpb.NewBuildsPRPCClient(prpcClient),
+		client:    buildbucketgrpcpb.NewBuildsClient(prpcClient),
 		builderID: builder,
 	}, nil
 }
