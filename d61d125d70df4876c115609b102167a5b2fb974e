@@ -22,6 +22,48 @@
       },
       "revId": "d61d125d70df4876c115609b102167a5b2fb974e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9dfa58_595d84dc",
+        "filename": "3pp/protobuf-cpp-21/fetch.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-18T06:51:47Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6f513b27_45542dc1",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 109
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fd9be516_24def728",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "3pp/protobuf-cpp-21/fetch.py",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "          # This URL corresponds to the frozen release version LATEST.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d61d125d70df4876c115609b102167a5b2fb974e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
