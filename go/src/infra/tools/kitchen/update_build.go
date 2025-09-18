@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	buildbucketgrpcpb "go.chromium.org/luci/buildbucket/proto/grpcpb"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -38,7 +39,7 @@ type buildUpdater struct {
 	annAddr    *types.StreamAddr
 	buildID    int64
 	buildToken string
-	client     buildbucketpb.BuildsClient
+	client     buildbucketgrpcpb.BuildsClient
 
 	// annotations contains latest state of the build in the form of
 	// binary serialized annopb.Step.
