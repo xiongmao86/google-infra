@@ -54,6 +54,20 @@ func (mr *MockMetricsMockRecorder) Create(ctx, action interface{}) *gomock.Call 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockMetrics)(nil).Create), ctx, action)
 }
 
+// RegisterFailure mocks base method.
+func (m *MockMetrics) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RegisterFailure", ctx, failure)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// RegisterFailure indicates an expected call of RegisterFailure.
+func (mr *MockMetricsMockRecorder) RegisterFailure(ctx, failure interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RegisterFailure", reflect.TypeOf((*MockMetrics)(nil).RegisterFailure), ctx, failure)
+}
+
 // Search mocks base method.
 func (m *MockMetrics) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryResult, error) {
 	m.ctrl.T.Helper()

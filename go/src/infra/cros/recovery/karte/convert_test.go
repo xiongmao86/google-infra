@@ -213,3 +213,58 @@ func TestConvertActionRoundTrip(t *testing.T) {
 		})
 	}
 }
+
+func TestConvertFailureToKarteFailure(t *testing.T) {
+	t.Parallel()
+	cases := []struct {
+		name   string
+		input  *metrics.Failure
+		output *kartepb.Failure
+	}{
+		{
+			name:   "nil failure",
+			input:  nil,
+			output: nil,
+		},
+		{
+			name:   "empty failure",
+			input:  &metrics.Failure{},
+			output: &kartepb.Failure{},
+		},
+		{
+			name: "full failure",
+			input: &metrics.Failure{
+				SwarmingTaskID: "swarming-task-id",
+				BuildbucketID:  "buildbucket-id",
+				DeviceModel:    "device-model",
+				DeviceBoard:    "device-board",
+				DeviceOsType:   "device-os-type",
+				DeviceOsBuild:  "device-os-build",
+				DeviceState:    "device-state",
+				FailureTime:    time.Unix(1, 2),
+				FailureType:    metrics.FailureTypeProvisioning,
+			},
+			output: &kartepb.Failure{
+				SwarmingTaskId: "swarming-task-id",
+				BuildbucketId:  "buildbucket-id",
+				DeviceModel:    "device-model",
+				DeviceBoard:    "device-board",
+				DeviceOsType:   "device-os-type",
+				DeviceOsBuild:  "device-os-build",
+				DeviceState:    "device-state",
+				CreatedTime:    convertTimeToProtobufTimestamp(time.Unix(1, 2)),
+				FailureType:    kartepb.Failure_FAILURE_TYPE_PROVISIONING,
+			},
+		},
+	}
+	for _, tt := range cases {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			expected := tt.output
+			actual := convertFailureToKarteFailure(tt.input)
+			if diff := cmp.Diff(expected, actual, protocmp.Transform()); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
