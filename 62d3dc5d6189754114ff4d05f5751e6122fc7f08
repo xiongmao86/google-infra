@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59732834_d519c354",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-09-18T20:59:58Z",
+      "side": 1,
+      "message": "If we `return plan` here and\nwhen `if isAospTradefed()` and append `cmd, \"--plan\", plan` at line 85\n\nwill it have commands like `[ \"my-plan\", \"--plan\", \"my-plan\", \"--log-level-display\", \"VERBOSE\", ... ]`\nis this correct?",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "62d3dc5d6189754114ff4d05f5751e6122fc7f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
