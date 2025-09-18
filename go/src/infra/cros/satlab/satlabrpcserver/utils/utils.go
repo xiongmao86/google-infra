@@ -12,6 +12,7 @@ import (
 	"log"
 	"math"
 	"os"
+	"regexp"
 
 	"golang.org/x/crypto/ssh"
 
@@ -60,8 +61,12 @@ func AddLoggingContext(ctx context.Context) context.Context {
 	return logCfg.Use(ctx)
 }
 
+type TarGzOptions struct {
+	FilenamePattern *regexp.Regexp
+}
+
 // TarGz compress the files from the given path to the out path.
-func TarGz(inPath, outPath string) error {
+func TarGz(inPath, outPath string, opts *TarGzOptions) error {
 	// create a tar file in output path
 	fw, err := os.Create(outPath)
 	if err != nil {
@@ -77,11 +82,11 @@ func TarGz(inPath, outPath string) error {
 	tw := tar.NewWriter(gw)
 	defer tw.Close()
 
-	return addFiles(inPath, tw)
+	return addFiles(inPath, tw, opts)
 }
 
 // addFiles add the files from the given path to the tar writer
-func addFiles(path string, tw *tar.Writer) error {
+func addFiles(path string, tw *tar.Writer, opts *TarGzOptions) error {
 	dir, err := os.Open(path)
 	if err != nil {
 		return err
@@ -94,17 +99,23 @@ func addFiles(path string, tw *tar.Writer) error {
 	}
 
 	for _, f := range fs {
+		// get the full path of the file (including the path of the directory)
 		cp := fmt.Sprintf("%s/%s", path, f.Name())
 		// handle a directory
 		if f.IsDir() {
-			if err = addFiles(cp, tw); err != nil {
+			if err = addFiles(cp, tw, opts); err != nil {
 				return err
 			}
 		} else {
+			// skip the file that doesn't match the pattern
+			if opts != nil && !opts.FilenamePattern.MatchString(f.Name()) {
+				continue
+			}
 			// handle a single file
 			fi, err := f.Info()
 			if err != nil {
-				return err
+				// skip zipping the file if we can't read the file info
+				continue
 			}
 			if err = addFile(cp, tw, fi); err != nil {
 				return err
@@ -119,7 +130,8 @@ func addFiles(path string, tw *tar.Writer) error {
 func addFile(path string, tw *tar.Writer, fi os.FileInfo) error {
 	f, err := os.Open(path)
 	if err != nil {
-		return err
+		// skip zipping the file when open the file failed.
+		return nil
 	}
 	defer f.Close()
 

@@ -73,7 +73,7 @@ func ZipLog(ctx context.Context, task ZipJobLogTask) (string, error) {
 
 	var err error
 	go func() {
-		err = u.TarGz(task.Path, out)
+		err = u.TarGz(task.Path, out, nil)
 		done <- struct{}{}
 	}()
 
