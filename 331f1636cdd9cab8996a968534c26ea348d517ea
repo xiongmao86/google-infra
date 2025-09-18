@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d89f76d3_9f61a3d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-18T02:13:29Z",
+      "side": 1,
+      "message": "in general LGTM since this seems like an easy swap. But cc: @cdelagarza@google.com \u0026 @azrahman@google.com",
+      "revId": "331f1636cdd9cab8996a968534c26ea348d517ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34f5afb1_013acbb5",
         "filename": "go/src/infra/go.mod",
         "patchSetId": 1
