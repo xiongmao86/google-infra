@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -27,6 +28,12 @@ import (
 // Tokens expire after 60 minutes.
 // Give ourselves a 10 minute buffer period.
 const reauthTime = 50 * time.Minute
+
+var corruptedDockerErrors = []string{
+	"Error committing the finished image: error adding layer with blob",
+	"link: no such file or directory",
+	"Error: readlink",
+}
 
 // ContainerServerImpl implements the gRPC services by running commands and
 // mapping errors to proper gRPC status codes.
@@ -240,14 +247,24 @@ func (s *ContainerServerImpl) StartContainer(ctx context.Context, request *api.S
 	cmd := commands.DockerRun{StartContainerRequest: request}
 	id, stderr, err := s.executor.Execute(ctx, &cmd)
 	if err != nil && stderr != "" {
-		return nil, utils.toStatusErrorWithMapper(stderr, func(s string) codes.Code {
+		return nil, utils.toStatusErrorWithMapper(stderr, func(errString string) codes.Code {
 			switch {
 			// docker error
-			case strings.Contains(s, fmt.Sprintf("container name \"/%s\" is already in use", request.Name)):
+			case strings.Contains(errString, fmt.Sprintf("container name \"/%s\" is already in use", request.Name)):
 				return codes.AlreadyExists
 			// podman error
-			case strings.Contains(s, fmt.Sprintf("container name \"%s\" is already in use", request.Name)):
+			case strings.Contains(errString, fmt.Sprintf("container name \"%s\" is already in use", request.Name)):
 				return codes.AlreadyExists
+			// Docker/podman in corrupted state. Needs system reset.
+			case slices.ContainsFunc(corruptedDockerErrors, func(corruptedErr string) bool {
+				return strings.Contains(errString, corruptedErr)
+			}):
+				// Reset the docker/podman system. Will fail out the build but should allow the next run a clean slate.
+				resetStdOut, resetStdErr, resetErr := s.executor.Execute(ctx, &commands.DockerReset{})
+				log.Println("DockerReset StdOut:", resetStdOut)
+				log.Println("DockerReset StdErr:", resetStdErr)
+				log.Println("DockerReset Error:", resetErr)
+				return codes.Aborted
 			default:
 				return codes.Unknown
 			}
