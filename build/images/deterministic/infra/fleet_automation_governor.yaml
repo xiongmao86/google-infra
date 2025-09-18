@@ -1,0 +1,21 @@
+# Automatically builds the container for the Fleet Automation Governor service that will
+# be deployed to Cloud Run.
+#
+# To test this config run:
+#    cloudbuildhelper build infra/fleet_automation_governor.yaml
+#
+# For more information see:
+#    https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/#testing-changes-locally
+
+name: infra/fleet_automation_governor
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/fleet_automation_governor/Dockerfile
+deterministic: true
+
+sources:
+  - ../../../../go/src/infra/fleet_automation_governor
+
+build:
+  - go_binary: go.chromium.org/infra/fleet_automation_governor
+    dest: ${contextdir}/fleet_automation_governor
