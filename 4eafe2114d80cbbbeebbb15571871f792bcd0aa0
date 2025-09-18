@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f072f669_e4fd2349",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-18T14:45:10Z",
+      "side": 1,
+      "message": "hey Pietro, could you please share some context on why we need to do it? Did the endpoints that didn\u0027t have it return some wrong data?\nAlso doesn\u0027t luci report errors anyway? Meaning this function would double log it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4eafe2114d80cbbbeebbb15571871f792bcd0aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
