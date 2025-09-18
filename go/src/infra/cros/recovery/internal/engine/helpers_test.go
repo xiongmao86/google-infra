@@ -17,6 +17,7 @@ import (
 //	It does NOT emulate the real semantics of update.
 type fakeMetrics struct {
 	actions []*metrics.Action
+	failure *metrics.Failure
 }
 
 // Check that fakeMetrics satisfies the metrics interface.
@@ -42,4 +43,10 @@ func (m *fakeMetrics) Update(ctx context.Context, action *metrics.Action) error 
 // Search is not implemented.
 func (m *fakeMetrics) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryResult, error) {
 	panic("not implemented")
+}
+
+// Create a new action by appending it.
+func (m *fakeMetrics) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	m.failure = failure
+	return nil
 }
