@@ -144,7 +144,7 @@ func TestAddHostParseMCSV(t *testing.T) {
 			content := []byte("hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags\n" +
 				"host-1,machine-browser,vlan-1,nic-1,,,,,prototype-1,os-1,10,,,,tag1 tag2\n" +
 				"host-2,machine-android,,nic-2,1.2.3.4,switch-2,port-2,,prototype-2,os-2,,thundersync,bios-2,kernel-2,tag3\n" +
-				"host-3,machine-os,,,,,,,,,,,,,tag4\n")
+				"host-3,machine-os,,,,,,,prototype-3,,,,,,tag4\n")
 			tmpfile, err := os.CreateTemp("", "test*.csv")
 			assert.NoErr(t, err)
 			defer os.Remove(tmpfile.Name())
@@ -201,6 +201,97 @@ func TestAddHostParseMCSV(t *testing.T) {
 			assert.Loosely(t, reqs[2].MachineLSE.Machines, should.Match([]string{"machine-os"}))
 			assert.Loosely(t, reqs[2].MachineLSE.GetChromeosMachineLse(), should.NotBeNil)
 			assert.Loosely(t, reqs[2].MachineLSE.Tags, should.Match([]string{"tag4"}))
+		})
+
+		t.Run("parse csv - missing hostname", func(t *ftt.Test) {
+			content := []byte("hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags\n" +
+				",machine-1,,,,,,,prototype-1,,,,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addHost{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV(context.Background(), nil)
+			assert.That(t, err, should.ErrLike("'hostname' is required"))
+		})
+
+		t.Run("parse csv - missing machine", func(t *ftt.Test) {
+			content := []byte("hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags\n" +
+				"host-1,,,,,,,,prototype-1,,,,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addHost{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV(context.Background(), nil)
+			assert.That(t, err, should.ErrLike("'machinename' is required"))
+		})
+
+		t.Run("parse csv - missing prototype", func(t *ftt.Test) {
+			content := []byte("hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags\n" +
+				"host-1,machine-1,,,,,,,,,,,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			mockClient := &mockFleetClient{
+				GetMachineFunc: func(ctx context.Context, in *ufsAPI.GetMachineRequest, opts ...grpc.CallOption) (*ufspb.Machine, error) {
+					return &ufspb.Machine{Location: &ufspb.Location{Zone: ufspb.Zone_ZONE_AT1}}, nil
+				},
+			}
+
+			c := &addHost{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV(context.Background(), mockClient)
+			assert.That(t, err, should.ErrLike("'prototype' is required"))
+		})
+
+		t.Run("parse csv - mismatched header", func(t *ftt.Test) {
+			content := []byte("invalid,header\nvalue1,value2\n")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			c := &addHost{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV(context.Background(), nil)
+			assert.That(t, err, should.ErrLike("Unexpected header invalid"))
+		})
+
+		t.Run("parse csv - invalid value", func(t *ftt.Test) {
+			content := []byte("hostname,machinename,vlanname,nicname,ip,switchname,switchport,deploymentticket,prototype,osversion,vmcapacity,usbhub,biosversion,kernelversion,tags\n" +
+				"host-1,machine-1,,,,,,,prototype-1,,,invalid,,,")
+			tmpfile, err := os.CreateTemp("", "test*.csv")
+			assert.NoErr(t, err)
+			defer os.Remove(tmpfile.Name())
+			_, err = tmpfile.Write(content)
+			assert.NoErr(t, err)
+			err = tmpfile.Close()
+			assert.NoErr(t, err)
+
+			mockClient := &mockFleetClient{
+				GetMachineFunc: func(ctx context.Context, in *ufsAPI.GetMachineRequest, opts ...grpc.CallOption) (*ufspb.Machine, error) {
+					return &ufspb.Machine{Location: &ufspb.Location{Zone: ufspb.Zone_ZONE_AT1}}, nil
+				},
+			}
+
+			c := &addHost{newSpecsFile: tmpfile.Name()}
+			_, err = c.parseMCSV(context.Background(), mockClient)
+			assert.That(t, err, should.ErrLike("Invalid 'usbhub' value"))
 		})
 	})
 }
