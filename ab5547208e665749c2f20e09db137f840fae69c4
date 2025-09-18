@@ -39,6 +39,30 @@
       },
       "revId": "ab5547208e665749c2f20e09db137f840fae69c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d8f85f_ca9cadce",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-18T18:31:32Z",
+      "side": 1,
+      "message": "Done. This is what it looks like now:\n```\n$ shivas add adm -f \u003cfile\u003e\nadd: failed to parse CSV file: error in line 2. \u0027name\u0027 is required\n```",
+      "parentUuid": "1a104ced_c7fb6d8f",
+      "range": {
+        "startLine": 362,
+        "startChar": 29,
+        "endLine": 362,
+        "endChar": 30
+      },
+      "revId": "ab5547208e665749c2f20e09db137f840fae69c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
