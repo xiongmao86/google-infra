@@ -46,6 +46,30 @@
       },
       "revId": "8286114361a88435db667962063fa4381a5d4c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415222c1_b21bc759",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-19T20:44:07Z",
+      "side": 1,
+      "message": "AFAIK re-runs are handled at CTP level. I am not sure how this will reflect in the tree though 😊",
+      "parentUuid": "ba1934d4_cdbbb278",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "8286114361a88435db667962063fa4381a5d4c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
