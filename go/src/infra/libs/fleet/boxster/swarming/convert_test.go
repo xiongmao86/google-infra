@@ -25,12 +25,12 @@ import (
 // but should not affect the functionality of the library as the protos will be
 // directly unmarshaled from the datastore instead of a string representation.
 
-func parseDutAttribute(t *ftt.Test, protoText string) api.DutAttribute {
+func parseDutAttribute(t *ftt.Test, protoText string) *api.DutAttribute {
 	var da api.DutAttribute
 	if err := jsonpb.UnmarshalString(protoText, &da); err != nil {
 		t.Fatalf("Error unmarshalling example text: %s", err)
 	}
-	return da
+	return &da
 }
 
 func TestConvertAll(t *testing.T) {
@@ -70,7 +70,7 @@ func TestConvertAll(t *testing.T) {
 			"attr-model":  {"Test"},
 			"label-model": {"Test"},
 		}
-		got, err := ConvertAll(&da, &fc)
+		got, err := ConvertAll(da, &fc)
 		if err != nil {
 			t.Fatalf("ConvertAll failed: %s", err)
 		}
@@ -96,7 +96,7 @@ func TestConvertAll(t *testing.T) {
       }
     }`
 		da := parseDutAttribute(&ftt.Test{T: t}, daText)
-		got, err := ConvertAll(&da, &fc)
+		got, err := ConvertAll(da, &fc)
 		if err == nil {
 			t.Fatalf("ConvertAll passed without failures")
 		}
@@ -127,7 +127,7 @@ func TestConvertAll(t *testing.T) {
 			"hw-wireless":     {"wireless_test1"},
 			"label-wifi_chip": {"wireless_test1"},
 		}
-		got, err := ConvertAll(&da, &fc)
+		got, err := ConvertAll(da, &fc)
 		if err != nil {
 			t.Fatalf("ConvertAll failed: %s", err)
 		}
@@ -158,7 +158,7 @@ func TestConvertAll(t *testing.T) {
 			"hw-storage":    {"storage_test1", "storage_test2", "storage_test3"},
 			"label-storage": {"storage_test1", "storage_test2", "storage_test3"},
 		}
-		got, err := ConvertAll(&da, &fc)
+		got, err := ConvertAll(da, &fc)
 		if err != nil {
 			t.Fatalf("ConvertAll failed: %s", err)
 		}
@@ -184,7 +184,7 @@ func TestConvertAll(t *testing.T) {
 			}
 		}`
 		da := parseDutAttribute(&ftt.Test{T: t}, daText)
-		got, err := ConvertAll(&da, &fc)
+		got, err := ConvertAll(da, &fc)
 		if err == nil {
 			t.Fatalf("ConvertAll passed without failures")
 		}
@@ -274,7 +274,7 @@ func TestGetLabelNames(t *testing.T) {
 	ftt.Run("TestGetLabelNames", t, func(t *ftt.Test) {
 		t.Run("get label names from a normal DutAttribute", func(t *ftt.Test) {
 			da := parseDutAttribute(t, daText)
-			got, err := GetLabelNames(&da)
+			got, err := GetLabelNames(da)
 			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"attr-design", "attr-model", "label-model"}))
@@ -283,7 +283,7 @@ func TestGetLabelNames(t *testing.T) {
 		t.Run("get label names from a DutAttribute with no ID", func(t *ftt.Test) {
 			da := parseDutAttribute(t, daText)
 			da.Id.Value = ""
-			got, err := GetLabelNames(&da)
+			got, err := GetLabelNames(da)
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, got, should.BeNil)
 		})
