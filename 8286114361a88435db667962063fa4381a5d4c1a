@@ -70,6 +70,30 @@
       },
       "revId": "8286114361a88435db667962063fa4381a5d4c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b3d4a3_23888090",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-19T21:41:25Z",
+      "side": 1,
+      "message": "There are various levels of re-runs. This seems to refer to the number of executions at the highest config level (invocation). It is configurable in ATP via TestOptions: https://g3doc.corp.google.com/company/teams/atp/projects/config_v2/reference/config.md#testoptions\n\nHere\u0027s an example tree with multiple runs: https://drive.google.com/file/d/17yWCXUYicOEGdUiF-Cn9jM7YvVzDzk8l/view. Note that all nodes have a run count of 1 besides the top ATP Invocation node\n\nI don\u0027t think this is used by CTP and a run count of 1 should work for CTP invocations",
+      "parentUuid": "415222c1_b21bc759",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "8286114361a88435db667962063fa4381a5d4c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
