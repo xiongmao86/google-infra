@@ -112,7 +112,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 			"--metricsreporter:metrics-folder", logPath, "--max-run-time", maxRuntime,
 		)
 
-		if plan == "platform-enabled-pnp" || plan == "platform-meets-kpi-pnp" || plan == "platform-stressed-pnp" {
+		if strings.HasPrefix(plan, "alpe/platform/") || strings.HasPrefix(plan, "avs/") {
 			cmd = append(cmd, "--enable-partial-download-default-rollout=false")
 			logger.Printf("Disabling partial download rollout for PnP plan '%s'.", plan)
 		} else if testType != "csuite" {
