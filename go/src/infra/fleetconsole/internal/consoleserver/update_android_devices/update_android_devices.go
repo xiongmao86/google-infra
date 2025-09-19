@@ -17,12 +17,12 @@ import (
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
 
-func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_pubsub.MonitoredRecord) (err error) {
+func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_pubsub.MonitoredRecord, isProd bool) (err error) {
 	if labResource.HostEntry == nil || labResource.HostEntry.Identifier == nil {
 		logging.Warningf(ctx, "invalid lab resource: host or identifier is nil")
 		return nil
 	}
-	host, devices := parseHostAndDevice(ctx, labResource)
+	host, devices := parseHostAndDevice(ctx, labResource, isProd)
 	// devices can be nil if there are no devices
 	if host == nil {
 		logging.Warningf(ctx, "Skipping host, labResource: %v", labResource)
@@ -53,7 +53,7 @@ type host struct {
 	state     string
 }
 
-func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord) (*host, []*androiddevicedb.DeviceDAO) {
+func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord, isProd bool) (*host, []*androiddevicedb.DeviceDAO) {
 	hostname := labResource.HostEntry.Identifier["host_name"]
 	var hostGroup []string
 	for _, attr := range labResource.HostEntry.Attribute {
@@ -61,8 +61,14 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			hostGroup = append(hostGroup, attr.Value)
 		}
 	}
-	if hostname == "" || len(hostGroup) == 0 {
-		return nil, nil
+	if isProd {
+		if hostname == "" || len(hostGroup) == 0 {
+			return nil, nil
+		}
+	} else {
+		if hostname == "" {
+			return nil, nil
+		}
 	}
 
 	hostState := "" //TODO (pietroscutta): parse the state into an enum
