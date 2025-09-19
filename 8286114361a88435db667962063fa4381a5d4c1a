@@ -22,6 +22,30 @@
       },
       "revId": "8286114361a88435db667962063fa4381a5d4c1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1934d4_cdbbb278",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-19T18:28:41Z",
+      "side": 1,
+      "message": "This is just used as an indicator that child runs are present. See [docs](http://google3/wireless/android/busytown/proto/test_result2.proto;l\u003d247;rcl\u003d777981664)\n\nI think we currently don\u0027t support multiple runs so we can set it as \"1\". @srinivashegde@google.com, is this correct?",
+      "parentUuid": "47ef7810_a99e070b",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 14
+      },
+      "revId": "8286114361a88435db667962063fa4381a5d4c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
