@@ -116,8 +116,14 @@ func (c *getKVM) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
-	return utils.PrintEntities(ctx, ic, res, utils.PrintKVMsJSON, printKVMFull, printKVMNormal,
-		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
+	if len(res) == 0 {
+		return nil
+	}
+	if c.keysOnly {
+		utils.PrintTSVKVMs(res, nil, true)
+		return nil
+	}
+	return printKVMS(ctx, ic, res, c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv())
 }
 
 func (c *getKVM) formatFilters() []string {
@@ -137,7 +143,7 @@ func (c *getKVM) getSingle(ctx context.Context, ic ufsAPI.FleetClient, name stri
 	})
 }
 
-func printKVMFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Message, tsv bool) error {
+func printKVMS(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Message, json, emit, full, tsv bool) error {
 	kvms := make([]*ufspb.KVM, len(msgs))
 	names := make([]string, len(msgs))
 	for i, r := range msgs {
@@ -152,24 +158,27 @@ func printKVMFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Messa
 	for _, d := range res.GetDhcpConfigs() {
 		dhcpMap[d.GetHostname()] = d
 	}
-	if tsv {
-		for _, kvm := range kvms {
-			utils.PrintTSVKVMFull(kvm, dhcpMap[kvm.GetName()])
+	if json {
+		utils.PrintKVMsJSON(msgs, dhcpMap, emit)
+		return nil
+	}
+	if full {
+		if tsv {
+			for _, kvm := range kvms {
+				utils.PrintTSVKVMFull(kvm, dhcpMap[kvm.GetName()])
+			}
+			return nil
 		}
+		utils.PrintTitle(utils.KvmFullTitle)
+		utils.PrintKVMFull(kvms, dhcpMap)
 		return nil
 	}
-	utils.PrintTitle(utils.KvmFullTitle)
-	utils.PrintKVMFull(kvms, dhcpMap)
-	return nil
-}
-
-func printKVMNormal(kvms []proto.Message, tsv, keysOnly bool) error {
 	if tsv {
-		utils.PrintTSVKVMs(kvms, keysOnly)
-		return nil
+		utils.PrintTSVKVMs(msgs, dhcpMap, false)
+	} else {
+		utils.PrintTableTitle(utils.KvmTitle, false, false)
+		utils.PrintKVMs(msgs, dhcpMap, false)
 	}
-	utils.PrintTableTitle(utils.KvmTitle, tsv, keysOnly)
-	utils.PrintKVMs(kvms, keysOnly)
 	return nil
 }
 
