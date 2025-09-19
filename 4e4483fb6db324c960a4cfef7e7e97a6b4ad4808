@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bca53cd_dda40afb",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-19T10:12:13Z",
+      "side": 1,
+      "message": "I think `parse` is not exactly accurate here\n\n```suggestion\nfunc handleErrors(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) error {\n```",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 16
+      },
+      "revId": "4e4483fb6db324c960a4cfef7e7e97a6b4ad4808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

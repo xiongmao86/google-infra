@@ -46,6 +46,30 @@
       },
       "revId": "4eafe2114d80cbbbeebbb15571871f792bcd0aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea41edbd_75459746",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-09-19T10:12:13Z",
+      "side": 1,
+      "message": "ohh that\u0027s a great finding then! Thank you for that! One nit for the future, it\u0027s nice to have such things documented in the code well with some comments",
+      "parentUuid": "341c3d97_2c6f25bc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4eafe2114d80cbbbeebbb15571871f792bcd0aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
