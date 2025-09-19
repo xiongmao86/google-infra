@@ -442,12 +442,12 @@ func createTrRequest(ctx context.Context, solverData *middleOutData, testCases [
 	if err != nil {
 		return &data.TrRequest{}, err
 	}
-	newReq := *solverData.flatHWUUIDMap[hwHash].req
+	newReq := proto.Clone(solverData.flatHWUUIDMap[hwHash].req).(*api.SchedulingUnitOptions)
 	newReq.PublishKeys = mergedPublishKeys
 
 	trReq := &data.TrRequest{
 		Req:    solverData.flatHWUUIDMap[hwHash].oldReq,
-		NewReq: &newReq,
+		NewReq: newReq,
 		Tcs:    testCaseIds,
 		DevicesInfo: &data.DevicesInfo{LabDevicesCount: solverData.flatHWUUIDMap[hwHash].labLoading.staticBotCount,
 			Dims: solverData.flatHWUUIDMap[hwHash].dimsExcludingReady,
