@@ -17,7 +17,7 @@ import (
 // Maybe this shouldn't be part of FleetConsoleFrontend
 func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, req *fleetconsolerpc.UpdateAndroidDevicesRequest) (_ *fleetconsolerpc.UpdateAndroidDevicesResponse, err error) {
 	db := sqldb.MustGetDB(ctx)
-	err = updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host)
+	err = updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host, frontend.IsProdEnvironment())
 	if err != nil {
 		return nil, err
 	}
