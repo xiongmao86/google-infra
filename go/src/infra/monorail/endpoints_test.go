@@ -25,8 +25,8 @@ func TestEndpointsInsertIssue(t *testing.T) {
 		ctx := context.Background()
 
 		t.Run("Insert issue request succeeds", func(t *ftt.Test) {
-			req := &InsertIssueRequest{
-				Issue: &Issue{
+			makeIssue := func() *Issue {
+				return &Issue{
 					Summary:     "Write tests for monorail client",
 					Author:      &AtomPerson{Name: "seanmccullough@chromium.org"},
 					Owner:       &AtomPerson{Name: "nodir@chromium.org"},
@@ -36,13 +36,16 @@ func TestEndpointsInsertIssue(t *testing.T) {
 					Components:  []string{"Infra"},
 					Labels:      []string{"M-53"},
 					ProjectId:   "chromium",
-				},
+				}
+			}
+
+			req := &InsertIssueRequest{
+				Issue: makeIssue(),
 			}
 
 			res := &InsertIssueResponse{
-				Issue: &Issue{},
+				Issue: makeIssue(),
 			}
-			*res.Issue = *req.Issue
 			res.Issue.Id = 1
 
 			var insertIssueServer = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
