@@ -14,7 +14,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -38,7 +37,6 @@ const (
 )
 
 func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, req *fleetconsolerpc.ScheduleAutorepairRequest) (_ *fleetconsolerpc.ScheduleAutorepairResponse, err error) {
-	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	if len(req.UnitNames) == 0 {
 		return nil, errors.Fmt("at least one unit name is required")
 	}
