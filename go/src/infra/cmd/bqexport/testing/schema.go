@@ -13,7 +13,7 @@ import (
 )
 
 // TestSchemaTable is a schema table used for testing.
-var TestSchemaTable = tabledef.TableDef{
+var TestSchemaTable = &tabledef.TableDef{
 	DatasetId:                  "dataset_id",
 	Description:                "Table Def Description",
 	TableId:                    "table_id",

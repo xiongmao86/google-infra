@@ -47,7 +47,7 @@ func TestBQExport(t *testing.T) {
 
 	testOutPath := filepath.Join(testOutDir, "golden.gen.go")
 	if *genFlag {
-		if err := Export(c, &bq.TestSchemaTable, packageName, structName, testOutPath); err != nil {
+		if err := Export(c, bq.TestSchemaTable, packageName, structName, testOutPath); err != nil {
 			t.Fatalf("failed to regenerate golden path: %s", err)
 		}
 		return
@@ -56,7 +56,7 @@ func TestBQExport(t *testing.T) {
 	var gen []byte
 	err := withTempDir(func(tdir string) error {
 		outPath := filepath.Join(tdir, "test_output.gen.go")
-		if err := Export(c, &bq.TestSchemaTable, packageName, structName, outPath); err != nil {
+		if err := Export(c, bq.TestSchemaTable, packageName, structName, outPath); err != nil {
 			return err
 		}
 
