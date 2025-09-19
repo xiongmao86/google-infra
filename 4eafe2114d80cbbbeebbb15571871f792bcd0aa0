@@ -22,6 +22,30 @@
       },
       "revId": "4eafe2114d80cbbbeebbb15571871f792bcd0aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341c3d97_2c6f25bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-09-19T08:07:42Z",
+      "side": 1,
+      "message": "This is strictly for handling errors, it doesn\u0027t touch the actual data. As far as I can tell this is the function responsible for properly tagging errors with the right error code and for logging internal (5xx) errors.\nAs far as I can tell endpoints that don\u0027t have it are not reporting errors, for example I cannot find any errors related to `ListResourceRequests`.",
+      "parentUuid": "f072f669_e4fd2349",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "4eafe2114d80cbbbeebbb15571871f792bcd0aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
