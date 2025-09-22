@@ -16,6 +16,23 @@
       "message": "This library builds correctly.\n\nIt is a pretty straightforward `cmake` build that I cribbed from elsewhere.",
       "revId": "8065a5c738568eace3bfdc6289119e1c173452d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de3994e_de5208c8",
+        "filename": "3pp/libyajl/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-22T22:44:03Z",
+      "side": 1,
+      "message": "I\u0027m not actually specifying an actual version of this library anywhere.\n\nI am assuming that there is some magic to scan all the tags and pick the latest version.",
+      "revId": "8065a5c738568eace3bfdc6289119e1c173452d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
