@@ -23,14 +23,8 @@ const SSHUser = "root"
 // SSHPort the port of DUT
 const SSHPort = "22"
 
-// ConnectionTimeout timeout of connection
-const ConnectionTimeout = time.Second * 30
-
-// SSHRetryDelay retry delay of ssh
-const SSHRetryDelay = time.Millisecond * 300
-
-// SSHMaxRetry the retry time
-const SSHMaxRetry = 1
+// Timeout the maximum timeout of running a command via SSH or ADB
+const Timeout = time.Second * 10
 
 // VPDKeySerialNumber VPD key for serial number
 const VPDKeySerialNumber = "serial_number"
