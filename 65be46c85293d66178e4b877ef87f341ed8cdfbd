@@ -52,6 +52,24 @@
       "parentUuid": "50e42f22_cdba2b44",
       "revId": "65be46c85293d66178e4b877ef87f341ed8cdfbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846b2ecf_420e9504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-09-22T22:09:46Z",
+      "side": 1,
+      "message": "Doing full removal, sending through CQ+1 first",
+      "parentUuid": "65a046e2_f8c4ffe8",
+      "revId": "65be46c85293d66178e4b877ef87f341ed8cdfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
