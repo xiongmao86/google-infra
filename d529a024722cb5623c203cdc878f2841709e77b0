@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09abe0e2_0b78ec3e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/kvm/get_kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-22T14:45:20Z",
+      "side": 1,
+      "message": "Nit: For readability, perhaps this would better?\n\n```\nif json {\n    // ...\n} else if tsv {\n    if full {\n    } else {\n    }\n} else {\n    if full {\n    } else {\n    }\n}\nreturn nil\n```",
+      "revId": "d529a024722cb5623c203cdc878f2841709e77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa258c53_b9fc4b9f",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-22T14:45:20Z",
+      "side": 1,
+      "message": "Nit: Please move this above the loop.",
+      "revId": "d529a024722cb5623c203cdc878f2841709e77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
