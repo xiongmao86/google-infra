@@ -90,6 +90,10 @@ func main() {
 	backgroundTasks := task.NewBackgroundTasks(ctx, time.Hour*24)
 	defer backgroundTasks.Stop()
 
+	if err := exec.Command("adb", "start-server").Run(); err != nil {
+		logging.Errorf(ctx, "can't start adb server: %v", err)
+	}
+
 	server := rpc_services.New(
 		false,
 		buildService,
