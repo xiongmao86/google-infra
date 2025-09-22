@@ -54,6 +54,44 @@ type ADBClient struct {
 	adbPath     string
 }
 
+func logCurrentProcessMountNamespace() {
+	mntNs, err := os.Readlink("/proc/self/ns/mnt")
+	if err != nil {
+		log.Printf("could not read mount namespace for current process: %v", err)
+		return
+	}
+	log.Printf("mount namespace for cros-dut: %s", mntNs)
+}
+
+func logAdbServerMountNamespace() {
+	// Find adb server process
+	output, err := exec.Command("pgrep", "-f", "adb.*fork-server").Output()
+	if err != nil {
+		// pgrep returns 1 if no processes matched.
+		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
+			log.Printf("adb server process not found.")
+		} else {
+			log.Printf("could not find adb server process with pgrep: %v", err)
+		}
+		return
+	}
+	pidsStr := strings.TrimSpace(string(output))
+	pids := strings.Split(pidsStr, "\n")
+	if len(pids) == 0 || pids[0] == "" {
+		log.Printf("adb server process not found")
+		return
+	}
+
+	for _, pidStr := range pids {
+		mntNs, err := os.Readlink(fmt.Sprintf("/proc/%s/ns/mnt", pidStr))
+		if err != nil {
+			log.Printf("could not read mount namespace for adb server (pid %s): %v", pidStr, err)
+			continue
+		}
+		log.Printf("mount namespace for adb server (pid %s): %s", pidStr, mntNs)
+	}
+}
+
 // connectWithRetry will attempt to connect to the specified target. It will
 // retry a few times if the connection fails.
 // TODO(b/443783977) - Switch over to using adb_cmds.go
@@ -61,6 +99,11 @@ func connectWithRetry(parentCtx context.Context, adbPath string, target string) 
 	var err error
 	var output []byte
 	connected := false
+
+	log.Printf("Checking mount namespaces before adb connect...")
+	logCurrentProcessMountNamespace()
+	logAdbServerMountNamespace()
+
 	// b/440104091: The unix socket for what ever reason takes a bit of time
 	// to get started. This can cause `adb connect` to fail if the `adbd` is
 	// already running. If we see a failure, we retry a few times.
@@ -94,11 +137,16 @@ func connectWithRetry(parentCtx context.Context, adbPath string, target string) 
 	}
 
 	if !connected {
+		log.Printf("adb connect failed, checking mount namespaces...")
+		logAdbServerMountNamespace()
 		if err != nil {
 			return fmt.Errorf("adb connect failed after retries with error: %w. Last output: %s", err, string(output))
 		}
 		return fmt.Errorf("adb connect failed after retries. Last output: %s", string(output))
 	}
+
+	log.Printf("adb connect succeeded, checking mount namespaces...")
+	logAdbServerMountNamespace()
 	return nil
 }
 
