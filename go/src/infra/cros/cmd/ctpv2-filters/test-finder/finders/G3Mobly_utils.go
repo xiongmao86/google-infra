@@ -5,6 +5,7 @@
 package finders
 
 import (
+	"fmt"
 	"encoding/json"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -20,7 +21,7 @@ type ExtraInfo struct {
 	ExecutableName string `json:"executable_name"`
 }
 
-func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
+func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata, error) {
 	var testInfoList []TestInfo
 
 	for _, srcInfo := range src {
@@ -28,7 +29,7 @@ func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		err := json.Unmarshal(srcInfo, &testInfoListLocal)
 		testInfoList = append(testInfoList, testInfoListLocal...)
 		if err != nil {
-			return nil
+			return nil, fmt.Errorf("Failed to translate g3 src to metadata: %w", err)
 		}
 	}
 
@@ -36,7 +37,7 @@ func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		tc := createTestCaseFromTestInfo(testInfo)
 		metaData = append(metaData, tc)
 	}
-	return metaData
+	return metaData, nil
 }
 
 func createTestCaseFromTestInfo(testInfo TestInfo) *api.TestCaseMetadata {
