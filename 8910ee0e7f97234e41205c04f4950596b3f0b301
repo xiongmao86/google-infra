@@ -16,6 +16,29 @@
       "message": "Gonna let Aziz take this one over since I don\u0027t know a lot about middle out. It\u0027s probably fine but maybe there\u0027s some case that this breaks.",
       "revId": "8910ee0e7f97234e41205c04f4950596b3f0b301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bebf0bc_0599668f",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-09-22T16:00:41Z",
+      "side": 1,
+      "message": "middle out is in the critical path and performance regression is a concern everytime we change code here. Are we certain that proto.Clone would not cause any performance regression?",
+      "range": {
+        "startLine": 445,
+        "startChar": 11,
+        "endLine": 445,
+        "endChar": 89
+      },
+      "revId": "8910ee0e7f97234e41205c04f4950596b3f0b301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
