@@ -22,6 +22,30 @@
       },
       "revId": "62d3dc5d6189754114ff4d05f5751e6122fc7f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e47108_f470a3ae",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1397218
+      },
+      "writtenOn": "2025-09-22T12:04:24Z",
+      "side": 1,
+      "message": "Yes, this is correct. A plan name aka TF config must be provided for AOSP TF launcher run command. Using generic one i.e. `avs-common` and rely only on `--plan` value is just not enough to limit the execution scope just to tests included in a given testplan.",
+      "parentUuid": "59732834_d519c354",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "62d3dc5d6189754114ff4d05f5751e6122fc7f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
