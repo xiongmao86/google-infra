@@ -11,13 +11,14 @@ import (
 )
 
 type TestInfo struct {
-	Name      string      `json:"name"`
-	Tags      []string    `json:"tags"`
-	ExtraInfo []ExtraInfo `json:"extra_info"`
+	Name      string    `json:"name"`
+	Tags      []string  `json:"tags"`
+	ExtraInfo ExtraInfo `json:"extra_info"`
 }
 
 type ExtraInfo struct {
 	ExecutableName string `json:"executable_name"`
+	ModuleName     string `json:"module_name"`
 }
 
 func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
