@@ -39,6 +39,30 @@
       },
       "revId": "8910ee0e7f97234e41205c04f4950596b3f0b301",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598dfea1_4cc84982",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/middle_out_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-22T20:49:42Z",
+      "side": 1,
+      "message": "Without a benchmark, I can\u0027t say with certainty that this change won\u0027t cause a performance regression, but I think it\u0027s very unlikely.\n\nThat being said, the code as written before `newReq :\u003d *solverData.flatHWUUIDMap[hwHash].req` looks like an attempt to perform a deep copy on a proto message. It doesn\u0027t actually do that because repeated fields are arrays which will not get copied.\n\nAnyway, here\u0027s why I think this change is unlikely to cause a performance regression.\n\n```\nmessage SchedulingUnitOptions {\n  repeated SchedulingUnit scheduling_units \u003d 1;\n  enum State {\n    REQUIRED \u003d 0;\n    OPTIONAL \u003d 1;\n    PREFERRED \u003d 2;\n    BANNED \u003d 3;\n    ONEOF \u003d 4;\n  }\n  State state \u003d 6;\n  repeated PublishKey publish_keys \u003d 7;\n}\n```\n\n```\nmessage PublishKey {\n  string subject \u003d 1;\n  map\u003cstring, string\u003e key_values \u003d 2;\n}\n```\n\nThe protos involved here seem fairly small and not that deeply nested.\n\nMy only real concern is how long the `publish_keys` field can be and how big the `key_values` maps can be, but they would have to be absolutely enormous for the performance impact to be noticeable.",
+      "parentUuid": "0bebf0bc_0599668f",
+      "range": {
+        "startLine": 445,
+        "startChar": 11,
+        "endLine": 445,
+        "endChar": 89
+      },
+      "revId": "8910ee0e7f97234e41205c04f4950596b3f0b301",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
