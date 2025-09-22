@@ -34,6 +34,24 @@
       "parentUuid": "2fb16c45_f11a8d0f",
       "revId": "65be46c85293d66178e4b877ef87f341ed8cdfbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a046e2_f8c4ffe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-22T20:57:26Z",
+      "side": 1,
+      "message": "I think all you need to do really is just remove the .yaml which builds the package as a part of the CQ/postsubmit process. After that then yeah the CIPD just needs to be cleaned up so people cant fetch the binary, even though i don\u0027t think anyone would need to.\n\nhttp://cs/h/chromium/infra/infra_superproject/+/main:infra/build/packages/phosphorus.yaml",
+      "parentUuid": "50e42f22_cdba2b44",
+      "revId": "65be46c85293d66178e4b877ef87f341ed8cdfbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
