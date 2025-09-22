@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/docker"
 	"go.chromium.org/infra/cros/satlab/common/services/ufs"
 	"go.chromium.org/infra/cros/satlab/common/site"
+	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 	"go.chromium.org/infra/cros/satlab/common/utils/misc"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
 	ufslab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
@@ -256,27 +257,22 @@ func (s *SatlabRpcServiceServer) Testlab(ctx context.Context, in *pb.TestlabRequ
 		constants.CCDStatusCommand,
 	)
 
-	var res string
-	if s.dutService.CheckAndroidDesktop(ctx, in.GetIpAddress()) {
-		r, err := s.dutService.RunADBShellCommandOnIP(ctx, in.GetIpAddress(), cmd)
-		if err != nil {
-			return nil, err
-		}
-		res = r
-	} else {
-		r, err := s.dutService.RunCommandOnIP(ctx, in.IpAddress, cmd)
-		if err != nil {
-			return nil, err
-		}
-		if r.Error != nil {
-			return nil, r.Error
-		}
-		res = r.Value
+	connector, err := executor.NewDeviceConnector(ctx, in.GetIpAddress())
+	if err != nil {
+		return nil, err
+	}
+	defer connector.Close()
+
+	ctxWithTimeout, cancel := context.WithTimeout(ctx, constants.Timeout)
+	defer cancel()
+	out, err := connector.RunCommand(ctxWithTimeout, cmd)
+	if err != nil {
+		return nil, err
 	}
 
-	hexVal, err := strconv.ParseUint(strings.TrimSpace(res), 0, 64)
+	hexVal, err := strconv.ParseUint(strings.TrimSpace(string(out)), 0, 64)
 	if err != nil {
-		return nil, fmt.Errorf("testlab: failed to parse hex value: %s", res)
+		return nil, fmt.Errorf("testlab: failed to parse hex value: %s", out)
 	}
 
 	return &pb.TestlabResponse{
