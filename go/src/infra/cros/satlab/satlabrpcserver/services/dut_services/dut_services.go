@@ -7,6 +7,7 @@ import (
 	"context"
 
 	"go.chromium.org/infra/cros/satlab/common/enumeration"
+	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/models"
 )
 
@@ -18,8 +19,8 @@ type Device struct {
 	IsPingable   bool
 	HasTestImage bool
 	HasADImage   bool
-	ServoSerial  string
-	CCDStatus    string
+
+	Executor executor.IDeviceExecutor
 }
 
 // IDUTServices provides the services that regulate the DUTs.

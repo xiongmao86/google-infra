@@ -24,7 +24,7 @@ const SSHUser = "root"
 const SSHPort = "22"
 
 // ConnectionTimeout timeout of connection
-const ConnectionTimeout = time.Second * 30
+const ConnectionTimeout = time.Second * 5
 
 // SSHRetryDelay retry delay of ssh
 const SSHRetryDelay = time.Millisecond * 300
