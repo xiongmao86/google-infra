@@ -4,8 +4,23 @@
 
 package queryutils
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 func ToPostgresArrayString(values []string) string {
-	return "{" + strings.Join(values, ", ") + "}"
+	if len(values) == 0 {
+		return "{}"
+	}
+	var b strings.Builder
+	b.WriteString("{")
+	for i, v := range values {
+		if i > 0 {
+			b.WriteString(", ")
+		}
+		b.WriteString(fmt.Sprintf("\"%s\"", strings.ReplaceAll(v, "\"", "\\\"")))
+	}
+	b.WriteString("}")
+	return b.String()
 }
