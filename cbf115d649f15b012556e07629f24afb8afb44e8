@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d51bec_6396cf41",
+        "filename": "go/src/infra/cmd/bqexport/test_data/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-09-22T02:17:04Z",
+      "side": 1,
+      "message": "fyi: google.golang.org/protobuf/proto has proto.CloneOf\n\nhttps://pkg.go.dev/google.golang.org/protobuf/proto#CloneOf",
+      "revId": "cbf115d649f15b012556e07629f24afb8afb44e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
