@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083d8436_b6a3f0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-09-22T21:21:21Z",
+      "side": 1,
+      "message": "I haven\u0027t successfully led-tested a full provisioning build with this change -- but I\u0027ve confirmed that this change is **not** the reason for failure. The issue is somewhere with how we\u0027re handling AVB metadata, which is already merged. When I disable verity and run the same logic, the DUT boots no problem.\n\nIt will be easier to test and debug if we can merge this change first, since I\u0027m confident that this change is correct. Does that sound ok to you, Julio?",
+      "revId": "5a19b900bcbfa793522ad16fc351ae8659758de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
