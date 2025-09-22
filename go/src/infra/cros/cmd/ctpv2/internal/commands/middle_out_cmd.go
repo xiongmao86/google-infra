@@ -1180,6 +1180,13 @@ func CreateDims(ctx context.Context, hwInfo *hwInfo, pool string, readycheck boo
 		dims = append(dims, fmt.Sprintf("label-pool:%s", pool))
 	}
 
+	// If readiness does not matter, remove any label-servo_state reference.
+	if !readycheck {
+		dims = slices.DeleteFunc(dims, func(dim string) bool {
+			return strings.Contains(dim, "label-servo_state")
+		})
+	}
+
 	return dims
 }
 
