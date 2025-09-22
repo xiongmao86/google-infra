@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacb9f0e_0f629597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-22T19:57:36Z",
+      "side": 1,
+      "message": "We\u0027ve had some bot death issues lately and i think this may be the cause. this logcat sidecar can add a huge load to the system. I added it awhile back but i don\u0027t believe it has ever gotten any use.",
+      "revId": "8a718b4edc7741530f4cef27abdb63c70ef342be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
