@@ -14,14 +14,15 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"time"
 
+	"go.chromium.org/infra/cros/satlab/common/utils/collection"
 	"golang.org/x/crypto/ssh"
 
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/cros/satlab/common/enumeration"
 	"go.chromium.org/infra/cros/satlab/common/paths"
-	"go.chromium.org/infra/cros/satlab/common/utils/collection"
 	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/models"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
@@ -29,7 +30,7 @@ import (
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
 )
 
-const unknownCCDStatus = "Unknown"
+const UnknownCCDStatus = "Unknown"
 
 type ListFirmwareCommandResponse struct {
 	FwId     string                         `json:"fwid"`
@@ -253,50 +254,84 @@ func (d *DUTServicesImpl) pingDUTs(ctx context.Context, potentialIPs []string) (
 	return activeIPs, nil
 }
 
+const timeout = time.Second * 3
+
 // GetConnectedIPs get the connected IPs from `dnsmasq.lease`
 // and then check the IPs are alive.
 func (d *DUTServicesImpl) GetConnectedIPs(ctx context.Context) ([]Device, error) {
 	// This will list all IPs from a leases file
+	now := time.Now()
 	ipToMACMap, err := d.fetchLeasesFile()
+	logging.Infof(ctx, "fetch leasees file took %v", time.Since(now))
 	if err != nil {
 		return []Device{}, err
 	}
 
 	// Try to ping the IPs and get the active IPs
-	potentialIPs := []string{}
+	now = time.Now()
+	var potentialIPs []string
 	for IP := range ipToMACMap {
 		potentialIPs = append(potentialIPs, IP)
 	}
 	activeIPs, err := d.pingDUTs(ctx, potentialIPs)
+	logging.Infof(ctx, "ping ips took %v", time.Since(now))
 	if err != nil {
 		return []Device{}, err
 	}
-	inactiveIPs := collection.Subtract(potentialIPs, activeIPs, func(a, b string) bool {
+
+	// ensure adb server is started
+	now = time.Now()
+	if err := exec.Command("adb", "start-server").Run(); err != nil {
+		logging.Errorf(ctx, "can't start adb server: %v", err)
+	}
+	logging.Infof(ctx, "start adb server took %v", time.Since(now))
+
+	var result []Device
+	now = time.Now()
+	var wg sync.WaitGroup
+	for _, addr := range activeIPs {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			c, err := executor.NewDeviceConnector(ctx, addr)
+			if err != nil {
+				logging.Errorf(ctx, "can't establish connection via %s, got an error %s", addr, err.Error())
+				result = append(result, Device{
+					IP:         addr,
+					IsPingable: true,
+					MACAddress: ipToMACMap[addr],
+				})
+				return
+			}
+			if c != nil {
+				logging.Infof(ctx, "connect to %s, platform %s", addr, c.OS())
+			}
+
+			hasTestImage := c.OS() == "chromeOS"
+			hasADImage := c.OS() == "android"
+
+			result = append(result, Device{
+				IP:           addr,
+				IsPingable:   true,
+				MACAddress:   ipToMACMap[addr],
+				HasTestImage: hasTestImage,
+				HasADImage:   hasADImage,
+				Executor:     c,
+			})
+		}()
+	}
+
+	for _, addr := range collection.Subtract(potentialIPs, activeIPs, func(a, b string) bool {
 		return a == b
-	})
-
-	// We need to send a command to make sure ssh connection is avaliable.
-	// Some DUTs can be pingable, but they can't establish the ssh connection.
-	res := d.RunCommandOnIPs(ctx, activeIPs, constants.GrepLSBReleaseCommand)
-
-	result := []Device{}
-	for _, r := range res {
-		macAddress := ipToMACMap[r.IP]
-		hasTestImage := isTestImage(r.Value)
-		// we check the some DUTs which install the stable image but they can
-		// open the ssh connection.
-		var hasAndroidDesktopImage bool
-		if !hasTestImage {
-			hasAndroidDesktopImage = d.CheckAndroidDesktop(ctx, r.IP)
-		}
-		ccdStatus := d.GetCCDStatus(ctx, r.IP, hasAndroidDesktopImage)
-		result = append(result, Device{IP: r.IP, IsPingable: true, HasTestImage: hasTestImage, HasADImage: hasAndroidDesktopImage, MACAddress: macAddress, CCDStatus: ccdStatus})
+	}) {
+		result = append(result, Device{
+			IP:         addr,
+			MACAddress: ipToMACMap[addr],
+		})
 	}
 
-	for _, r := range inactiveIPs {
-		macAddress := ipToMACMap[r]
-		result = append(result, Device{IP: r, IsPingable: false, HasTestImage: false, HasADImage: false, MACAddress: macAddress, CCDStatus: unknownCCDStatus})
-	}
+	wg.Wait()
+	logging.Infof(ctx, "create ips connection took %v", time.Since(now))
 
 	return result, nil
 }
@@ -440,38 +475,47 @@ func (d *DUTServicesImpl) RunADBShellCommandOnIP(ctx context.Context, IP string,
 // GetCCDStatus gets the CCD status from the given IP address. If it the command return empty string,
 // we set it `Unknown` status.
 func (d *DUTServicesImpl) GetCCDStatus(ctx context.Context, address string, hasAndroidDesktopImage bool) string {
+	now := time.Now()
 	var output string
 	if hasAndroidDesktopImage {
 		out, err := d.RunADBShellCommandOnIP(ctx, address, constants.CCDStatusCommand)
 		if err != nil {
-			return unknownCCDStatus
+			return UnknownCCDStatus
 		}
 		output = out
 	} else {
 		res, err := d.RunCommandOnIP(ctx, address, constants.CCDStatusCommand)
 		if err != nil || res.Error != nil {
-			return unknownCCDStatus
+			return UnknownCCDStatus
 		}
 		output = res.Value
 	}
 	re := regexp.MustCompile(`State:\s*(\w+)`)
 	match := re.FindStringSubmatch(output)
+	logging.Infof(ctx, "get ccd status took %v", time.Since(now))
 	if len(match) > 1 {
 		return match[1]
 	}
-	return unknownCCDStatus
+	return UnknownCCDStatus
 }
 
 // CheckAndroidDesktop checks if there is Android Desktop installed on the DUT
 func (d *DUTServicesImpl) CheckAndroidDesktop(ctx context.Context, address string) bool {
 	// Add a small timeout here to prevent that waiting for a long time
 	// on running the `adb` command on ChromeOS.
+	now := time.Now()
 	c, cancel := context.WithTimeout(ctx, constants.ConnectionTimeout)
 	defer cancel()
 	out, err := d.RunADBShellCommandOnIP(c, address, "getprop ro.hardware")
+	logging.Infof(ctx, "check android desktop took %v", time.Since(now))
 	if err == nil && strings.Contains(out, "android-desktop") {
 		return true
 	}
+
+	if err != nil {
+		logging.Errorf(ctx, "%s got an error when checking android destkop, %s", address, err.Error())
+	}
+
 	return false
 }
 
@@ -481,4 +525,139 @@ func (d *DUTServicesImpl) IsPingable(ctx context.Context, address string) bool {
 		return true
 	}
 	return false
+}
+
+func GetBoard(ctx context.Context, e executor.IDeviceExecutor) (string, error) {
+	if e == nil {
+		return "", fmt.Errorf("error, executor is empty")
+	}
+
+	if e.OS() == "chromeOS" {
+		out, err := e.RunCommand(ctx, fmt.Sprintf(
+			"%s | grep %s",
+			constants.GrepLSBReleaseCommand,
+			constants.ChromeosReleaseBoard,
+		))
+		if err != nil {
+			logging.Errorf(ctx, "Error executing ssh command: %v", err)
+			return "", err
+		}
+
+		if b, ok := strings.CutPrefix(string(out), constants.ChromeosReleaseBoard); ok {
+			return strings.TrimRight(b, "\n\t"), nil
+		}
+	}
+
+	if e.OS() == "android" {
+		out, err := e.RunCommand(ctx, "getprop ro.product.name")
+		if err != nil {
+			logging.Errorf(ctx, "Error executing adb shell command `ro.product.name` on %s, got an error %v", e.Addr(), err)
+			return "", err
+		}
+		return strings.TrimRight(string(out), "\n\t"), nil
+	}
+
+	return "", fmt.Errorf("error un-support os %s", e.OS())
+}
+
+func GetModel(ctx context.Context, e executor.IDeviceExecutor) (string, error) {
+	if e == nil {
+		return "", fmt.Errorf("error, executor is empty")
+	}
+
+	if e.OS() == "chromeOS" {
+		for _, cmd := range constants.GetModelCommands {
+			out, err := e.RunCommand(ctx, cmd)
+			if err != nil {
+				continue
+			}
+
+			if string(out) != "" {
+				// If we find the model isn't empty then we return it.
+				return strings.TrimRight(string(out), "\n\t"), nil
+			}
+		}
+
+		return "", fmt.Errorf("can't get the model information from these commands %v on %s", constants.GetModelCommands, e.Addr())
+	}
+
+	if e.OS() == "android" {
+		out, err := e.RunCommand(ctx, "getprop vendor.device.product.name")
+		if err != nil {
+			logging.Errorf(ctx, "Error executing adb shell command `vender.device.product.name` on %s, got an error %v", e.Addr(), err)
+			return "", err
+		}
+		return strings.TrimRight(string(out), "\n\t"), nil
+	}
+
+	return "", fmt.Errorf("error un-support os %s", e.OS())
+}
+
+var CCDStatusRegex = regexp.MustCompile(`State:\s*(\w+)`)
+
+func GetCCDStatus(ctx context.Context, e executor.IDeviceExecutor) string {
+	if e == nil {
+		return UnknownCCDStatus
+	}
+
+	var out []byte
+	var err error
+	out, err = e.RunCommand(ctx, constants.CCDStatusCommand)
+	if err != nil {
+		logging.Errorf(ctx, "can't get the ccd status on %s, got an error %v", e.Addr(), err)
+		return UnknownCCDStatus
+	}
+	match := CCDStatusRegex.FindStringSubmatch(string(out))
+	if len(match) > 1 {
+		return match[1]
+	}
+
+	return UnknownCCDStatus
+}
+
+func getGSCSerialAndServoUSBCount(ctx context.Context, e executor.IDeviceExecutor) (*GSCInfo, error) {
+	var gscInfo GSCInfo
+
+	out, err := e.RunCommand(ctx, constants.GetGSCSerialAndServoUSB)
+	if err != nil {
+		logging.Infof(ctx, "command '%s'to get gsc serial and servo usb connector failed on %s: %v", constants.GetGSCSerialAndServoUSB, e.Addr(), err)
+		return nil, err
+	}
+
+	err = json.Unmarshal([]byte(out), &gscInfo)
+	if err != nil {
+		logging.Infof(ctx, "Json decode error while processing gsc serial: %v", err)
+		return nil, err
+	}
+	return &gscInfo, nil
+}
+
+func GetServoSerial(ctx context.Context, e executor.IDeviceExecutor, usbDevices []enumeration.USBDevice) (bool, string, error) {
+	if e == nil {
+		return false, "", fmt.Errorf("can't get the servo serial, the executor is empty")
+	}
+
+	gscServoInfo, err := getGSCSerialAndServoUSBCount(ctx, e)
+	if err != nil {
+		logging.Infof(ctx, "unable to get gsc serial and servo usb count: %v", err)
+		return false, "", err
+	}
+
+	if gscServoInfo.GSCSerial == "" {
+		logging.Infof(ctx, "gsc serial is empty, cannot determine servo serial: %v", err)
+		return false, "", nil
+	}
+
+	// Check if there are any servo connections found
+	if gscServoInfo.ServoUSBCount > 0 {
+		device, err := enumeration.FindServoFromDUT(gscServoInfo.GSCSerial, usbDevices)
+		if err != nil {
+			logging.Infof(ctx, "found servo connection but not detected on cr50/ti50 (serial:%s) port for %s : %v", gscServoInfo.GSCSerial, e.Addr(), err)
+			return true, "", nil
+		}
+		logging.Infof(ctx, "detected servo connection with serial %s: cr50/ti50 (serial:%s) port for %s ", device.Serial, gscServoInfo.GSCSerial, e.Addr())
+		return true, device.Serial, nil
+	}
+
+	return false, "", nil
 }
