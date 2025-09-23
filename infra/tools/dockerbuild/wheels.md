@@ -1579,6 +1579,20 @@ wheel: <
 
 * *universal*
 
+## **binaryornot**
+
+### 0.4.4
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/binaryornot-py2_py3"
+  version: "version:0.4.4"
+>
+```
+
+
+* *universal*
+
 ## **black-py3**
 
 ### 22.12.0
@@ -10382,6 +10396,20 @@ wheel: <
 
 * *universal*
 
+## **python-debian**
+
+### 1.0.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/python-debian-py2_py3"
+  version: "version:1.0.1"
+>
+```
+
+
+* *universal*
+
 ## **python-dotenv-py3**
 
 ### 1.1.1
@@ -10752,6 +10780,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/retrying-py2_py3"
   version: "version:1.3.3"
+>
+```
+
+
+* *universal*
+
+## **reuse**
+
+### 5.1.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/reuse-py2_py3"
+  version: "version:5.1.1"
 >
 ```
 
