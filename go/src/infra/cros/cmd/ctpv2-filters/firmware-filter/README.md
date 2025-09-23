@@ -75,19 +75,15 @@ refreshed automatically every hour.
     [CIPD](https://chrome-infra-packages.appspot.com/p/chromiumos/infra/ctpv2-filters/firmware-filter/linux-amd64).
     This builder is triggered after every commit.
 2.  The CIPD package is tagged `staging` by
-    [ctp-uprev-staging](https://ci.chromium.org/ui/p/chromeos/builders/infra/ctp-uprev-staging)
-    multiple times per day. This same builder also builds the docker container
+    [firmware-uprev-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-staging)
+    [every 30 minutes](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star). This same builder also builds the docker container
     at
     [us-docker.pkg.dev/cros-registry/test-services/firmware-filter](http://us-docker.pkg.dev/cros-registry/test-services/firmware-filter)
-    and labels it `staging`.
+    and labels it `staging_firmware-filter`.
 3.  The CIPD package & docker container is tagged `prod` by
-    [ctp-uprev-prod](https://ci.chromium.org/ui/p/chromeos/builders/infra/ctp-uprev-prod).
-    This is started manually by the
-    [CTP oncall once a week](go/ctp-oncall#releasing-new-versions-to-production-services)
-    following the instructions at go/ctp-release-doc.
-4.  When a Ctpv2 test runs it picks the firmware-filter sha256 sum to use by the
-    `prod` label. If a test is run with Ctpv2 non-prod, it uses the `staging`
-    label instead.
+    [firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod).
+    This is started manually by running the command `bb add "chromeos/infra/firmware-uprev-prod"`.
+4.  When a Ctpv2 test runs it picks the firmware-filter sha256 sum to use by reading from firestore. The docker labels are not used at all.
 
 ## Finding the current prod version
 

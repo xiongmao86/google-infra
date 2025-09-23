@@ -271,19 +271,17 @@ echo SUCCESS
     [CIPD](https://chrome-infra-packages.appspot.com/p/chromiumos/infra/cft/provision/cros-fw-provision/linux-amd64).
     This builder is triggered after every commit.
 2.  The CIPD package is tagged `staging` by
-    [ctp-uprev-staging](https://ci.chromium.org/ui/p/chromeos/builders/infra/ctp-uprev-staging)
-    multiple times per day. This same builder also builds the docker container
+    [firmware-uprev-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-staging)
+    [every 30 minutes](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star). This same builder also builds the docker container
     at
     [us-docker.pkg.dev/cros-registry/test-services/cros-fw-provision](http://us-docker.pkg.dev/cros-registry/test-services/cros-fw-provision)
     and labels it `staging_cros-fw-provision`.
 3.  The CIPD package is tagged `prod` & docker container is tagged
     `prod_cros-fw-provision` by
-    [ctp-uprev-prod](https://ci.chromium.org/ui/p/chromeos/builders/infra/ctp-uprev-prod).
-    This is started manually by the
-    [CTP oncall once a week](go/ctp-oncall#releasing-new-versions-to-production-services)
-    following the instructions at go/ctp-release-doc.
+    [firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod).
+    This is started manually by running the command `bb add "chromeos/infra/firmware-uprev-prod"`.
 4.  When a Ctpv2 test runs it picks the cros-fw-provision sha256 sum to use by
-    the `prod_cros-fw-provision` label. If a test is run with Ctpv2 non-prod, it
+    the `prod_cros-fw-provision` label. If a test is run with [cros_test_platform-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/testplatform/cros_test_platform-staging), it
     uses the `staging_cros-fw-provision` label instead.
 
 ### Finding the current prod version
@@ -291,9 +289,9 @@ echo SUCCESS
 If you want to know, is my change in production yet?
 
 Look at the latest
-[ctp-uprev-prod](https://ci.chromium.org/ui/p/chromeos/builders/infra/ctp-uprev-prod)
-build, and find the `package
-chromiumos/infra/cft/provision/cros-fw-provision/linux-amd64` step.
+[firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod)
+build, and find the `
+` step.
 
 Open the `stdout` of the `apply the "prod" ref of the
 "chromiumos/infra/cft/provision/cros-fw-provision/linux-amd64" package to
