@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 
+from . import api as _api
 DEPS = [
     'recipe_engine/archive',
     'recipe_engine/buildbucket',
@@ -27,3 +28,5 @@ DEPS = [
     'depot_tools/windows_sdk',
     'infra_checkout',
 ]
+
+API = _api.Support3ppApi
