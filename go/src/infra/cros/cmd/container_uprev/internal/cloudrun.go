@@ -48,7 +48,7 @@ func DeployFilterToCloudRun(ctx context.Context, digest, tag string, config *Upr
 	projectTarget := ""
 
 	staleRevisionExpiration := StaleRevisionExpirationStaging
-	if tag == common.LabelProd {
+	if strings.HasPrefix(tag, common.LabelProd) {
 		projectTarget = common.LabelProd
 		staleRevisionExpiration = StaleRevisionExpirationProd
 	} else {
@@ -56,7 +56,7 @@ func DeployFilterToCloudRun(ctx context.Context, digest, tag string, config *Upr
 	}
 	if repo.Project == common.PartnerDockerProject {
 		projectTarget = common.LabelPartner
-		if tag == common.LabelStaging {
+		if strings.HasPrefix(tag, common.LabelStaging) {
 			return nil
 		}
 	}
@@ -76,13 +76,7 @@ func DeployFilterToCloudRun(ctx context.Context, digest, tag string, config *Upr
 		Args:    common.FilterArgs,
 		Port:    common.FilterCloudRunPort,
 		Config:  config.CloudRunConfig,
-	}
-
-	switch tag {
-	case common.LabelProd, common.LabelStaging:
-		// Do nothing.
-	default:
-		container.Tag = tag
+		Tag:     tag,
 	}
 
 	err = cloudrun.DeployToCloudRun(ctx, target, container)
@@ -132,7 +126,7 @@ func RemoveStaleCloudRunRevisions(ctx context.Context, tag string, target *cloud
 						revisionsToRemove = append(revisionsToRemove, resp.Name)
 					}
 				case runpb.Condition_CONDITION_SUCCEEDED:
-					if tag != common.LabelStaging {
+					if !strings.HasPrefix(tag, common.LabelStaging) {
 						continue
 					}
 					// Remove "Active" revisions from staging whose age would

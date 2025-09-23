@@ -8,10 +8,13 @@ import (
 	"bytes"
 	"context"
 	"os/exec"
+	"slices"
 	"strings"
 
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/luciexe/build"
+
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 func DeployToCloudRun(ctx context.Context, target *Target, container *Container) error {
@@ -30,7 +33,9 @@ func DeployToCloudRun(ctx context.Context, target *Target, container *Container)
 	}
 
 	// Ensure traffic is pointed to latest.
-	if container.Tag == "" {
+	if slices.ContainsFunc([]string{common.LabelStaging, common.LabelProd}, func(prefix string) bool {
+		return strings.HasPrefix(container.Tag, prefix)
+	}) {
 		err := EnforceTrafficToLatest(ctx, target)
 		if err != nil {
 			return err
