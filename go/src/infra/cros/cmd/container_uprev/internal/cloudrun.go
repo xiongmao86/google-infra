@@ -76,13 +76,7 @@ func DeployFilterToCloudRun(ctx context.Context, digest, tag string, config *Upr
 		Args:    common.FilterArgs,
 		Port:    common.FilterCloudRunPort,
 		Config:  config.CloudRunConfig,
-	}
-
-	switch tag {
-	case common.LabelProd, common.LabelStaging:
-		// Do nothing.
-	default:
-		container.Tag = tag
+		Tag:     tag,
 	}
 
 	err = cloudrun.DeployToCloudRun(ctx, target, container)
