@@ -46,6 +46,29 @@
       },
       "revId": "62d3dc5d6189754114ff4d05f5751e6122fc7f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3384347_a910d09a",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-09-23T19:32:28Z",
+      "side": 1,
+      "message": "It\u0027s not only Aosp test plan, we also have quite a few internal test plans.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "62d3dc5d6189754114ff4d05f5751e6122fc7f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
