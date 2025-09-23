@@ -16,6 +16,24 @@
       "message": "This problem is a little annoying and I\u0027m not sure how to fix it.\n\nBut the fairly naive thing Just Works for amd64 so let\u0027s go with that for now.",
       "revId": "0f6da17154c4bd9ac9e4edbe91ccc95ba333e5dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4058cd1c_efa565d3",
+        "filename": "3pp/libgpgerror/3pp.pb",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-23T22:54:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f887dc_55ecc320",
+      "revId": "0f6da17154c4bd9ac9e4edbe91ccc95ba333e5dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
