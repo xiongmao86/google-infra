@@ -16,6 +16,24 @@
       "message": "looks like you\u0027re still poking this one",
       "revId": "3b8af9930670b5506cf380b64e178eb29ae7de1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c835b2a3_8c0ffb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-23T17:15:16Z",
+      "side": 1,
+      "message": "Indeed. Autoconf (maybe because we hacked it up to make it relocatable? Still can\u0027t tell) can\u0027t find `AC_MSG_ERROR`, which is causing me no end of pain. That macro isn\u0027t even in `autoconf-archive`, it\u0027s a core macro.\n\nMy latest idea is just to patch in a `./configure` script that I generated myself.",
+      "parentUuid": "6c95bfa5_9beba191",
+      "revId": "3b8af9930670b5506cf380b64e178eb29ae7de1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
