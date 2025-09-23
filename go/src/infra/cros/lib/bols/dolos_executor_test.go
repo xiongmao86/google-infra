@@ -141,3 +141,26 @@ func TestGetDolosVersion(t *testing.T) {
 		t.Errorf("Expected version %q, but got %q", expectedVersion, version)
 	}
 }
+
+func TestUpdateDolosVersion(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	mockExec := newMockCommandExecutor(t)
+	logger := log.New(ioutil.Discard, "", 0)
+	executor := NewBolsExecutor(mockExec, logger)
+
+	uartname := "UART_01234"
+	fwVersion := "1.2.3"
+	expectedVersion := "1.2.3"
+	mockResponse := []byte(`{"version": "1.2.3"}`)
+	mockExec.addResponse("/usr/bin/doloscmd", []string{"update-firmware", "--uartname", uartname, "--firmware_version", fwVersion}, mockResponse)
+
+	version, err := executor.UpdateDolosVersion(ctx, uartname, "", fwVersion)
+	if err != nil {
+		t.Fatalf("UpdateDolosVersion failed: %v", err)
+	}
+
+	if version != expectedVersion {
+		t.Errorf("Expected version %q, but got %q", expectedVersion, version)
+	}
+}

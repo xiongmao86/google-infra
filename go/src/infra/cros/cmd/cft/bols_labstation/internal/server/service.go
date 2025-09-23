@@ -704,8 +704,26 @@ func (s *service) GetDolosVersion(ctx context.Context, req *bols.GetDolosVersion
 
 // UpdateDolosVersion will update the Dolos version if version does
 // not match expected one.
-func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+func (s *service) UpdateDolosVersion(ctx context.Context, req *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
+	currentVersion, err := GetDolosVersion(ctx, &bols.GetDolosVersionRequest{
+		StationId: req.GetStationId(),
+		DolosId: req.GetDolosId(),
+	})
+	if err != nil {
+		s.logger.Printf("failed UpdateDolosVersion because unable to determine current dolos version")
+		return nil, err
+	}
+	expectedVersion := req.GetExpectedVersion()
+	if expectedVersion == "" || expectedVersion == currentVersion{
+		s.logger.Printf("abort UpdateDolosVersion because no new version provided")
+		return &bols.GetDolosVersionResponse{Version: currentVersion}, nil
+	}
+	version, err := s.bolsExecutor.UpdateDolosVersion(ctx, uartname, req.GetExpectedVersion())
+	if err != nil {
+		return nil, err
+	}
+	s.logger.Println("Served GetDolosVersion request successfully")
+	return &bols.UpdateDolosVersionRequest{Version: version}, err
 }
 
 // GetDolosStatus read the status of the Dolos.
