@@ -28,13 +28,14 @@ type G3MoblyFinder struct {
 
 func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonParams *commonlib.CommonFilterParams) ([]*api.TestCaseMetadata, error) {
 	tokenSource := commonParams.AuthHelper.GetTokenSource([]string{}, commonlib.AllPurposeCloudScope)
-	src, err := GetSourceData(context.Background(), "mobly_priv_artifacts/out", option.WithTokenSource(tokenSource))
+	src, err := GetSourceData(context.Background(), log, "mobly_priv_artifacts/out", option.WithTokenSource(tokenSource))
 	if err != nil {
 		log.Println("Unable to fetch data from GCS: ", err)
 	}
 	// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 	// we will translate this into the strict proto format here.
 	metadata := TranslateG3SrcToMetadata(src)
+	log.Println("Looking for test cases in: ", metadata)
 
 	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
@@ -49,6 +50,7 @@ func (ex *G3MoblyFinder) FindTestsAB(commonParams *commonlib.CommonFilterParams)
 	if err != nil {
 		ex.Logger.Println("unable to match test:", err)
 	}
+	ex.Logger.Printf("found matching tests: %v", matchingTests)
 
 	// Translate the TC metadata schema into CTP testplan schema.
 	ctpTestCases := common.TranslateTCMtoCTPTC(matchingTests)
@@ -62,7 +64,7 @@ func NewG3MoblyFinder(ctx context.Context, req *api.InternalTestplan, log *log.L
 	return &G3MoblyFinder{AbstractFinder: absExec}
 }
 
-func GetSourceData(ctx context.Context, gcsBasePath string, clientOpts ...option.ClientOption) ([][]byte, error) {
+func GetSourceData(ctx context.Context, log *log.Logger, gcsBasePath string, clientOpts ...option.ClientOption) ([][]byte, error) {
 	client, err := storage.NewClient(ctx, clientOpts...)
 	if err != nil {
 		return nil, fmt.Errorf("storage.NewClient: %w", err)
@@ -79,6 +81,7 @@ func GetSourceData(ctx context.Context, gcsBasePath string, clientOpts ...option
 	// Currently G3Mobly content is fetched off the latest.
 	// TODO, we probably should expose a way to pass in a desired path to allow repeatability on tests here.
 	newestDir, err := common.FindNewestDirInGcsBucket(ctx, gcsBasePath, bucket, pf)
+	log.Printf("Pulling test metadata from %s/%s", bucketName, newestDir)
 	if err != nil {
 		return nil, err
 	}
