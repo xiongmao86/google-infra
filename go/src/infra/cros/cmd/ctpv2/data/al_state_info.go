@@ -103,7 +103,7 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 	}
 
 	// Determine if all child nodes passed.
-	allPassed := true
+	allFailed := true
 	for _, child := range children {
 		// Recursively call on all children so they can update their statuses
 		err := updateAllNodes(ctx, service, child, errorMsg, errorName)
@@ -111,9 +111,9 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 			return err
 		}
 
-		if !strings.EqualFold(child.GetWorkUnit().State, androidapi.WorkUnitCompleted.String()) {
-			logging.Infof(ctx, "%s-%s: child %s-%s in state %s, allPassed set to FALSE\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
-			allPassed = false
+		if strings.EqualFold(child.GetWorkUnit().State, androidapi.WorkUnitCompleted.String()) {
+			logging.Infof(ctx, "%s-%s: child %s-%s in state %s, allFailed set to FALSE\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, child.GetWorkUnit().Id, child.GetWorkUnit().Name, child.GetWorkUnit().State)
+			allFailed = false
 		}
 	}
 
@@ -127,18 +127,18 @@ func updateAllNodes(ctx context.Context, service *androidapi.Service, head *andr
 	head.SetWorkUnit(refreshedWU)
 
 	// Update the state of the current node based on the child nodes.
-	if allPassed {
-		head.GetWorkUnit().State = common.TaskCompletedState
-		logging.Infof(ctx, "WU %s-%s set as %s, all children passed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
-	} else {
+	if allFailed {
 		head.GetWorkUnit().State = common.TaskErrorState
-		logging.Infof(ctx, "WU %s-%s set as %s, not all children passed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+		logging.Infof(ctx, "WU %s-%s set as %s, all children failed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 		head.GetWorkUnit().DebugInfo = &androidbuildinternal.DebugInfo{
 			ErrorCode:    1,
 			ErrorMessage: "Not all children work units passed",
 			ErrorName:    "Failed Children",
 		}
 		logging.Infof(ctx, "WU %s-%s completed testing in %s status\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
+	} else {
+		head.GetWorkUnit().State = common.TaskCompletedState
+		logging.Infof(ctx, "WU %s-%s set as %s, some children passed\n", head.GetWorkUnit().Id, head.GetWorkUnit().Name, head.GetWorkUnit().State)
 	}
 
 	// Send the WU to the ATP API to be updated.
