@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae957fa_1d7ec05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-23T00:20:49Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "9ec900dc1965b521445f3b7663a063b5cac3fef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6504bcaf_cf5bf4a2",
+        "filename": "go/src/infra/cmd/shivas/cmdhelp/description.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-23T00:20:49Z",
+      "side": 1,
+      "message": "i think it need to be updated.",
+      "range": {
+        "startLine": 2283,
+        "startChar": 0,
+        "endLine": 2283,
+        "endChar": 135
+      },
+      "revId": "9ec900dc1965b521445f3b7663a063b5cac3fef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
