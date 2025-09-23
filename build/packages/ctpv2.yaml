@@ -1,4 +1,4 @@
-package: chromiumos/infra/ctpv2/${platform}
+package: experimental/chromiumos/infra/ctpv2/${platform}
 description: Filtering service responsible for running various filters
  and creating test runner input requests.
 platforms:

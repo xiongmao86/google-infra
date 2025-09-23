@@ -56,6 +56,7 @@ var (
 )
 
 func FetchContainerInfoFromFirestore(ctx context.Context, firestoreDatabaseName, tag, name string, clientOpts ...option.ClientOption) (containerInfo *api.ContainerInfo, err error) {
+	logging.Infof(ctx, "FetchContainerInfoFromFirestore firestoreDatabaseName:%s tag:%s name:%s clientOpts:%v", firestoreDatabaseName, tag, name, clientOpts)
 	mapKey := fmt.Sprint(firestoreDatabaseName, tag, name)
 	containerInfoAny, ok := firestoreSyncMap.Load(mapKey)
 	containerInfoExpiration, _ := firestoreExpiration.LoadOrStore(mapKey, time.Now().Add(30*time.Minute))
@@ -133,6 +134,10 @@ func buildContainerInfoFromDocumentRef(ctx context.Context, documentRef *firesto
 	// Grab most recent.
 	// Convert to CTPFilter.
 	containerInfoItem := containerInfos[0]
+	logging.Infof(ctx, "Read containers from doc ref %+v", documentRef)
+	for _, c := range containerInfos {
+		logging.Infof(ctx, "Read container %+v", c)
+	}
 	containerName := containerInfoItem.ContainerName
 	if containerName == "" {
 		containerName = documentRef.ID

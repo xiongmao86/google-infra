@@ -383,7 +383,7 @@ func executeFiltersInLuciBuild(
 	}
 
 	nFilters := getTotalFilters(ctx, req, common.MakeDefaultFilters(ctx, req.GetSuiteRequest(), buildState.Build().Input.Experiments, isPartnerRun, req.IsAlRun, hasAshChrome))
-	logging.Infof(ctx, "nfilters: %s", nFilters)
+	logging.Infof(ctx, "nfilters: %d", nFilters)
 	// Generate config
 	ctpv2Config := configs.NewCtpv2ExecutionConfig(nFilters, configs.LuciBuildFilterExecutionConfigType, cmdCfg, sk)
 	err = ctpv2Config.GenerateConfig(ctx)
@@ -461,7 +461,7 @@ func fetchGeminiAPIKey(ctx context.Context) (string, error) {
 
 func getTotalFilters(ctx context.Context, req *api.CTPRequest, defaultFilters []*api.CTPFilter) int {
 	filterSet := map[string]bool{}
-	logging.Infof(ctx, "n defaultKarbonFilterNames: %s", len(defaultFilters))
+	logging.Infof(ctx, "n defaultKarbonFilterNames: %d", len(defaultFilters))
 
 	for _, defaultFilter := range defaultFilters {
 		filterName := defaultFilter.GetContainerInfo().GetContainer().GetName()

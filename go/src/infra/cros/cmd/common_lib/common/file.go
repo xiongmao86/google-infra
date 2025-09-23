@@ -19,6 +19,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -74,14 +75,19 @@ func CreateImagePath(i *buildapi.ContainerImageInfo) (string, error) {
 	var path string
 	if len(i.GetDigest()) == 0 {
 		return "", errors.New("create image path: no digest found")
-	} else if i.GetDigest() == "sha256:" {
+	} else if len(i.GetTags()) > 0 {
 		tag := i.GetTags()[0]
 		path = fmt.Sprintf("%s/%s/%s:%s", r.GetHostname(), r.GetProject(), i.GetName(), tag)
-		log.Println("Using tag as sha was not found.")
+		log.Printf("Using tag for %v", i)
 	} else {
 		path = fmt.Sprintf("%s/%s/%s@%s", r.GetHostname(), r.GetProject(), i.GetName(), i.GetDigest())
 	}
 
+	buf := make([]byte, 2048)      // Allocate a buffer for the stack trace
+	n := runtime.Stack(buf, false) // Get the stack trace for the current goroutine
+	stackTrace := string(buf[:n])  // Convert the byte slice to a string
+
+	log.Printf("Container %v mapped to path %s at %s", i, path, stackTrace)
 	return path, nil
 }
 

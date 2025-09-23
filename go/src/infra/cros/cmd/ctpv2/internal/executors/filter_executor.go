@@ -135,12 +135,14 @@ func executeTestFinderAdaptor(ctx context.Context, conn *grpc.ClientConn, filter
 func CtpFilterToContainerRequest(ctx context.Context, cmd *commands.FilterExecutionCmd) (*testapi.ContainerRequest, error) {
 	var containerRequest *testapi.ContainerRequest
 	var err error
+	logging.Infof(ctx, "CtpFilterToContainerRequest: %v", cmd.Filter)
 	// If Filter is already populated, don't fetch anything, just create the container Request.
 	if cmd.Filter.GetContainerInfo().GetContainer().GetRepository().GetHostname() != "" {
 		if cmd.Filter.GetContainerInfo().GetBinaryName() == "" {
 			cmd.Filter.GetContainerInfo().BinaryName = cmd.Filter.GetContainerInfo().GetContainer().GetName()
 		}
 		containerRequest = common.CreateContainerRequest(cmd.Filter)
+		logging.Infof(ctx, "CtpFilterToContainerRequest returning %v", containerRequest)
 		return containerRequest, err
 	}
 
@@ -150,17 +152,20 @@ func CtpFilterToContainerRequest(ctx context.Context, cmd *commands.FilterExecut
 	if filterName == common.TestFinderContainerName {
 		filter, err = FetchCrosTestFinder(ctx, cmd)
 		if err != nil {
+			logging.Infof(ctx, "CtpFilterToContainerRequest returning(2) %v", containerRequest)
 			return containerRequest, err
 		}
 	} else {
 		// Fetch the container info from firestore.
 		filter, err = common.FetchFilterFromFirestore(ctx, cmd.FirestoreDB, cmd.CTPversion, filterName, option.WithCredentialsFile(cmd.Creds))
 		if err != nil {
+			logging.Infof(ctx, "CtpFilterToContainerRequest returning(3) %v", containerRequest)
 			return containerRequest, err
 		}
 	}
 
 	containerRequest = common.CreateContainerRequest(filter)
+	logging.Infof(ctx, "CtpFilterToContainerRequest returning(4) %v", containerRequest)
 	return containerRequest, err
 }
 
@@ -322,6 +327,7 @@ func (ex *FilterExecutor) ExecuteFilter(
 	var resp *testapi.InternalTestplan
 	var err error
 
+	logging.Infof(ctx, "ExecuteFilter %v, %v, %v", step, cmd, filterReq)
 	if filterReq == nil {
 		return nil, fmt.Errorf("cannot execute filter for nil filter request")
 	}
@@ -366,7 +372,7 @@ func (ex *FilterExecutor) ExecuteFilter(
 		// With Retry on connection issues.
 		connectionRetries := 3
 		for i := range connectionRetries + 1 /* Add one for first call */ {
-			logging.Infof(ctx, "Cloud run attempt #%s", i+1)
+			logging.Infof(ctx, "Cloud run attempt #%d", i+1)
 			resp, err = ex.executeFilterCloudRun(ctx, cmd, step, filterReq, serviceName, serviceTag, cmd.IsPartnerRun)
 			// If no error found, return. Else will retry with the local container.
 			if err == nil {

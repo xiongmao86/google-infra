@@ -69,7 +69,7 @@ func createImagePath(i *build_api.ContainerImageInfo) (string, error) {
 	} else {
 		path = fmt.Sprintf("%s/%s/%s@%s", r.GetHostname(), r.GetProject(), i.GetName(), i.GetDigest())
 	}
-	log.Printf("container image: %q", path)
+	log.Printf("container %v image: %q", i, path)
 	return path, nil
 }
 

@@ -119,7 +119,7 @@ func (ex *ContainerManagerExecutor) interceptRequest(ctx context.Context, reques
 		request.Container.Network = common.ContainerDefaultNetwork
 	}
 	hashKey := GetContainerKeyHash(request.Container)
-	logging.Infof(ctx, "Intercepted: %s", hashKey)
+	logging.Infof(ctx, "Intercepted: %v", request.Container)
 
 	switch request.ContainerInstruction {
 	case commontypes.ProvideContainer:

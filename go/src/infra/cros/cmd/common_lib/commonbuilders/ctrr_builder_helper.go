@@ -24,6 +24,7 @@ import (
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
@@ -600,6 +601,7 @@ func PatchContainerMetadata(ctx context.Context, metadata *buildapi.ContainerMet
 			}
 		}
 
+		logging.Infof(ctx, "containerMaps[%v]=%v", metadataKey, containers)
 		containerMaps[metadataKey] = &buildapi.ContainerImageMap{
 			Images: containers,
 		}

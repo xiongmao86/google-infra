@@ -50,3 +50,10 @@ Then run the job
 ( cd ~/chromiumos/infra/recipes ; \
   cat ~/job.json | led edit-recipe-bundle | led launch )
 ```
+
+# Finding logs in LUCI
+
+* ensure ctpv2|ensure_installed -> stdout: Contains the CIPD hash of the ctpv2 binary
+* ctpv2 sub-build (async) -> stdout: Logs from before containers are started
+* ctpv2 sub-build (async)|Ctr service start|CrosToolRunner: Start cros-tool-runner server -> CTR Stdout: Has container start logs including hashes.
+* 

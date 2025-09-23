@@ -270,6 +270,8 @@ func FetchImageData(ctx context.Context, board string, gcsPath string) (map[stri
 
 	ImageCache.Store(gcsPath, Containers)
 
+	logging.Infof(ctx, "board %s gscPath %s Containers %v", board, gcsPath, Containers)
+
 	return Containers, nil
 }
 

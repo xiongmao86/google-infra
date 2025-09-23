@@ -125,7 +125,7 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Prepare containers for filters")
 	defer func() { step.End(err) }()
 
-	logging.Infof(ctx, "ctpreq:", cmd.CtpReq)
+	logging.Infof(ctx, "ctpreq: %v", cmd.CtpReq)
 
 	defaultFilters := common.MakeDefaultFilters(ctx, cmd.CtpReq.GetSuiteRequest(), cmd.Experiments, cmd.IsPartnerRun, cmd.IsAlRun, cmd.HasAshChrome)
 

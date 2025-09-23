@@ -583,8 +583,8 @@ func greedyDistro(ctx context.Context, solverData *middleOutData) map[uint64][][
 				if selectedDevice == 0 {
 					break
 				}
-				logging.Infof(ctx, "Selected: %s Expand : %s", selectedDevice, expandCurrentShard)
-				logging.Infof(ctx, "selected expanded: ", solverData.hwUUIDMap[selectedDevice])
+				logging.Infof(ctx, "Selected: %v Expand : %v", selectedDevice, expandCurrentShard)
+				logging.Infof(ctx, "selected expanded: %v", solverData.hwUUIDMap[selectedDevice])
 				assignHardware(solverData, selectedDevice, expandCurrentShard, shardedtc, hwHash)
 			}
 		}
