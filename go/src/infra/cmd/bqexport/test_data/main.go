@@ -22,18 +22,18 @@ func main() {
 		log.Fatalf("could not infer schema: %s", err)
 	}
 
-	convertBQSchema := testing.TestSchemaTable
+	convertBQSchema := proto.Clone(testing.TestSchemaTable).(*tabledef.TableDef)
 	convertBQSchema.Fields = testing.SchemaToProto(bqSchema)
 
-	tst := proto.Clone(&testing.TestSchemaTable).(*tabledef.TableDef)
+	tst := proto.Clone(testing.TestSchemaTable).(*tabledef.TableDef)
 	testing.NormalizeToInferredSchema(tst.Fields)
 
-	if !proto.Equal(&convertBQSchema, tst) {
+	if !proto.Equal(convertBQSchema, tst) {
 		log.Println("Original:")
 		log.Println(proto.MarshalTextString(tst))
 
 		log.Println("Converted:")
-		log.Println(proto.MarshalTextString(&convertBQSchema))
+		log.Println(proto.MarshalTextString(convertBQSchema))
 
 		log.Fatalln("Converted schema does not match.")
 	}
