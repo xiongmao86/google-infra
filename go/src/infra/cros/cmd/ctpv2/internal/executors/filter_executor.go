@@ -367,7 +367,8 @@ func (ex *FilterExecutor) ExecuteFilter(
 		connectionRetries := 3
 		for i := range connectionRetries + 1 /* Add one for first call */ {
 			logging.Infof(ctx, "Cloud run attempt #%s", i+1)
-			resp, err = ex.executeFilterCloudRun(ctx, cmd, step, filterReq, serviceName, serviceTag, cmd.IsPartnerRun)
+			// Replace the underscores in the serviceTag as Cloud Run does not support underscores.
+			resp, err = ex.executeFilterCloudRun(ctx, cmd, step, filterReq, serviceName, strings.ReplaceAll(serviceTag, "_", "-"), cmd.IsPartnerRun)
 			// If no error found, return. Else will retry with the local container.
 			if err == nil {
 				return resp, err
