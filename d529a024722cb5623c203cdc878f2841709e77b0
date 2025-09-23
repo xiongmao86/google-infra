@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f82b3e9_5d15044f",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/kvm/get_kvm.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-09-23T17:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09abe0e2_0b78ec3e",
+      "revId": "d529a024722cb5623c203cdc878f2841709e77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa258c53_b9fc4b9f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-22T14:45:20Z",
       "side": 1,
       "message": "Nit: Please move this above the loop.",
+      "revId": "d529a024722cb5623c203cdc878f2841709e77b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b7d330_f4d0f699",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-09-23T17:15:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa258c53_b9fc4b9f",
       "revId": "d529a024722cb5623c203cdc878f2841709e77b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
