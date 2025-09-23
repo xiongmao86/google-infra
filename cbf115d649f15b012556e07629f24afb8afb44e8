@@ -16,6 +16,24 @@
       "message": "fyi: google.golang.org/protobuf/proto has proto.CloneOf\n\nhttps://pkg.go.dev/google.golang.org/protobuf/proto#CloneOf",
       "revId": "cbf115d649f15b012556e07629f24afb8afb44e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eac469e_86e85216",
+        "filename": "go/src/infra/cmd/bqexport/test_data/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-23T22:35:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "15d51bec_6396cf41",
+      "revId": "cbf115d649f15b012556e07629f24afb8afb44e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
