@@ -226,7 +226,7 @@ FROM
   firmware-bigquery.builds.firmware_branch_builds
 WHERE
   end_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 180 DAY)
-  AND builder LIKE 'firmware-ec-R%'
+  AND (builder LIKE 'firmware-ec-R%' OR builder LIKE 'firmware-R%')
   AND firmware_by_board LIKE '%/firmware_from_source.tar.bz2'`)
 
 		iter, err := bqQ.Read(ctx)
@@ -235,7 +235,7 @@ WHERE
 		}
 
 		boardToMilestone := make(map[string]map[int]FirmwareBranchBuild)
-		milestoneBranchRe := regexp.MustCompile(`firmware-ec-R(\d+)-(?:\d+\.)+B-branch`)
+		milestoneBranchRe := regexp.MustCompile(`firmware-(?:ec)?-R(\d+)-(?:\d+\.)+B-branch`)
 		largest := -1
 
 		for {
@@ -375,6 +375,43 @@ WHERE
 					}
 				}
 			}
+
+			// 3) The milestone artifacts in firmware-image-archive
+			// gs://firmware-image-archive/firmware-R135-16209.5.B/16209.5.25/
+
+			bucket = client.Bucket(firmwareImageArchiveBucket)
+			ecPrefix = "firmware-R"
+			log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, ecPrefix)
+			dirIter = bucket.Objects(ctx, &storage.Query{Prefix: ecPrefix, Delimiter: "/"})
+			for {
+				attrs, err := dirIter.Next()
+				if err == iterator.Done {
+					break
+				}
+				if err != nil {
+					return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, ecPrefix, err)
+				}
+				log.Printf("Found directory gs://%s/%s", firmwareImageArchiveBucket, attrs.Prefix)
+				// Find all the branch dirs in the bucket:
+				verPrefix := attrs.Prefix + version
+				log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, verPrefix)
+				verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+				for {
+					verAttrs, err := verIter.Next()
+					if err == iterator.Done {
+						break
+					}
+					if err != nil {
+						return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, verPrefix, err)
+					}
+					log.Printf("Found version dir gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+					matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+					if matches != nil && matches[2] == version {
+						log.Printf("Found matching version gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+						return fmt.Sprintf("gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix), nil
+					}
+				}
+			}
 		}
 
 		_, skipChromeOSImageArchive := badChromeOSFirmwareArchiveVersions[version]
@@ -382,7 +419,7 @@ WHERE
 		if skipChromeOSImageArchive {
 			log.Printf("Not checking gs://%s/%s. Version %s is known to be bad.", bucketName, branchPrefix, version)
 		} else {
-			// 3) The branch artifacts in chromeos-image-archive
+			// 4) The branch artifacts in chromeos-image-archive
 			// gs://chromeos-image-archive/firmware-zork-13434.B-branch/R87-13434.907.0-1-8719078507287215105/zork/firmware_from_source.tar.bz2
 			// gs://chromeos-image-archive/firmware-zork-13434.B-branch-firmware/R87-13434.636.0/firmware_from_source.tar.bz2
 
@@ -432,7 +469,7 @@ WHERE
 			}
 		}
 
-		// 4) Old firmware builds
+		// 5) Old firmware builds
 		// gs://chromeos-image-archive/zork-firmware/R87-13434.283.0/firmware_from_source.tar.bz2
 		bucket := client.Bucket(bucketName)
 		log.Printf("Listing gs://%s/%s", bucketName, fmt.Sprintf("%s-firmware", board))
@@ -479,7 +516,7 @@ WHERE
 			}
 		}
 
-		// 5) ToT or release branch builds - board-release location
+		// 6) ToT or release branch builds - board-release location
 		// gs://chromeos-image-archive/zork-release/R104-14909.31.0/firmware_from_source.tar.bz2
 		bucket = client.Bucket(bucketName)
 		latestPath := fmt.Sprintf("%s-release/LATEST-%s", board, version)
@@ -503,7 +540,7 @@ WHERE
 			return "", fmt.Errorf("%s.Object(%s): %w", bucketName, latestPath, err)
 		}
 
-		// 6) ToT or release branch builds - canary-channel location
+		// 7) ToT or release branch builds - canary-channel location
 		// gs://chromeos-releases/canary-channel/zork/13433.0.0/ChromeOS-firmware-R87-13433.0.0-zork.tar.bz2
 		chromeOSReleasesBucket := "chromeos-releases"
 		bucket = client.Bucket(chromeOSReleasesBucket)
@@ -518,7 +555,7 @@ WHERE
 			return "", fmt.Errorf("%s.Objects(%s): %w", chromeOSReleasesBucket, firmwarePrefix, err)
 		}
 
-		// 7) EC Zephyr build, doesn't contain AP images, but for boards where the firmware is disabled at ToT, this is useful.
+		// 8) EC Zephyr build, doesn't contain AP images, but for boards where the firmware is disabled at ToT, this is useful.
 		// gs://chromeos-image-archive/firmware-zephyr-postsubmit-firmware/R140-16367.0.0/
 		bucket = client.Bucket(bucketName)
 		dirName := "firmware-zephyr-postsubmit-firmware/"
