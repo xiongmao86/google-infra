@@ -28,13 +28,16 @@ type G3MoblyFinder struct {
 
 func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonParams *commonlib.CommonFilterParams) ([]*api.TestCaseMetadata, error) {
 	tokenSource := commonParams.AuthHelper.GetTokenSource([]string{}, commonlib.AllPurposeCloudScope)
-	src, err := GetSourceData(context.Background(), "mobly_priv_artifacts/out", option.WithTokenSource(tokenSource))
+	src, err := GetSourceData(context.Background(), log, "mobly_priv_artifacts/out", option.WithTokenSource(tokenSource))
 	if err != nil {
 		log.Println("Unable to fetch data from GCS: ", err)
 	}
 	// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 	// we will translate this into the strict proto format here.
-	metadata := TranslateG3SrcToMetadata(src)
+	metadata, err := TranslateG3SrcToMetadata(src)
+	if err != nil {
+		log.Println("Unable to translate metadata  from GCS: ", err)
+	}
 
 	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
@@ -62,7 +65,7 @@ func NewG3MoblyFinder(ctx context.Context, req *api.InternalTestplan, log *log.L
 	return &G3MoblyFinder{AbstractFinder: absExec}
 }
 
-func GetSourceData(ctx context.Context, gcsBasePath string, clientOpts ...option.ClientOption) ([][]byte, error) {
+func GetSourceData(ctx context.Context, log *log.Logger, gcsBasePath string, clientOpts ...option.ClientOption) ([][]byte, error) {
 	client, err := storage.NewClient(ctx, clientOpts...)
 	if err != nil {
 		return nil, fmt.Errorf("storage.NewClient: %w", err)
@@ -82,6 +85,7 @@ func GetSourceData(ctx context.Context, gcsBasePath string, clientOpts ...option
 	if err != nil {
 		return nil, err
 	}
+	log.Println("Using GCS dir: ", newestDir)
 	data, err := common.PullAllFilesFromGcsDir(ctx, bucket, newestDir, ".json")
 	if err != nil {
 		return nil, err
