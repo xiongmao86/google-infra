@@ -91,6 +91,11 @@ func TestGoldenFile(t *testing.T) {
 			Ro:             LatestFirmwareBranch + "," + OSSource,
 			FirmwareBuilds: firmwareBuilds,
 		}},
+		{"testdata/input1.textpb", "testdata/output_staging.textpb", &FirmwareSpecs{
+			Ro:             LatestFirmwareBranch + "," + OSSource,
+			FirmwareBuilds: firmwareBuilds,
+			FWProvTag:      "staging_cros-fw-provision",
+		}},
 		{"testdata/input1.textpb", "testdata/output_force.textpb", &FirmwareSpecs{
 			Ro:             LatestFirmwareBranch + "," + OSSource,
 			FirmwareBuilds: firmwareBuilds,

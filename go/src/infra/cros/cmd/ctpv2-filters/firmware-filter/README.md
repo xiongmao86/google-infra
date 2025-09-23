@@ -10,6 +10,7 @@ Arg                    | Description
 `-ec-rw SPEC,SPEC,...` | Flash the RW EC firmware from specified location. Defaults to the same as AP RW.
 `-testarg key=SPEC`    | Resolve SPEC and populate test args with result. It will add a new arg or replace existing.
 `-force`               | Force the firmware to be reinstalled, even if it is already the correct version.
+`-fw-prov-tag=TAG`     | The tag to use for cros-fw-provision (defaults to prod_cros-fw-provision)
 
 The SPEC arg can be one of the following:
 
@@ -76,14 +77,16 @@ refreshed automatically every hour.
     This builder is triggered after every commit.
 2.  The CIPD package is tagged `staging` by
     [firmware-uprev-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-staging)
-    [every 30 minutes](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star). This same builder also builds the docker container
-    at
+    [once a day at 0:00 UTC](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star).
+    This same builder also builds the docker container at
     [us-docker.pkg.dev/cros-registry/test-services/firmware-filter](http://us-docker.pkg.dev/cros-registry/test-services/firmware-filter)
     and labels it `staging_firmware-filter`.
 3.  The CIPD package & docker container is tagged `prod` by
     [firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod).
-    This is started manually by running the command `bb add "chromeos/infra/firmware-uprev-prod"`.
-4.  When a Ctpv2 test runs it picks the firmware-filter sha256 sum to use by reading from firestore. The docker labels are not used at all.
+    This is started manually by running the command `bb add
+    "chromeos/infra/firmware-uprev-prod"`.
+4.  When a Ctpv2 test runs it picks the firmware-filter sha256 sum to use by
+    reading from firestore. The docker labels are not used at all.
 
 ## Finding the current prod version
 
@@ -112,9 +115,9 @@ https://chromium.googlesource.com/infra/infra/+/main/doc/source.md#checkout-code
 
 ```shell
 # If you fetched to somewhere other than ~/infra, change these paths.
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && \
   go install go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter )
 ```
 
@@ -125,8 +128,8 @@ The binary will be installed into ~/infra/infra/go/bin
 Build the binary (above), then run these commands to upload to CIPD:
 
 ```shell
-cd ~/infra && \
-cipd create -pkg-def infra/build/packages/firmware-filter.yaml -ref $USER-test -pkg-var exe_suffix: -verbose
+cd ~/infra/infra && \
+cipd create -pkg-def build/packages/firmware-filter.yaml -ref ${USER}-test -pkg-var exe_suffix: -verbose
 ```
 
 ## Uprev docker container
@@ -134,11 +137,11 @@ cipd create -pkg-def infra/build/packages/firmware-filter.yaml -ref $USER-test -
 After you have uploaded to CIPD
 
 ```shell
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && \
   go install go.chromium.org/infra/cros/cmd/container_uprev ) && \
-container_uprev cli -label $USER-test -target firmware-filter
+container_uprev cli -label ${USER}-test -target firmware-filter
 ```
 
 Be sure to note the digest printed by this command.
@@ -148,9 +151,9 @@ Be sure to note the digest printed by this command.
 ## Lint and formatting
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && \
   go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
   golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/... )
 ```
@@ -159,18 +162,18 @@ eval `infra/go/env.py` && \
 
 ```shell
 # If you fetched to somewhere other than ~/infra, change these paths.
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && \
   go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/... )
 ```
 
 ## Do all the things
 
 ```shell
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && \
   go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
   golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/... && \
   go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/... && \
@@ -186,7 +189,9 @@ eval `infra/go/env.py` && \
     ```shell
     curl -o ~/request.json -H "authorization: Bearer `luci-auth token`" '<url>'
     ```
+
 2.  [Build and install](#firmware-filter-binary)
+
 3.  Run
 
     ```shell
@@ -205,6 +210,24 @@ eval `infra/go/env.py` && \
     grpc_cli call localhost:$SERVICE_PORT chromiumos.test.api.GenericFilterService.Execute \
     --channel_creds_type=insecure --call_creds=none
     ```
+
+## Using Crosfleet
+
+This is an example of running the staging version of firmware-filter.
+
+```
+crosfleet run suite -trv2 -dynamic-trv2 -board skyrim -model frostflow \
+-pool faft-test -user-defined-filter='{"containerInfo":{"binaryArgs":["-ro","15390.781.0","-ec-ro","16311.0.0"], "container": {"name":"firmware-filter", "tags": ["staging_firmware-filter"], "digest":"sha256:", "repository": { "hostname": "us-docker.pkg.dev", "project": "cros-registry/test-services" }}}}' \
+-exit-early -test-name-includes tast.meta.RemotePass sample_suite
+```
+
+or to run the test version you generated above:
+
+```
+crosfleet run suite -trv2 -dynamic-trv2 -board skyrim -model frostflow \
+-pool faft-test -user-defined-filter='{"containerInfo":{"binaryArgs":["-ro","15390.781.0","-ec-ro","16311.0.0"], "container": {"name":"firmware-filter", "tags": ["'${USER}'-test"], "digest":"sha256:", "repository": { "hostname": "us-docker.pkg.dev", "project": "cros-registry/test-services" }}}}' \
+-exit-early -test-name-includes tast.meta.RemotePass sample_suite
+```
 
 ## Using LED
 
@@ -239,3 +262,9 @@ choosing.
     cd ~/chromiumos/infra/recipes
     cat ~/job.json | led edit-recipe-bundle | led launch
     ```
+
+## Reformat this file
+
+```
+mdformat --compatibility --in_place go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/README.md
+```
