@@ -33,7 +33,11 @@ var (
 
 // GenerateDynamicProvisionUpdates generates and updates the provision components of the request
 func GenerateDynamicProvisionUpdates(req *api.InternalTestplan, updater *ALProvisionRequestUpdater, log *log.Logger, commonParams *common.CommonFilterParams) error {
-	firstSU := req.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()[0]
+	allSUs := getAllSchedulingUnits(req.GetSuiteInfo().GetSuiteMetadata())
+	if len(allSUs) == 0 {
+		return fmt.Errorf("no scheduling units found in request")
+	}
+	firstSU := allSUs[0]
 	targets := append([]*api.Target{firstSU.GetPrimaryTarget()}, firstSU.GetCompanionTargets()...)
 
 	// Need to generate a provision update PER target to handle multi-dut.
