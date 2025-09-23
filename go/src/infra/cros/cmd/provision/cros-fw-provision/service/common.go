@@ -202,7 +202,7 @@ type ImageCandidate struct {
 // becomes gs://firmware-image-archive/firmware-brya-14505.B/14505.832.0/omnigul.14505.832.0.tar.bz2
 var legacyUrlRe = regexp.MustCompile(`^gs://(?:chromeos|firmware)-image-archive/(firmware-\S+-[\d\.]+\.B)(?:-branch(?:-firmware)?)?/(?:R\d+-)?(\d+\.\d+\.\d+)[-\d]*/.*`)
 
-// A url like gs://firmware-image-archive/firmware-ec-R135-16209.5.B/16209.5.25/ or gs://chromeos-image-archive/firmware-zephyr-postsubmit/R136-16217.0.0-108800-8720748254242768705/
+// A url like gs://firmware-image-archive/firmware-R135-16209.5.B/16209.5.25/ or gs://chromeos-image-archive/firmware-zephyr-postsubmit/R136-16217.0.0-108800-8720748254242768705/
 // with a trailing slash needs the version number extracted so we can append the single target tar file.
 var versionedDirRe = regexp.MustCompile(`^(gs://.*)/((?:R\d+-)?(\d+\.\d+\.\d+)[-\d]*)/$`)
 
@@ -281,7 +281,7 @@ func GetECCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 
 	ecName := fws.LegacyECName
 	// The "standalone" builders that just build zephyr ECs use a different naming scheme.
-	if strings.Contains(gsPath, "/firmware-ec-R") || strings.Contains(gsPath, "/firmware-zephyr-") {
+	if strings.Contains(gsPath, "/firmware-ec-R") || strings.Contains(gsPath, "/firmware-R") || strings.Contains(gsPath, "/firmware-zephyr-") {
 		ecName = fws.StandaloneECName
 	}
 
