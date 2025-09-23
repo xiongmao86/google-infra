@@ -149,6 +149,11 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 		firestoreDB = common.PartnerTestPlatformFireStore
 	}
 	for _, filter := range ctpFilters {
+		if filter.GetContainerInfo().GetContainer().GetName() == "test-finder" {
+			filter.GetContainerInfo().GetContainer().Digest = "sha256:"
+			filter.GetContainerInfo().GetContainer().Tags = []string{"cdelagarza-test"}
+		}
+
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}

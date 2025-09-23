@@ -92,6 +92,7 @@ func (tm *tagMatcher) matchAndreturn(md *api.TestCaseMetadata) []string {
 	}
 	return matches
 }
+
 func (tm *tagMatcher) match(md *api.TestCaseMetadata) bool {
 	if len(md.TestCase.Tags) < len(tm.tags) {
 		return false
@@ -155,6 +156,13 @@ func MatchedTestsForSuites(log *log.Logger, metadataList []*api.TestCaseMetadata
 			log.Println("matching on criteria")
 			// create one tag matcher for each test suite that has tags
 			tagMatchers = append(tagMatchers, newTagMatcher(criteria))
+			for _, tagMatcher := range tagMatchers {
+				log.Printf("tags: %v", tagMatcher.tags)
+				log.Printf("tagGroups: %v", tagMatcher.tagToTagGroup)
+				log.Printf("tagExcludes: %v", tagMatcher.excludes)
+				log.Printf("testNames: %v", tagMatcher.testNames)
+				log.Printf("testNameExcludes: %v", tagMatcher.testNameExcludes)
+			}
 		}
 	}
 	defer func() {
