@@ -73,7 +73,7 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 	shouldPullGcsMD := isFlexibleTFSuite(req)
 
 	if shouldPullGcsMD {
-		src, err := finders.GetSourceData(context.Background(), "mobly_priv_artifacts/out")
+		src, err := finders.GetSourceData(context.Background(), logger, "mobly_priv_artifacts/out")
 		if err != nil {
 			logger.Printf("err %s", err)
 		}
