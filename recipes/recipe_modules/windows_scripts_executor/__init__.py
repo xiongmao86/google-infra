@@ -1,6 +1,7 @@
 # Copyright 2021 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+from . import api as _api
 from PB.recipes.infra.windows_image_builder import input as input_pb
 
 DEPS = [
@@ -14,3 +15,5 @@ DEPS = [
 
 
 ENV_PROPERTIES = input_pb.EnvProperties
+
+API = _api.WindowsPSExecutorAPI
