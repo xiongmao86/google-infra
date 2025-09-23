@@ -33,6 +33,24 @@
       "message": "I\u0027m not actually specifying an actual version of this library anywhere.\n\nI am assuming that there is some magic to scan all the tags and pick the latest version.",
       "revId": "8065a5c738568eace3bfdc6289119e1c173452d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0710bea3_efc92c67",
+        "filename": "3pp/libyajl/3pp.pb",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-23T04:39:11Z",
+      "side": 1,
+      "message": "yes - see https://chromium.googlesource.com/infra/infra/+/main/recipes/recipe_modules/support_3pp/spec.proto#408",
+      "parentUuid": "4de3994e_de5208c8",
+      "revId": "8065a5c738568eace3bfdc6289119e1c173452d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
