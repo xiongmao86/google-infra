@@ -34,8 +34,17 @@ func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonPa
 	}
 	// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 	// we will translate this into the strict proto format here.
+<<<<<<< PATCH SET (0522a3174c772f3756d8c9ac38ef156089620eae Add error handle to G3ToMetadata converter and update logs)
+	metadata, err := TranslateG3SrcToMetadata(src)
+	if err != nil {
+		log.Println("Unable to translate metadata  from GCS: ", err)
+	}
+||||||| BASE      (dbea0f653d5456fea1f65d042b24a5bd4455c72b Roll chromiumos/config from 64237a9b986f to 43adc27dde06 (1 )
+	metadata := TranslateG3SrcToMetadata(src)
+=======
 	metadata := TranslateG3SrcToMetadata(src)
 	log.Println("Looking for test cases in: ", metadata)
+>>>>>>> BASE      (2e7ee48e20e45c2f3bc124b07c8e1559409a5799 Roll luci-go from e56bcdf68b64 to 51c0c862b885 (1 revision))
 
 	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
@@ -85,6 +94,7 @@ func GetSourceData(ctx context.Context, log *log.Logger, gcsBasePath string, cli
 	if err != nil {
 		return nil, err
 	}
+	log.Println("Using GCS dir: ", newestDir)
 	data, err := common.PullAllFilesFromGcsDir(ctx, bucket, newestDir, ".json")
 	if err != nil {
 		return nil, err
