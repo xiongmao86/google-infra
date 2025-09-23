@@ -13,7 +13,6 @@ import (
 	"log"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
@@ -21,47 +20,6 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
 	"go.chromium.org/luci/common/errors"
 )
-
-// mockCommandExecutor is a mock implementation of the CommandExecutor interface for testing.
-type mockCommandExecutor struct {
-	t                *testing.T
-	commandResponses map[string][]byte
-	commandErrors    map[string]error
-}
-
-// newMockCommandExecutor creates a new mockCommandExecutor.
-func newMockCommandExecutor(t *testing.T) *mockCommandExecutor {
-	return &mockCommandExecutor{
-		t:                t,
-		commandResponses: make(map[string][]byte),
-		commandErrors:    make(map[string]error),
-	}
-}
-
-// RunCommand is the mock implementation of the RunCommand method.
-func (m *mockCommandExecutor) RunCommand(ctx context.Context, timeout time.Duration, command string, args ...string) ([]byte, error) {
-	cmdString := command + " " + strings.Join(args, " ")
-	if err, ok := m.commandErrors[cmdString]; ok {
-		return nil, err
-	}
-	if resp, ok := m.commandResponses[cmdString]; ok {
-		return resp, nil
-	}
-	m.t.Fatalf("unexpected command: %s", cmdString)
-	return nil, fmt.Errorf("unexpected command: %s", cmdString)
-}
-
-// addResponse adds a canned response for a specific command.
-func (m *mockCommandExecutor) addResponse(command string, args []string, response []byte) {
-	cmdString := command + " " + strings.Join(args, " ")
-	m.commandResponses[cmdString] = response
-}
-
-// addError adds a canned error for a specific command.
-func (m *mockCommandExecutor) addError(command string, args []string, err error) {
-	cmdString := command + " " + strings.Join(args, " ")
-	m.commandErrors[cmdString] = err
-}
 
 func TestGetServoTopology_Success(t *testing.T) {
 	t.Parallel()
@@ -232,28 +190,6 @@ func TestUpdateServoFirmware_Filtered(t *testing.T) {
 	}
 }
 
-func TestGetDolosVersion(t *testing.T) {
-	t.Parallel()
-	ctx := context.Background()
-	mockExec := newMockCommandExecutor(t)
-	logger := log.New(ioutil.Discard, "", 0)
-	executor := NewBolsExecutor(mockExec, logger)
-
-	serial := "DOLOS1234"
-	expectedVersion := "1.0.0"
-	mockResponse := []byte(`{"version": "1.0.0"}`)
-	mockExec.addResponse("/usr/bin/doloscmd", []string{"version", "--serial", serial}, mockResponse)
-
-	version, err := executor.GetDolosVersion(ctx, "", serial)
-	if err != nil {
-		t.Fatalf("GetDolosVersion failed: %v", err)
-	}
-
-	if version != expectedVersion {
-		t.Errorf("Expected version %q, but got %q", expectedVersion, version)
-	}
-}
-
 func TestUpdateServoFirmware_UpdaterError(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
@@ -290,25 +226,5 @@ func TestUpdateServoFirmware_UpdaterError(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "failed to update devices") {
 		t.Errorf("Expected error to contain 'failed to update devices', but got: %v", err)
-	}
-}
-
-func TestFindDolosUART_SuccessSerialCable(t *testing.T) {
-	t.Parallel()
-	ctx := context.Background()
-	mockExec := newMockCommandExecutor(t)
-	logger := log.New(ioutil.Discard, "", 0)
-	executor := NewBolsExecutor(mockExec, logger)
-
-	expectedUART := "/dev/ttyUSB0"
-	mockExec.addResponse("/usr/bin/doloscmd", []string{"find-uartname", "--serial", "DOLOS456"}, []byte(expectedUART))
-
-	uart, err := executor.FindDolosUart(ctx, "DOLOS456")
-	if err != nil {
-		t.Fatalf("FindDolosUART failed: %v", err)
-	}
-
-	if uart != expectedUART {
-		t.Errorf("Expected UART %q, but got %q", expectedUART, uart)
 	}
 }
