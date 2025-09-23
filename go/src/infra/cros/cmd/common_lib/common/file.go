@@ -71,18 +71,16 @@ func CreateImagePath(i *buildapi.ContainerImageInfo) (string, error) {
 		return "", errors.New("create image path: repository info is missing")
 	}
 
-	var path string
-	if len(i.GetDigest()) == 0 {
-		return "", errors.New("create image path: no digest found")
-	} else if i.GetDigest() == "sha256:" {
+	if len(i.GetDigest()) != 0 && i.GetDigest() != "sha256:" {
+		return fmt.Sprintf("%s/%s/%s@%s", r.GetHostname(), r.GetProject(), i.GetName(), i.GetDigest()), nil
+	}
+	if len(i.GetTags()) > 0 {
 		tag := i.GetTags()[0]
-		path = fmt.Sprintf("%s/%s/%s:%s", r.GetHostname(), r.GetProject(), i.GetName(), tag)
 		log.Println("Using tag as sha was not found.")
-	} else {
-		path = fmt.Sprintf("%s/%s/%s@%s", r.GetHostname(), r.GetProject(), i.GetName(), i.GetDigest())
+		return fmt.Sprintf("%s/%s/%s:%s", r.GetHostname(), r.GetProject(), i.GetName(), tag), nil
 	}
 
-	return path, nil
+	return "", errors.New("create image path: no digest or tags found")
 }
 
 // GetContainerImageFromMap retrieves the container image from provided map.
