@@ -844,9 +844,21 @@ func parseKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
 }
 
 func getKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
-	filters := getDefaultKarbonFilters()
-	filters = append(filters, parseKarbonFilters(testJobMsg)...)
-	return filters
+	defaultFilters := getDefaultKarbonFilters()
+	userDefinedFilters := parseKarbonFilters(testJobMsg)
+	userDefinedFilterNames := make(map[string]struct{})
+	for _, filter := range userDefinedFilters {
+		userDefinedFilterNames[filter.GetContainerInfo().GetContainer().GetName()] = struct{}{}
+	}
+
+	// Add default filters that are not already defined by the user.
+	for _, filter := range defaultFilters {
+		if _, ok := userDefinedFilterNames[filter.GetContainerInfo().GetContainer().GetName()]; !ok {
+			userDefinedFilters = append(userDefinedFilters, filter)
+		}
+	}
+
+	return userDefinedFilters
 }
 
 func buildSchedulerInfo(testJobMsg *common.TestJobMessage, pool string, triggerType ATPTriggerType) (*api.SchedulerInfo, error) {
