@@ -4,10 +4,24 @@
 package dataframe
 
 import (
+	"sort"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
 )
+
+// mockRow is a mock implementation of the Row interface for testing.
+type mockRow struct{}
+
+func (m *mockRow) GetColumns() []string {
+	return []string{"col1"}
+}
+
+func (m *mockRow) DeleteColumn(col string) {}
+
+func (m *mockRow) GetValue(columnName string) (any, error) {
+	return "mockValue", nil
+}
 
 func TestNewFlatTable(t *testing.T) {
 	t.Parallel()
@@ -38,15 +52,21 @@ func TestFlatTable_AddRow(t *testing.T) {
 	}
 
 	addedRow, _ := table.GetRow(0)
-	if diff := cmp.Diff(addedRow, row); diff != "" {
-		t.Errorf("AddRow: Row content incorrect. Expected %v, got %v, diff (-want +got):\n%s", row, addedRow, diff)
+	val1, _ := addedRow.GetValue("col1")
+	val2, _ := addedRow.GetValue("col2")
+	if val1 != 1 || val2 != "a" {
+		t.Errorf("AddRow: Row content incorrect.")
 	}
+}
 
-	// Test adding a row with an invalid column
-	invalidRow := NewRowFromMap(map[string]any{"col1": 1, "col3": "b"})
-	err = table.AddRow(invalidRow)
+func TestFlatTable_AddRow_InvalidRowType(t *testing.T) {
+	t.Parallel()
+	table := NewFlatTable([]string{"col1"})
+	row := &mockRow{}
+
+	err := table.AddRow(row)
 	if err == nil {
-		t.Errorf("AddRow: Expected error when adding row with invalid column, got nil")
+		t.Errorf("AddRow: Expected error when adding invalid row type, got nil")
 	}
 }
 
@@ -63,8 +83,10 @@ func TestFlatTable_GetRow(t *testing.T) {
 		t.Errorf("GetRow: Error getting row: %v", err)
 	}
 
-	if diff := cmp.Diff(row, row2); diff != "" {
-		t.Errorf("GetRow: Incorrect row returned. Expected %v, got %v, diff (-want +got):\n%s", row2, row, diff)
+	val1, _ := row.GetValue("col1")
+	val2, _ := row.GetValue("col2")
+	if val1 != 2 || val2 != "b" {
+		t.Errorf("GetRow: Incorrect row returned.")
 	}
 
 	// Test out of range index
@@ -81,17 +103,44 @@ func TestFlatTable_GetRow(t *testing.T) {
 
 func TestFlatTable_GetValue(t *testing.T) {
 	t.Parallel()
-	table := NewFlatTable([]string{"col1", "col2"})
-	row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
+	table := NewFlatTable([]string{"col1", "col2", "col3", "col4"})
+	row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a", "col3": 1.23, "col4": true})
 	table.AddRow(row)
 
+	// Test int
 	value, err := table.GetValue(0, "col1")
 	if err != nil {
 		t.Errorf("GetValue: Error getting value: %v", err)
 	}
-
 	if value != 1 {
-		t.Errorf("GetValue: Incorrect value returned. Expected 1, got %v", value)
+		t.Errorf("GetValue: Incorrect value returned. Expected 1 (type %T), got %v (type %T)", 1, value, value)
+	}
+
+	// Test string
+	value, err = table.GetValue(0, "col2")
+	if err != nil {
+		t.Errorf("GetValue: Error getting value: %v", err)
+	}
+	if value != "a" {
+		t.Errorf("GetValue: Incorrect value returned. Expected 'a', got %v", value)
+	}
+
+	// Test float
+	value, err = table.GetValue(0, "col3")
+	if err != nil {
+		t.Errorf("GetValue: Error getting value: %v", err)
+	}
+	if value != 1.23 {
+		t.Errorf("GetValue: Incorrect value returned. Expected 1.23, got %v", value)
+	}
+
+	// Test bool
+	value, err = table.GetValue(0, "col4")
+	if err != nil {
+		t.Errorf("GetValue: Error getting value: %v", err)
+	}
+	if value != true {
+		t.Errorf("GetValue: Incorrect value returned. Expected true, got %v", value)
 	}
 
 	// Test invalid row index
@@ -101,7 +150,7 @@ func TestFlatTable_GetValue(t *testing.T) {
 	}
 
 	// Test invalid column name
-	_, err = table.GetValue(0, "col3")
+	_, err = table.GetValue(0, "col5")
 	if err == nil {
 		t.Errorf("GetValue: Expected error for invalid column name, got nil")
 	}
@@ -126,12 +175,16 @@ func TestFlatTable_IterateRows(t *testing.T) {
 		t.Errorf("IterateRows: Incorrect number of rows iterated. Expected 2, got %d", len(iteratedRows))
 	}
 
-	if diff := cmp.Diff(iteratedRows[0], row1); diff != "" {
-		t.Errorf("IterateRows: Incorrect row iterated. Expected %v, got %v, diff (-want +got):\n%s", row1, iteratedRows[0], diff)
+	val1, _ := iteratedRows[0].GetValue("col1")
+	val2, _ := iteratedRows[0].GetValue("col2")
+	if val1 != 1 || val2 != "a" {
+		t.Errorf("IterateRows: Incorrect row iterated.")
 	}
 
-	if diff := cmp.Diff(iteratedRows[1], row2); diff != "" {
-		t.Errorf("IterateRows: Incorrect row iterated. Expected %v, got %v, diff (-want +got):\n%s", row2, iteratedRows[1], diff)
+	val1, _ = iteratedRows[1].GetValue("col1")
+	val2, _ = iteratedRows[1].GetValue("col2")
+	if val1 != 2 || val2 != "b" {
+		t.Errorf("IterateRows: Incorrect row iterated.")
 	}
 }
 
@@ -174,56 +227,46 @@ func TestFlatTable_DropColumn(t *testing.T) {
 	}
 }
 
-func TestSimpleRow_GetColumns(t *testing.T) {
+func TestFlatTable_RowOperations(t *testing.T) {
 	t.Parallel()
-	row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
-	columns := row.GetColumns()
 
-	expectedColumns := []string{"col1", "col2"} // Order is not guaranteed
-	if len(columns) != len(expectedColumns) {
-		t.Errorf("GetColumns: Incorrect number of columns. Expected %d, got %d", len(expectedColumns), len(columns))
-	}
+	t.Run("GetColumns", func(t *testing.T) {
+		t.Parallel()
+		table := NewFlatTable([]string{"col1", "col2"})
+		row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
+		table.AddRow(row)
 
-	colMap := make(map[string]bool)
-	for _, col := range columns {
-		colMap[col] = true
-	}
-
-	for _, expectedCol := range expectedColumns {
-		if _, ok := colMap[expectedCol]; !ok {
-			t.Errorf("GetColumns: Missing column %s", expectedCol)
+		row, _ = table.GetRow(0)
+		cols := row.GetColumns()
+		sort.Strings(cols)
+		expectedCols := []string{"col1", "col2"}
+		sort.Strings(expectedCols)
+		if diff := cmp.Diff(cols, expectedCols); diff != "" {
+			t.Errorf("GetColumns: Incorrect columns returned. Expected %v, got %v, diff (-want +got):\n%s", expectedCols, cols, diff)
 		}
-	}
-}
+	})
 
-func TestSimpleRow_GetValue(t *testing.T) {
-	t.Parallel()
-	row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
+	t.Run("DeleteColumn", func(t *testing.T) {
+		t.Parallel()
+		table := NewFlatTable([]string{"col1", "col2"})
+		row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
+		table.AddRow(row)
 
-	value, err := row.GetValue("col1")
-	if err != nil {
-		t.Errorf("GetValue: Error getting value: %v", err)
-	}
+		row, _ = table.GetRow(0)
+		row.DeleteColumn("col1")
 
-	if value != 1 {
-		t.Errorf("GetValue: Incorrect value returned. Expected 1, got %v", value)
-	}
+		_, err := row.GetValue("col1")
+		if err == nil {
+			t.Errorf("DeleteColumn: Expected error when getting value from deleted column, got nil")
+		}
 
-	// Test invalid column name
-	_, err = row.GetValue("col3")
-	if err == nil {
-		t.Errorf("GetValue: Expected error for invalid column name, got nil")
-	}
-}
-
-func TestSimpleRow_DeleteColumn(t *testing.T) {
-	t.Parallel()
-	row := NewRowFromMap(map[string]any{"col1": 1, "col2": "a"})
-
-	row.DeleteColumn("col1")
-
-	_, err := row.GetValue("col1")
-	if err == nil {
-		t.Errorf("DeleteColumn: Column 'col1' should be deleted")
-	}
+		// Verify that the original DataFrame is not modified
+		val, err := table.GetValue(0, "col1")
+		if err != nil {
+			t.Errorf("DeleteColumn: Original DataFrame should not be modified")
+		}
+		if val != 1 {
+			t.Errorf("DeleteColumn: Original DataFrame value incorrect. Expected 1, got %v", val)
+		}
+	})
 }

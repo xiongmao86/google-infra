@@ -8,6 +8,10 @@ package dataframe
 
 import (
 	"fmt"
+	"strconv"
+
+	"github.com/go-gota/gota/dataframe"
+	"github.com/go-gota/gota/series"
 )
 
 // DataFrame represents a table with arbitrary columns.
@@ -41,124 +45,158 @@ type Row interface {
 	GetValue(columnName string) (any, error)
 }
 
-type flatTable struct {
-	columns []string
-	rows    []Row
+// gotaDataFrame is a DataFrame implementation backed by a gota.DataFrame.
+type gotaDataFrame struct {
+	df *dataframe.DataFrame
 }
 
 // NewFlatTable creates a new flat tble with specified column names.
 func NewFlatTable(columns []string) DataFrame {
-	return &flatTable{
-		columns: columns,
-		rows:    []Row{},
+	s := make([]series.Series, len(columns))
+	for i, col := range columns {
+		s[i] = series.New([]string{}, series.String, col)
+	}
+	df := dataframe.New(s...)
+	return &gotaDataFrame{
+		df: &df,
 	}
 }
 
 // AddRow adds a new row to the DataFrame.
-func (t *flatTable) AddRow(row Row) error {
-	// Validation: Ensure the row's keys match the table's columns.
-	for _, key := range row.GetColumns() {
-		found := false
-		for _, col := range t.columns {
-			if key == col {
-				found = true
-				break
-			}
-		}
-		if !found {
-			return fmt.Errorf("column '%s' not found in table schema", key)
-		}
+func (g *gotaDataFrame) AddRow(row Row) error {
+	r, ok := row.(*gotaRow)
+	if !ok {
+		return fmt.Errorf("row is not a gotaRow")
 	}
-	t.rows = append(t.rows, row)
+	newDf := g.df.RBind(r.s)
+	g.df = &newDf
 	return nil
 }
 
-func (t *flatTable) GetRows() []Row {
-	return t.rows
+// GetRows returns all the rows of the data frame.
+func (g *gotaDataFrame) GetRows() []Row {
+	rows := make([]Row, g.df.Nrow())
+	for i := range g.df.Nrow() {
+		rows[i], _ = g.GetRow(i)
+	}
+	return rows
 }
 
 // GetRow retrieves a row by index.
-func (t *flatTable) GetRow(index int) (Row, error) {
-	if index < 0 || index >= len(t.rows) {
+func (g *gotaDataFrame) GetRow(index int) (Row, error) {
+	if index < 0 || index >= g.df.Nrow() {
 		return nil, fmt.Errorf("index out of range")
 	}
-	return t.rows[index], nil
+	return &gotaRow{s: g.df.Subset([]int{index})}, nil
 }
 
-func (t *flatTable) GetColumns() []string {
-	return t.columns
+// GetColumns returns the column names.
+func (g *gotaDataFrame) GetColumns() []string {
+	return g.df.Names()
 }
 
 // GetValue retrieves a value from a row and column.
-func (t *flatTable) GetValue(rowIndex int, columnName string) (any, error) {
-	row, err := t.GetRow(rowIndex)
-	if err != nil {
-		return nil, err
+func (g *gotaDataFrame) GetValue(rowIndex int, columnName string) (any, error) {
+	if rowIndex < 0 || rowIndex >= g.df.Nrow() {
+		return nil, fmt.Errorf("row index out of range")
 	}
-	value, err := row.GetValue(columnName)
-	if err != nil {
-		return nil, fmt.Errorf("get value in row %d, column %q: %w", rowIndex, columnName, err)
+	colIdx := -1
+	for i, name := range g.df.Names() {
+		if name == columnName {
+			colIdx = i
+			break
+		}
 	}
-	return value, nil
+	if colIdx == -1 {
+		return nil, fmt.Errorf("column %q not found", columnName)
+	}
+	elem := g.df.Elem(rowIndex, colIdx)
+	strVal := elem.String()
+	if intVal, err := strconv.Atoi(strVal); err == nil {
+		return intVal, nil
+	}
+	if floatVal, err := strconv.ParseFloat(strVal, 64); err == nil {
+		return floatVal, nil
+	}
+	if boolVal, err := strconv.ParseBool(strVal); err == nil {
+		return boolVal, nil
+	}
+	return strVal, nil
 }
 
 // IterateRows iterates over all rows in the DataFrame.
-func (t *flatTable) IterateRows(callback func(row Row)) {
-	for _, row := range t.rows {
+func (g *gotaDataFrame) IterateRows(callback func(row Row)) {
+	for i := range g.df.Nrow() {
+		row, _ := g.GetRow(i)
 		callback(row)
 	}
 }
 
-// DropColumn removes a specified column from the flatTable.
-func (t *flatTable) DropColumn(columnName string) {
-	// Find the index of the column to drop
-	columnIndex := -1
-	for i, col := range t.columns {
-		if col == columnName {
-			columnIndex = i
+// DropColumn removes a specified column from the gotaDataFrame.
+func (g *gotaDataFrame) DropColumn(columnName string) {
+	// Check if the column exists
+	exists := false
+	for _, name := range g.df.Names() {
+		if name == columnName {
+			exists = true
 			break
 		}
 	}
-	// If the column doesn't exist, do nothing
-	if columnIndex == -1 {
+	if !exists {
 		return
 	}
-	// Remove the column from the Columns slice
-	t.columns = append(t.columns[:columnIndex], t.columns[columnIndex+1:]...)
-	// Remove the column from each row
-	for _, row := range t.rows {
-		row.DeleteColumn(columnName)
-	}
+	newDf := g.df.Drop(columnName)
+	g.df = &newDf
 }
 
-// simpleRow represents a single row in a table
-type simpleRow map[string]any
+// gotaRow represents a single row in a table
+type gotaRow struct {
+	s dataframe.DataFrame
+}
 
 // NewRowFromMap creates a Row from a map.
 // The key of the map is the column name.
 func NewRowFromMap(r map[string]any) Row {
-	return simpleRow(r)
+	var s []series.Series
+	for k, v := range r {
+		s = append(s, series.New([]string{fmt.Sprintf("%v", v)}, series.String, k))
+	}
+	return &gotaRow{s: dataframe.New(s...)}
 }
 
-// GetColumns returns the column names of the simpleRow.
-func (row simpleRow) GetColumns() []string {
-	cols := make([]string, 0, len(row))
-	for col := range row {
-		cols = append(cols, col)
-	}
-	return cols
+// GetColumns returns the column names of the gotaRow.
+func (row *gotaRow) GetColumns() []string {
+	return row.s.Names()
 }
 
 // GetValue retrieves a value from a Row by column name.
-func (row simpleRow) GetValue(columnName string) (any, error) {
-	value, ok := row[columnName]
-	if !ok {
+func (row *gotaRow) GetValue(columnName string) (any, error) {
+	colIdx := -1
+	for i, name := range row.s.Names() {
+		if name == columnName {
+			colIdx = i
+			break
+		}
+	}
+	if colIdx == -1 {
 		return nil, fmt.Errorf("column '%s' not found in row", columnName)
 	}
-	return value, nil
+	elem := row.s.Elem(0, colIdx)
+	strVal := elem.String()
+	if intVal, err := strconv.Atoi(strVal); err == nil {
+		return intVal, nil
+	}
+	if floatVal, err := strconv.ParseFloat(strVal, 64); err == nil {
+		return floatVal, nil
+	}
+	if boolVal, err := strconv.ParseBool(strVal); err == nil {
+		return boolVal, nil
+	}
+	return strVal, nil
 }
 
-// DeleteColumn deletes a column from the simpleRow.
-func (row simpleRow) DeleteColumn(col string) {
-	delete(row, col)
+// DeleteColumn deletes a column from the gotaRow.
+func (row *gotaRow) DeleteColumn(col string) {
+	newDf := row.s.Drop(col)
+	row.s = newDf
 }
