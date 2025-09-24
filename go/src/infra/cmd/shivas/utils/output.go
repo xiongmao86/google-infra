@@ -15,6 +15,7 @@ import (
 	"strings"
 	"sync"
 	"text/tabwriter"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes"
@@ -51,7 +52,7 @@ const (
 // Titles for printing table format list
 var (
 	SwitchTitle                = []string{"Switch Name", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
-	KvmTitle                   = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
+	KvmTitle                   = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "IP", "Vlan", "Zone", "Rack", "State", "UpdateTime"}
 	KvmFullTitle               = []string{"KVM Name", "MAC Address", "ChromePlatform", "CapacityPort", "IP", "Vlan", "State", "Zone", "Rack", "UpdateTime"}
 	RpmTitle                   = []string{"RPM Name", "MAC Address", "CapacityPort", "Zone", "Rack", "State", "UpdateTime"}
 	DracTitle                  = []string{"Drac Name", "Display name", "MAC Address", "Switch", "Switch Port", "IP", "Vlan", "Password", "Zone", "Rack", "Machine", "UpdateTime"}
@@ -599,28 +600,40 @@ func PrintKVMFull(kvms []*ufspb.KVM, dhcps map[string]*ufspb.DHCPConfig) {
 }
 
 // PrintKVMs prints the all kvms in table form.
-func PrintKVMs(res []proto.Message, keysOnly bool) {
+func PrintKVMs(res []proto.Message, dhcpMap map[string]*ufspb.DHCPConfig, keysOnly bool) {
 	kvms := make([]*ufspb.KVM, len(res))
 	for i, r := range res {
 		kvms[i] = r.(*ufspb.KVM)
 	}
 	defer tw.Flush()
 	for _, kvm := range kvms {
-		printKVM(kvm, keysOnly)
+		dhcp, ok := dhcpMap[ufsUtil.RemovePrefix(kvm.GetName())]
+		if !ok {
+			dhcp = nil
+		}
+		printKVM(kvm, dhcp, keysOnly)
 	}
 }
 
-func kvmOutputStrs(pm proto.Message) []string {
+func kvmOutputStrs(pm proto.Message, dhcp *ufspb.DHCPConfig) []string {
 	m := pm.(*ufspb.KVM)
 	var ts string
 	if t, err := ptypes.Timestamp(m.GetUpdateTime()); err == nil {
 		ts = t.Local().Format(timeFormat)
+	}
+	ip := ""
+	vlan := ""
+	if dhcp != nil {
+		ip = dhcp.GetIp()
+		vlan = dhcp.GetVlan()
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
 		m.GetMacAddress(),
 		m.GetChromePlatform(),
 		fmt.Sprintf("%d", m.GetCapacityPort()),
+		ip,
+		vlan,
 		ufsUtil.RemoveZonePrefix(m.GetZone()),
 		m.GetRack(),
 		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
@@ -628,34 +641,78 @@ func kvmOutputStrs(pm proto.Message) []string {
 	}
 }
 
-func printKVM(kvm *ufspb.KVM, keysOnly bool) {
+func printKVM(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig, keysOnly bool) {
 	if keysOnly {
 		fmt.Fprintln(tw, ufsUtil.RemovePrefix(kvm.Name))
 		return
 	}
 	var out string
-	for _, s := range kvmOutputStrs(kvm) {
+	for _, s := range kvmOutputStrs(kvm, dhcp) {
 		out += fmt.Sprintf("%s\t", s)
 	}
 	fmt.Fprintln(tw, out)
 }
 
+// KVMWithDHCP is a custom struct to combine KVM and DHCP info for JSON output.
+type KVMWithDHCP struct {
+	Name           string   `json:"name"`
+	MacAddress     string   `json:"macAddress"`
+	ChromePlatform string   `json:"chromePlatform"`
+	CapacityPort   int32    `json:"capacityPort"`
+	IP             string   `json:"ip,omitempty"`
+	Vlan           string   `json:"vlan,omitempty"`
+	UpdateTime     string   `json:"updateTime"`
+	Rack           string   `json:"rack"`
+	Tags           []string `json:"tags"`
+	Zone           string   `json:"zone"`
+	Description    string   `json:"description"`
+	ResourceState  string   `json:"resourceState"`
+}
+
 // PrintKVMsJSON prints the kvm details in json format.
-func PrintKVMsJSON(res []proto.Message, emit bool) {
+func PrintKVMsJSON(res []proto.Message, dhcpMap map[string]*ufspb.DHCPConfig, emit bool) {
 	kvms := make([]*ufspb.KVM, len(res))
 	for i, r := range res {
 		kvms[i] = r.(*ufspb.KVM)
 	}
-	fmt.Print("[")
-	for i, s := range kvms {
-		s.Name = ufsUtil.RemovePrefix(s.Name)
-		PrintProtoJSON(s, emit)
-		if i < len(kvms)-1 {
-			fmt.Print(",")
-			fmt.Println()
+	kvmsWithDHCP := make([]*KVMWithDHCP, len(kvms))
+	if len(kvmsWithDHCP) == 0 {
+		fmt.Println("[]")
+		return
+	}
+	for i, kvm := range kvms {
+		var ts string
+		if t, err := ptypes.Timestamp(kvm.GetUpdateTime()); err == nil {
+			ts = t.Local().Format(time.RFC3339)
+		}
+		dhcp, ok := dhcpMap[ufsUtil.RemovePrefix(kvm.GetName())]
+		ip := ""
+		vlan := ""
+		if ok {
+			ip = dhcp.GetIp()
+			vlan = dhcp.GetVlan()
+		}
+		kvmsWithDHCP[i] = &KVMWithDHCP{
+			Name:           ufsUtil.RemovePrefix(kvm.GetName()),
+			MacAddress:     kvm.GetMacAddress(),
+			ChromePlatform: kvm.GetChromePlatform(),
+			CapacityPort:   kvm.GetCapacityPort(),
+			IP:             ip,
+			Vlan:           vlan,
+			UpdateTime:     ts,
+			Rack:           kvm.GetRack(),
+			Tags:           kvm.GetTags(),
+			Zone:           ufsUtil.RemoveZonePrefix(kvm.GetZone()),
+			Description:    kvm.GetDescription(),
+			ResourceState:  ufsUtil.RemoveStatePrefix(kvm.GetResourceState().String()),
 		}
 	}
-	fmt.Println("]")
+	b, err := json.MarshalIndent(kvmsWithDHCP, "", "    ")
+	if err != nil {
+		fmt.Println("Failed to marshal JSON:", err)
+		return
+	}
+	fmt.Println(string(b))
 }
 
 // PrintRPMs prints the all rpms in table form.

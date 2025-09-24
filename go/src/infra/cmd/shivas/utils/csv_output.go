@@ -11,6 +11,7 @@ import (
 	"github.com/golang/protobuf/proto"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
+	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
 // CSVWriter refers to a customized csv writer
@@ -111,8 +112,22 @@ func PrintTSVSwitches(msgs []proto.Message, keysOnly bool) {
 }
 
 // PrintTSVKVMs prints the tsv format of kvms
-func PrintTSVKVMs(res []proto.Message, keysOnly bool) {
-	printTSVs(res, keysOnly, kvmOutputStrs)
+func PrintTSVKVMs(res []proto.Message, dhcpMap map[string]*ufspb.DHCPConfig, keysOnly bool) {
+	csw := NewCSVWriter()
+	defer csw.Flush()
+	for _, m := range res {
+		kvm := m.(*ufspb.KVM)
+		dhcp := dhcpMap[ufsUtil.RemovePrefix(kvm.GetName())]
+		outputs := kvmOutputStrs(kvm, dhcp)
+		if outputs == nil {
+			continue
+		}
+		if keysOnly {
+			csw.Write([]string{outputs[0]})
+			continue
+		}
+		csw.Write(outputs)
+	}
 }
 
 // PrintTSVRPMs prints the tsv format of rpms
