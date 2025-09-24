@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a36cdeb_07e0c386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-09-24T21:50:23Z",
+      "side": 1,
+      "message": "Need another stamp, it looks like each package needs its own .vpython3 file now and I forgot to copy that over initially.",
+      "revId": "3753c28466a7c8c85ac0606f2549b303e3812daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
