@@ -221,14 +221,14 @@ func TestSubmitATERepairJobsImpl(t *testing.T) {
 		defer validate()
 
 		gomock.InOrder(
-			tf.MockUFS.EXPECT().ListMachineLSEs(gomock.Any(), &ufsapi.ListMachineLSEsRequest{Filter: "hive=ATE_HOSTS_HIVE_NOT_APPLICABLE", PageToken: ""}).Return(
+			tf.MockUFS.EXPECT().ListMachineLSEs(gomock.Any(), &ufsapi.ListMachineLSEsRequest{Filter: "hive=ATE_HOSTS_HIVE_NOT_APPLICABLE state=needs_repair", PageToken: ""}).Return(
 				&ufsapi.ListMachineLSEsResponse{
 					MachineLSEs:   []*ufspb.MachineLSE{{Name: "dut-1"}},
 					NextPageToken: "next",
 				},
 				nil,
 			),
-			tf.MockUFS.EXPECT().ListMachineLSEs(gomock.Any(), &ufsapi.ListMachineLSEsRequest{Filter: "hive=ATE_HOSTS_HIVE_NOT_APPLICABLE", PageToken: "next"}).Return(
+			tf.MockUFS.EXPECT().ListMachineLSEs(gomock.Any(), &ufsapi.ListMachineLSEsRequest{Filter: "hive=ATE_HOSTS_HIVE_NOT_APPLICABLE state=needs_repair", PageToken: "next"}).Return(
 				&ufsapi.ListMachineLSEsResponse{
 					MachineLSEs: []*ufspb.MachineLSE{{Name: "dut-2"}},
 				},
@@ -279,4 +279,5 @@ func TestSubmitATERepairJobsImpl(t *testing.T) {
 		err := pusher.submitATERepairJobsImpl(tf.C, httptest.NewRecorder())
 		assert.Loosely(t, err, should.BeNil)
 	})
+
 }
