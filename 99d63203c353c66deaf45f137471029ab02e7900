@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910e618e_fe59b008",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T16:40:23Z",
+      "side": 1,
+      "message": "please add how you tested it.",
+      "revId": "99d63203c353c66deaf45f137471029ab02e7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f37dcc_1bafd7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T16:40:23Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "99d63203c353c66deaf45f137471029ab02e7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d9f852_be72b4b0",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T16:40:23Z",
+      "side": 1,
+      "message": "i think the order is wrong if not mistaken.\n\n```suggestion\n\tctx \u003d karte.WithFailure(ctx, args.initFailureSaver(ctx))\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 27
+      },
+      "revId": "99d63203c353c66deaf45f137471029ab02e7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ce2f62_cbc8db8e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T16:40:23Z",
+      "side": 1,
+      "message": "nits: due to it is provided by context you do not need to store it in args. also if you want to store it better to make it private.",
+      "range": {
+        "startLine": 669,
+        "startChar": 1,
+        "endLine": 670,
+        "endChar": 32
+      },
+      "revId": "99d63203c353c66deaf45f137471029ab02e7900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
