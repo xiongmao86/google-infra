@@ -1,5 +1,5 @@
 #!/usr/bin/env vpython3
-# Copyright 2024 The Chromium Authors
+# Copyright 2025 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 """Pulls the most recent Intel GPU drivers and uploads them to CIPD.
@@ -12,6 +12,9 @@ page.
 This file needs to be kept in sync with the version in
 intel_gen_7_to_10_drivers/ except for the constants in main() until 3pp code
 sharing is properly supported on Windows.
+
+NOTE: Prior to September 2025, these drivers were bundled with the drivers
+from intel_gen_11_to_14_drivers in intel_arc_and_xe_drivers.
 """
 
 import argparse
@@ -313,7 +316,7 @@ def _parse_args() -> argparse.Namespace:
 
 def main() -> int:
   download_page_url_suffix = ('/content/www/us/en/download/785597/'
-                              'intel-arc-iris-xe-graphics-windows.html')
+                              'intel-arc-graphics-windows.html')
   # We use the same naming scheme as what get_url produces for consistency
   # across different driver types. This simplifies use in automation slightly.
   file_name_base = 'raw_source_0'
