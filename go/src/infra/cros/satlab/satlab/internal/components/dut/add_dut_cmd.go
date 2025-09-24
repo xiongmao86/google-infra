@@ -14,6 +14,7 @@ import (
 
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/infra/cros/satlab/common/dut"
+	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 )
 
@@ -37,6 +38,7 @@ var AddDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.Address, "address", "", "IP address of host")
 		c.Flags.BoolVar(&c.SkipDNS, "skip-dns", false, "whether to skip updating the DNS")
 		c.Flags.BoolVar(&c.IsDesktop, "desktop", false, "whether to add android desktop DUT")
+		c.Flags.StringVar(&c.OSType, "os-type", site.ChromeOSType, "type of operating system on the DUT")
 		registerAddShivasFlags(c)
 		return c
 	},

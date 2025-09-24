@@ -44,7 +44,7 @@ func (m *MockBuildService) FindMostStableBuild(ctx context.Context, board string
 	return args.String(0), args.Error(1)
 }
 
-func (m *MockBuildService) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error) {
+func (m *MockBuildService) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model, osType string) (*models.RecoveryVersion, error) {
 	args := m.Called(ctx, board)
 	return args.Get(0).(*models.RecoveryVersion), args.Error(1)
 }

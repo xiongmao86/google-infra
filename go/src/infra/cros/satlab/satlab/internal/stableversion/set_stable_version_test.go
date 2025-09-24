@@ -13,17 +13,21 @@ func TestValidateBoardModelArgs(t *testing.T) {
 		sv   setStableVersionRun
 		err  bool
 	}{
-		{"All params", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, false},
+		{"All params", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false, osType: "cros"}, false},
 		{"Minimal required params", setStableVersionRun{board: "zork", model: "gumboz", isDesktop: false}, false},
 		{"Lack of a board name", setStableVersionRun{model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, true},
 		{"Lack of a model name", setStableVersionRun{board: "zork", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, true},
 		{"CrOS and true isDesktop", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: true}, true},
+		{"CrOS and osType androidos", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", osType: "androidos"}, true},
 		{"Android and false isDesktop", setStableVersionRun{board: "zork", model: "gumboz", os: "123456", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, true},
+		{"Android and osType cros", setStableVersionRun{board: "zork", model: "gumboz", os: "123456", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", osType: "cros"}, true},
 		{"empty os", setStableVersionRun{board: "zork", model: "gumboz", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, false},
 		{"Using flex as a Partner", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isFlex: true, isDesktop: false}, true},
 		{"Partial version info", setStableVersionRun{board: "zork", model: "gumboz", os: "R115-15474.70.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false}, false},
+		{"Android and osType androidos and false isDesktop", setStableVersionRun{board: "zork", model: "gumboz", os: "123456", fw: "Google_Berknip.13434.356.0", fwImage: "zork-firmware/R87-13434.819.0", isDesktop: false, osType: "androidos"}, false},
 	}
 	for _, tt := range tests {
+		tt.sv.osType = preprocessOSType(tt.sv.osType, tt.sv.isDesktop)
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			err := tt.sv.validateBoardModelArgs()

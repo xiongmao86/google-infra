@@ -30,20 +30,20 @@ func StageAndWriteLocalStableVersion(
 	service build_service.IBuildService,
 	rv *models.RecoveryVersion,
 	path string,
-	isDesktop bool,
 ) error {
 	fwImageBuildVersion, err := parser.ExtractFwImageBuildVersionFrom(rv.FwImage)
 	if err != nil {
-		return errors.Annotate(err, "get firmware image build version").Err()
+		return errors.Fmt("get firmware image build version: %w", err)
 	}
 	bucket := site.GetGCSImageBucket()
 	if bucket == "" {
 		return errors.New("GCS_IMAGE_BUCKET not found")
 	}
-	if !isDesktop {
+	if rv.DeviceType == site.ChromeOSType {
+		// For ChromeOS we want to stage the OS image to the bucket.
 		buildVersion := strings.Split(rv.OsImage, "-")[1]
 		if _, err := service.StageBuild(ctx, rv.Board, rv.Model, buildVersion, bucket, build_service.Release); err != nil {
-			return errors.Annotate(err, "stage stable version image to bucket").Err()
+			return errors.Fmt("stage stable version image to bucket: %w", err)
 		}
 	}
 	buildArtifact, err := service.StageBuild(ctx, rv.Board, rv.Model, fwImageBuildVersion, bucket, build_service.Firmware)
@@ -51,39 +51,32 @@ func StageAndWriteLocalStableVersion(
 		// Fallback to the release branch for firmware.
 		buildArtifact, err = service.StageBuild(ctx, rv.Board, rv.Model, fwImageBuildVersion, bucket, build_service.Release)
 		if err != nil {
-			return errors.Annotate(err, "stage stable version firmware image to bucket").Err()
+			return errors.Fmt("stage stable version firmware image to bucket: %w", err)
 		}
 	}
 	// FwImage can be in different locations, staging will return the correct place.
 	rv.FwImage = buildArtifact.GetPath()
-	if err := WriteLocalStableVersion(rv, path, isDesktop); err != nil {
-		return errors.Annotate(err, "write local stable version").Err()
+	if err := WriteLocalStableVersion(rv, path); err != nil {
+		return errors.Fmt("write local stable version: %w", err)
 	}
 	return nil
 }
 
 // WriteLocalStableVersion saves a recovery version to the specified directory and creates the directory if necessary.
-func WriteLocalStableVersion(recoveryVersion *models.RecoveryVersion, path string, isDesktop bool) error {
-	// Check if recoveryVersions directory created
+func WriteLocalStableVersion(recoveryVersion *models.RecoveryVersion, path string) error {
+	// Check if recoveryVersions directory is created.
 	if _, err := os.Stat(path); err != nil {
 		return err
 	}
-
 	fname := fmt.Sprintf("%s%s-%s.json", path, recoveryVersion.Board, recoveryVersion.Model)
 	if _, err := os.Stat(fname); err != nil {
 		// Recovery version file does not exist.
 		recoveryVersionList := &models.RecoveryVersionList{
 			Versions: []*models.RecoveryVersion{recoveryVersion},
 		}
-		rvs, err := json.MarshalIndent(recoveryVersionList, "", " ")
-		if err != nil {
-			return errors.Fmt("marshal recovery versions: %w", err)
+		if err := WriteLocalStableVersionList(recoveryVersionList, fname); err != nil {
+			return err
 		}
-		if os.WriteFile(fname, rvs, 0644) != nil {
-			return errors.Fmt("write recovery versions: %w", err)
-		}
-		fmt.Println("Current Recovery Versions written locally:", string(rvs))
-
 		return nil
 	}
 	// Recovery version file exist, need to be updated.
@@ -118,16 +111,29 @@ func WriteLocalStableVersion(recoveryVersion *models.RecoveryVersion, path strin
 	return nil
 }
 
+// WriteLocalStableVersionList saves a recovery versions list to the specified file.
+func WriteLocalStableVersionList(recoveryVersionList *models.RecoveryVersionList, filePath string) error {
+	if len(recoveryVersionList.Versions) == 0 {
+		return errors.New("empty recovery versions list")
+	}
+	rvs, err := json.MarshalIndent(recoveryVersionList, "", " ")
+	if err != nil {
+		return errors.Fmt("marshal recovery versions list: %w", err)
+	}
+	if os.WriteFile(filePath, rvs, 0644) != nil {
+		return errors.Fmt("write recovery versions list: %w", err)
+	}
+	fmt.Println("Current Recovery Versions list written locally:", string(rvs))
+
+	return nil
+}
+
 // StableVersionFromFile reads stable version from file.
-func StableVersionFromFile(board string, model string, isDesktop bool) (*models.RecoveryVersion, error) {
+func StableVersionFromFile(board string, model string, osType string) (*models.RecoveryVersion, error) {
 	fname := fmt.Sprintf("%s%s-%s.json", site.RecoveryVersionDirectory, board, model)
 	fdata, err := os.ReadFile(fname)
 	if err != nil {
 		return &models.RecoveryVersion{}, errors.Fmt("read stable version file: %w", err)
-	}
-	reqOSType := site.ChromeOSType
-	if isDesktop {
-		reqOSType = site.AndroidOSType
 	}
 	rvs := &models.RecoveryVersionList{}
 	if err := json.Unmarshal(fdata, rvs); err != nil {
@@ -135,14 +141,14 @@ func StableVersionFromFile(board string, model string, isDesktop bool) (*models.
 	}
 	if len(rvs.Versions) > 0 {
 		for _, rv := range rvs.Versions {
-			if rv.GetDeviceType() == reqOSType {
+			if rv.GetDeviceType() == osType {
 				return rv, nil
 			}
 		}
-		return &models.RecoveryVersion{}, errors.New("cannot find requested target")
+		return &models.RecoveryVersion{}, errors.Fmt("cannot find requested os-type %s", osType)
 	}
-	if isDesktop {
-		return &models.RecoveryVersion{}, errors.New("cannot find desktop stable version in file")
+	if osType != site.ChromeOSType {
+		return &models.RecoveryVersion{}, errors.Fmt("cannot find stable version in file for os-type %s", osType)
 	}
 	// Fall back to the old format for classic.
 	rv := &models.RecoveryVersion{}

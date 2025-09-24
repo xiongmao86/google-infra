@@ -257,7 +257,7 @@ func desktopStableVersionFromGCS(ctx context.Context, board string) (string, err
 }
 
 // FindMostStableBuildByBoardAndModel find the stable recovery version by board and model.
-func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error) {
+func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model, osType string) (*models.RecoveryVersion, error) {
 	resp, err := b.findStableBuildByBoardAndModel(ctx, board, model)
 	if err != nil {
 		return nil, err
@@ -284,10 +284,8 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 	if err != nil {
 		return nil, err
 	}
-	deviceType := site.ChromeOSType
 	osImagePath := CrOSImagePath(board, os)
-	if isDesktop {
-		deviceType = site.AndroidOSType
+	if osType == site.AndroidOSType {
 		desktopOS, err := desktopStableVersionFromGCS(ctx, board)
 		if err != nil {
 			return nil, err
@@ -304,7 +302,7 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 		FwVersion:   fw,
 		// The source path includes the correct milestone and build
 		FwImage:    res.SourceBuildArtifact.Path,
-		DeviceType: deviceType,
+		DeviceType: osType,
 	}, nil
 
 }

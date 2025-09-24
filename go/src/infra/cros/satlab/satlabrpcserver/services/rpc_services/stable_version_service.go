@@ -24,15 +24,18 @@ func (s *SatlabRpcServiceServer) StableVersion(ctx context.Context, in *pb.Stabl
 	if in.GetBoard() == "" || in.GetModel() == "" {
 		return nil, errors.New("invalid pramaters, missing board or model")
 	}
-
-	recoveryVersion, err := misc.StableVersionFromFile(in.GetBoard(), in.GetModel(), in.GetIsDesktop())
+	osType := site.ChromeOSType
+	if in.GetIsDesktop() {
+		osType = site.AndroidOSType
+	}
+	recoveryVersion, err := misc.StableVersionFromFile(in.GetBoard(), in.GetModel(), osType)
 	if err != nil {
-		recoveryVersion, err = s.buildService.FindMostStableBuildByBoardAndModel(ctx, in.GetBoard(), in.GetModel(), in.GetIsDesktop())
+		recoveryVersion, err = s.buildService.FindMostStableBuildByBoardAndModel(ctx, in.GetBoard(), in.GetModel(), osType)
 		if err != nil {
 			return nil, err
 		}
 
-		if err = misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory, in.GetIsDesktop()); err != nil {
+		if err = misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory); err != nil {
 			logging.Errorf(ctx, "can't write the recovery file")
 		}
 	}
