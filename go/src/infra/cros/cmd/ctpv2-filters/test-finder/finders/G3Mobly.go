@@ -34,8 +34,10 @@ func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonPa
 	}
 	// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 	// we will translate this into the strict proto format here.
-	metadata := TranslateG3SrcToMetadata(src)
-	log.Println("Looking for test cases in: ", metadata)
+	metadata, err := TranslateG3SrcToMetadata(src)
+	if err != nil {
+		log.Println("Unable to translate metadata  from GCS: ", err)
+	}
 
 	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
@@ -50,7 +52,6 @@ func (ex *G3MoblyFinder) FindTestsAB(commonParams *commonlib.CommonFilterParams)
 	if err != nil {
 		ex.Logger.Println("unable to match test:", err)
 	}
-	ex.Logger.Printf("found matching tests: %v", matchingTests)
 
 	// Translate the TC metadata schema into CTP testplan schema.
 	ctpTestCases := common.TranslateTCMtoCTPTC(matchingTests)
@@ -85,6 +86,7 @@ func GetSourceData(ctx context.Context, log *log.Logger, gcsBasePath string, cli
 	if err != nil {
 		return nil, err
 	}
+	log.Println("Using GCS dir: ", newestDir)
 	data, err := common.PullAllFilesFromGcsDir(ctx, bucket, newestDir, ".json")
 	if err != nil {
 		return nil, err
