@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/localtlw/localproxy"
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/karte"
 	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/scopes"
@@ -51,6 +52,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	}
 
 	ctx = log.WithLogger(ctx, args.Logger)
+	ctx = karte.WithFailure(ctx, args.initFailureSaver(ctx))
 	if !args.GetEnableRecovery() {
 		log.Infof(ctx, "Recovery actions is blocker by run arguments.")
 	}
@@ -663,6 +665,8 @@ type RunArgs struct {
 	DevHostProxyAddresses map[string]string
 	// MetricSaver provides ability to save a metric with original context.
 	metricSaver metrics.MetricSaver
+	// failureSaver provides ability to save a failures with original context.
+	failureSaver karte.FailureSaver
 }
 
 // GetEnableRecovery returns whether recovery is enabled.
@@ -726,6 +730,23 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 		err := a.Metrics.Create(ctx, metric)
 		return errors.WrapIf(err, "metric saver")
 	}
+}
+
+// initFailureSaver creates failureSaver's implementation to save failure metrics with the original context.
+func (a *RunArgs) initFailureSaver(ctx context.Context) karte.FailureSaver {
+	if a == nil {
+		return nil
+	}
+	a.failureSaver = func(failure *metrics.Failure) error {
+		if failure == nil {
+			return nil
+		}
+		failure.BuildbucketID = a.BuildbucketID
+		failure.SwarmingTaskID = a.SwarmingTaskID
+		err := a.Metrics.RegisterFailure(ctx, failure)
+		return errors.WrapIf(err, "failure saver")
+	}
+	return a.failureSaver
 }
 
 // newMetric creates base a metric's action
