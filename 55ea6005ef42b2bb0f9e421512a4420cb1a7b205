@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7022fb7_2228ea4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-09-24T17:45:33Z",
+      "side": 1,
+      "message": "Bah! Stupid submodule gitlinks",
+      "revId": "55ea6005ef42b2bb0f9e421512a4420cb1a7b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
