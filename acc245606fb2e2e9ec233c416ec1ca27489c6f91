@@ -16,6 +16,23 @@
       "message": "(lgtm if it works, I know nothing about the actual drivers here 😊. I assume the download page just changed urls.)",
       "revId": "acc245606fb2e2e9ec233c416ec1ca27489c6f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d95ab8_a12b889e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-09-24T20:44:59Z",
+      "side": 1,
+      "message": "I have a proper fix for this at https://chromium-review.googlesource.com/c/infra/infra/+/6980724\n\nThe issue is that Intel split a driver package into two separate ones. Simply updating the URL will cause the package in CIPD to no longer properly reflect what\u0027s actually contained (updated URL no longer supports Iris Xe GPUs)",
+      "revId": "acc245606fb2e2e9ec233c416ec1ca27489c6f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
