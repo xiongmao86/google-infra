@@ -71,6 +71,11 @@ func buildMoblyCommand(ctx context.Context, logger *log.Logger, test *api.TestCa
 		args = append([]string{"--enforce_kernel_ipv6_support=false"}, args...)
 	}
 	cmd := exec.CommandContext(ctx, executable, args...)
+	// Override the env to prevent loading tradefed libc++ which may conflict
+	// with bundled version in the mobly executable.
+	env := os.Environ()
+	env = append(env, "LD_LIBRARY_PATH=")
+	cmd.Env = env
 	return cmd, nil
 }
 
