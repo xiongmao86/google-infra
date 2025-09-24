@@ -231,12 +231,12 @@ func TestGenerateConfigs(t *testing.T) {
 									{
 										Hostname:   "SERIAL_2-router",
 										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
-										Model:      "Bananapi_BPi-R4",
+										Model:      BpiOpenWrtModel,
 									},
 									{
 										Hostname:   "SERIAL_2-pcap",
 										DeviceType: labapi.WifiRouterDeviceType_WIFI_ROUTER_DEVICE_TYPE_OPENWRT,
-										Model:      "Bananapi_BPi-R4",
+										Model:      BpiOpenWrtModel,
 									},
 								},
 							},
