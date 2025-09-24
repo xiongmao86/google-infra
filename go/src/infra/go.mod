@@ -52,6 +52,7 @@ require (
 	github.com/gliderlabs/ssh v0.3.9-0.20241212082318-d137aad99cd6
 	github.com/go-delve/delve v1.24.0
 	github.com/go-git/go-git/v5 v5.16.2
+	github.com/go-gota/gota v0.12.0
 	github.com/gofrs/flock v0.12.1
 	github.com/gogo/protobuf v1.3.2
 	github.com/golang/mock v1.7.0-rc.1

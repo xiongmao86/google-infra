@@ -8,130 +8,222 @@ package dataframe
 
 import (
 	"fmt"
+	"reflect"
+
+	gotadf "github.com/go-gota/gota/dataframe"
+	"github.com/go-gota/gota/series"
 )
 
-// DataFrame represents a table with arbitrary columns.
-// It allows for storing and retrieving rows of data with
-// arbitrary columns. It's designed to be used as an internal data
-// representation within a larger data processing system.
+// DataType is an enum representing the abstract data types for a DataFrame
+// column.
+type DataType string
+
+const (
+	String  DataType = "string"
+	Integer DataType = "integer"
+	Float   DataType = "float"
+	Boolean DataType = "boolean"
+)
+
+// Schema defines the structure of a DataFrame, mapping column names to their
+// data types.
+type Schema map[string]DataType
+
+// DataFrame represents a table of data.
 type DataFrame interface {
-	// AddRow adds a Row to the data frame.
-	AddRow(Row) error
-	// GetRows returns all the rows of the data frame.
+	// AddRow adds a new row to the DataFrame.
+	AddRow(row Row) error
+	// GetRows returns all rows in the DataFrame.
 	GetRows() []Row
-	// GetRow retrieves a row from the DataFrame by its index.
+	// GetRow returns a single row by its index.
 	GetRow(index int) (Row, error)
-	// IterateRows iterates over each row in the DataFrame, applying the provided
-	// callback function.
+	// IterateRows applies a callback function to each row in the DataFrame.
 	IterateRows(callback func(row Row))
-	// GetColumns returns the column names.
+	// GetColumns returns the names of the columns in the DataFrame.
 	GetColumns() []string
 	// DropColumn removes a column from the DataFrame.
 	DropColumn(columnName string)
-	// GetValue retrieves a value from a specific cell in the DataFrame.
+	// GetValue returns the value of a specific cell (row index, column name).
 	GetValue(rowIndex int, columnName string) (any, error)
+	// Nrow returns the number of rows in the DataFrame.
+	Nrow() int
+	// Schema returns the schema of the DataFrame.
+	Schema() Schema
 }
 
+// Row represents a single row of data.
 type Row interface {
-	// GetColumns returns the column names of the Row.
+	// GetColumns returns the names of the columns in the row.
 	GetColumns() []string
-	// DeleteColumn deletes a column from the Row.
-	DeleteColumn(col string)
-	// GetValue gets the value associated with the given column name.
+	// GetValue returns the value of a specific column in the row.
 	GetValue(columnName string) (any, error)
 }
 
-type flatTable struct {
-	columns []string
-	rows    []Row
+// gotaDataFrame is the implementation of DataFrame using gota.
+type gotaDataFrame struct {
+	df     *gotadf.DataFrame
+	schema Schema
 }
 
-// NewFlatTable creates a new flat tble with specified column names.
-func NewFlatTable(columns []string) DataFrame {
-	return &flatTable{
-		columns: columns,
-		rows:    []Row{},
+// NewFlatTable creates a new flat table with a defined schema.
+func NewFlatTable(schema Schema) DataFrame {
+	var gotaSeries []series.Series
+	for colName, dataType := range schema {
+		s := series.New(nil, toGotaType(dataType), colName)
+		gotaSeries = append(gotaSeries, s)
 	}
+	df := gotadf.New(gotaSeries...)
+	// gota.New can't initialize an empty dataframe directly.
+	// The workaround is to create a 1-row NA dataframe and subset it to 0 rows.
+	emptyDf := df.Subset([]int{})
+	return &gotaDataFrame{
+		df:     &emptyDf,
+		schema: schema,
+	}
+}
+
+func (g *gotaDataFrame) Nrow() int {
+	return g.df.Nrow()
+}
+
+func (g *gotaDataFrame) Schema() Schema {
+	return g.schema
+}
+
+// typeMap maps a reflect.Kind to our DataType for efficient type validation.
+// It's defined at the package level to avoid re-initializing it on every AddRow call.
+var typeMap = map[reflect.Kind]DataType{
+	reflect.Int:     Integer,
+	reflect.Float32: Float,
+	reflect.Float64: Float,
+	reflect.Bool:    Boolean,
+	reflect.String:  String,
 }
 
 // AddRow adds a new row to the DataFrame.
-func (t *flatTable) AddRow(row Row) error {
-	// Validation: Ensure the row's keys match the table's columns.
-	for _, key := range row.GetColumns() {
-		found := false
-		for _, col := range t.columns {
-			if key == col {
-				found = true
-				break
+func (g *gotaDataFrame) AddRow(row Row) error {
+	newRowData := make(map[string]any)
+	for _, colName := range g.GetColumns() {
+		// If the row is missing a column defined in the dataframe,
+		// treat it as nil.
+		val, err := row.GetValue(colName)
+		if err != nil {
+			val = nil
+		}
+		newRowData[colName] = val
+	}
+
+	var rowSeries []series.Series
+	for _, colName := range g.df.Names() {
+		val := newRowData[colName]
+
+		expectedType := g.schema[colName]
+
+		// Explicit type check to prevent gota from silently converting types.
+		if val != nil {
+			vType := reflect.TypeOf(val)
+			if typeMap[vType.Kind()] != expectedType {
+				return fmt.Errorf("type mismatch for column %q: expected %s, got %s", colName, expectedType, vType.Kind())
 			}
 		}
-		if !found {
-			return fmt.Errorf("column '%s' not found in table schema", key)
+
+		currentType := toGotaType(expectedType)
+
+		s := series.New(val, currentType, colName)
+		if err := s.Error(); err != nil {
+			return fmt.Errorf("series creation for column %q: %w", colName, err)
 		}
+		rowSeries = append(rowSeries, s)
 	}
-	t.rows = append(t.rows, row)
+
+	rowDF := gotadf.New(rowSeries...)
+	newDf := g.df.RBind(rowDF) // row bind
+	if err := newDf.Error(); err != nil {
+		return fmt.Errorf("row binding dataframe: %w", err)
+	}
+
+	g.df = &newDf
 	return nil
 }
 
-func (t *flatTable) GetRows() []Row {
-	return t.rows
+func (g *gotaDataFrame) GetRows() []Row {
+	maps := g.df.Maps()
+	rows := make([]Row, len(maps))
+	for i, m := range maps {
+		rows[i] = simpleRow(m)
+	}
+	return rows
 }
 
-// GetRow retrieves a row by index.
-func (t *flatTable) GetRow(index int) (Row, error) {
-	if index < 0 || index >= len(t.rows) {
+func (g *gotaDataFrame) GetRow(index int) (Row, error) {
+	if index < 0 || index >= g.df.Nrow() {
 		return nil, fmt.Errorf("index out of range")
 	}
-	return t.rows[index], nil
+	maps := g.df.Maps()
+	return simpleRow(maps[index]), nil
 }
 
-func (t *flatTable) GetColumns() []string {
-	return t.columns
-}
-
-// GetValue retrieves a value from a row and column.
-func (t *flatTable) GetValue(rowIndex int, columnName string) (any, error) {
-	row, err := t.GetRow(rowIndex)
-	if err != nil {
-		return nil, err
-	}
-	value, err := row.GetValue(columnName)
-	if err != nil {
-		return nil, fmt.Errorf("get value in row %d, column %q: %w", rowIndex, columnName, err)
-	}
-	return value, nil
-}
-
-// IterateRows iterates over all rows in the DataFrame.
-func (t *flatTable) IterateRows(callback func(row Row)) {
-	for _, row := range t.rows {
+func (g *gotaDataFrame) IterateRows(callback func(row Row)) {
+	for i := range g.df.Nrow() {
+		row, _ := g.GetRow(i)
 		callback(row)
 	}
 }
 
-// DropColumn removes a specified column from the flatTable.
-func (t *flatTable) DropColumn(columnName string) {
-	// Find the index of the column to drop
-	columnIndex := -1
-	for i, col := range t.columns {
-		if col == columnName {
-			columnIndex = i
+func (g *gotaDataFrame) GetColumns() []string {
+	return g.df.Names()
+}
+
+func (g *gotaDataFrame) GetValue(rowIndex int, columnName string) (any, error) {
+	if rowIndex < 0 || rowIndex >= g.df.Nrow() {
+		return nil, fmt.Errorf("row index out of range")
+	}
+	colIdx := -1
+	for i, name := range g.df.Names() {
+		if name == columnName {
+			colIdx = i
 			break
 		}
 	}
-	// If the column doesn't exist, do nothing
-	if columnIndex == -1 {
+	if colIdx == -1 {
+		return nil, fmt.Errorf("column %q not found", columnName)
+	}
+	return g.df.Elem(rowIndex, colIdx).Val(), nil
+}
+
+func (g *gotaDataFrame) DropColumn(columnName string) {
+	// Check for existence first, as the underlying gota.Drop panics if the
+	// column does not exist. This makes our implementation safer and idempotent.
+	colExists := false
+	for _, name := range g.df.Names() {
+		if name == columnName {
+			colExists = true
+			break
+		}
+	}
+	if !colExists {
 		return
 	}
-	// Remove the column from the Columns slice
-	t.columns = append(t.columns[:columnIndex], t.columns[columnIndex+1:]...)
-	// Remove the column from each row
-	for _, row := range t.rows {
-		row.DeleteColumn(columnName)
+	newDf := g.df.Drop(columnName)
+	g.df = &newDf
+	delete(g.schema, columnName)
+}
+
+// toGotaType converts our public DataType to the internal gota series.Type.
+func toGotaType(dataType DataType) series.Type {
+	switch dataType {
+	case Integer:
+		return series.Int
+	case Float:
+		return series.Float
+	case Boolean:
+		return series.Bool
+	default:
+		return series.String
 	}
 }
 
-// simpleRow represents a single row in a table
+// simpleRow represents a single row in a table.
 type simpleRow map[string]any
 
 // NewRowFromMap creates a Row from a map.
@@ -156,9 +248,4 @@ func (row simpleRow) GetValue(columnName string) (any, error) {
 		return nil, fmt.Errorf("column '%s' not found in row", columnName)
 	}
 	return value, nil
-}
-
-// DeleteColumn deletes a column from the simpleRow.
-func (row simpleRow) DeleteColumn(col string) {
-	delete(row, col)
 }
