@@ -361,6 +361,12 @@ func (ex *FilterExecutor) ExecuteFilter(
 		tags := cmd.Filter.GetContainerInfo().GetContainer().GetTags()
 		if len(tags) == 1 {
 			serviceTag = tags[0]
+			if strings.HasPrefix(serviceTag, common.LabelStaging) {
+				serviceTag = common.LabelStaging
+			}
+			if strings.HasPrefix(serviceTag, common.LabelProd) {
+				serviceTag = common.LabelProd
+			}
 		}
 		// Try to execute with the cloud run instance.
 		// With Retry on connection issues.

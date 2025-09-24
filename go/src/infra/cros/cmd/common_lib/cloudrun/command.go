@@ -33,9 +33,7 @@ func DeployToCloudRun(ctx context.Context, target *Target, container *Container)
 	}
 
 	// Ensure traffic is pointed to latest.
-	if slices.ContainsFunc([]string{common.LabelStaging, common.LabelProd}, func(prefix string) bool {
-		return strings.HasPrefix(container.Tag, prefix)
-	}) {
+	if slices.Contains([]string{common.LabelStaging, common.LabelProd}, container.Tag) {
 		err := EnforceTrafficToLatest(ctx, target)
 		if err != nil {
 			return err

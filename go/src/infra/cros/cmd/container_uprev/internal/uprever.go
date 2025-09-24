@@ -8,7 +8,6 @@ import (
 	"context"
 	"fmt"
 	"os"
-	"strings"
 	"sync"
 
 	"go.chromium.org/luci/cipd/client/cipd/ensure"
@@ -79,7 +78,7 @@ func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConf
 
 	// Deploy the container to Cloud Run.
 	if config.CloudRunConfig != nil {
-		if err = DeployFilterToCloudRun(ctx, containerInfoItem.Digest, strings.ReplaceAll(containerTag, "_", "-"), config); err != nil {
+		if err = DeployFilterToCloudRun(ctx, containerInfoItem.Digest, imageTag, config); err != nil {
 			err = errors.Fmt("failed to deploy to Cloud Run: %w", err)
 			return
 		}
