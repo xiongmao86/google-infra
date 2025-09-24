@@ -43,6 +43,23 @@ SUPPORTED_CHECKSUMS = {
 }
 
 
+def _hack_filter_html(text: str) -> str:
+  """If the html is greater than a certain size, filter out unneeded lines."""
+  assert isinstance(text, str), f"bad type {type(text)}"
+  if len(text) < 10000:
+    return text
+  out = []
+  for line in text.split():
+    if "<option" not in line and "</option>" not in line:
+      continue
+    out.append(line)
+  return "\n".join([
+      "<!doctype html>",
+      "<body>",
+  ] + out + ["</body>"])
+
+
+
 def _get_html(url: str) -> str:
   """Gets the HTML response from a URL.
 
@@ -237,6 +254,7 @@ def _verify_file_checksum(data: bytes, checksum: str, algorithm: str) -> None:
 
 def _get_soup(url) -> bs4.BeautifulSoup:
   html = _get_html(url)
+  filtered_html = _hack_filter_html(html)
   return bs4.BeautifulSoup(html, 'html.parser')
 
 
