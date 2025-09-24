@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0f10eb1_b5e24a09",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-09-24T17:00:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by \"keep this in its previous location\" -- what are \"this\" and \"its previous location\"?",
+      "parentUuid": "f5d40dcf_2e1a5825",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "5a19b900bcbfa793522ad16fc351ae8659758de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e46e7f9_7b138328",
         "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2025-09-24T01:41:43Z",
       "side": 1,
       "message": "q: do we want to print out in success case?",
+      "range": {
+        "startLine": 60,
+        "startChar": 74,
+        "endLine": 60,
+        "endChar": 78
+      },
+      "revId": "5a19b900bcbfa793522ad16fc351ae8659758de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593ae109_0944eb5f",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-09-24T17:00:31Z",
+      "side": 1,
+      "message": "IMO this would be needless clutter since the successful output is generally not useful. Lmk if you disagree and would prefer to err on the side of more logs.",
+      "parentUuid": "4e46e7f9_7b138328",
       "range": {
         "startLine": 60,
         "startChar": 74,
