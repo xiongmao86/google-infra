@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b887ca5_660edccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163549
+      },
+      "writtenOn": "2025-09-24T18:00:26Z",
+      "side": 1,
+      "message": "PTAL, this *should* fix the issue that popped up yesterday where the intel_arc_and_xe_drivers package wasn\u0027t able to find the latest version to pull.\n\n+CC samdockery FYI - Any new driver installs for any configs that are currently using intel_arc_and_xe_drivers will need to switch to one of these two packages unless it\u0027s a case of an existing/old driver being reinstalled.",
+      "revId": "70be3cb296f2fb39b20ca29c7450ef284d050f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
