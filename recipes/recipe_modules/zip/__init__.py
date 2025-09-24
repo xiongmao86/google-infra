@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 
+from . import api as _api
 DEPS = [
     'recipe_engine/path',
     'recipe_engine/platform',
@@ -10,3 +11,5 @@ DEPS = [
     'recipe_engine/step',
     'recipe_engine/raw_io',
 ]
+
+API = _api.ZipApi
