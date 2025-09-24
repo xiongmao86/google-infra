@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7574bb8_3a2e316f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-24T15:28:39Z",
+      "side": 1,
+      "message": "I am confident that the windows failure is unrelated. I accept responsibility for the decision to submit this CL.",
+      "revId": "7dd30df5e877cf3a820a48f2be7d1684cbfe0160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
