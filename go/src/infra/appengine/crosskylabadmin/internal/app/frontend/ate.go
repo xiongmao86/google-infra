@@ -121,7 +121,7 @@ func (p *ateRepairJobPusher) submitATERepairJobsImpl(ctx context.Context, w http
 	var duts []*ufspb.MachineLSE
 	var pageToken string
 	ctx = ufs.ContextWithNamespace(ctx, ufsutil.OSNamespace)
-	filter := fmt.Sprintf("hive=%s", ateHive)
+	filter := fmt.Sprintf("hive=%s state=%s", ateHive, ufsutil.RemoveStatePrefix(ufspb.State_STATE_NEEDS_REPAIR.String()))
 
 	for {
 		res, err := p.ufsClient.ListMachineLSEs(ctx, &ufsapi.ListMachineLSEsRequest{
