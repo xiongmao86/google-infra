@@ -62,6 +62,7 @@ func TestBuildSuiteRequest(t *testing.T) {
 			{Flag: "extra_build_type"},
 			{Flag: "ants_invocation_id", Value: "I123"},
 			{Flag: "ants_work_unit_id", Value: "WU123"},
+			{Flag: "useSignedImage", Value: "false"},
 		}
 		assert.Loosely(t, gotArgs, should.Match(wantArgs))
 	})

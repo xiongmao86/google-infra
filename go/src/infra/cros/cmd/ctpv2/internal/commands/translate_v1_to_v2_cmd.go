@@ -403,6 +403,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 	plan := ""
 	testArgs := ""
 	skipProvisioning := false
+	useSignedImage := false
 
 	executionMetadata := &api.ExecutionMetadata{}
 	if testJobMsg.Test != nil {
@@ -471,6 +472,13 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 					return nil, fmt.Errorf("invalid value for timeout_minutes: %w", err)
 				}
 				maxDuration = &durationpb.Duration{Seconds: timeoutMinutes * 60}
+			} else if arg.Key == "use_signed_image" {
+				// The key being present means the boolean is considered true,
+				// otherwise defaults to false.
+				useSignedImage = true
+			} else if arg.Key == "nouse_signed_image" {
+				// If use_signed_image = false, the key changes to nouse_signed_image.
+				continue
 			} else if arg.Key == "skip_provisioning" {
 				// The key being present means the boolean is considered true, otherwise defaults to false.
 				skipProvisioning = true
@@ -543,6 +551,9 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 
 	// add ants info
 	antsInvID, antsWuID := populateAntsInfo(testJobMsg, executionMetadata, buildState)
+
+	// pass usedSignedImage flag into the executionMetadata
+	executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: "useSignedImage", Value: fmt.Sprintf("%t", useSignedImage)})
 
 	// Validations
 	if antsInvID == "" {
