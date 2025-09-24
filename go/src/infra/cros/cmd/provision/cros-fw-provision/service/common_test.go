@@ -9,8 +9,6 @@ import (
 )
 
 func TestGetCandidateURLs(t *testing.T) {
-	// smallUrlPrefix := "gs://firmware-image-archive/firmware-brya-14505.B/14505.832.0"
-
 	type TestCase struct {
 		inputGsUrl           string
 		board                string
@@ -309,6 +307,10 @@ func TestGetCandidateURLs(t *testing.T) {
 					GSURL:     "gs://firmware-image-archive/firmware-brya-14505.B/14505.832.0/Omnigul_EC.14505.832.0.tbz2",
 					Filenames: []string{"ec.bin"},
 				},
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-brya-14505.B/14505.832.0/omnigul.EC.tar.bz2",
+					Filenames: []string{"ec.bin"},
+				},
 			},
 		},
 		// A firmware-image-archive firmware-ec directory with no artifact listed. No AP artifacts exist.
@@ -336,6 +338,10 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/Karis_EC.16181.3.14.tbz2",
+					Filenames: []string{"ec.bin"},
+				},
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/karis.EC.tar.bz2",
 					Filenames: []string{"ec.bin"},
 				},
 			},
@@ -395,6 +401,39 @@ func TestGetCandidateURLs(t *testing.T) {
 				{
 					"gs://chromeos-image-archive/firmware-nissa-15217.B-branch/R109-15217.916.0-1-8714961020606258097/nissa/firmware_from_source.tar.bz2",
 					[]string{"glassway_hdmi_ufs/ec.bin" /* exists */, "glassway/ec.bin" /* exists */, "nissa/ec.bin", "ec.bin"},
+				},
+			},
+		},
+		// Unversioned tar file b/445747221
+		{
+			inputGsUrl:       "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/",
+			board:            "brox",
+			model:            "jubileum",
+			corebootName:     "jubilant",
+			legacyECName:     "jubilant",
+			standaloneECName: "jubilant",
+			expectedAPCandidates: []ImageCandidate{
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/jubilant.16093.3.84.tar.bz2",
+					Filenames: []string{"image-jubilant.bin", "image.bin"},
+				},
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/Jubilant.16093.3.84.tbz2",
+					Filenames: []string{"image-jubilant.bin", "image.bin"},
+				},
+			},
+			expectedECCandidates: []ImageCandidate{
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/jubilant.EC.16093.3.84.tar.bz2",
+					Filenames: []string{"ec.bin"},
+				},
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/Jubilant_EC.16093.3.84.tbz2",
+					Filenames: []string{"ec.bin"},
+				},
+				{
+					GSURL:     "gs://firmware-image-archive/firmware-ec-R132-16093.3.B/16093.3.84/jubilant.EC.tar.bz2", // exists
+					Filenames: []string{"ec.bin" /* exists */},
 				},
 			},
 		},

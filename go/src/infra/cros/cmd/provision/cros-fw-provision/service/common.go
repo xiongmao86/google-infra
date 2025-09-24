@@ -297,6 +297,11 @@ func GetECCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 			GSURL:     fmt.Sprintf("%[1]s/%[2]s/%[4]s_EC.%[3]s.tbz2", m[1], m[2], m[3], capitalECName),
 			Filenames: []string{"ec.bin"},
 		})
+		// Some old builds have no version
+		candidates = append(candidates, ImageCandidate{
+			GSURL:     fmt.Sprintf("%[1]s/%[2]s/%[4]s.EC.tar.bz2", m[1], m[2], m[3], ecName),
+			Filenames: []string{"ec.bin"},
+		})
 		return candidates, nil
 	}
 
