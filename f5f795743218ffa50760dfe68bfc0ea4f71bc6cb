@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d736296_f12c36c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-09-24T18:10:05Z",
+      "side": 1,
+      "message": "What will this look like in 3pp when it lands, will existing cipd packages \u0026 paths be renamed or will this just be new cipd packages created (leaving the old packages and paths in place). Will we need to rename this again if there is a gen 15 driver?\n\nPuppet looks for `infra/3pp/intel_arc_and_xe_drivers`, https://source.corp.google.com/h/chrome-internal/infra/puppet/+/main:puppetm/etc/puppet/hieradata/cipd.yaml;l\u003d1811",
+      "revId": "f5f795743218ffa50760dfe68bfc0ea4f71bc6cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
