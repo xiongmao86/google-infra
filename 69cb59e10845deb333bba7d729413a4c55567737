@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "761f6f78_4824433e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-09-24T02:40:11Z",
+      "side": 1,
+      "message": "Will do again - my local run finds no issues.",
+      "parentUuid": "d3dedf2f_528b278d",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79f3c563_00020063",
         "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2025-09-24T01:52:46Z",
       "side": 1,
       "message": "probably good to make it true, also good to add comment to tell the name of param or create separate variable and then pass it.\n\n\n```suggestion\n   fileCheck :\u003d true\n   usbDrivePath, _, err :\u003d servo.USBDrivePath(ctx, fileCheck, run, servod, log.Get(ctx))\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 49,
+        "endLine": 166,
+        "endChar": 54
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110cb122_8eb441ba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-09-24T02:40:11Z",
+      "side": 1,
+      "message": "Done\nAlso in the first call of this code.",
+      "parentUuid": "79f3c563_00020063",
       "range": {
         "startLine": 166,
         "startChar": 49,
@@ -77,6 +125,30 @@
       "writtenOn": "2025-09-24T01:52:46Z",
       "side": 1,
       "message": "q: this scrip is located in container and labstation for some time already, right? if so, why do we need fallback logic here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 59,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2177307e_2d5b958d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-09-24T02:40:11Z",
+      "side": 1,
+      "message": "Done\nAlso in the first call of this code.",
+      "parentUuid": "da7d5a0f_484c1e59",
       "range": {
         "startLine": 170,
         "startChar": 59,
