@@ -75,9 +75,12 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 	if shouldPullGcsMD {
 		src, err := finders.GetSourceData(context.Background(), logger, "mobly_priv_artifacts/out")
 		if err != nil {
-			logger.Printf("err %s", err)
+			logger.Printf("Failed to fetch G3 Mobly source data: %v", err)
 		}
-		metadata := finders.TranslateG3SrcToMetadata(src)
+		metadata, err := finders.TranslateG3SrcToMetadata(src)
+		if err != nil {
+			logger.Printf("Failed to translate G3 src to metadata: %v", err)
+		}
 		md = append(md, metadata...)
 
 		androidDir, err := androidBuildArtifactPath(ctx, logger, req, androidBasePath)

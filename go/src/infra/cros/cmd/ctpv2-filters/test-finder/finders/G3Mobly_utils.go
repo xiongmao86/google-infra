@@ -21,7 +21,7 @@ type ExtraInfo struct {
 	ModuleName     string `json:"module_name"`
 }
 
-func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
+func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata, err error) {
 	var testInfoList []TestInfo
 
 	for _, srcInfo := range src {
@@ -29,7 +29,7 @@ func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		err := json.Unmarshal(srcInfo, &testInfoListLocal)
 		testInfoList = append(testInfoList, testInfoListLocal...)
 		if err != nil {
-			return nil
+			return nil, err
 		}
 	}
 
@@ -37,7 +37,7 @@ func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		tc := createTestCaseFromTestInfo(testInfo)
 		metaData = append(metaData, tc)
 	}
-	return metaData
+	return metaData, nil
 }
 
 func createTestCaseFromTestInfo(testInfo TestInfo) *api.TestCaseMetadata {
