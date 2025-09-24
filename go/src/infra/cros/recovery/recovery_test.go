@@ -19,7 +19,9 @@ import (
 
 	"go.chromium.org/infra/cros/recovery/config"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/karte"
 	"go.chromium.org/infra/cros/recovery/logger"
+	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/scopes"
 	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
@@ -1095,4 +1097,23 @@ func TestDeepCopyDUT(t *testing.T) {
 			t.Errorf("ReadConfigParam(%q) unexpected type %T (%v)", "original_dut_info", v, v)
 		}
 	})
+}
+
+func TestUpdateFailureInContext(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	var failureCreated bool
+	failureSaver := func(failure *metrics.Failure) error {
+		failureCreated = true
+		return nil
+	}
+	ctx = karte.WithFailure(ctx, failureSaver)
+	fs := karte.Get(ctx)
+	if fs == nil {
+		t.Errorf("Expected to get failure saver from context, but got nil")
+	}
+	fs(&metrics.Failure{})
+	if !failureCreated {
+		t.Errorf("Expected failure to be created, but it was not")
+	}
 }
