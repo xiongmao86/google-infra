@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/localtlw/localproxy"
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/karte"
 	"go.chromium.org/infra/cros/recovery/logger"
 	"go.chromium.org/infra/cros/recovery/logger/metrics"
 	"go.chromium.org/infra/cros/recovery/scopes"
@@ -51,6 +52,7 @@ func Run(ctx context.Context, args *RunArgs) (rErr error) {
 	}
 
 	ctx = log.WithLogger(ctx, args.Logger)
+	ctx = karte.WithFailure(ctx, args.initFailureSaver(ctx))
 	if !args.GetEnableRecovery() {
 		log.Infof(ctx, "Recovery actions is blocker by run arguments.")
 	}
@@ -725,6 +727,22 @@ func (a *RunArgs) initMetricSaver(ctx context.Context) {
 		metric.BuildbucketID = a.BuildbucketID
 		err := a.Metrics.Create(ctx, metric)
 		return errors.WrapIf(err, "metric saver")
+	}
+}
+
+// initFailureSaver creates failureSaver's implementation to save failure metrics with the original context.
+func (a *RunArgs) initFailureSaver(ctx context.Context) karte.FailureSaver {
+	if a == nil {
+		return nil
+	}
+	return func(failure *metrics.Failure) error {
+		if failure == nil {
+			return nil
+		}
+		failure.BuildbucketID = a.BuildbucketID
+		failure.SwarmingTaskID = a.SwarmingTaskID
+		err := a.Metrics.RegisterFailure(ctx, failure)
+		return errors.WrapIf(err, "failure saver")
 	}
 }
 
