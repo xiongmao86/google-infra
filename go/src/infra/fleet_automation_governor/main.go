@@ -32,7 +32,8 @@ func main() {
 // handles the /run-task endpoint.
 func runTaskHandler(ctx context.Context, w http.ResponseWriter, r *http.Request) {
 	// TODO (guocb): placeholder data. Remove them in the real implementation.
-	t := dataframe.NewFlatTable([]string{"id", "name"})
+	schema := dataframe.Schema{"id": dataframe.Integer, "name": dataframe.String}
+	t := dataframe.NewFlatTable(schema)
 	t.AddRow(dataframe.NewRowFromMap(map[string]any{"id": 1, "name": "foo"}))
 	t.AddRow(dataframe.NewRowFromMap(map[string]any{"id": 2, "name": "bar"}))
 
