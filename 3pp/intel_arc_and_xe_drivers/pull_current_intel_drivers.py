@@ -313,7 +313,7 @@ def _parse_args() -> argparse.Namespace:
 
 def main() -> int:
   download_page_url_suffix = ('/content/www/us/en/download/785597/'
-                              'intel-arc-iris-xe-graphics-windows.html')
+                              'intel-arc-graphics-windows.html')
   # We use the same naming scheme as what get_url produces for consistency
   # across different driver types. This simplifies use in automation slightly.
   file_name_base = 'raw_source_0'
