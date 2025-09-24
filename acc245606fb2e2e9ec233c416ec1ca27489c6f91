@@ -33,6 +33,24 @@
       "message": "I have a proper fix for this at https://chromium-review.googlesource.com/c/infra/infra/+/6980724\n\nThe issue is that Intel split a driver package into two separate ones. Simply updating the URL will cause the package in CIPD to no longer properly reflect what\u0027s actually contained (updated URL no longer supports Iris Xe GPUs)",
       "revId": "acc245606fb2e2e9ec233c416ec1ca27489c6f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8e27c9_996fb38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-24T20:45:13Z",
+      "side": 1,
+      "message": "Yes, one of the URLs inside the page is now different.\n\nIntel\u0027s driver page is really weird. If you download it, it has trailing whitespace, random blank lines, and a mixture of tabs and whitespace, and the word `Intel` repeated like 20 times after the end of the document with various incomplete HTML tags inside of it.",
+      "parentUuid": "083b2b62_a47f2acd",
+      "revId": "acc245606fb2e2e9ec233c416ec1ca27489c6f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
