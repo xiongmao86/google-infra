@@ -16,6 +16,75 @@
       "message": "This is the same as the code higher up in the file - no idea how I missed this call.",
       "revId": "69cb59e10845deb333bba7d729413a4c55567737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3dedf2f_528b278d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T01:52:46Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint...\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix cros/recovery/internal/execs/cros` to fix this.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 0
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f3c563_00020063",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T01:52:46Z",
+      "side": 1,
+      "message": "probably good to make it true, also good to add comment to tell the name of param or create separate variable and then pass it.\n\n\n```suggestion\n   fileCheck :\u003d true\n   usbDrivePath, _, err :\u003d servo.USBDrivePath(ctx, fileCheck, run, servod, log.Get(ctx))\n```",
+      "range": {
+        "startLine": 166,
+        "startChar": 49,
+        "endLine": 166,
+        "endChar": 54
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7d5a0f_484c1e59",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T01:52:46Z",
+      "side": 1,
+      "message": "q: this scrip is located in container and labstation for some time already, right? if so, why do we need fallback logic here?",
+      "range": {
+        "startLine": 170,
+        "startChar": 59,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "69cb59e10845deb333bba7d729413a4c55567737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
