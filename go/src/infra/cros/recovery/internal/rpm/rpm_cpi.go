@@ -123,16 +123,18 @@ func (r *cpiRPMPowerRequest) login(ctx context.Context) error {
 //	ie. $ curl -X POST --insecure -H "SessionID:${r.SessionId}" \
 //		-H "Content-Type:application/json" \
 //		-d "{\"id\": \"${r.PowerunitOutlet}\", \"state\": \"${r.State}\"}" \
-//		https://${PowerUnitHostname}/bulk/config
+//		https://${PowerUnitHostname}/bulk/outlet
 func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 	serverURL := fmt.Sprintf("https://%s/bulk/outlet", r.BaseRequest.PowerUnitHostname)
 	outletId, err := strconv.Atoi(r.BaseRequest.PowerunitOutlet)
 	if err != nil {
 		return errors.Annotate(err, "setState: Error parsing CPI RPM outlet id").Err()
 	}
-	reqBody := map[string]any{
-		"id":    outletId,
-		"state": cpiStateMap[r.BaseRequest.State],
+	reqBody := []map[string]any{
+		{
+			"id":    outletId,
+			"state": cpiStateMap[r.BaseRequest.State],
+		},
 	}
 	jsonBody, err := json.Marshal(reqBody)
 	if err != nil {
@@ -172,6 +174,9 @@ func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 	var respBody []responseBody
 	if err = json.Unmarshal(body, &respBody); err != nil {
 		return errors.Annotate(err, "setState: Error while parsing response body").Err()
+	}
+	if len(respBody) == 0 {
+		return errors.New("setState: Error while parsing response body. Response was empty")
 	}
 	if respBody[0].ResultCode != 200 {
 		return errors.Reason("setState: RPM action failed %s", respBody[0].Message).Err()
