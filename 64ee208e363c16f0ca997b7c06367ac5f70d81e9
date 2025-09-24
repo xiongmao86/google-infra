@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8418ea8_f321886d",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-24T14:26:10Z",
+      "side": 1,
+      "message": "To properly adjust osType if someone decides to use the -desktop flag instead of -os-type.",
+      "parentUuid": "ceb0f30e_a9b84193",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "64ee208e363c16f0ca997b7c06367ac5f70d81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cbfe156_3399f04c",
         "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-24T14:06:57Z",
       "side": 1,
       "message": "Why do we need both isDesktop and osType?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "64ee208e363c16f0ca997b7c06367ac5f70d81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88447d9_a7f3d398",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-09-24T14:26:10Z",
+      "side": 1,
+      "message": "isDesktop - historical reason to be compatible with -desktop flag in other places and for fast usage. \n\nosType - for more flexibility, and new devices if will come.",
+      "parentUuid": "9cbfe156_3399f04c",
       "range": {
         "startLine": 88,
         "startChar": 0,
