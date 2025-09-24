@@ -1108,7 +1108,7 @@ func TestUpdateFailureInContext(t *testing.T) {
 		return nil
 	}
 	ctx = karte.WithFailure(ctx, failureSaver)
-	fs := karte.Get(ctx)
+	fs := karte.GetFailureSaver(ctx)
 	if fs == nil {
 		t.Errorf("Expected to get failure saver from context, but got nil")
 	}

@@ -33,8 +33,8 @@ func WithFailure(ctx context.Context, f FailureSaver) context.Context {
 	return context.WithValue(ctx, failureKey, f)
 }
 
-// Get failure from context.
-func Get(ctx context.Context) FailureSaver {
+// Get failure saver from context.
+func GetFailureSaver(ctx context.Context) FailureSaver {
 	if failure, ok := ctx.Value(failureKey).(FailureSaver); ok {
 		return failure
 	}
