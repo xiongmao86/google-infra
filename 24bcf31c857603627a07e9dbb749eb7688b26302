@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8a2bf5_f6c3121e",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_failure_exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-24T22:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d75de4_6cae8f14",
+      "revId": "24bcf31c857603627a07e9dbb749eb7688b26302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fca7e5c_a591bef8",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abbea704_7f4799f7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_failure_exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-24T22:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fca7e5c_a591bef8",
+      "revId": "24bcf31c857603627a07e9dbb749eb7688b26302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41cd3985_e9fe25e1",
@@ -65,6 +101,30 @@
       "writtenOn": "2025-09-24T22:00:53Z",
       "side": 1,
       "message": "nits:  i think i missed that name is Get. can we rename it to GetFailureSaver?\n\nalso it can be a nil so better to check before use as context may not have it some some reason or it may be a nil.",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "24bcf31c857603627a07e9dbb749eb7688b26302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90046d7c_78a3081a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_failure_exec.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-24T22:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cd3985_e9fe25e1",
       "range": {
         "startLine": 37,
         "startChar": 24,
