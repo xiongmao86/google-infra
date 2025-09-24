@@ -34,7 +34,10 @@ func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonPa
 	}
 	// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 	// we will translate this into the strict proto format here.
-	metadata := TranslateG3SrcToMetadata(src)
+	metadata, err := TranslateG3SrcToMetadata(src)
+	if err != nil {
+		log.Println("Unable to translate metadata  from GCS: ", err)
+	}
 	log.Println("Looking for test cases in: ", metadata)
 
 	return finder.MatchedTestsForSuites(log, metadata, testSuites)
