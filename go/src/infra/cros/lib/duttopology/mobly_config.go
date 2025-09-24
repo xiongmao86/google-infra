@@ -244,7 +244,7 @@ func NewMoblyConfig(
 }
 
 const MoblyConfigFullPath = "/usr/local/mobly/test_config.yml"
-const BpiOpenWrtModel = "Bananapi_BPi-R4"
+const BpiOpenWrtModel = "OPENWRT[Bananapi_BPi-R4]"
 
 func getDeviceKeyToSerial(serials []string) map[string]string {
 	deviceKeyToSerial := map[string]string{}
