@@ -121,7 +121,7 @@ func (p *ateRepairJobPusher) submitATERepairJobsImpl(ctx context.Context, w http
 	var duts []*ufspb.MachineLSE
 	var pageToken string
 	ctx = ufs.ContextWithNamespace(ctx, ufsutil.OSNamespace)
-	filter := fmt.Sprintf("hive=%s", ateHive)
+	filter := fmt.Sprintf("hive=%s & state=%s", ateHive, "needs_repair")
 
 	for {
 		res, err := p.ufsClient.ListMachineLSEs(ctx, &ufsapi.ListMachineLSEsRequest{
@@ -142,6 +142,7 @@ func (p *ateRepairJobPusher) submitATERepairJobsImpl(ctx context.Context, w http
 	for _, dut := range duts {
 		dutName := dut.GetName()
 		ateHost := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetAteHost()
+		dutState := dut.GetResourceState()
 		logging.Infof(ctx, "ATE repair found DUT: %s, ATE host: %s", dutName, ateHost)
 		if ateHost == dynamicATEHost {
 			logging.Infof(ctx, "Submitting repair job for ATE dynamic host dut not in swarming: %s, %s", dutName, ateHost)
@@ -150,7 +151,7 @@ func (p *ateRepairJobPusher) submitATERepairJobsImpl(ctx context.Context, w http
 				// Continue to the next DUT even if one fails.
 			}
 		} else {
-			logging.Infof(ctx, "Not Submitting repair for dut: %s on host: %s", dutName, ateHost)
+			logging.Infof(ctx, "Not Submitting repair for dut: %s on host: %s, state: %s", dutName, ateHost, dutState)
 		}
 	}
 
