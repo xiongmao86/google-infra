@@ -16,6 +16,24 @@
       "message": "builder failures look unrelated to me - I guess one of the intel driver bundles rotted?",
       "revId": "47029cc1819aad66c836f6ccfa3785cd0e66f336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5016d5b1_e150ee89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-24T14:31:37Z",
+      "side": 1,
+      "message": "You can\u0027t parse the page with the beautifulsoup default HTML parser but you can with `lxml` BUT `lxml` is not distributed with the default version of Python used to run the thing. It\u0027s weird.",
+      "parentUuid": "e92deb57_f97d22d0",
+      "revId": "47029cc1819aad66c836f6ccfa3785cd0e66f336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
