@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92deb57_f97d22d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-09-24T03:40:45Z",
+      "side": 1,
+      "message": "builder failures look unrelated to me - I guess one of the intel driver bundles rotted?",
+      "revId": "47029cc1819aad66c836f6ccfa3785cd0e66f336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
