@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b140b4c6_24a0f348",
+        "filename": "3pp/intel_arc_and_xe_drivers/pull_current_intel_drivers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-24T00:37:32Z",
+      "side": 1,
+      "message": "Please do not land this change.\n\nThis is just a demonstration.\n\nAnyway, using this kind of ad hoc line-oriented parsing works locally.\nBeautiful soup does not work locally when I use it to try to extract `options` from the page source.\n\nI don\u0027t know why.",
+      "revId": "4e6d085ec1a92ad2955fbb7e12041b4c7efa8f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
