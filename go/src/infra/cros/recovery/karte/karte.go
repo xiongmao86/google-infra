@@ -133,3 +133,17 @@ func (c *client) Search(ctx context.Context, q *metrics.Query) (*metrics.QueryRe
 		Actions:   actions,
 	}, nil
 }
+
+// RegisterFailure creates a new failure in Karte.
+func (c *client) RegisterFailure(ctx context.Context, failure *metrics.Failure) error {
+	if c == nil {
+		return errors.Reason("create failure: client cannot be nil").Err()
+	}
+	_, err := c.impl.CreateFailure(
+		ctx,
+		&kartepb.CreateFailureRequest{
+			Failure: convertFailureToKarteFailure(failure),
+		},
+	)
+	return errors.Annotate(err, "create failure").Err()
+}
