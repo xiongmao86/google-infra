@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab9b81d_66245eba",
+        "filename": "go/src/infra/cros/recovery/internal/execs/failure/failure_exec.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-24T22:31:11Z",
+      "side": 1,
+      "message": "nits: it can be nil so we need check for that otherwise it will fail the action.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "99b403f923ca4938c5f5c34d27b543b12f575d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
