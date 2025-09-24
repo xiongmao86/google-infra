@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb0f30e_a9b84193",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/preprocess_args.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-09-24T14:06:57Z",
+      "side": 1,
+      "message": "What is this preprocess for?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 1
+      },
+      "revId": "64ee208e363c16f0ca997b7c06367ac5f70d81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbfe156_3399f04c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/stableversion/set_stable_version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3581678
+      },
+      "writtenOn": "2025-09-24T14:06:57Z",
+      "side": 1,
+      "message": "Why do we need both isDesktop and osType?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "64ee208e363c16f0ca997b7c06367ac5f70d81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
