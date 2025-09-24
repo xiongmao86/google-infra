@@ -46,7 +46,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
 </body>
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
-    self.assertEqual(pcid._get_driver_version(soup, '', 'suffix'), '1.2.3.4')
+    self.assertEqual(pcid._get_driver_version(html, '', 'suffix'), '1.2.3.4')
 
   def test_success_mixed_driver_version(self):
     """Tests the happy path/success case with mixed driver versions."""
@@ -60,7 +60,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
     self.assertEqual(
-        pcid._get_driver_version(soup, '', 'suffix'), '1.2.3.4_5.6')
+        pcid._get_driver_version(html, '', 'suffix'), '1.2.3.4_5.6')
 
   def test_no_found_option(self):
     """Tests behavior when no valid option tag is found."""
@@ -76,7 +76,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find selected driver on url'):
-      pcid._get_driver_version(soup, 'url', 'suffix')
+      pcid._get_driver_version(html, 'url', 'suffix')
 
     # Value attribute does not match what we're looking for.
     html = """\
@@ -90,7 +90,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to find selected driver on url'):
-      pcid._get_driver_version(soup, 'url', 'suffix')
+      pcid._get_driver_version(html, 'url', 'suffix')
 
   def test_multiple_found_options(self):
     """Tests behavior when multiple valid option tags are found."""
@@ -110,7 +110,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
     with self.assertRaisesRegex(
         RuntimeError,
         'More than one option found for selected driver. Options: .*'):
-      pcid._get_driver_version(soup, 'url', 'suffix')
+      pcid._get_driver_version(html, 'url', 'suffix')
 
   def test_non_matching_driver_syntax(self):
     """Tests behavior when the driver syntax does not match expectations."""
@@ -125,7 +125,7 @@ class GetDriverVersionUnittest(unittest.TestCase):
     soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(RuntimeError,
                                 'Unable to extract driver version from .*'):
-      pcid._get_driver_version(soup, 'url', 'suffix')
+      pcid._get_driver_version(html, 'url', 'suffix')
 
 
 class VerifyDriverVersionMatches3ppUnittest(unittest.TestCase):
@@ -142,17 +142,18 @@ class VerifyDriverVersionMatches3ppUnittest(unittest.TestCase):
 </body>
 """
     soup = bs4.BeautifulSoup(html, 'html.parser')
-    pcid._verify_driver_version_matches_3pp(soup, 'url', 'suffix')
+    pcid._verify_driver_version_matches_3pp(html, 'url', 'suffix')
 
   @mock.patch.dict(os.environ, {}, clear=True)
   def test_no_3pp_version(self):
     """Tests that trying to verify without a 3pp version is an error."""
-    soup = bs4.BeautifulSoup('<html></html>', 'html.parser')
+    html = '<html></html>'
+    soup = bs4.BeautifulSoup(html, 'html.parser')
     with self.assertRaisesRegex(
         RuntimeError,
         'Tried to get download URL without setting _3PP_VERSION environment '
         'variable'):
-      pcid._verify_driver_version_matches_3pp(soup, 'url', 'suffix')
+      pcid._verify_driver_version_matches_3pp(html, 'url', 'suffix')
 
   @mock.patch.dict(os.environ, {'_3PP_VERSION': '2.3.4.5'})
   def test_mismatch(self):
@@ -170,7 +171,7 @@ class VerifyDriverVersionMatches3ppUnittest(unittest.TestCase):
         RuntimeError,
         'Mismatch between requested \\(2\\.3\\.4\\.5\\) and actual '
         '\\(1\\.2\\.3\\.4\\) driver versions'):
-      pcid._verify_driver_version_matches_3pp(soup, 'url', 'suffix')
+      pcid._verify_driver_version_matches_3pp(html, 'url', 'suffix')
 
 
 class GetFileDownloadButtonUnittest(unittest.TestCase):

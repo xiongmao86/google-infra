@@ -20,7 +20,7 @@ import json
 import os
 import re
 import sys
-from typing import Tuple
+from typing import Tuple, List
 
 import bs4
 import requests
@@ -60,12 +60,28 @@ def _get_html(url: str) -> str:
   return r.text
 
 
-def _get_driver_version(soup: bs4.BeautifulSoup, url: str,
-                        url_suffix: str) -> str:
+def _naively_get_possible_driver_versions(html: str) -> List[str]:
+  """Naively extract possible driver versions"""
+  assert isinstance(html, str), f"bad type {type(html)}"
+  out = []
+  for line in html.splitlines():
+    if "<option" not in line and "</option>" not in line:
+      continue
+    line = re.sub(r"<option[^<>]*>", "", line)
+    line = re.sub(r"</option[^<>]*>", "", line)
+    words = line.strip().split()
+    if not words:
+      continue
+    if "Latest" in line:
+      out.append(words[0])
+  return out
+
+
+def _get_driver_version(html: str, url: str, url_suffix: str) -> str:
   """Scrapes the driver version from the download page.
 
   Args:
-    soup: A BeautifulSoup object that has parsed the HTML for an Intel driver
+    html: the HTML for an Intel driver
         download page.
     url: A string containing the URL that provided the HTML parsed by |soup|.
     url_suffix: A string containing the URL suffix that uniquely identifies the
@@ -75,17 +91,20 @@ def _get_driver_version(soup: bs4.BeautifulSoup, url: str,
     None if an error occurs, otherwise a string containing the parsed driver
     version.
   """
+  assert isinstance(html, str), f"bad type {type(html)}"
+  assert isinstance(url, str), f"bad type {type(url)}"
+  assert isinstance(url_suffix, str), f"bad type {type(url_suffix)}"
   # Find the driver version for the most recent driver. This will be the
   # auto-selected option of the driver list dropdown, whose string value
   # should be in the format "1.2.3.4 (Latest)"
-  selected_drivers = soup.find_all('option', selected=True, value=url_suffix)
+  selected_drivers = _naively_get_possible_driver_versions(html)
   if not selected_drivers:
     raise RuntimeError('Unable to find selected driver on %s' % url)
   if len(selected_drivers) > 1:
     raise RuntimeError(
         'More than one option found for selected driver. Options: %s' %
         ', '.join([str(s) for s in selected_drivers]))
-  driver_string = selected_drivers[0].string
+  driver_string = selected_drivers[0]
   match = DRIVER_VERSION_REGEX.match(driver_string)
   if not match:
     match = MIXED_DRIVER_VERSION_REGEX.match(driver_string)
@@ -95,13 +114,12 @@ def _get_driver_version(soup: bs4.BeautifulSoup, url: str,
   return match.group(1)
 
 
-def _verify_driver_version_matches_3pp(soup: bs4.BeautifulSoup, url: str,
+def _verify_driver_version_matches_3pp(html: str, url: str,
                                        url_suffix: str) -> None:
   """Asserts that the actual driver version is the same as the requested one.
 
   Args:
-    soup: A BeautifulSoup object that has parsed the HTML for an Intel driver
-        download page.
+    html: the HTML for an Intel driver download page.
     url: A string containing the URL that provided the HTML parsed by |soup|.
     url_suffix: A string containing the URL suffix that uniquely identifies the
         driver.
@@ -112,7 +130,8 @@ def _verify_driver_version_matches_3pp(soup: bs4.BeautifulSoup, url: str,
   if not requested_driver_version:
     raise RuntimeError('Tried to get download URL without setting _3PP_VERSION '
                        'environment variable')
-  actual_driver_version = _get_driver_version(soup, url, url_suffix)
+  actual_driver_version = _get_driver_version(
+      html=html, url=url, url_suffix=url_suffix)
   if requested_driver_version != actual_driver_version:
     raise RuntimeError('Mismatch between requested (%s) and actual (%s) driver '
                        'versions' %
@@ -242,15 +261,16 @@ def _get_soup(url) -> bs4.BeautifulSoup:
 
 def cmd_get_latest_version(url: str, _: argparse.Namespace,
                            download_page_url_suffix: str, __: str, ___: str):
-  soup = _get_soup(url)
-  driver_version = _get_driver_version(soup, url, download_page_url_suffix)
+  html = _get_html(url)
+  driver_version = _get_driver_version(
+      html=html, url=url, url_suffix=download_page_url_suffix)
   print(driver_version)
 
 
 def cmd_get_url(url: str, _: argparse.Namespace, download_page_url_suffix: str,
                 file_name_base: str, file_extension: str):
-  soup = _get_soup(url)
-  _verify_driver_version_matches_3pp(soup, url, download_page_url_suffix)
+  html = _get_html(url)
+  _verify_driver_version_matches_3pp(html, url, download_page_url_suffix)
 
   download_url = _get_file_download_url(soup, url, file_extension)
   download_manifest = {
@@ -264,8 +284,8 @@ def cmd_get_url(url: str, _: argparse.Namespace, download_page_url_suffix: str,
 def cmd_checkout(url: str, args: argparse.Namespace,
                  download_page_url_suffix: str, file_name_base: str,
                  file_extension: str):
-  soup = _get_soup(url)
-  _verify_driver_version_matches_3pp(soup, url, download_page_url_suffix)
+  html = _get_html(url)
+  _verify_driver_version_matches_3pp(html, url, download_page_url_suffix)
 
   download_url = _get_file_download_url(soup, url, file_extension)
   checksum, algorithm = _get_checksum(soup, url, file_extension)
