@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6113b2b7_9cde7d9d",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-09-24T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0782d6_7fa54be7",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "5a19b900bcbfa793522ad16fc351ae8659758de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d40dcf_2e1a5825",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "i meant the condition to check if the file is present in place. the goal is to generate error with `InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED` as more proper status.\n\nso move below code back to `Execute` function.\n```\nimagePath, ok :\u003d s.service.LocalArtifactPaths[pi.GetImagePath().GetPath()]\nif !ok {\n\treturn nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf(\"no local path found for partition image %+v; only have %+v\", pi, s.service.LocalArtifactPaths)\n}\n```",
       "parentUuid": "a0f10eb1_b5e24a09",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "5a19b900bcbfa793522ad16fc351ae8659758de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8ed61d_5eb39562",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-09-24T20:18:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a666dbb1_9f0bd0bc",
       "range": {
         "startLine": 45,
         "startChar": 1,
