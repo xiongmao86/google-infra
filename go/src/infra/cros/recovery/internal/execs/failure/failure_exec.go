@@ -26,7 +26,7 @@ func checkAndRegisterRepairFailureExec(ctx context.Context, info *execs.ExecInfo
 	if dut == nil {
 		return errors.Reason("check and register repair failure: dut not found").Err()
 	}
-	originalRaw, ok := scopes.GetParam(ctx, "original_dut_info")
+	originalRaw, ok := scopes.ReadConfigParam(ctx, "original_dut_info")
 	if !ok {
 		return errors.Reason("check and register repair failure: original dut info not found in scope").Err()
 	}
