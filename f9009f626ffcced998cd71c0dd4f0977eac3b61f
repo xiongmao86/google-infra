@@ -16,6 +16,23 @@
       "message": "This should finally fix the issue! Hopefully we can push it to prod today or tomorrow?",
       "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6141770c_283c181c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-25T20:39:31Z",
+      "side": 1,
+      "message": "Adding @cdelagarza@google.com since he spent a lot of time in the early days on ADB net work connections.\n\nChris, do you see any potential issues that this could cause with stuff like multi-dut provisioning? Also is there any other case where we\u0027d actually want to share the adb server across containers?",
+      "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
