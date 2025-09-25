@@ -67,6 +67,7 @@ func servoPreDeployPlan() *Plan {
 			"All servo's fw updated",
 			"Start servod daemon with recovery",
 			"Servo Poweron Default Set",
+			"Servo Preboot Settings Set",
 			"Stop servod",
 		},
 		Actions: servoPlanActions(),
@@ -472,6 +473,18 @@ func servoPlanActions() map[string]*Action {
 				"is_servo_v4p1",
 			},
 			ExecName:               "servo_set_poweron_defaults",
+			AllowFailAfterRecovery: true,
+		},
+		"Servo Preboot Settings Set": {
+			Docs: []string{
+				"Configure servo to have correct setting prior to identify DUT debug device",
+				"Some new devices need special servo setup before the GSC or other debug device can be detected.",
+				"This will reboot the servo and exit the servod that is running.",
+			},
+			Conditions: []string{
+				"is_servo_v4p1",
+			},
+			ExecName:               "servo_set_preboot_defaults",
 			AllowFailAfterRecovery: true,
 		},
 		"Read servo serial by servod harness": {
