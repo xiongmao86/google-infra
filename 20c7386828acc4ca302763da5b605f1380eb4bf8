@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42feb7c4_1fb689b0",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-09-25T02:36:41Z",
+      "side": 1,
+      "message": "please match it with the current version, e.g.:\n`cmd \u003d append(cmd, \"--cts-params\", \"--compatibility:include-filter \"+paramTestName)`\n\nditto below (line 245)",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 112
+      },
+      "revId": "20c7386828acc4ca302763da5b605f1380eb4bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b5c9d8_2436f7fb",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/tradefed_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-09-25T02:36:41Z",
+      "side": 1,
+      "message": "`moduleName` is redundant, you can use `testModule.Name` instead.",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "20c7386828acc4ca302763da5b605f1380eb4bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
