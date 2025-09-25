@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d7c831_b3ae5a16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-25T18:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7537c238_e87c0042",
+      "revId": "0987e3c4641433495777bc4b5b345456380e887c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee37e85_d6bb47da",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-09-25T17:57:41Z",
       "side": 1,
       "message": "I think you\u0027ll need to run `make trees` to generate some config files.",
+      "revId": "0987e3c4641433495777bc4b5b345456380e887c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544450be_dc49d52d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-09-25T18:11:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee37e85_d6bb47da",
       "revId": "0987e3c4641433495777bc4b5b345456380e887c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
