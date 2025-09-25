@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7537c238_e87c0042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-25T17:57:41Z",
+      "side": 1,
+      "message": "Add a TEST section to describe what you have done for testing, e.g. did you do unit test? (go test ./...)",
+      "revId": "0987e3c4641433495777bc4b5b345456380e887c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee37e85_d6bb47da",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-25T17:57:41Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to run `make trees` to generate some config files.",
+      "revId": "0987e3c4641433495777bc4b5b345456380e887c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
