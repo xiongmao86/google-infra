@@ -107399,6 +107399,10 @@ plans:
                 - Verify that DUT is not in a pool that runs cellular tests
             - name: has_cellular_info
               exec_name: has_cellular_info
+        - name: Detect and report repair failure
+          exec_name: check_dut_repair_failure
+          docs:
+            - Check if the DUT's state switched from ready to repair_failed and report failure.
         - name: Close Servo-host (Allow to fail) (ALWAYS_RUN)
           exec_name: servo_host_servod_stop
           docs:
