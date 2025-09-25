@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b2cc11_2b25cfac",
+        "filename": "3pp/libgcrypt/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-09-25T23:28:24Z",
+      "side": 1,
+      "message": "fail if they are empty?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "3d53fc386689c8c1b2f495c820ebefa9b6555dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
