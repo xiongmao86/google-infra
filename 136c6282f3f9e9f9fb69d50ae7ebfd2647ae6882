@@ -16,6 +16,23 @@
       "message": "PTAL, see bug for context. As security patches pile up the test suite is gradually reaching the 3hr limit.",
       "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fd2522_a8f419d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-09-25T16:14:15Z",
+      "side": 1,
+      "message": "Has there been an attempt to reduce the runtime of the suite first? At this moment we are not granting any suite limits exemptions unless all other options have been exhausted.",
+      "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
