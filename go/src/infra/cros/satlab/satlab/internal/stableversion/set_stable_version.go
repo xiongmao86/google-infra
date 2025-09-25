@@ -65,6 +65,7 @@ var SetStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version (aka faftVersion) to set`)
 		r.Flags.BoolVar(&r.isFlex, "flex", false, `force to set OS version only (internal users only for ChromeOS Flex)`)
 		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `force to set Desktop OS version (partner users only)`)
+		r.Flags.StringVar(&r.osType, "os-type", site.ChromeOSType, "type of operating system on the DUT")
 		return r
 	},
 }
@@ -85,6 +86,7 @@ type setStableVersionRun struct {
 	fwImage   string
 	isFlex    bool
 	isDesktop bool
+	osType    string
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -100,6 +102,7 @@ func (c *setStableVersionRun) Run(a subcommands.Application, args []string, env 
 // InnerRun implements Run using Board/Model or Hostname depending on provided args.
 func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx = utils.SetupContext(ctx, c.envFlags.GetNamespace())
+	c.osType = preprocessOSType(c.osType, c.isDesktop)
 	stableVersion := &models.RecoveryVersion{
 		Board:       c.board,
 		Model:       c.model,
@@ -107,10 +110,9 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 		OsImagePath: build_service.CrOSImagePath(c.board, c.os),
 		FwVersion:   c.fw,
 		FwImage:     c.fwImage,
-		DeviceType:  site.ChromeOSType,
+		DeviceType:  c.osType,
 	}
-	if c.isDesktop {
-		stableVersion.DeviceType = site.AndroidOSType
+	if c.osType == site.AndroidOSType {
 		stableVersion.OsImagePath = build_service.DesktopOSImagePath(c.board, c.os)
 	}
 
@@ -138,14 +140,14 @@ func (c *setStableVersionRun) innerRunBoardModel(ctx context.Context, a subcomma
 	}
 	service, err := build_service.New(ctx)
 	if err != nil {
-		return errors.Annotate(err, "new Moblab API connector").Err()
+		return errors.Fmt("new Moblab API connector: %w", err)
 	}
 	recoveryVersion, err := c.determineRecoveryVersion(ctx, rv, service)
 	if err != nil {
-		return errors.Annotate(err, "determine recovery version").Err()
+		return errors.Fmt("determine recovery version: %w", err)
 	}
-	if err := misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.isDesktop); err != nil {
-		return errors.Annotate(err, "stage and write local stable version").Err()
+	if err := misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory); err != nil {
+		return errors.Fmt("stage and write local stable version: %w", err)
 	}
 	return nil
 }
@@ -156,16 +158,16 @@ func (c *setStableVersionRun) determineRecoveryVersion(ctx context.Context, rv *
 		return rv, nil
 	}
 	if c.os == "" && c.fw == "" && c.fwImage == "" {
-		recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.isDesktop)
+		recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.osType)
 		if err != nil {
 			return nil, errors.Fmt("find most stable build: %w", err)
 		}
 		return recoveryVersion, nil
 	}
 	// If the user has provided partial input.
-	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.isDesktop)
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.osType)
 	if err != nil {
-		recoveryVersion, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.isDesktop)
+		recoveryVersion, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.osType)
 		if err != nil {
 			return nil, errors.Fmt("find most stable build: %w", err)
 		}
@@ -246,40 +248,41 @@ func (c *setStableVersionRun) innerRunHostname(ctx context.Context, a subcommand
 
 func (c *setStableVersionRun) validateBoardModelArgs() error {
 	if c.isFlex {
-		return errors.Reason("Please do not use -flex when logged in as a Partner").Err()
+		return errors.New("Please do not use -flex when logged in as a Partner")
 	}
 	if c.board == "" {
-		return errors.Reason("Please provide -board").Err()
+		return errors.New("Please provide -board")
 	}
 	if c.model == "" {
-		return errors.Reason("Please provide -model").Err()
+		return errors.New("Please provide -model")
 	}
 	crosVersionRegex := regexp.MustCompile(`R(?P<Milestone>\d+)-(?P<BuildVersion>\d+\.\d+\.\d+)`)
-	if c.os != "" && c.isDesktop == crosVersionRegex.MatchString(c.os) {
-		return errors.Fmt("Please provide OS version compatible with the flag -desktop=%t", c.isDesktop)
+	isDesktop := c.osType == site.AndroidOSType
+	if c.os != "" && isDesktop == crosVersionRegex.MatchString(c.os) {
+		return errors.Fmt("Please provide OS version compatible with the osType/desktop=%s", c.osType)
 	}
 	return nil
 }
 
 func (c *setStableVersionRun) validateHostnameArgs() error {
 	if c.hostname == "" {
-		return errors.Reason("Please provide -hostname of DUT").Err()
+		return errors.New("Please provide -hostname of DUT")
 	}
 	if c.os == "" {
-		return errors.Reason("Please provide the OS version (aka crosVersion) -os").Err()
+		return errors.New("Please provide the OS version (aka crosVersion) -os")
 	}
 	if c.isFlex {
 		if c.fw != "" || c.fwImage != "" {
-			return errors.Reason("Please do not use -flex with -fw nor -fwImage").Err()
+			return errors.New("Please do not use -flex with -fw nor -fwImage")
 		}
 		// ChromeOS Flex do not have the fw and the fw_image, so for these cases we need to skip these checks.
 		return nil
 	}
 	if c.fw == "" {
-		return errors.Reason("Please provide the firmware version (aka firmwareVersion) -fw").Err()
+		return errors.New("Please provide the firmware version (aka firmwareVersion) -fw")
 	}
 	if c.fwImage == "" {
-		return errors.Reason("Please provide the firmware image version (aka faftVersion) -fwImage").Err()
+		return errors.New("Please provide the firmware image version (aka faftVersion) -fwImage")
 	}
 	return nil
 }

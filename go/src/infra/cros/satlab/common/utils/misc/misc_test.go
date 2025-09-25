@@ -52,7 +52,7 @@ func TestWriteLocalStableVersionCrOS(t *testing.T) {
 	if err := setupTempStableVersionDir(path); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
-	if err := WriteLocalStableVersion(rv, path, false); err != nil {
+	if err := WriteLocalStableVersion(rv, path); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
 	file := fmt.Sprintf("%s%s-%s.json", path, rv.Board, rv.Model)
@@ -93,7 +93,7 @@ func TestWriteLocalStableVersionAndroidOS(t *testing.T) {
 	if err := setupTempStableVersionDir(path); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
-	if err := WriteLocalStableVersion(rv, path, true); err != nil {
+	if err := WriteLocalStableVersion(rv, path); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
 	file := fmt.Sprintf("%s%s-%s.json", path, rv.Board, rv.Model)
@@ -158,7 +158,7 @@ func TestStageAndWriteLocalStableVersionShouldWork(t *testing.T) {
 		FwImage:   fwImage,
 	}
 
-	if err := StageAndWriteLocalStableVersion(ctx, mockBuildService, rv, path, false); err != nil {
+	if err := StageAndWriteLocalStableVersion(ctx, mockBuildService, rv, path); err != nil {
 		t.Errorf("StageAndWriteLocalStableVersion() error = %v", err)
 	}
 
