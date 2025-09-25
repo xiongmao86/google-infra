@@ -46,6 +46,30 @@
       },
       "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e3abf1_fe4e7713",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-25T22:47:45Z",
+      "side": 1,
+      "message": "so i think we need to add this actions to a several functions\n- deepRepairServoPlan\n- servoRepairPlan\n- servoPreDeployPlan (here)\n\n\nwe need to add after we start servod and verified that servod is reponsive.\n\n- deepRepairServoPlan \u003d after \"Servod is responsive to dut-control\"\n- servoRepairPlan \u003d after \"Read servo serial by servod harness\"\n- servoPreDeployPlan (here) \u003d after \"Start servod daemon with recovery\",",
+      "parentUuid": "3592e513_f518501e",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
