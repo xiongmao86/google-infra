@@ -33,3 +33,16 @@ sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}"
 make -j3
 make install
+
+# Install a libassuan-config script that is relocatable.
+# This thing works by computing the "prefix" relative to where it is installed.
+#
+# Note that we are intentionally modifying libassuan-config in the source tree
+# before installing it in the destination ($PREFIX).
+# This is to avoid weird permission errors when you try to copy or move files
+# around in the destination.
+rm -f -- "${PREFIX}/bin/libassuan-config"
+cat src/libassuan-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/libassuan-config.NEW
+rm src/libassuan-config
+mv src/libassuan-config.NEW src/libassuan-config
+install -c -m 755 src/libassuan-config "$PREFIX"/bin
