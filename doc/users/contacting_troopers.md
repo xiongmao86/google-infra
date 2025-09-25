@@ -39,8 +39,10 @@ For fastest response, please use the provided templates:
 
 *   **[General requests]**: for most cases.
 *   Permission/ACL requests:
-    *   [Git repos]: file a bug at [go/fix-chrome-git] for read/write access to
-        specific git repos.
+    *   [Gerrit/Git related]: file a bug at [go/fix-chrome-git] for read/write
+        access to specific git repos. (Click
+        [here](https://crbug.com/new?component=1456263&template=1923295)
+        for non-Googlers.)
     *   [Buildbucket BQ access]: Task Orchestration trooper will handle this.
     *   [Google Storage, CIPD, other]: chops-security team will handle these
         requests.
@@ -120,7 +122,7 @@ Common Non-Trooper Requests:
 [Rules of Engagement]: http://shortn/_rMn0A4rYuy
 [General requests]: https://issues.chromium.org/issues/new?component=1456209&template=1939612
 [trooper hotlist]: https://issues.chromium.org/hotlists/5575080
-[Git repos]: http://go/fix-chrome-git
+[Gerrit/Git related]: http://go/fix-chrome-git
 [go/fix-chrome-git]: http://go/fix-chrome-git
 [Buildbucket BQ access]: https://bugs.chromium.org/p/chromium/issues/entry?labels=Restrict-View-Google%2CFoundation-Troopers&components=Infra>LUCI>BuildService>Buildbucket&summary=%5BBrief%20description%20of%20problem%5D&comment=Name%20of%20service%20account%20which%20needs%20BQ%20Viewer%20permission%3A%20%0AName%20of%20BQ%20datasets%3A%20cr-buildbucket.%24your_project.builds%0A%0ANote%3A%20we%20don't%20grant%20BQ%20Job%20User%20permissions%20on%20cr-buildbucket%3B%20BQ%20queries%20should%20be%20done%20via%20your%20own%20cloud%20project.
 [Google Storage, CIPD, other]: http://go/chopssec-bug
