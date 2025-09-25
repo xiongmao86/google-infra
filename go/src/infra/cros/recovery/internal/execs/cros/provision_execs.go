@@ -108,14 +108,14 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 
 	run := info.NewRunner(servoHost.GetName())
 	servod := info.NewServod()
-	usbDrivePath, _, err := servo.USBDrivePath(ctx, false, run, servod, info.NewLogger())
+	fileCheck := true
+	usbDrivePath, _, err := servo.USBDrivePath(ctx, fileCheck, run, servod, info.NewLogger())
 	if err != nil {
 		return errors.Annotate(err, "download image to usb-drive: failed to get usb drive path").Err()
 	}
-	if _, err := run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, image)); err != nil {
-		log.Debugf(ctx, "image_downloader failed. reverting to servod control.  Error: %s", err)
-		val, _ := info.NewServod().Call(ctx, "set", info.GetExecTimeout(), "download_image_to_usb_dev", image)
-		log.Debugf(ctx, "Received response: %v", val)
+	_, err = run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, image))
+	if err != nil {
+		log.Debugf(ctx, "image_downloader failed. Error: %s", err)
 	}
 
 	// If we fail we can detect issues with USB-drive, so we can mark it for replacement.
@@ -129,16 +129,16 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
-	servo := info.GetDut().GetChromeos().GetServo()
-	if servo == nil {
+	servoHost := info.GetDut().GetChromeos().GetServo()
+	if servoHost == nil {
 		return errors.Reason("download provision image to usb-drive: setup does not have servo").Err()
 	}
 	board := info.GetDut().GetChromeos().GetBoard()
 	if board == "" {
 		return errors.Reason("download provision image to usb-drive: board data is missing").Err()
 	}
-	info.AddObservation(metrics.NewStringObservation("usbkey_model", servo.GetUsbDrive().GetManufacturer()))
-	info.AddObservation(metrics.NewStringObservation("usbkey_state", servo.GetUsbkeyState().String()))
+	info.AddObservation(metrics.NewStringObservation("usbkey_model", servoHost.GetUsbDrive().GetManufacturer()))
+	info.AddObservation(metrics.NewStringObservation("usbkey_state", servoHost.GetUsbkeyState().String()))
 	argsMap := info.GetActionArgs(ctx)
 	imageVersion := argsMap.AsString(ctx, "image_version", provisionOSImageVersion)
 
@@ -159,15 +159,25 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 		return errors.Annotate(err, "download image to usb-drive").Err()
 	}
 	log.Debugf(ctx, "Download image for USB-drive: %s", downloadPath)
-	val, err := info.NewServod().Call(ctx, "set", info.GetExecTimeout(), "download_image_to_usb_dev", downloadPath)
-	log.Debugf(ctx, "Received reponse: %v", val)
+
+	run := info.NewRunner(servoHost.GetName())
+	servod := info.NewServod()
+	fileCheck := true
+	usbDrivePath, _, err := servo.USBDrivePath(ctx, fileCheck, run, servod, info.NewLogger())
+	if err != nil {
+		return errors.Annotate(err, "download image to usb-drive: failed to get usb drive path").Err()
+	}
+	_, err = run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, downloadPath))
+	if err != nil {
+		log.Debugf(ctx, "image_downloader failed. Error: %s", err)
+	}
 
 	// If we fail we can detect issues with USB-drive, so we can mark it for replacement.
 	// Example:
 	if err != nil && strings.Contains(err.Error(), "Read-only file system:") {
 		log.Debugf(ctx, "USB-drive is read-only, it is recommended to replace the device.")
 		metrics.DefaultActionAddObservations(ctx, metrics.NewStringObservation("servo_usb_replacement_reason", "read-only"))
-		servo.UsbkeyState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
+		servoHost.UsbkeyState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 	}
 	return errors.WrapIf(err, "download image to usb-drive")
 }
