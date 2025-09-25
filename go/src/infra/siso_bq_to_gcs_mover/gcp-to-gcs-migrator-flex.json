@@ -1,0 +1,24 @@
+{
+  "name": "GCP to GCS Migrator",
+  "description": "Moves BigQuery logs to GCS.",
+  "parameters": [
+    {
+      "name": "projects",
+      "label": "Comma separated list of projects to extract data from.",
+      "isOptional": true,
+      "helpText": "Comma separated list of projects to extract data from. Default value: rbe-chrome-trusted, rbe-chrome-untrusted, rbe-chromium-trusted, rbe-chromium-untrusted"
+    },
+    {
+      "name": "tablePostfix",
+      "label": "Table postfix to extract data from in form <dataset_id>.<table_id>.",
+      "isOptional": true,
+      "helpText": "Table postfix to extract data from in form <dataset_id>.<table_id>. Default value: cloudlogging._Default"
+    },
+    {
+      "name": "outputGcsPath",
+      "label": "Output GCS path to write data to.",
+      "isOptional": true,
+      "helpText": "Default value: gs://chrome-siso-logs/siso-step-logs"
+    }
+  ]
+}
