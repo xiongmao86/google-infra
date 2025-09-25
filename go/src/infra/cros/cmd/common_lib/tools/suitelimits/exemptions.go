@@ -71,6 +71,18 @@ var exemptions = []suiteFilter{
 		expiration: permanentExemption,
 	},
 	{
+		suiteName:  "arc-sts-incremental",
+		expiration: permanentExemption,
+	},
+	{
+		suiteName:  "arc-sts-incremental-r",
+		expiration: permanentExemption,
+	},
+	{
+		suiteName:  "arc-sts-incremental-t",
+		expiration: permanentExemption,
+	},
+	{
 		suiteName:  "bvt-perbuild",
 		expiration: permanentExemption,
 	},
