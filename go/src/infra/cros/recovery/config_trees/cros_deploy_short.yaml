@@ -125,6 +125,9 @@ plans:
         - name: Servo Poweron Default Set (Allow to fail) ('servo_set_poweron_defaults')
           conditions:
             - name: is_servo_v4p1
+        - name: Servo Preboot Settings Set (Allow to fail) ('servo_set_preboot_defaults')
+          conditions:
+            - name: is_servo_v4p1
         - name: Stop servod (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
           dependencies:
             - name: Save UART capture (Allow to fail) ('servod_save_uart_capture')
