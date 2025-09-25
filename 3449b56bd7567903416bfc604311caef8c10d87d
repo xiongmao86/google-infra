@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d519057_3cb030e4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-09-25T17:47:27Z",
+      "side": 1,
+      "message": "nit: `Detect and report repair failure`\n\nAlso I think you want to add this action name into [the close plan](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_cros.go#303).",
+      "revId": "3449b56bd7567903416bfc604311caef8c10d87d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
