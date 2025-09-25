@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6626ab67_1073adb6",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-09-25T21:16:32Z",
+      "side": 1,
+      "message": "what is this param for? it looks like this can be removed from the link.",
+      "range": {
+        "startLine": 44,
+        "startChar": 72,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "ca4426329c27532ea4e446b693ce90aa1ad47275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
