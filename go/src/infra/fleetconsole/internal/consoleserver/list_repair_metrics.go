@@ -136,6 +136,9 @@ func override(orderBy *aip132.OrderBy) (string, bool) {
 			END
 		`, true
 	}
+	if column == "peak_usage" {
+		return "peak_usage / NULLIF(total_devices, 0)", true
+	}
 
 	return "", false
 }
