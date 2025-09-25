@@ -15,6 +15,7 @@ import (
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/dolos"
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/dut"
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/env"
+	_ "go.chromium.org/infra/cros/recovery/internal/execs/failure"
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/human_motion_robot"
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/metrics"
 	_ "go.chromium.org/infra/cros/recovery/internal/execs/pasit"
