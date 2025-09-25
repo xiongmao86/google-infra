@@ -22,6 +22,30 @@
       },
       "revId": "3d53fc386689c8c1b2f495c820ebefa9b6555dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131268c1_e5027a63",
+        "filename": "3pp/libgcrypt/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-25T23:31:07Z",
+      "side": 1,
+      "message": "None of the other 3pp installation scripts test if these arguments are empty or not.\n\nIt would be a good practice, but I think it\u0027s out of scope for this CL in particular.",
+      "parentUuid": "90b2cc11_2b25cfac",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "3d53fc386689c8c1b2f495c820ebefa9b6555dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
