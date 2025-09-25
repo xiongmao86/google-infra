@@ -22,6 +22,30 @@
       },
       "revId": "ca4426329c27532ea4e446b693ce90aa1ad47275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03e237b_79002631",
+        "filename": "doc/users/contacting_troopers.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-09-25T22:13:11Z",
+      "side": 1,
+      "message": "Not sure; something on crbug is automatically adding it for me. Looks safe to remove though.",
+      "parentUuid": "6626ab67_1073adb6",
+      "range": {
+        "startLine": 44,
+        "startChar": 72,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "ca4426329c27532ea4e446b693ce90aa1ad47275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
