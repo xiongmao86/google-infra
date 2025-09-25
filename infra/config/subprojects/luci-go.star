@@ -122,6 +122,7 @@ try_builder(
         swarming.cache("npmcache"),
     ],
     location_filters = [
+        cq.location_filter(path_regexp = "build/NODEJS_VERSION"),
         cq.location_filter(path_regexp = "milo/ui/.+"),
         cq.location_filter(path_regexp = "swarming/server/ui2/.+"),
     ],
