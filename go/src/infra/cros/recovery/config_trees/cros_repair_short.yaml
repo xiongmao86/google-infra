@@ -31616,6 +31616,7 @@ plans:
           conditions:
             - name: Is not in cellular pool ('dut_not_in_pool_regex') (RUN_ONCE)
             - name: has_cellular_info
+        - name: Detect and report repair failure ('check_dut_repair_failure')
         - name: Close Servo-host (Allow to fail) ('servo_host_servod_stop') (ALWAYS_RUN)
           conditions:
             - name: Servo-host known ('dut_servo_host_present')

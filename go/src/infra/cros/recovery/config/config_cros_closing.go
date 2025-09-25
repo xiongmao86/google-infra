@@ -285,6 +285,13 @@ func crosRepairClosingActions() map[string]*Action {
 			},
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
+		"Detect and report repair failure": {
+			Docs: []string{
+				"Check if the DUT's state switched from ready to repair_failed and report failure.",
+			},
+			ExecName:      "check_dut_repair_failure",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
 		"Servo state demands manual repair": {
 			Docs: []string{
 				"Check whether the state of servo mandates a ",
