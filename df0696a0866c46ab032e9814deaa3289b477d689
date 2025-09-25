@@ -187,6 +187,30 @@
       },
       "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcea1d1_cc9a2f36",
+        "filename": "3pp/libgpg-error/install.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-09-25T17:45:31Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "ef6f7d50_587bc0d2",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
