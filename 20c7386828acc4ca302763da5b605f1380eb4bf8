@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b7d86d_32df1756",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-09-25T19:43:05Z",
+      "side": 1,
+      "message": "good catch, thanks",
+      "parentUuid": "42feb7c4_1fb689b0",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 112
+      },
+      "revId": "20c7386828acc4ca302763da5b605f1380eb4bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4b5c9d8_2436f7fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-25T02:36:41Z",
       "side": 1,
       "message": "`moduleName` is redundant, you can use `testModule.Name` instead.",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "20c7386828acc4ca302763da5b605f1380eb4bf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b06f388_a85347b8",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/finders/tradefed_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-09-25T19:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b5c9d8_2436f7fb",
       "range": {
         "startLine": 56,
         "startChar": 20,
