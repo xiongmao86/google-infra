@@ -602,6 +602,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d112b2f_4226ef83",
+        "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-09-25T01:09:08Z",
+      "side": 1,
+      "message": "We can\u0027t change it to `%w` because we will get an error `fmt.Printf does not support error-wrapping directive %w`. I changed it to `%s` and used `err.Error()` to avoid the error.",
+      "parentUuid": "53a09fb9_d8b9534d",
+      "range": {
+        "startLine": 1124,
+        "startChar": 57,
+        "endLine": 1124,
+        "endChar": 59
+      },
+      "revId": "f90765a75a220019fa57f40228c24a543bc1fdd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f35f28_9efdbf84",
         "filename": "go/src/infra/cros/satlab/satlabrpcserver/services/rpc_services/rpc_services.go",
         "patchSetId": 10
