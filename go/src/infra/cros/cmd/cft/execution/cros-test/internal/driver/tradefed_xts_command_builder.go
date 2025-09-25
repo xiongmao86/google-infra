@@ -233,8 +233,17 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 			if isAospTradefed() {
 				cmd = append(cmd, "--include-filter", testName)
 			} else {
-				// Format the name in a quote, in case there is a space in it (ie a class execution)
-				cmd = append(cmd, "--cts-params", "--compatibility:include-filter "+testName)
+				params := t.GetTestCaseInfo().GetParameters()
+				if len(params) > 0 {
+					for _, p := range params {
+						paramTestName := fmt.Sprintf("%s[%s]", testName, p.GetValue())
+						// Append the parameter to the command, ensuring it's properly quoted.
+						cmd = append(cmd, "--cts-params", "--compatibility:include-filter "+paramTestName)
+					}
+				} else {
+					// If no parameters, append only the base module name.
+					cmd = append(cmd, "--cts-params", "--compatibility:include-filter", "--cts-params", `"`+testName+`"`)
+				}
 			}
 		}
 	}
