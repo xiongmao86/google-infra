@@ -33,3 +33,19 @@ sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}"
 make -j3
 make install
+
+# Install a gpg-error-config script that is relocatable.
+# This thing works by computing the "prefix" relative to where it is installed.
+#
+# Note that we are intentionally modifying gpg-error-config in the source tree
+# before installing it in the destination ($PREFIX).
+# This is to avoid weird permission errors when you try to copy or move files
+# around in the destination.
+if test -e "${PREFIX}/bin/libassuan-config"; then
+  printf '%s\n' "libassuan-config already exists in \$PREFIX! ($PREFIX) please update the build script" 1>&2
+  exit 10
+fi
+cat src/libassuan-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/libassuan-config.NEW
+rm src/libassuan-config
+mv src/libassuan-config.NEW src/libassuan-config
+install -c -m 755 src/libassuan-config "$PREFIX"/bin
