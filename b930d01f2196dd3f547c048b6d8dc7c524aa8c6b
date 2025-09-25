@@ -46,6 +46,30 @@
       },
       "revId": "b930d01f2196dd3f547c048b6d8dc7c524aa8c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf68280_11058d9c",
+        "filename": "go/src/infra/fleet_automation_governor/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-25T18:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db189ce_71692777",
+      "range": {
+        "startLine": 77,
+        "startChar": 39,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "b930d01f2196dd3f547c048b6d8dc7c524aa8c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
