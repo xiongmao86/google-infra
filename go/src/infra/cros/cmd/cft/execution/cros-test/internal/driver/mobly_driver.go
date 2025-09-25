@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime/debug"
+	"strings"
 	"sync"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -164,6 +165,15 @@ func (md *MoblyDriver) RunTests(ctx context.Context, resultsDir string, req *api
 
 // launchAndReadMobly launches a Mobly command and reads its output.
 func launchAndReadMobly(cmd *exec.Cmd, logger *log.Logger) error {
+	// Create a new environment slice without "LD_LIBRARY_PATH"
+	var newEnv []string
+	for _, envVar := range os.Environ() {
+		if !strings.HasPrefix(envVar, "LD_LIBRARY_PATH=") {
+			newEnv = append(newEnv, envVar)
+		}
+	}
+	cmd.Env = newEnv // Assign the modified environment to the command
+
 	stderr, err := cmd.StderrPipe()
 	if err != nil {
 		return fmt.Errorf("getting stderr pipe: %w", err)
