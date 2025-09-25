@@ -34,7 +34,7 @@ func servoSetPoweronDefaultsExec(ctx context.Context, info *execs.ExecInfo) erro
 			return errors.Annotate(err, "set bottom USB default power on mux").Err()
 		}
 	} else {
-		if err := servod.Set(ctx, "servo_poweron_conf_default", ""); err != nil {
+		if err := servod.Set(ctx, "servo_poweron_conf_default", "execute_expect_reboot"); err != nil {
 			return errors.Annotate(err, "reset all servo power on defaults").Err()
 		}
 	}

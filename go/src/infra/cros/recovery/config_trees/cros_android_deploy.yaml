@@ -370,6 +370,15 @@ plans:
           conditions:
             - name: is_servo_v4p1
               exec_name: is_servo_v4p1
+        - name: Servo Preboot Settings Set (Allow to fail)
+          exec_name: servo_set_preboot_defaults
+          docs:
+            - Configure servo to have correct setting prior to identify DUT debug device
+            - Some new devices need special servo setup before the GSC or other debug device can be detected.
+            - This will reboot the servo and exit the servod that is running.
+          conditions:
+            - name: is_servo_v4p1
+              exec_name: is_servo_v4p1
         - name: Stop servod (Allow to fail) (ALWAYS_RUN)
           exec_name: servo_host_servod_stop
           docs:
