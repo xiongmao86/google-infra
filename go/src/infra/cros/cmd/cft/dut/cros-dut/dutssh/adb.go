@@ -32,8 +32,6 @@ func runCommand(args ...string) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("Failed to run %+v: %w\nstdout: %s\nstderr: %s", cmd.Args, err, string(stdout), stderr.String())
 	}
-	// Always log these since `adb connect` always returns 0 (even on failure).
-	log.Printf("stdout: %s\nstderr: %s", string(stdout), stderr.String())
 
 	return stdout, nil
 }
@@ -49,126 +47,39 @@ type ADBClient struct {
 	stop context.CancelCauseFunc
 	// externalCtx will be closed when ADB has disconnected, and it will contain
 	// any errors encountered while disconnecting.
-	externalCtx context.Context
-	target      string
-	adbPath     string
+	externalCtx   context.Context
+	target        string
+	adbPath       string
+	serverAddress string
 }
 
-func logCurrentProcessMountNamespace() {
-	mntNs, _ := os.Readlink("/proc/self/ns/mnt")
-	log.Printf("--- Mount namespace for current process (%s) (pid %d) (uid %d) (gid %d) ---", mntNs, os.Getpid(), os.Getuid(), os.Getgid())
-	mountinfo, err := os.ReadFile("/proc/self/mountinfo")
-	if err != nil {
-		log.Printf("could not read mountinfo for current process: %v", err)
-		return
-	}
-	log.Printf("\n%s", string(mountinfo))
-	log.Printf("--- End of mount namespace for current process ---")
+func (c *ADBClient) runAdbCommand(args ...string) ([]byte, error) {
+	allArgs := append([]string{c.adbPath, "-L", c.serverAddress}, args...)
+	return runCommand(allArgs...)
 }
 
-func logAdbServerMountNamespace() {
-	// Find adb server process
-	output, err := exec.Command("pgrep", "-f", "adb.*fork-server").Output()
-	if err != nil {
-		// pgrep returns 1 if no processes matched.
-		if exitErr, ok := err.(*exec.ExitError); ok && exitErr.ExitCode() == 1 {
-			log.Printf("adb server process not found.")
-		} else {
-			log.Printf("could not find adb server process with pgrep: %v", err)
-		}
-		return
-	}
-	pidsStr := strings.TrimSpace(string(output))
-	pids := strings.Split(pidsStr, "\n")
-	if len(pids) == 0 || pids[0] == "" {
-		log.Printf("adb server process not found")
-		return
-	}
+// connectToTarget will attempt to connect to the specified target.
+func connectToTarget(parentCtx context.Context, adbPath string, serverAddress string, target string) error {
+	// Use a short timeout for the attempt.
+	ctx, cancel := context.WithTimeout(parentCtx, 10*time.Second)
+	cmd := exec.CommandContext(ctx, adbPath, "-L", serverAddress, "connect", target)
+	log.Printf("Running %+v", cmd.Args)
+	output, err := cmd.CombinedOutput()
+	cancel()
 
-	for _, pidStr := range pids {
-		status, err := os.ReadFile(fmt.Sprintf("/proc/%s/status", pidStr))
+	// adb connect always returns a zero exit code, so we need to parse stdout.
+	// We can't check the error until we've checked the output.
+	sout := string(output)
+	log.Printf("output: %s", sout)
+
+	if !strings.Contains(sout, "connected to") {
 		if err != nil {
-			log.Printf("could not read status for adb server (pid %s): %v", pidStr, err)
-			continue
+			return fmt.Errorf("adb connect failed with error: %w. Last output: %s", err, sout)
 		}
-		uid := "N/A"
-		gid := "N/A"
-		for _, line := range strings.Split(string(status), "\n") {
-			if strings.HasPrefix(line, "Uid:") {
-				uid = strings.Fields(line)[1]
-			}
-			if strings.HasPrefix(line, "Gid:") {
-				gid = strings.Fields(line)[1]
-			}
-		}
-
-		mntNs, _ := os.Readlink(fmt.Sprintf("/proc/%s/ns/mnt", pidStr))
-		log.Printf("--- Mount namespace for adb server (%s) (pid %s) (uid %s) (gid %s) ---", mntNs, pidStr, uid, gid)
-		mountinfo, err := os.ReadFile(fmt.Sprintf("/proc/%s/mountinfo", pidStr))
-		if err != nil {
-			log.Printf("could not read mountinfo for adb server (pid %s): %v", pidStr, err)
-			continue
-		}
-		log.Printf("\n%s", string(mountinfo))
-		log.Printf("--- End of mount namespace for adb server (pid %s) ---", pidStr)
-	}
-}
-
-// connectWithRetry will attempt to connect to the specified target. It will
-// retry a few times if the connection fails.
-// TODO(b/443783977) - Switch over to using adb_cmds.go
-func connectWithRetry(parentCtx context.Context, adbPath string, target string) error {
-	var err error
-	var output []byte
-	connected := false
-
-	log.Printf("Checking mount namespaces before adb connect...")
-	logCurrentProcessMountNamespace()
-	logAdbServerMountNamespace()
-
-	// b/440104091: The unix socket for what ever reason takes a bit of time
-	// to get started. This can cause `adb connect` to fail if the `adbd` is
-	// already running. If we see a failure, we retry a few times.
-	for range 5 {
-		if err := parentCtx.Err(); err != nil {
-			return err
-		}
-		// Use a short timeout for each attempt.
-		ctx, cancel := context.WithTimeout(parentCtx, 10*time.Second)
-		cmd := exec.CommandContext(ctx, adbPath, "connect", target)
-		log.Printf("Running %+v", cmd.Args)
-		output, err = cmd.CombinedOutput()
-		cancel()
-
-		// adb connect always returns a zero exit code, so we need to parse stdout.
-		// We can't check the error until we've checked the output.
-		sout := string(output)
-		log.Printf("output: %s", sout)
-
-		if strings.Contains(sout, "connected to") {
-			connected = true
-			break
-		}
-
-		log.Printf("adb connect failed, retrying...")
-		select {
-		case <-time.After(1 * time.Second):
-		case <-parentCtx.Done():
-			return parentCtx.Err()
-		}
+		return fmt.Errorf("adb connect failed. Last output: %s", sout)
 	}
 
-	if !connected {
-		log.Printf("adb connect failed, checking mount namespaces...")
-		logAdbServerMountNamespace()
-		if err != nil {
-			return fmt.Errorf("adb connect failed after retries with error: %w. Last output: %s", err, string(output))
-		}
-		return fmt.Errorf("adb connect failed after retries. Last output: %s", string(output))
-	}
-
-	log.Printf("adb connect succeeded, checking mount namespaces...")
-	logAdbServerMountNamespace()
+	log.Printf("adb connect succeeded")
 	return nil
 }
 
@@ -181,14 +92,29 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 		adbPath = path
 	}
 
-	if err := connectWithRetry(parentCtx, adbPath, target); err != nil {
-		return nil, err
+	tempDir, err := os.MkdirTemp("", "adb-cros-dut.")
+	if err != nil {
+		return nil, fmt.Errorf("failed to create temp dir for adb server: %w", err)
 	}
+
+	// Create a unique temporary directory for the adb server socket.
+	// This ensures that each ADBClient instance gets its own isolated adb server,
+	// preventing conflicts with other concurrently running tests or processes.
+	// In containerized environments, a pre-existing adb server might be running
+	// in a different mount namespace. If our process connects to it, that server
+	// would not be able to see the unix socket we create for the DUT connection,
+	// causing the connection to fail. By creating a unique socket in a temporary
+	// directory and using the -L flag, we force adb to start a new server that
+	// is guaranteed to be in the same mount namespace as this process.
+	serverAddress := fmt.Sprintf("localfilesystem:%s/adb.sock", tempDir)
 
 	internalCtx, stop := context.WithCancelCause(parentCtx)
 	externalCtx, signalStopped := context.WithCancelCause(context.Background())
+	c := &ADBClient{parentCtx, internalCtx, stop, externalCtx, target, adbPath, serverAddress}
+
 	context.AfterFunc(internalCtx, func() {
 		var errs []error
+		defer os.RemoveAll(tempDir)
 
 		// Canceled means a nil error was passed into `stop`.
 		// i.e., an intentional disconnect.
@@ -196,22 +122,29 @@ func NewADBClient(parentCtx context.Context, target string) (*ADBClient, error) 
 			errs = append(errs, err)
 		}
 
-		if _, err := runCommand(adbPath, "disconnect", target); err != nil {
+		if _, err := c.runAdbCommand("disconnect", target); err != nil {
+			errs = append(errs, err)
+		}
+
+		// Also kill the server we started.
+		if _, err := c.runAdbCommand("kill-server"); err != nil {
 			errs = append(errs, err)
 		}
 
 		signalStopped(errors.Join(errs...))
 	})
 
-	c := &ADBClient{parentCtx, internalCtx, stop, externalCtx, target, adbPath}
+	if err := connectToTarget(parentCtx, adbPath, serverAddress, target); err != nil {
+		c.stop(err)
+		return nil, c.Close()
+	}
 
-	// `adb connect` will return success even if the connection is down.
 	if !c.IsAlive() {
 		c.stop(fmt.Errorf("adb: device is not up"))
 		return nil, c.Close()
 	}
 
-	if _, err := runCommand(adbPath, "-s", target, "root"); err != nil {
+	if _, err := c.runAdbCommand("-s", target, "root"); err != nil {
 		log.Printf("adb: Failed to switch to root, running user build?")
 	}
 
@@ -237,12 +170,12 @@ func (c *ADBClient) Close() error {
 }
 
 func (c *ADBClient) Wait() error {
-	_, err := runCommand(c.adbPath, "-s", c.target, "wait-for-disconnect")
+	_, err := c.runAdbCommand("-s", c.target, "wait-for-disconnect")
 	return err
 }
 
 func (c *ADBClient) IsAlive() bool {
-	out, err := runCommand(c.adbPath, "-s", c.target, "get-state")
+	out, err := c.runAdbCommand("-s", c.target, "get-state")
 	if err != nil {
 		return false
 	}
@@ -263,7 +196,7 @@ type AdbSession struct {
 }
 
 func NewAdbSession(ctx context.Context, client *ADBClient) (*AdbSession, error) {
-	cmd := exec.CommandContext(ctx, client.adbPath, "-s", client.target, "shell")
+	cmd := exec.CommandContext(ctx, client.adbPath, "-L", client.serverAddress, "-s", client.target, "shell")
 
 	// We want to send a SIGTERM instead of SIGKILL so that adb can clean up
 	// the remote process.
