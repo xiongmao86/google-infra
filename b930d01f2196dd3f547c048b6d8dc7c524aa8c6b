@@ -22,6 +22,30 @@
       },
       "revId": "b930d01f2196dd3f547c048b6d8dc7c524aa8c6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db189ce_71692777",
+        "filename": "go/src/infra/fleet_automation_governor/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-09-25T18:54:59Z",
+      "side": 1,
+      "message": "Good catch. Thank you.",
+      "parentUuid": "3bd00242_72d2faa2",
+      "range": {
+        "startLine": 77,
+        "startChar": 39,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "b930d01f2196dd3f547c048b6d8dc7c524aa8c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
