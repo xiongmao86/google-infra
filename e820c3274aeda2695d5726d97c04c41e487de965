@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9a49f6_1824306e",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-25T21:40:21Z",
+      "side": 1,
+      "message": "If the setup enables component detection, shouldn\u0027t it be executed before checking for CCD detection?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

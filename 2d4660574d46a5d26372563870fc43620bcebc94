@@ -16,6 +16,24 @@
       "message": "This cannot be pushed until the next Labstation push ( Oct 6th week ) but I wanted to get a head start on this, even though it is pretty simple.\n\nWill coordinate with the Satlab team to make sure they have an updated servod version before this rolls out to them.",
       "revId": "2d4660574d46a5d26372563870fc43620bcebc94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91397ec5_3b4ab524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-25T21:40:21Z",
+      "side": 1,
+      "message": "Why can\u0027t this be merged? If the control doesn\u0027t exist, the action should fail, and that shouldn\u0027t be a problem since actions are allowed to fail.",
+      "parentUuid": "2d476445_9f125f85",
+      "revId": "2d4660574d46a5d26372563870fc43620bcebc94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
