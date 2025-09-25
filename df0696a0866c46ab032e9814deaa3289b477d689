@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4613d628_56f355ed",
+        "filename": "3pp/libassuan/install.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-25T16:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16786feb_941beb3a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad2ac4f_a75dc707",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-09-25T16:45:10Z",
       "side": 1,
       "message": "this too",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eb4522_c9c5bac9",
+        "filename": "3pp/libassuan/install.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-25T16:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad2ac4f_a75dc707",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3602c27f_faaed2c1",
+        "filename": "3pp/libgpg-error/install.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-25T16:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652d4f17_48f2f1ff",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64ad53da_1b2dc9b8",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-09-25T16:45:10Z",
       "side": 1,
       "message": "shouldn\u0027t this also be prefixed by `$prefix`?\n(also src/... in the next lines)\n\nIf yes, then perhaps it\u0027d be easier to just use `pushd $prefix`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 7
+      },
+      "revId": "df0696a0866c46ab032e9814deaa3289b477d689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6f7d50_587bc0d2",
+        "filename": "3pp/libgpg-error/install.sh",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-25T16:51:25Z",
+      "side": 1,
+      "message": "You can run into weird permission issues if you try to modify files in $PREFIX or move them around.\n\nI\u0027m modifying the file in place in the source tree and then copying it to $PREFIX to install it. I am certain that that installation method works, so I\u0027m documenting it in the comment.",
+      "parentUuid": "64ad53da_1b2dc9b8",
       "range": {
         "startLine": 35,
         "startChar": 4,
