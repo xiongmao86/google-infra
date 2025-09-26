@@ -227,7 +227,10 @@ func convertVidPidToServoType(vidPid string) (string, error) {
 	return deviceType, nil
 }
 
-// UpdateServoFirmware updates the firmware of a servo device.
+// UpdateServoFirmware updates the firmware of servo devices connected to the same hub as the servo with the given serial.
+// It can update specific servo types or all qualified servo types.
+// The firmware channel (stable, dev, etc.) and whether to force the update can be specified.
+// Note: The servod process must be stopped before calling this API, as the update will fail if servod is running.
 func (r *BolsExecutor) UpdateServoFirmware(ctx context.Context, req *bols.UpdateServoFirmwareRequest) error {
 	r.logger.Printf("Receive UpdateServoFirmware Request\n")
 
