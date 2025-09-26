@@ -1,0 +1,12 @@
+name: siso-bq-to-gcs-mover/siso-bq-to-gcs-mover
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/build/siso_bq_to_gcs_mover/docker/Dockerfile
+deterministic: true
+
+sources:
+  - ../../../../go/src/infra/build/siso_bq_to_gcs_mover
+
+build:
+  - go_binary: go.chromium.org/infra/siso_bq_to_gcs_mover
+    dest: ${contextdir}/sisomigrator
