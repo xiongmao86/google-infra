@@ -322,6 +322,30 @@
       },
       "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f885196_bca21e1b",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-09-26T06:16:51Z",
+      "side": 1,
+      "message": "Actually the memory impact is minimal as there\u0027s no reduction involved, only repetitve build IDs, so maybe +10% at best.",
+      "parentUuid": "091f53cc_869f1cb9",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
