@@ -21,6 +21,9 @@ pins:
 - image: docker.io/envoyproxy/envoy
   tag: v1.34.2
   digest: sha256:daca6a3f353ba289cc786d2162d13d4ec2b16d921c6c3f2fc57ce6f7900ab3d9
+- image: docker.io/library/maven
+  tag: 4.0.0-rc-4-eclipse-temurin-17-noble
+  digest: sha256:bf70bf6217df28d1a98c16ae339a0d6d84daa3e95a5213328a6b781156feb3d2
 - image: docker.io/library/ubuntu
   tag: "14.04"
   digest: sha256:64483f3496c1373bfd55348e88694d1c4d0c9b660dee6bfef5e12f43b9933b30
@@ -48,9 +51,15 @@ pins:
 - image: docker.io/library/ubuntu
   tag: xenial
   digest: sha256:1f1a2d56de1d604801a9671f301190704c25d604a416f59e03c04f5c6ffee0d6
+- image: gcr.io/dataflow-templates-base/java17-template-launcher-base
+  tag: latest
+  digest: sha256:a76d6ea85204235f5d39fe0586944857429cd150b0f12ed376ab888b04a0266b
 - image: gcr.io/distroless/static
   tag: latest
   digest: sha256:87bce11be0af225e4ca761c40babb06d6d559f5767fbf7dc3c47f0f1a466b92c
+- image: gcr.io/google.com/cloudsdktool/google-cloud-cli
+  tag: stable
+  digest: sha256:ec253a64fbf34d9c0a2e3842d86d8660e83f3fd0e86071b388edb5e9c3327370
 - image: mcr.microsoft.com/windows/nanoserver
   tag: "1809"
   digest: sha256:ea1b43fa8972684a5a284a6f441f91991fa7545d6912d2aecbf6c5ba60e73155
