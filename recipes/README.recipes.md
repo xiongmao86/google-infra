@@ -50,6 +50,7 @@
   * [docker_image_builder](#recipes-docker_image_builder)
   * [fleet/device_manager_promoter](#recipes-fleet_device_manager_promoter) &mdash; Promote the fleet Device Manager to canary/prod.
   * [fleet/fleet_console_backend_promoter](#recipes-fleet_fleet_console_backend_promoter) &mdash; Promote the Fleet Console UI backend to canary/prod.
+  * [fleet/rotate_service_account_key](#recipes-fleet_rotate_service_account_key) &mdash; Recipe to check and rotate a Google Cloud service account key.
   * [fleet:examples/full](#recipes-fleet_examples_full)
   * [fleet_systems/dhcp](#recipes-fleet_systems_dhcp) &mdash; Test chrome-golo repo DHCP configs using dhcpd binaries via docker.
   * [gae_tarball_uploader](#recipes-gae_tarball_uploader)
@@ -1818,6 +1819,24 @@ The recipe parse the channel.json to update the canary/prod docker image to the
 same version w/ the staging.
 
 &mdash; **def [RunSteps](/recipes/recipes/fleet/fleet_console_backend_promoter.py#47)(api):**
+### *recipes* / [fleet/rotate\_service\_account\_key](/recipes/recipes/fleet/rotate_service_account_key.py)
+
+[DEPS](/recipes/recipes/fleet/rotate_service_account_key.py#22): [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
+
+
+Recipe to check and rotate a Google Cloud service account key.
+
+This recipe automates the process of rotating a service account key if it's
+expiring within a defined threshold. The key is fetched from and uploaded to
+Google Cloud Secret Manager. It handles key creation, deletion of old keys
+to stay under the limit, and secret creation if needed.
+
+If the current key is valid for longer than the specified threshold, this
+recipe is a no-op.
+
+&mdash; **def [RunSteps](/recipes/recipes/fleet/rotate_service_account_key.py#53)(api, service_account_email, secret_manager_project, secret_name, threshold_days, max_keys):**
+
+Checks and rotates the service account key if needed.
 ### *recipes* / [fleet:examples/full](/recipes/recipe_modules/fleet/examples/full.py)
 
 
