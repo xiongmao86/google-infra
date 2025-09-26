@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c46f89_a82a4179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-09-26T15:02:19Z",
+      "side": 1,
+      "message": "I want to test it with LED, but don\u0027t know how to do that. Can you pls help with steps to verify changes in cros-test folder?",
+      "revId": "0e0c34259fecdcbfe0069763781fb26961538beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
