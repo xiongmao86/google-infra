@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -143,9 +144,14 @@ func (aps *AntsPublishService) resultEntries(ctx context.Context, module *atp.Wo
 	var entries []*atp.BatchInsertEntry
 
 	for _, result := range results {
-		dutProps, testIdentifierProps, err := aps.testProperties(result)
+		dutProps, moduleParameters, err := aps.testProperties(result)
 		if err != nil {
 			log.Printf("Cannot find dut properties due to: %q", err)
+		}
+
+		err = aps.updateModuleWorkUnitModuleInfo(module, moduleParameters)
+		if err != nil {
+			log.Printf("Cannot update module work unit module info due to: %q", err)
 		}
 
 		names := strings.SplitN(result.GetTestCaseId().GetValue(), "#", 2)
@@ -158,14 +164,14 @@ func (aps *AntsPublishService) resultEntries(ctx context.Context, module *atp.Wo
 			parentWUID = names[0]
 			testID = &atp.TestIdentifier{
 				Module:           module.Name,
-				ModuleParameters: testIdentifierProps,
+				ModuleParameters: moduleParameters,
 				TestClass:        names[0],
 				Method:           names[1],
 			}
 		} else if len(names) == 1 {
 			testID = &atp.TestIdentifier{
 				Module:           module.Name,
-				ModuleParameters: testIdentifierProps,
+				ModuleParameters: moduleParameters,
 				TestClass:        module.Name,
 				Method:           names[0],
 			}
@@ -298,6 +304,38 @@ func (aps *AntsPublishService) uploadResults(ctx context.Context, entries []*atp
 	return g.Wait()
 }
 
+// updateModuleWorkUnitModuleInfo updates the module workunit module info with the test module
+// parameters that are not already present.
+func (aps *AntsPublishService) updateModuleWorkUnitModuleInfo(mwu *atp.WorkUnit, testModuleParameters []*atp.Property) error {
+	if mwu == nil || mwu.ModuleInfo == nil || mwu.ModuleInfo.ModuleParameters == nil {
+		return nil
+	}
+
+	start := time.Now()
+	defer timeTrack(start, "Module WU props update")
+
+	// Check if the module workunit already has the test module parameters.
+	// If not, add it to the list of parameters in the module workunit.
+	isUpdated := false
+	for _, testParam := range testModuleParameters {
+		isPresent := slices.ContainsFunc(mwu.ModuleInfo.ModuleParameters, func(param *atp.Property) bool {
+			return param.Name == testParam.Name
+		})
+
+		if !isPresent {
+			mwu.ModuleInfo.ModuleParameters = append(mwu.ModuleInfo.ModuleParameters, testParam)
+			isUpdated = true
+		}
+	}
+
+	if !isUpdated {
+		return nil
+	}
+
+	_, err := aps.service.WorkUnitService.Update(mwu.Id, mwu)
+	return err
+}
+
 func (aps *AntsPublishService) updateParentWorkUnitProperties() error {
 	start := time.Now()
 	defer timeTrack(start, "Parent WU props update")
@@ -403,7 +441,7 @@ func (aps *AntsPublishService) dutProperties() ([]*atp.Property, error) {
 }
 
 func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*atp.Property, []*atp.Property, error) {
-	testIdentifierProps, err := aps.dutProperties()
+	moduleParameters, err := aps.dutProperties()
 	if err != nil {
 		return nil, nil, err
 	}
@@ -429,18 +467,18 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 		props = append(props, &atp.Property{Name: k, Value: v})
 	}
 
-	props = append(props, testIdentifierProps...)
+	props = append(props, moduleParameters...)
 	for _, tag := range result.GetTags() {
 		tags := strings.SplitN(tag.GetValue(), ":", 2)
 		if len(tags) == 2 {
 			props = append(props, &atp.Property{Name: tags[0], Value: tags[1]})
 			if tags[0] == abiKey {
-				testIdentifierProps = append(testIdentifierProps, &atp.Property{Name: abiKey, Value: tags[1]})
+				moduleParameters = append(moduleParameters, &atp.Property{Name: abiKey, Value: tags[1]})
 			}
 		}
 	}
 
-	return props, testIdentifierProps, nil
+	return props, moduleParameters, nil
 }
 
 func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
