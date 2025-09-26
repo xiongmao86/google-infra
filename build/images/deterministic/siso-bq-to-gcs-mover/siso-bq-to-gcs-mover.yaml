@@ -1,0 +1,12 @@
+name: siso-bq-to-gcs-mover/siso-bq-to-gcs-mover
+extends: ../../base.yaml
+
+dockerfile: ../../../../go/src/infra/siso_bq_to_gcs_mover/Dockerfile
+deterministic: true
+
+sources:
+  - ../../../../go/src/infra/siso_bq_to_gcs_mover
+
+build:
+  - run: ["gsutil", "cp", "gcp-to-gcs-migrator-flex.json", "gs://chrome-siso-logs/siso-step-logs/Flex/template/gcp-to-gcs-migrator-flex.json"]
+    cwd: "${contextdir}"
