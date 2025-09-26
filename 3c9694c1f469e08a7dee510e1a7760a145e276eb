@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1424b5b_078a13ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-26T21:25:32Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "3c9694c1f469e08a7dee510e1a7760a145e276eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f767f38c_736b0a98",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-26T21:25:32Z",
+      "side": 1,
+      "message": "if we try to optimize then let use scoped variable\n```\nif dutCopy, err :\u003d deepCopyDUT(dut); err !\u003d nil {\n\tlog.Debugf(ctx, \"Unable to add original_dut_info in the context: %s\", err)\n} else {\n        scopes.PutConfigParam(ctx, \"original_dut_info\", dutCopy)\n\tlog.Debugf(ctx, \"Successfully added original_dut_info in the context.\")\t\n}\n```\n\nthat will reduce the scope of variable and clean up it,",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "3c9694c1f469e08a7dee510e1a7760a145e276eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
