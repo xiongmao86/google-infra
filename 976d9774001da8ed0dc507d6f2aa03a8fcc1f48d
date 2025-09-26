@@ -22,6 +22,30 @@
       },
       "revId": "976d9774001da8ed0dc507d6f2aa03a8fcc1f48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac296d10_c734dcfb",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/siso-bq-to-gcs-mover.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:36:19Z",
+      "side": 1,
+      "message": "(Removed from the CL.)",
+      "parentUuid": "06e122e4_10830311",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "976d9774001da8ed0dc507d6f2aa03a8fcc1f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
