@@ -33,6 +33,24 @@
       "message": "Adding @cdelagarza@google.com since he spent a lot of time in the early days on ADB net work connections.\n\nChris, do you see any potential issues that this could cause with stuff like multi-dut provisioning? Also is there any other case where we\u0027d actually want to share the adb server across containers?",
       "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e370e1c_4abbad87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-09-26T20:09:22Z",
+      "side": 1,
+      "message": "Sorry for the large CL. It is mostly removing all the debug/retry logic I added before I understood the error. This CL essentially just adds a `-L \u003cunique path` to the `adb` invocation used for `cros-fw-provisioning`. It won\u0027t affect any other service since it\u0027s all properly self contained now.",
+      "parentUuid": "6141770c_283c181c",
+      "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
