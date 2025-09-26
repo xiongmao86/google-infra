@@ -53,47 +53,54 @@ import (
 // 	}
 // }
 
-func TestCreateTestCase(t *testing.T) {
+func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 	testCases := []struct {
-		name         string
-		moduleName   string
-		testModule   Module
-		testInfoList TFTestInfo
-		expected     *api.TestCaseMetadata
+		name            string
+		testInfo        Module
+		suiteName       string
+		branch          string
+		targets         []string
+		buildID         string
+		targetBuilds    []TargetBuild
+		version         string
+		expected        *api.TestCaseMetadata
+		expectedFailure bool
 	}{
 		{
-			name:       "Module with parameters",
-			moduleName: "testModule1",
-			testModule: Module{
+			name: "basic",
+			testInfo: Module{
 				Name:         "testModule1",
 				Parameters:   []string{"param1", "param2"},
 				Abis:         []string{"abi1", "abi2"},
-				BugComponent: []int32{1234},
+				BugComponent: []int32{1234, 5678},
 			},
-			testInfoList: TFTestInfo{
-				Suite:   "suite1",
-				Branch:  "main",
-				Targets: []string{"target1", "target2"},
-				BuildID: "build123",
-				Version: "1.0",
-			},
+			suiteName:    "suite1",
+			branch:       "main",
+			targets:      []string{"target1", "target2"},
+			buildID:      "build123",
+			targetBuilds: []TargetBuild{},
+			version:      "1.0",
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite1.testModule1",
 					Tags: []*api.TestCase_Tag{
-						{Value: "param:param1"}, {Value: "param:param2"},
-						{Value: "suite:suite1"}, {Value: "branch:main"},
-						{Value: "build_id:build123"}, {Value: "target:target1"},
-						{Value: "target:target2"}, {Value: "build_id:abi1"},
+						{Value: "param:param1"},
+						{Value: "param:param2"},
+						{Value: "suite:suite1"},
+						{Value: "branch:main"},
+						{Value: "build_id:build123"},
+						{Value: "target:target1"},
+						{Value: "target:target2"},
+						{Value: "build_id:abi1"},
 						{Value: "build_id:abi2"},
 					},
-					Id: &api.TestCase_Id{Value: "tradefed.suite1.testModule1"},
+					Id: &api.TestCase_Id{
+						Value: "tradefed.suite1.testModule1",
+					},
 				},
 				TestCaseInfo: &api.TestCaseInfo{
+					Owners:       []*api.Contact{},
 					BugComponent: &api.BugComponent{Value: "1234"},
-					Parameters: []*api.Parameter{
-						{Value: "param1"}, {Value: "param2"},
-					},
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -105,27 +112,33 @@ func TestCreateTestCase(t *testing.T) {
 			},
 		},
 		{
-			name:       "Module with no parameters",
-			moduleName: "testModule2",
-			testModule: Module{
-				Name:       "testModule2",
-				Parameters: []string{},
-				Abis:       []string{"abi3"},
+			name: "No Parameters",
+			testInfo: Module{
+				Name:         "testModule2",
+				Parameters:   []string{},
+				Abis:         []string{"abi3"},
+				BugComponent: []int32{},
 			},
-			testInfoList: TFTestInfo{
-				Suite:   "suite2",
-				Version: "1.0",
-			},
+			suiteName:    "suite2",
+			branch:       "",
+			targets:      []string{},
+			buildID:      "",
+			targetBuilds: []TargetBuild{},
+			version:      "1.0",
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite2.testModule2",
 					Tags: []*api.TestCase_Tag{
-						{Value: "suite:suite2"}, {Value: "build_id:abi3"},
+						{Value: "suite:suite2"},
+						{Value: "build_id:abi3"},
 					},
-					Id: &api.TestCase_Id{Value: "tradefed.suite2.testModule2"},
+					Id: &api.TestCase_Id{
+						Value: "tradefed.suite2.testModule2",
+					},
 				},
 				TestCaseInfo: &api.TestCaseInfo{
-					Parameters: []*api.Parameter{},
+					Owners:       []*api.Contact{},
+					BugComponent: nil,
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -137,38 +150,49 @@ func TestCreateTestCase(t *testing.T) {
 			},
 		},
 		{
-			name:       "Target Builds",
-			moduleName: "testModule3",
-			testModule: Module{
-				Name:       "testModule3",
-				Parameters: []string{"param3"},
-				Abis:       []string{"abi3"},
+			name: "Target Builds",
+			testInfo: Module{
+				Name:         "testModule3",
+				Parameters:   []string{"param3"},
+				Abis:         []string{"abi3"},
+				BugComponent: []int32{},
 			},
-			testInfoList: TFTestInfo{
-				Suite:   "suite3",
-				Branch:  "newBranch",
-				Targets: []string{"target3"},
-				BuildID: "build456",
-				TargetBuild: []TargetBuild{
-					{Target: "targetX", BuildId: "buildX", Abi: "abiX"},
-					{Target: "targetY", BuildId: "buildY", Abi: "abiY"},
+			suiteName: "suite3",
+			branch:    "newBranch",
+			targets:   []string{"target3"},
+			buildID:   "build456",
+			targetBuilds: []TargetBuild{
+				{
+					Target:  "targetX",
+					BuildId: "buildX",
+					Abi:     "abiX",
 				},
-				Version: "1.5",
+				{
+					Target:  "targetY",
+					BuildId: "buildY",
+					Abi:     "abiY",
+				},
 			},
+			version: "1.5",
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite3.testModule3",
 					Tags: []*api.TestCase_Tag{
-						{Value: "param:param3"}, {Value: "suite:suite3"},
-						{Value: "branch:newBranch"}, {Value: "build_id:build456"},
+						{Value: "param:param3"},
+						{Value: "suite:suite3"},
+						{Value: "branch:newBranch"},
+						{Value: "build_id:build456"},
 						{Value: "target:target3"},
 						{Value: "target_build=target:targetX,build_id:buildX,abi:abiX"},
 						{Value: "target_build=target:targetY,build_id:buildY,abi:abiY"},
 					},
-					Id: &api.TestCase_Id{Value: "tradefed.suite3.testModule3"},
+					Id: &api.TestCase_Id{
+						Value: "tradefed.suite3.testModule3",
+					},
 				},
 				TestCaseInfo: &api.TestCaseInfo{
-					Parameters: []*api.Parameter{{Value: "param3"}},
+					Owners:       []*api.Contact{},
+					BugComponent: nil,
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -180,33 +204,36 @@ func TestCreateTestCase(t *testing.T) {
 			},
 		},
 		{
-			name:       "Multiple Bug Components",
-			moduleName: "testModule4",
-			testModule: Module{
+			name: "Multiple Bug Components",
+			testInfo: Module{
 				Name:         "testModule4",
 				Parameters:   []string{"param4"},
 				Abis:         []string{"abi4"},
 				BugComponent: []int32{1111, 2222, 3333},
 			},
-			testInfoList: TFTestInfo{
-				Suite:   "suite4",
-				Branch:  "testBranch",
-				BuildID: "build789",
-				Version: "1.0",
-			},
+			suiteName:    "suite4",
+			branch:       "testBranch",
+			targets:      []string{},
+			buildID:      "build789",
+			targetBuilds: []TargetBuild{},
+			version:      "1.0",
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite4.testModule4",
 					Tags: []*api.TestCase_Tag{
-						{Value: "param:param4"}, {Value: "suite:suite4"},
-						{Value: "branch:testBranch"}, {Value: "build_id:build789"},
+						{Value: "param:param4"},
+						{Value: "suite:suite4"},
+						{Value: "branch:testBranch"},
+						{Value: "build_id:build789"},
 						{Value: "build_id:abi4"},
 					},
-					Id: &api.TestCase_Id{Value: "tradefed.suite4.testModule4"},
+					Id: &api.TestCase_Id{
+						Value: "tradefed.suite4.testModule4",
+					},
 				},
 				TestCaseInfo: &api.TestCaseInfo{
+					Owners:       []*api.Contact{},
 					BugComponent: &api.BugComponent{Value: "1111"},
-					Parameters:   []*api.Parameter{{Value: "param4"}},
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -218,32 +245,37 @@ func TestCreateTestCase(t *testing.T) {
 			},
 		},
 		{
-			name:       "Empty target builds, version 1.5",
-			moduleName: "testModule5",
-			testModule: Module{
-				Name:       "testModule5",
-				Parameters: []string{"param5"},
-				Abis:       []string{"abi5"},
+			name: "Empty target builds, version 1.5",
+			testInfo: Module{
+				Name:         "testModule5",
+				Parameters:   []string{"param5"},
+				Abis:         []string{"abi5"},
+				BugComponent: []int32{},
 			},
-			testInfoList: TFTestInfo{
-				Suite:   "suite5",
-				Branch:  "newBranch",
-				Targets: []string{"target5"},
-				BuildID: "build987",
-				Version: "1.5",
-			},
+			suiteName:    "suite5",
+			branch:       "newBranch",
+			targets:      []string{"target5"},
+			buildID:      "build987",
+			targetBuilds: []TargetBuild{},
+			version:      "1.5",
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite5.testModule5",
 					Tags: []*api.TestCase_Tag{
-						{Value: "param:param5"}, {Value: "suite:suite5"},
-						{Value: "branch:newBranch"}, {Value: "build_id:build987"},
-						{Value: "target:target5"}, {Value: "build_id:abi5"},
+						{Value: "param:param5"},
+						{Value: "suite:suite5"},
+						{Value: "branch:newBranch"},
+						{Value: "build_id:build987"},
+						{Value: "target:target5"},
+						{Value: "build_id:abi5"},
 					},
-					Id: &api.TestCase_Id{Value: "tradefed.suite5.testModule5"},
+					Id: &api.TestCase_Id{
+						Value: "tradefed.suite5.testModule5",
+					},
 				},
 				TestCaseInfo: &api.TestCaseInfo{
-					Parameters: []*api.Parameter{{Value: "param5"}},
+					Owners:       []*api.Contact{},
+					BugComponent: nil,
 				},
 				TestCaseExec: &api.TestCaseExec{
 					TestHarness: &api.TestHarness{
@@ -258,9 +290,9 @@ func TestCreateTestCase(t *testing.T) {
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			actual := createTestCase(tc.testModule, tc.testInfoList)
+			actual := createTestCaseFromTFTestInfo(tc.testInfo, tc.suiteName, tc.branch, tc.targets, tc.buildID, tc.targetBuilds, tc.version)
 			if diff := cmp.Diff(tc.expected, actual, protocmp.Transform()); diff != "" {
-				t.Errorf("createTestCase mismatch (-want +got):\n%s", diff)
+				t.Errorf("createTestCaseFromTFTestInfo mismatch (-want +got):\n%s", diff)
 			}
 		})
 	}

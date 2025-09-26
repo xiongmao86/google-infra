@@ -39,13 +39,12 @@ func TranslateTFSrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		var testInfoListLocal TFTestInfo
 		err := json.Unmarshal(srcInfo, &testInfoListLocal)
 		if err != nil {
-			fmt.Println("issue unmarshalling JSON: ", err)
+			fmt.Println("issue", err)
 			return nil
 		}
 
-		for _, testModule := range testInfoListLocal.Modules {
-			// Only create a single TestCaseMetadata entry per module.
-			metaData = append(metaData, createTestCase(testModule, testInfoListLocal))
+		for _, testInfo := range testInfoListLocal.Modules {
+			metaData = append(metaData, createTestCaseFromTFTestInfo(testInfo, testInfoListLocal.Suite, testInfoListLocal.Branch, testInfoListLocal.Targets, testInfoListLocal.BuildID, testInfoListLocal.TargetBuild, testInfoListLocal.Version))
 		}
 	}
 
@@ -53,33 +52,18 @@ func TranslateTFSrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 
 }
 
-func createTestCase(testModule Module, testInfoListLocal TFTestInfo) *api.TestCaseMetadata {
-	params := []*api.Parameter{}
-	for _, p := range testModule.Parameters {
-		params = append(params, &api.Parameter{Value: p})
-	}
-
+func createTestCaseFromTFTestInfo(testInfo Module, suiteName string, branch string, targets []string, buildID string, targetBuilds []TargetBuild, version string) *api.TestCaseMetadata {
 	return &api.TestCaseMetadata{
 		TestCase: &api.TestCase{
-			Name: formatName(testModule.Name, testInfoListLocal.Suite),
-			Tags: formatTFTags(
-				testInfoListLocal.Suite,
-				testInfoListLocal.Branch,
-				testInfoListLocal.BuildID,
-				testModule.Parameters,
-				testInfoListLocal.TargetBuild,
-				testModule.Abis,
-				testInfoListLocal.Version,
-				testInfoListLocal.Targets,
-			),
+			Name: formatName(testInfo.Name, suiteName),
+			Tags: formatTFTags(suiteName, branch, buildID, testInfo.Parameters, targetBuilds, testInfo.Abis, version, targets),
 			Id: &api.TestCase_Id{
-				Value: fmt.Sprintf("tradefed.%s.%s", testInfoListLocal.Suite, testModule.Name),
+				Value: fmt.Sprintf("tradefed.%s", formatName(testInfo.Name, suiteName)),
 			},
 		},
 		TestCaseInfo: &api.TestCaseInfo{
 			Owners:       []*api.Contact{},
-			BugComponent: bugComponent(testModule.BugComponent),
-			Parameters:   params,
+			BugComponent: bugComponent(testInfo.BugComponent),
 		},
 		TestCaseExec: &api.TestCaseExec{
 			TestHarness: &api.TestHarness{
@@ -90,7 +74,6 @@ func createTestCase(testModule Module, testInfoListLocal TFTestInfo) *api.TestCa
 		},
 	}
 }
-
 func bugComponent(bugComponents []int32) *api.BugComponent {
 	var bugComponentList []*api.BugComponent
 	for _, bugComponent := range bugComponents {
