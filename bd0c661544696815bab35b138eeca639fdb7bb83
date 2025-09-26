@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77c16bec_e257333c",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T06:40:56Z",
+      "side": 1,
+      "message": "Like I did in the Uploader code http://shortn/_klAW7CLYRJ, you can use the build ID stored as a step tag.\nSample query is here: http://scripts/script_f5._8a102a_9009_4571_b999_d5856f396b85\n\nBut stepping back, why not just filter by `timestamp` without `ids_to_fetch`?",
+      "parentUuid": "fe3da030_c9111b0d",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17bdba3e_f8422869",
         "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
         "patchSetId": 9
