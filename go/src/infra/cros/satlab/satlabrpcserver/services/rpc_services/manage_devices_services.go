@@ -12,12 +12,16 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/cros/satlab/common/dut"
+	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/models"
 )
 
@@ -106,4 +110,47 @@ func (s *SatlabRpcServiceServer) UpdateDevice(ctx context.Context, in *pb.Update
 	}
 
 	return &pb.UpdateDeviceResponse{}, nil
+}
+
+type WifiConfig struct {
+	SSID     string `yaml:"ssid"`
+	Password string `yaml:"password"`
+}
+
+func (s *SatlabRpcServiceServer) DutWifiInfo(context.Context, *pb.DutWifiInfoRequest) (*pb.DutWifiInfoResponse, error) {
+	f, err := os.ReadFile(site.WifiInfoPath())
+	if err != nil {
+		// The file doesn't exist means there is no information
+		return &pb.DutWifiInfoResponse{}, nil
+	}
+
+	var data WifiConfig
+	if err := yaml.Unmarshal(f, &data); err != nil {
+		return nil, err
+	}
+
+	return &pb.DutWifiInfoResponse{
+		Ssid:     data.SSID,
+		Password: data.Password,
+	}, nil
+}
+
+func (s *SatlabRpcServiceServer) SetDutWifiInfo(_ context.Context, req *pb.SetDutWifiInfoRequest) (*pb.SetDutWifiInfoResponse, error) {
+	data := WifiConfig{
+		SSID:     req.GetSsid(),
+		Password: req.GetPassword(),
+	}
+
+	f, err := os.OpenFile(site.WifiInfoPath(), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+
+	encoder := yaml.NewEncoder(f)
+	if err = encoder.Encode(data); err != nil {
+		return nil, err
+	}
+
+	return &pb.SetDutWifiInfoResponse{}, nil
 }
