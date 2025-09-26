@@ -16,6 +16,121 @@
       "message": "This is not Go, please move it somewhere else out of go/... \n\nStrictly speaking this introduces a completely new language to infra. This requires tooling to build, test and lint it, etc.",
       "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71771ec9_9315b218",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:51:30Z",
+      "side": 1,
+      "message": "Question: Are we going to use this temp location? and for what purpose?",
+      "range": {
+        "startLine": 65,
+        "startChar": 10,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7482df2_fa9a2972",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:51:30Z",
+      "side": 1,
+      "message": "nit: Is this still necessary to have 1 day delay at this job? We can revisit this later to make the latency shorter.",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5e22aa_41210467",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:51:30Z",
+      "side": 1,
+      "message": "Can it use the buildbucket table to get BUILD IDs? It\u0027s much smaller and quicker to collect build IDs.",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bdba3e_f8422869",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:51:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t guarantee that the data is older than 24h. Is this expected?\ne.g. CURRENT_DATE() just passed 00:00am.",
+      "range": {
+        "startLine": 102,
+        "startChar": 36,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea15eca_cbf8089d",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T01:51:30Z",
+      "side": 1,
+      "message": "Should this comparison be done with seconds rather than days for better granularity?\n\nHow about `timestamp \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 67
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
