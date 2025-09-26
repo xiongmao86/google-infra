@@ -212,8 +212,19 @@ func printServoTopologyItem(logger *log.Logger, item *bols.ServoTopologyItem, in
 }
 
 func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) (err error) {
+	logger.Println("verifyUpdateServoFirmware: Stopping servod before firmware update")
+	stopReq := &bols.StopServodRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    int32(a.servodPort),
+			ContainerName: a.servodContainer,
+			ServoSerial:   a.servoSerial,
+		},
+	}
+	// TODO(bniche): StopServod before UpdateServoFirmware to be verified on bols_satlab.
+	if _, err := cl.StopServod(ctx, stopReq); err != nil {
+		return fmt.Errorf("failed to stop servod: %w", err)
+	}
 	logger.Println("verifyUpdateServoFirmware: Verifying UpdateServoFirmware for ", a.servoSerial)
-
 	req := &bols.UpdateServoFirmwareRequest{
 		StationId: &bols.StationIdentifier{
 			ServodPort:    int32(a.servodPort),
