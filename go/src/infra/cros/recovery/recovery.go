@@ -120,6 +120,8 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	}
 	dutCopy, err := deepCopyDUT(dut)
 	if err != nil {
+		log.Debugf(ctx, "Unable to add original_dut_info in the context: %s", err)
+	} else {
 		log.Debugf(ctx, "Successfully added original_dut_info in the context.")
 		scopes.PutConfigParam(ctx, "original_dut_info", dutCopy)
 	}
