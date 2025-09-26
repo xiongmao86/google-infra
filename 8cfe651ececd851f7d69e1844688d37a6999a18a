@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1339dc7e_2b6a44f5",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-09-26T21:35:07Z",
+      "side": 1,
+      "message": "Can we change this to Module Workunit, I see Module can be a test module and WU module, it will be confusing.",
+      "range": {
+        "startLine": 141,
+        "startChar": 66,
+        "endLine": 141,
+        "endChar": 72
+      },
+      "revId": "8cfe651ececd851f7d69e1844688d37a6999a18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fe68b0_6bcfeacb",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-09-26T21:35:07Z",
+      "side": 1,
+      "message": "IIUC Module params should be common to all the tests, can we just update the WU once instead of iterating through all the tests?",
+      "range": {
+        "startLine": 152,
+        "startChar": 12,
+        "endLine": 152,
+        "endChar": 42
+      },
+      "revId": "8cfe651ececd851f7d69e1844688d37a6999a18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
