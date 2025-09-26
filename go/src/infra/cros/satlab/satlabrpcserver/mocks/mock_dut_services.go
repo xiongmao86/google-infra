@@ -60,7 +60,7 @@ func (m *MockDUTServices) GetServoSerial(ctx context.Context, IP string, usbDevi
 }
 
 // GetUSBDevicePaths returns all the USBDevices instance of plugged devices
-func (m *MockDUTServices) GetUSBDevicePaths(ctx context.Context) ([]enumeration.USBDevice, error) {
+func (m *MockDUTServices) USBDevicePaths(ctx context.Context) ([]enumeration.USBDevice, error) {
 	args := m.Called(ctx)
 	return args.Get(0).([]enumeration.USBDevice), args.Error(1)
 }

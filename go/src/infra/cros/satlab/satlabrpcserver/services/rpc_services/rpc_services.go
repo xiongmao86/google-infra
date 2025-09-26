@@ -1,6 +1,7 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
 package rpc_services
 
 import (
@@ -22,6 +23,7 @@ import (
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"github.com/google/uuid"
 	"github.com/hashicorp/go-version"
+	"golang.org/x/sync/errgroup"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
@@ -33,6 +35,7 @@ import (
 	"go.chromium.org/infra/cros/satlab/common/dns"
 	"go.chromium.org/infra/cros/satlab/common/dut"
 	"go.chromium.org/infra/cros/satlab/common/dut/shivas"
+	"go.chromium.org/infra/cros/satlab/common/enumeration"
 	"go.chromium.org/infra/cros/satlab/common/paths"
 	"go.chromium.org/infra/cros/satlab/common/run"
 	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
@@ -52,6 +55,7 @@ import (
 	u "go.chromium.org/infra/cros/satlab/satlabrpcserver/utils"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/constants"
 	"go.chromium.org/infra/cros/satlab/satlabrpcserver/utils/task"
+	ufsModels "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
 
 // SatlabRpcServiceServer is the gRPC service that provides every function.
@@ -402,60 +406,75 @@ func (s *SatlabRpcServiceServer) ListConnectedDutsFirmware(ctx context.Context, 
 		return nil, err
 	}
 
-	IPs := []string{}
-	for _, d := range devices {
-		if d.IsPingable && d.HasTestImage {
-			IPs = append(IPs, d.IP)
-		}
-	}
-
-	res := s.dutService.RunCommandOnIPs(ctx, IPs, constants.ListFirmwareCommand)
-
+	var wg sync.WaitGroup
+	var mu sync.Mutex
 	var DUTsResponse []*pb.ConnectedDutFirmwareInfo
 
-	for _, cmdRes := range res {
-		if cmdRes.Error != nil {
-			// If we execute the command failed, we can just continue others. Don't block.
-			logging.Errorf(ctx, "Got an error when execute command: %v", cmdRes.Error)
-			continue
-		}
-		var cmdResponse dut_services.ListFirmwareCommandResponse
-		err = json.Unmarshal([]byte(cmdRes.Value), &cmdResponse)
-		if err != nil {
-			// If something wrong, we can continue to decode another ip result.
-			logging.Errorf(ctx, "Json decode error: %v Value: \n\n%s\n\n", err, cmdRes.Value)
-			continue
-		}
+	for _, device := range devices {
+		if device.Executor != nil {
+			if device.Executor.OS() == executor.ChromeOS {
+				wg.Add(1)
+				go func(device dut_services.Device) {
+					defer wg.Done()
+					// we need a longer timeout for running the command
+					ctxWithTimeout, cancel := context.WithTimeout(ctx, constants.Timeout*9)
+					defer cancel()
+					out, err := device.Executor.RunCommand(ctxWithTimeout, constants.ListFirmwareCommand)
+					if err != nil {
+						logging.Errorf(ctx, "Got an error when execute command: %w", err)
+						return
+					}
 
-		model := cmdResponse.Model
-		currentFirmware := cmdResponse.FwId
-		newestFirmware := "unknown"
-		if _, ok := cmdResponse.FwUpdate[model]; ok {
-			newestFirmware = cmdResponse.FwUpdate[model].Host.Versions.RW
+					var cmdResponse dut_services.ListFirmwareCommandResponse
+					err = json.Unmarshal(out, &cmdResponse)
+					if err != nil {
+						// If something went wrong, we can continue to decode another ip result.
+						logging.Errorf(ctx, "Json decode error: %w Value: \n\n%s\n\n", err, out)
+						return
+					}
+
+					model := cmdResponse.Model
+					currentFirmware := cmdResponse.FwId
+					newestFirmware := "unknown"
+					if _, ok := cmdResponse.FwUpdate[model]; ok {
+						newestFirmware = cmdResponse.FwUpdate[model].Host.Versions.RW
+					}
+					mu.Lock()
+					DUTsResponse = append(DUTsResponse, &pb.ConnectedDutFirmwareInfo{
+						Ip: device.IP, CurrentFirmware: currentFirmware, UpdateFirmware: newestFirmware,
+					})
+					mu.Unlock()
+				}(device)
+			}
+
+			if device.Executor.OS() == executor.Android {
+				wg.Add(1)
+
+				go func(device dut_services.Device) {
+					defer wg.Done()
+					// we need a longer timeout for running the command
+					ctxWithTimeout, cancel := context.WithTimeout(ctx, constants.Timeout)
+					defer cancel()
+					out, err := device.Executor.RunCommand(ctxWithTimeout, "crossystem fwid")
+					if err != nil {
+						logging.Errorf(ctx, "Error executing adb shell command: %v", err)
+						return
+					}
+					currentFirmware := string(out)
+					newestFirmware := "unknown" // not supported yet
+					mu.Lock()
+					DUTsResponse = append(DUTsResponse, &pb.ConnectedDutFirmwareInfo{
+						Ip: device.IP, CurrentFirmware: currentFirmware, UpdateFirmware: newestFirmware,
+					})
+					mu.Unlock()
+				}(device)
+			}
 		}
-		DUTsResponse = append(DUTsResponse, &pb.ConnectedDutFirmwareInfo{
-			Ip: cmdRes.IP, CurrentFirmware: currentFirmware, UpdateFirmware: newestFirmware,
-		})
 	}
 
-	androidDesktopIPs := []string{}
-	for _, d := range devices {
-		if d.IsPingable && d.HasADImage {
-			androidDesktopIPs = append(androidDesktopIPs, d.IP)
-		}
-	}
-	for _, IP := range androidDesktopIPs {
-		out, err := s.dutService.RunADBShellCommandOnIP(ctx, IP, "crossystem fwid")
-		if err != nil {
-			fmt.Printf("Error executing adb shell command: %s\n", out)
-			continue
-		}
-		currentFirmware := out
-		newestFirmware := "unknown" // not supported yet
-		DUTsResponse = append(DUTsResponse, &pb.ConnectedDutFirmwareInfo{
-			Ip: IP, CurrentFirmware: currentFirmware, UpdateFirmware: newestFirmware,
-		})
-	}
+	wg.Wait()
+
+	cleanupConnectedDevices(devices)
 
 	return &pb.ListConnectedDutsFirmwareResponse{Duts: DUTsResponse}, nil
 }
@@ -491,20 +510,26 @@ func (s *SatlabRpcServiceServer) GetPeripheralInformation(ctx context.Context, i
 		return nil, err
 	}
 
-	res, err := s.dutService.RunCommandOnIP(ctx, in.GetDutHostname(), constants.GetPeripheralInfoCommand)
+	connector, err := executor.NewDeviceConnector(ctx, in.GetDutHostname())
 	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: get_peripheral_information: %w", err)
 		return nil, err
 	}
 
-	if res.Error != nil {
-		logging.Errorf(ctx, "gRPC Service error: get_peripheral_information: %w", res.Error)
-		return nil, res.Error
+	defer connector.Close()
+
+	if connector.OS() == executor.ChromeOS {
+		out, err := connector.RunCommand(ctx, constants.GetPeripheralInfoCommand)
+		if err != nil {
+			logging.Errorf(ctx, "gRPC Service error: get_peripheral_information: %v", err)
+			return nil, err
+		}
+
+		return &pb.GetPeripheralInformationResponse{
+			JsonInfo: string(out),
+		}, nil
 	}
 
-	return &pb.GetPeripheralInformationResponse{
-		JsonInfo: res.Value,
-	}, nil
+	return nil, fmt.Errorf("un-support android desktop now")
 }
 
 // UpdateDutsFirmware update Duts by given IPs
@@ -515,29 +540,48 @@ func (s *SatlabRpcServiceServer) UpdateDutsFirmware(ctx context.Context, in *pb.
 		return nil, err
 	}
 
-	// Run command on given IPs
-	rawData := s.dutService.RunCommandOnIPs(ctx, in.GetIps(), constants.UpdateFirmwareCommand)
-
 	// Create a response variable
-	var resp = make([]*pb.FirmwareUpdateCommandOutput, len(rawData))
+	var resp []*pb.FirmwareUpdateCommandOutput
 
-	// Loop over the raw data and then map to `FirmwareUpdateCommandOutput`
-	for idx, cmdResp := range rawData {
-		// Create a `FirmwareUpdateCommandOutput` object.
-		out := &pb.FirmwareUpdateCommandOutput{
-			Ip: cmdResp.IP,
-		}
-		// If the cmd response is an error,
-		// we can show the error message to user.
-		// Otherwise, we show the command output
-		if cmdResp.Error != nil {
-			out.CommandOutput = cmdResp.Error.Error()
-		} else {
-			out.CommandOutput = cmdResp.Value
-		}
+	g, gCtx := errgroup.WithContext(ctx)
+	var mu sync.Mutex
+	for _, addr := range in.GetIps() {
+		g.Go(func() error {
+			connector, err := executor.NewDeviceConnector(gCtx, addr)
+			if err != nil {
+				logging.Errorf(gCtx, "can't update dut firmware %s, got an error %v", addr, err)
+				mu.Lock()
+				resp = append(resp, &pb.FirmwareUpdateCommandOutput{
+					Ip:            addr,
+					CommandOutput: fmt.Sprintf("can't make a connection on %s", addr),
+				})
+				mu.Unlock()
+				return nil
+			}
 
-		resp[idx] = out
+			defer connector.Close()
+
+			// we need a longer timeout for the update firmware
+			ctxWitTimeout, cancel := context.WithTimeout(gCtx, constants.Timeout*6)
+			defer cancel()
+			out, err := connector.RunCommand(ctxWitTimeout, constants.UpdateFirmwareCommand)
+
+			result := string(out)
+			if err != nil {
+				result = err.Error()
+			}
+			mu.Lock()
+			resp = append(resp, &pb.FirmwareUpdateCommandOutput{
+				Ip:            addr,
+				CommandOutput: result,
+			})
+			mu.Unlock()
+
+			return nil
+		})
 	}
+
+	_ = g.Wait()
 
 	// Response the result to client
 	return &pb.UpdateDutsFirmwareResponse{Outputs: resp}, nil
@@ -892,61 +936,118 @@ func (s *SatlabRpcServiceServer) ListDutEvents(ctx context.Context, in *pb.ListD
 	}, nil
 }
 
-func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor executor.IExecCommander) ([]*pb.Dut, error) {
+func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor executor.IExecCommander) ([]*pb.Dut, []dut_services.Device, error) {
+	var wg sync.WaitGroup
+	var connectedDevices []dut_services.Device
+	var botList *swarmingapi.BotInfoListResponse
+	var hostMap map[string]string
+	var duts []*ufsModels.MachineLSE
+	var assets []*ufsModels.Asset
+
+	g, gCtx := errgroup.WithContext(ctx)
+
+	g.Go(func() error {
+		now := time.Now()
+		var err error
+		connectedDevices, err = s.dutService.GetConnectedIPs(gCtx)
+		if err != nil {
+			logging.Errorf(gCtx, "tried to get all connected devices, got an error %v", err)
+		}
+		logging.Infof(gCtx, "connected devices took %v", time.Since(now))
+		return err
+	})
+
 	satlabID, err := satlabcommands.GetDockerHostBoxIdentifier(ctx, executor)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	// Use rack and satlab id to filter
 	satlabRackFilter := []string{site.MaybePrepend(site.Satlab, satlabID, "rack")}
-	d := dut.GetDUT{
-		Racks: satlabRackFilter,
-	}
-	a := asset.GetAsset{
-		Racks: satlabRackFilter,
-	}
-	// All Satlab drone names are set as "satlab-<serial number of satlab box>"
-	droneName := fmt.Sprintf("%s-%s", site.Satlab, satlabID)
-	req := &swarmingapi.BotsRequest{
-		Limit: int32(25),
-		Dimensions: []*swarmingapi.StringPair{
-			{
-				Key:   "drone",
-				Value: droneName,
+
+	g.Go(func() error {
+		now := time.Now()
+		// All Satlab drone names are set as "satlab-<serial number of satlab box>"
+		droneName := fmt.Sprintf("%s-%s", site.Satlab, satlabID)
+		req := &swarmingapi.BotsRequest{
+			Limit: int32(25),
+			Dimensions: []*swarmingapi.StringPair{
+				{
+					Key:   "drone",
+					Value: droneName,
+				},
+				{
+					Key:   "pool",
+					Value: site.GetTestRunnerSwarmingPool(),
+				},
 			},
-			{
-				Key:   "pool",
-				Value: site.GetTestRunnerSwarmingPool(),
-			},
-		},
-	}
-	botList, err := s.swarmingService.ListBots(ctx, req)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC ListBots failed, couldn't determine swaming bot info", err)
+		}
+		// Ignore bot request error
+		botList, _ = s.swarmingService.ListBots(gCtx, req)
+		logging.Infof(gCtx, "list bots took %v", time.Since(now))
+		return nil
+	})
+
+	g.Go(func() error {
+		var err error
+		now := time.Now()
+		hostMap, err = dns.ReadHostsToHostMap(gCtx, executor)
+		if err != nil {
+			logging.Errorf(gCtx, "get host map error %v", err)
+		}
+		logging.Infof(gCtx, "get hosts map took %v", time.Since(now))
+		return err
+	})
+
+	g.Go(func() error {
+		var err error
+		now := time.Now()
+		d := dut.GetDUT{
+			Racks: satlabRackFilter,
+		}
+
+		duts, err = d.TriggerRun(gCtx, executor, []string{})
+		logging.Infof(gCtx, "get duts from UFS took %v", time.Since(now))
+		if err != nil {
+			logging.Errorf(gCtx, "run a command to fetch the devices from UFS failed, got an error %v", err)
+		}
+
+		for _, data := range duts {
+			if len(data.Machines) > 0 {
+				logging.Infof(gCtx, "get enrolled dut addr: %s, hostname: %s, name: %s", data.Ip, data.Hostname, data.Machines[0])
+			} else {
+				logging.Infof(gCtx, "get enrolled dut addr: %s, hostname: %s", data.Ip, data.Hostname)
+			}
+		}
+		return err
+	})
+
+	g.Go(func() error {
+		now := time.Now()
+		var err error
+		a := asset.GetAsset{
+			Racks: satlabRackFilter,
+		}
+		assets, err = a.TriggerRun(gCtx, executor)
+		logging.Infof(gCtx, "get assets from UFS took %v", time.Since(now))
+		if err != nil {
+			logging.Errorf(gCtx, "run a command to fetch the assets from UFS failed, got an error %v", err)
+		}
+		for _, data := range assets {
+			logging.Infof(gCtx, "get enrolled dut name: %s, model: %s, board: %s", data.Name, data.Model, data.Info.BuildTarget)
+		}
+		return err
+	})
+
+	if err := g.Wait(); err != nil {
+		return nil, nil, err
 	}
 
-	HostMap, err := dns.ReadHostsToHostMap(ctx, executor)
-	if err != nil {
-		return nil, err
-	}
-
-	duts, err := d.TriggerRun(ctx, executor, []string{})
-	if err != nil {
-		return nil, err
-	}
-
-	assets, err := a.TriggerRun(ctx, executor)
-	if err != nil {
-		return nil, err
-	}
-
-	res := []*pb.Dut{}
-	// use wait group here for run the command on DUT parallel
-	var wg sync.WaitGroup
+	var mu sync.Mutex
+	var res []*pb.Dut
 
 	for _, d := range duts {
 		wg.Add(1)
-		go func() {
+		go func(d *ufsModels.MachineLSE) {
 			defer wg.Done()
 			r := &pb.Dut{
 				Name:          d.Name,
@@ -959,7 +1060,7 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 				HasPermission: true,
 			}
 
-			address := HostMap[d.Hostname]
+			address := hostMap[d.Hostname]
 			r.Address = address
 			for _, a := range assets {
 				if len(d.Machines) > 0 {
@@ -971,10 +1072,24 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 			}
 
 			// Check the DUT is pingable. If it is, then check the DUT is installed Android
-			r.IsPingable = s.dutService.IsPingable(ctx, address)
-			if r.IsPingable {
-				r.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, address)
-				r.HasTestImage = !r.HasAndroidDesktopImage
+			var device *dut_services.Device
+			for _, data := range connectedDevices {
+				if data.IP == address {
+					device = &data
+				}
+			}
+
+			if device != nil {
+				r.IsPingable = device.IsPingable
+				r.HasTestImage = device.HasTestImage
+				r.HasAndroidDesktopImage = device.HasADImage
+				r.MacAddress = device.MACAddress
+				ctxWithTimeout, cancel := context.WithTimeout(ctx, constants.Timeout)
+				defer cancel()
+				r.CcdStatus = dut_services.GetCCDStatus(ctxWithTimeout, device.Executor)
+			} else {
+				r.IsPingable = false
+				r.CcdStatus = dut_services.UnknownCCDStatus
 			}
 
 			// Set the swarming bot status information for the DUT
@@ -1000,12 +1115,25 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 				}
 			}
 
+			mu.Lock()
 			res = append(res, r)
-		}()
+			mu.Unlock()
+		}(d)
 	}
 	wg.Wait()
 
-	return res, nil
+	return res, connectedDevices, nil
+}
+
+func cleanupConnectedDevices(devices []dut_services.Device) {
+	for _, device := range devices {
+		if device.Executor != nil {
+			if err := device.Executor.Close(); err != nil {
+				fmt.Printf("close connection %s failed, got an error %s", device.IP, err.Error())
+			}
+		}
+	}
+
 }
 
 func (s *SatlabRpcServiceServer) ListEnrolledDuts(ctx context.Context, in *pb.ListEnrolledDutsRequest) (*pb.ListEnrolledDutsResponse, error) {
@@ -1015,11 +1143,14 @@ func (s *SatlabRpcServiceServer) ListEnrolledDuts(ctx context.Context, in *pb.Li
 		return nil, err
 	}
 
-	duts, err := s.GetConnectedDuts(ctx, s.commandExecutor)
+	duts, connectedDevices, err := s.GetConnectedDuts(ctx, s.commandExecutor)
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: list_enrolled_duts: %w", err)
 		return nil, err
 	}
+
+	// cleanup: close the ssh and adb client
+	cleanupConnectedDevices(connectedDevices)
 
 	return &pb.ListEnrolledDutsResponse{Duts: duts}, nil
 }
@@ -1031,110 +1162,153 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 		return nil, err
 	}
 
-	var wg sync.WaitGroup
 	var grantedBoards []string
-	var listBuildTargetsError error
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
+	var usbDevices []enumeration.USBDevice
+	var connectedDevices []dut_services.Device
+	var duts []*pb.Dut
 
-		grantedBoards, listBuildTargetsError = s.buildService.ListBuildTargets(ctx)
-	}()
+	errorG, errorCtx := errgroup.WithContext(ctx)
 
-	if listBuildTargetsError != nil {
-		logging.Infof(ctx, "can't fetch the build targets, got an error: %s", listBuildTargetsError.Error())
-		return nil, listBuildTargetsError
-	}
+	errorG.Go(func() error {
+		now := time.Now()
+		var err error
+		grantedBoards, err = s.buildService.ListBuildTargets(errorCtx)
+		logging.Infof(errorCtx, "list build targets took %v", time.Since(now))
+		if err != nil {
+			logging.Errorf(errorCtx, "list build targets failed, got an error %w", err)
+		}
+		// ignore the error here, if we can't list
+		// the boards that are granted, we use
+		// an empty list. The response set all
+		// the unenrolled DUTs to no-permission.
+		return nil
+	})
 
-	connectedDevices, err := s.dutService.GetConnectedIPs(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: list_duts: %w", err)
-		return nil, err
-	}
-
-	duts, err := s.GetConnectedDuts(ctx, s.commandExecutor)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: list_duts: %w", err)
-		return nil, err
-	}
+	errorG.Go(func() error {
+		now := time.Now()
+		var err error
+		duts, connectedDevices, err = s.GetConnectedDuts(errorCtx, s.commandExecutor)
+		logging.Infof(errorCtx, "connected duts took %v", time.Since(now))
+		if err != nil {
+			logging.Errorf(errorCtx, "gRPC Service error: list_duts: %v", err)
+		}
+		return err
+	})
 
 	// Get the USB device connected to extract Cr50/Ti50 and Servo serials serial numbers
-	usbDevices, err := s.dutService.GetUSBDevicePaths(ctx)
-	if err != nil {
-		logging.Errorf(ctx, "gRPC Service error: list_duts: %w", err)
+	errorG.Go(func() error {
+		now := time.Now()
+		var err error
+		usbDevices, err = s.dutService.USBDevicePaths(errorCtx)
+		logging.Infof(errorCtx, "connected USB device paths took %v", time.Since(now))
+		if err != nil {
+			logging.Errorf(errorCtx, "gRPC Service error: list_duts: %v", err)
+		}
+		// ignore the error here, use an empty list.
+		// The response won't contain the servo serial when
+		// the DUT hasn't enrolled.
+		return nil
+	})
+
+	if err := errorG.Wait(); err != nil {
 		return nil, err
 	}
 
-	enrolledIPs := []string{}
-
-	for _, dut := range duts {
-		for _, device := range connectedDevices {
-			if dut.Address == device.IP {
-				dut.MacAddress = device.MACAddress
-				enrolledIPs = append(enrolledIPs, dut.Address)
-				dut.CcdStatus = device.CCDStatus
-			}
-		}
+	var enrolledIPs []string
+	for _, data := range duts {
+		enrolledIPs = append(enrolledIPs, data.Address)
 	}
 
 	unenrolledDevices := collection.Subtract(connectedDevices, enrolledIPs, func(a dut_services.Device, b string) bool {
 		return a.IP == b
 	})
 
-	wg.Wait()
-
+	now := time.Now()
+	var wg sync.WaitGroup
+	var mu sync.Mutex
 	for _, device := range unenrolledDevices {
-		// TODO optimize we don't need to wait for
-		// out dut executing command complete to fetch
-		// the next dut board and model.
-		var servoSerial = ""
-		var board = ""
-		var model = ""
-		if device.IsPingable && device.HasTestImage {
-			board, err = s.dutService.GetBoard(ctx, device.IP)
-			if err != nil {
-				logging.Errorf(ctx, "Error getting board name")
-			}
-			model, err = s.dutService.GetModel(ctx, device.IP)
-			if err != nil {
-				logging.Errorf(ctx, "Error getting model name")
-			}
-		} else if device.IsPingable && device.HasADImage {
-			out, err := s.dutService.RunADBShellCommandOnIP(ctx, device.IP, "getprop ro.product.name")
-			if err != nil {
-				logging.Errorf(ctx, "Error executing adb shell command: %v", err)
-			}
-			board = strings.TrimRight(out, "\n\t")
-			out, err = s.dutService.RunADBShellCommandOnIP(ctx, device.IP, "getprop vendor.device.product.name")
-			if err != nil {
-				logging.Errorf(ctx, "Error executing adb shell command: %v", err)
-			}
-			model = strings.TrimRight(out, "\n\t")
-		}
-		var isServoConnected = false
-		isServoConnected, servoSerial, err = s.dutService.GetServoSerial(ctx, device.IP, usbDevices, device.HasADImage)
-		if err != nil {
-			logging.Errorf(ctx, "gRPC Service error: list_duts: failed to find servo serial for %s: %v", device.IP, err)
-		}
-		// TODO Make UI handle this to display appropriate thing instead of setting it here.
-		if isServoConnected && servoSerial == "" {
-			servoSerial = "NOT DETECTED"
-		}
+		wg.Add(1)
+		go func(device dut_services.Device) {
+			defer wg.Done()
+			n := time.Now()
+			// TODO optimize we don't need to wait for
+			// out dut executing command complete to fetch
+			// the next dut board and model.
+			var servoSerial = ""
+			var board = ""
+			var model = ""
+			ccdStatus := dut_services.UnknownCCDStatus
+			var err error
 
-		accessGranted := collection.Contains(grantedBoards, board)
-		duts = append(duts, &pb.Dut{
-			Board:                  board,
-			Model:                  model,
-			Address:                device.IP,
-			MacAddress:             device.MACAddress,
-			IsPingable:             device.IsPingable,
-			HasTestImage:           device.HasTestImage,
-			ServoSerial:            servoSerial,
-			CcdStatus:              device.CCDStatus,
-			HasPermission:          accessGranted,
-			HasAndroidDesktopImage: device.HasADImage,
-		})
+			if device.Executor != nil {
+				ctxWithTimeout, cancel := context.WithTimeout(ctx, time.Second*10)
+				defer cancel()
+				g, gCtx := errgroup.WithContext(ctxWithTimeout)
+				g.Go(func() error {
+					board, err = dut_services.GetBoard(gCtx, device.Executor)
+					if err != nil {
+						logging.Errorf(gCtx, "error getting board from %s", device.IP)
+					}
+					return nil
+				})
+
+				g.Go(func() error {
+					model, err = dut_services.GetModel(gCtx, device.Executor)
+					if err != nil {
+						logging.Errorf(gCtx, "error getting model from %s", device.IP)
+					}
+					return nil
+				})
+
+				g.Go(func() error {
+					ccdStatus = dut_services.GetCCDStatus(gCtx, device.Executor)
+					return nil
+				})
+
+				g.Go(func() error {
+					var isServoConnected = false
+					isServoConnected, servoSerial, err = dut_services.GetServoSerial(gCtx, device.Executor, usbDevices)
+					if err != nil {
+						logging.Errorf(gCtx, "gRPC Service error: list_duts: failed to find servo serial for %s: %v", device.IP, err)
+					}
+					// TODO Make UI handle this to display appropriate thing instead of setting it here.
+					if isServoConnected && servoSerial == "" {
+						servoSerial = "NOT DETECTED"
+					}
+					return nil
+				})
+
+				_ = g.Wait()
+			}
+
+			accessGranted := collection.Contains(grantedBoards, board)
+
+			mu.Lock()
+			duts = append(duts, &pb.Dut{
+				Board:                  board,
+				Model:                  model,
+				Address:                device.IP,
+				MacAddress:             device.MACAddress,
+				IsPingable:             device.IsPingable,
+				HasTestImage:           device.HasTestImage,
+				ServoSerial:            servoSerial,
+				HasPermission:          accessGranted,
+				HasAndroidDesktopImage: device.HasADImage,
+				CcdStatus:              ccdStatus,
+			})
+			mu.Unlock()
+			logging.Infof(ctx, "update one un-enrolled DUTs information took %v", time.Since(n))
+		}(device)
 	}
+	wg.Wait()
+	logging.Infof(ctx, "update un-enrolled DUTs information took %v", time.Since(now))
+
+	// cleanup: close the ssh and adb client
+	now = time.Now()
+	cleanupConnectedDevices(connectedDevices)
+	logging.Infof(ctx, "cleanup took %v", time.Since(now))
+
+	logging.Infof(ctx, "gRPC Service triggered: list_duts finished")
 
 	return &pb.ListDutsResponse{Duts: duts}, nil
 }

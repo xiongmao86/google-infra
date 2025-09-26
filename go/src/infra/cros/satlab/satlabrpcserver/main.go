@@ -90,6 +90,13 @@ func main() {
 	backgroundTasks := task.NewBackgroundTasks(ctx, time.Hour*24)
 	defer backgroundTasks.Stop()
 
+	// ensure the `adb` server is running,
+	// if the server is not running, when we tried to connect
+	// to the device via the IP address, we will get an error.
+	if err := exec.Command("adb", "start-server").Run(); err != nil {
+		logging.Errorf(ctx, "can't start adb server: %w", err)
+	}
+
 	server := rpc_services.New(
 		false,
 		buildService,
