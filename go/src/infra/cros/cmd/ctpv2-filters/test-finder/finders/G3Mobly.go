@@ -83,7 +83,7 @@ func GetSourceData(ctx context.Context, log *log.Logger, gcsBasePath string, cli
 
 	// Currently G3Mobly content is fetched off the latest.
 	// TODO, we probably should expose a way to pass in a desired path to allow repeatability on tests here.
-	newestDir, err := common.FindNewestDirInGcsBucket(ctx, gcsBasePath, bucket, pf)
+	newestDir, err := common.FindNewestDirInGcsBucket(ctx, gcsBasePath, common.NewStorageBucket(bucket), pf, common.DefaultSubdirFilter)
 	log.Printf("Pulling test metadata from %s/%s", bucketName, newestDir)
 	if err != nil {
 		return nil, err

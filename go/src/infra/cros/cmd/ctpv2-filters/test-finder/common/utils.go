@@ -27,7 +27,56 @@ import (
 	s "go.chromium.org/infra/libs/skylab/inventory/swarming"
 )
 
-func FindNewestDirInGcsBucket(ctx context.Context, gcsBasePath string, bucket *storage.BucketHandle, pf string) (string, error) {
+// Bucket provides an interface for *storage.BucketHandle to aid in mocking.
+type Bucket interface {
+	Object(name string) Object
+	Objects(ctx context.Context, q *storage.Query) ObjectIterator
+}
+
+// Object provides an interface for *storage.ObjectHandle to aid in mocking.
+type Object interface {
+	Attrs(ctx context.Context) (*storage.ObjectAttrs, error)
+}
+
+// ObjectIterator provides an interface for *storage.ObjectIterator to aid in mocking.
+type ObjectIterator interface {
+	Next() (*storage.ObjectAttrs, error)
+}
+
+type storageBucket struct {
+	bucket *storage.BucketHandle
+}
+
+func (b *storageBucket) Object(name string) Object {
+	return b.bucket.Object(name)
+}
+
+func (b *storageBucket) Objects(ctx context.Context, q *storage.Query) ObjectIterator {
+	return b.bucket.Objects(ctx, q)
+}
+
+// NewStorageBucket wraps a *storage.BucketHandle with the Bucket interface.
+func NewStorageBucket(b *storage.BucketHandle) Bucket {
+	return &storageBucket{bucket: b}
+}
+
+// SubdirFilterFunc defines a function type for filtering subdirectories.
+type SubdirFilterFunc func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error)
+
+// DefaultSubdirFilter provides a default implementation for SubdirFilterFunc.
+// It checks if a subdirectory name starts with "cros" and contains a "g3_mobly_finished" file.
+func DefaultSubdirFilter(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) {
+	if !strings.HasPrefix(path.Base(subdirPrefix), "cros") {
+		return false, nil
+	}
+	g3MoblyFinishedPath := path.Join(subdirPrefix, "g3_mobly_finished")
+	exists, err := ObjectExists(ctx, bucket, g3MoblyFinishedPath)
+	if err != nil {
+		return false, fmt.Errorf("failed to check for object %s: %w", g3MoblyFinishedPath, err)
+	}
+	return exists, nil
+}
+func FindNewestDirInGcsBucket(ctx context.Context, gcsBasePath string, bucket Bucket, pf string, filter SubdirFilterFunc) (string, error) {
 	// List subdirectories under the prefix directory.
 	it := bucket.Objects(ctx, &storage.Query{Prefix: pf, Delimiter: "/"})
 
@@ -38,15 +87,22 @@ func FindNewestDirInGcsBucket(ctx context.Context, gcsBasePath string, bucket *s
 			break
 		}
 		if err != nil {
-			break
+			return "", err
 		}
-		if attrs.Prefix != "" && strings.HasPrefix(path.Base(attrs.Prefix), "cros") {
-			subdirs = append(subdirs, attrs.Prefix)
+		if attrs.Prefix != "" {
+			include, err := filter(ctx, bucket, attrs.Prefix)
+			if err != nil {
+				log.Printf("filter function failed for %s: %v", attrs.Prefix, err)
+				return "", err
+			}
+			if include {
+				subdirs = append(subdirs, attrs.Prefix)
+			}
 		}
 	}
 
 	if len(subdirs) == 0 {
-		return "", fmt.Errorf("no subdirectories found under %s", gcsBasePath)
+		return "", fmt.Errorf("no subdirectories found under %s that match the filter", gcsBasePath)
 	}
 
 	// Sort subdirectories to find the newest one (assuming lexicographical order corresponds to time).
@@ -96,7 +152,7 @@ func PullAllFilesFromGcsDir(ctx context.Context, bucket *storage.BucketHandle, d
 }
 
 // ObjectExists checks if an object exists at the specified path.
-func ObjectExists(ctx context.Context, bucket *storage.BucketHandle, object string) (bool, error) {
+func ObjectExists(ctx context.Context, bucket Bucket, object string) (bool, error) {
 	if _, err := bucket.Object(object).Attrs(ctx); errors.Is(err, storage.ErrObjectNotExist) {
 		return false, nil
 	} else if err != nil {

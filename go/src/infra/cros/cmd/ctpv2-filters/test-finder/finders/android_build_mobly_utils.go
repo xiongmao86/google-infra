@@ -78,7 +78,7 @@ func PathOrLatest(ctx context.Context, gcsBasePath string, object string, client
 
 	bucket := client.Bucket(bucketName)
 	if object != "" {
-		if exists, err := common.ObjectExists(ctx, bucket, object); err != nil {
+		if exists, err := common.ObjectExists(ctx, common.NewStorageBucket(bucket), object); err != nil {
 			return "", false, fmt.Errorf("failed to check if object exists: %w", err)
 		} else if exists {
 			return object, true, nil

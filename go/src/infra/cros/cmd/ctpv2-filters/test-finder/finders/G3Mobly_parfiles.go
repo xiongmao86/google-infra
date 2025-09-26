@@ -19,7 +19,7 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 
 	statuserrors "go.chromium.org/infra/cros/cmd/cft/common/errors"
-	"go.chromium.org/infra/cros/cmd/cft/common/finder"
+	"go.chromium.org/infra/cros/cmd/ctpv2-filters/test-finder/common"
 )
 
 // GetUniqueParfiles extracts unique parfile names from a list of TestCaseMetadata.
@@ -60,13 +60,13 @@ func FetchAndInstallParfiles(ctx context.Context, logger *log.Logger, gcsBasePat
 	}
 	defer client.Close()
 
-	bucketName, pf, err := finder.ExtractBucketAndPrefixFromPath(gcsBasePath)
+	bucketName, pf, err := common.ExtractBucketAndPrefixFromPath(gcsBasePath)
 	if err != nil {
 		return err
 	}
 
 	bucket := client.Bucket(bucketName)
-	newestDir, err := finder.FindNewestDirInGcsBucket(ctx, gcsBasePath, bucket, pf)
+	newestDir, err := common.FindNewestDirInGcsBucket(ctx, gcsBasePath, common.NewStorageBucket(bucket), pf, common.DefaultSubdirFilter)
 	if err != nil {
 		return err
 	}

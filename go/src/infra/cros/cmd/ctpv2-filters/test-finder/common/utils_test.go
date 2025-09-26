@@ -2,16 +2,202 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package common is the common package.
 package common
 
 import (
+	"context"
+	"errors"
+	"io"
+	"strings"
 	"testing"
 
+	"cloud.google.com/go/storage"
 	"gotest.tools/assert"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 )
+
+// mockObject is a manual mock for the Object interface.
+type mockObject struct {
+	attrs *storage.ObjectAttrs
+	err   error
+}
+
+func (m *mockObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error) {
+	if m.err != nil {
+		return nil, m.err
+	}
+	if m.attrs == nil {
+		return nil, storage.ErrObjectNotExist
+	}
+	return m.attrs, nil
+}
+
+// mockObjectIterator is a manual mock for the ObjectIterator interface.
+type mockObjectIterator struct {
+	attrs []*storage.ObjectAttrs
+	err   error
+	idx   int
+}
+
+func (m *mockObjectIterator) Next() (*storage.ObjectAttrs, error) {
+	if m.idx < len(m.attrs) {
+		attr := m.attrs[m.idx]
+		m.idx++
+		return attr, nil
+	}
+	if m.err != nil {
+		return nil, m.err
+	}
+	return nil, io.EOF
+}
+
+// mockBucket is a manual mock for the Bucket interface.
+type mockBucket struct {
+	objectToReturn   Object
+	iteratorToReturn ObjectIterator
+}
+
+func (m *mockBucket) Object(name string) Object {
+	return m.objectToReturn
+}
+
+func (m *mockBucket) Objects(ctx context.Context, q *storage.Query) ObjectIterator {
+	return m.iteratorToReturn
+}
+
+func TestDefaultSubdirFilter(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	tests := []struct {
+		name            string
+		subdirPrefix    string
+		objectExists    bool
+		objectExistsErr error
+		want            bool
+		wantErr         bool
+	}{
+		{
+			name:         "cros prefix and g3_mobly_finished exists",
+			subdirPrefix: "cros-test-123",
+			objectExists: true,
+			want:         true,
+		},
+		{
+			name:         "cros prefix and g3_mobly_finished does not exist",
+			subdirPrefix: "cros-test-456",
+			objectExists: false,
+			want:         false,
+		},
+		{
+			name:         "non-cros prefix",
+			subdirPrefix: "other-test-789",
+			want:         false,
+		},
+		{
+			name:            "ObjectExists returns an error",
+			subdirPrefix:    "cros-test-error",
+			objectExistsErr: errors.New("some storage error"),
+			want:            false,
+			wantErr:         true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var mockObj Object
+			if strings.HasPrefix(tt.subdirPrefix, "cros") {
+				if tt.objectExists {
+					mockObj = &mockObject{attrs: &storage.ObjectAttrs{}}
+				} else {
+					mockObj = &mockObject{err: tt.objectExistsErr}
+				}
+			}
+
+			mockBucket := &mockBucket{objectToReturn: mockObj}
+
+			got, err := DefaultSubdirFilter(ctx, mockBucket, tt.subdirPrefix)
+			if (err != nil) != tt.wantErr {
+				t.Errorf("DefaultSubdirFilter() error = %v, wantErr %v", err, tt.wantErr)
+				return
+			}
+			if got != tt.want {
+				t.Errorf("DefaultSubdirFilter() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestFindNewestDirInGcsBucket(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	tests := []struct {
+		name        string
+		prefixes    []string
+		filterFunc  SubdirFilterFunc
+		expectedDir string
+		expectErr   bool
+		iteratorErr error
+	}{
+		{
+			name:        "successfully finds newest directory",
+			prefixes:    []string{"cros-1/", "cros-3/", "cros-2/"},
+			filterFunc:  func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) { return true, nil },
+			expectedDir: "cros-3/",
+			expectErr:   false,
+		},
+		{
+			name:       "no directories match filter",
+			prefixes:   []string{"cros-1/", "cros-3/", "cros-2/"},
+			filterFunc: func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) { return false, nil },
+			expectErr:  true,
+		},
+		{
+			name:        "iterator returns an error during iteration",
+			prefixes:    []string{"cros-1/"},
+			filterFunc:  func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) { return true, nil },
+			iteratorErr: errors.New("GCS error"),
+			expectErr:   true,
+		},
+		{
+			name:     "filter function returns an error",
+			prefixes: []string{"cros-1/"},
+			filterFunc: func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) {
+				return false, errors.New("filter error")
+			},
+			expectErr: true,
+		},
+		{
+			name:       "no prefixes returned",
+			prefixes:   []string{},
+			filterFunc: func(ctx context.Context, bucket Bucket, subdirPrefix string) (bool, error) { return true, nil },
+			expectErr:  true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var objectAttrs []*storage.ObjectAttrs
+			for _, prefix := range tt.prefixes {
+				objectAttrs = append(objectAttrs, &storage.ObjectAttrs{Prefix: prefix})
+			}
+
+			mockIterator := &mockObjectIterator{attrs: objectAttrs, err: tt.iteratorErr}
+			mockBucket := &mockBucket{iteratorToReturn: mockIterator}
+
+			dir, err := FindNewestDirInGcsBucket(ctx, "gs://any/path", mockBucket, "prefix", tt.filterFunc)
+
+			if tt.expectErr {
+				assert.Assert(t, err != nil)
+			} else {
+				assert.NilError(t, err)
+				assert.Equal(t, tt.expectedDir, dir)
+			}
+		})
+	}
+}
 
 func TestConverter(t *testing.T) {
 	testCases := []struct {
