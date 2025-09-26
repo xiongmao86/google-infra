@@ -532,6 +532,15 @@ func TestJSONConversions(t *testing.T) {
 					Expected: "PASS",
 					Time:     0.2,
 				},
+				// Angle sometimes produces such results for dEQP tests but they leak into GTest results.
+				// We expect them to be dropped for schemes except dEQP.
+				"TestArtifactsFakeTest-DoesBar": {
+					Actual:   "PASS",
+					Expected: "PASS",
+					Artifacts: map[string][]string{
+						"a": {"a/stdout.txt"},
+					},
+				},
 			},
 		}
 

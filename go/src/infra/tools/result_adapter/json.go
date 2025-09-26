@@ -145,6 +145,12 @@ func (r *JSONTestResults) ToProtos(ctx context.Context, normPathToFullPath map[s
 	}
 
 	for _, name := range testNames {
+		// In b/42263789, Angle added upload of QPA artifacts via a fake test result for dEQP tests.
+		// For reasons unknown, these tests are sometimes turning up even in GTest suites and breaking
+		// the test ID parser. Drop the results.
+		if strings.HasPrefix(name, "TestArtifactsFakeTest-") && scheme != deqpScheme {
+			continue
+		}
 		// Populate protos.
 		if err := r.Tests[name].toProtos(ctx, &ret, buf, name, globalTags, normPathToFullPath, testLocations, scheme); err != nil {
 			return nil, errors.Annotate(err, "test %q failed to convert run fields", name).Err()
