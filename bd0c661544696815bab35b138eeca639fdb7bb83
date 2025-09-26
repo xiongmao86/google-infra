@@ -298,6 +298,30 @@
       },
       "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091f53cc_869f1cb9",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-09-26T06:15:51Z",
+      "side": 1,
+      "message": "So, would it need fetch everything from BQ and keep them in memory for grouping? I guess you would need big enough memory to do that.",
+      "parentUuid": "ffcc7cee_407fe110",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 0
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
