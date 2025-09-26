@@ -22,6 +22,30 @@
       },
       "revId": "6471a92ae0fb801a78fc4bcee84e628aeb3daa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a0604f_3a45c259",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-09-26T18:51:32Z",
+      "side": 1,
+      "message": "To be verified. TODO added.",
+      "parentUuid": "7b97490a_0efa4149",
+      "range": {
+        "startLine": 223,
+        "startChar": 17,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "6471a92ae0fb801a78fc4bcee84e628aeb3daa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
