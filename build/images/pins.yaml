@@ -48,6 +48,9 @@ pins:
 - image: docker.io/library/ubuntu
   tag: xenial
   digest: sha256:1f1a2d56de1d604801a9671f301190704c25d604a416f59e03c04f5c6ffee0d6
+- image: gcr.io/dataflow-templates-base/go-template-launcher-base
+  tag: latest
+  digest: sha256:fa49c8545c5b997d247aba794c033ce0cf149f3a509412d0a1ea9b7596703b8f
 - image: gcr.io/distroless/static
   tag: latest
   digest: sha256:87bce11be0af225e4ca761c40babb06d6d559f5767fbf7dc3c47f0f1a466b92c
