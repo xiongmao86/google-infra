@@ -13,7 +13,7 @@ from gae_libs.http.http_client_appengine import HttpClientAppengine
 from libs.gitiles.gitiles_repository import GitilesRepository
 
 _CLUSTERFUZZ_TESTCASE_URL_TEMPLATE = (
-    'https://clusterfuzz.com/v2/testcase-detail/%s')
+    'https://clusterfuzz.com/testcase-detail/%s')
 
 
 class ClusterfuzzAnalysis(CrashAnalysis):
