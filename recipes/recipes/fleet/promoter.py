@@ -17,8 +17,7 @@ It is configured by the following properties:
     "projects/device-manager/{service}/channels.json"
   - chromium_link_template: the template for the chromium link. E.g.,
     "https://chromium.googlesource.com/infra/infra/+log/{}..{}/go/src/infra/device_manager"
-  - git_branch_name: the name for the git branch. E.g.,
-    "fleet_device_manager_promoter"
+
   - commit_message_title: the title for the commit message. E.g.,
     "device-manager: push to prod"
 """
@@ -41,6 +40,7 @@ DEPS = [
     "recipe_engine/path",
     "recipe_engine/properties",
     "recipe_engine/step",
+    "recipe_engine/time",
     "recipe_engine/url",
     "fleet",
 ]
@@ -71,11 +71,6 @@ PROPERTIES = {
             help="Template for the Chromium Gitiles link for diffs (e.g., "
             "'https://chromium.googlesource.com/infra/infra/+log/{}..{}/go/src/infra/device_manager')."
         ),
-    "git_branch_name":
-        Property(
-            kind=str,
-            help="Name for the local Git branch to be created (e.g., "
-            "'fleet_device_manager_promoter')."),
     "commit_message_title":
         Property(
             kind=str,
@@ -85,7 +80,7 @@ PROPERTIES = {
 
 
 def RunSteps(api, promoter_name, services, image_name_template,
-             channels_path_template, chromium_link_template, git_branch_name,
+             channels_path_template, chromium_link_template,
              commit_message_title):
 
   class GenericPromoter(fleet_promoter.FleetPromoter):
@@ -113,8 +108,10 @@ def RunSteps(api, promoter_name, services, image_name_template,
 
   with api.context(cwd=source_dir):
     with api.step.nest("create local branch"):
-      api.git("branch", "-D", git_branch_name, ok_ret=(0, 1))
-      api.git("checkout", "-t", "origin/main", "-b", git_branch_name)
+      branch_name = "fleet_promoter_{}".format(
+          api.time.utcnow().strftime('%Y%m%d%H%M%S'))
+      api.git("branch", "-D", branch_name, ok_ret=(0, 1))
+      api.git("checkout", "-t", "origin/main", "-b", branch_name)
 
     with api.step.nest("check/update channels json"):
       versions = {}
@@ -192,7 +189,6 @@ def GenTests(api):
           image_name_template="gcr.io/chops-public-images-prod/foo/{service}",
           channels_path_template="projects/foo/{service}/channels.json",
           chromium_link_template="https://chromium.googlesource.com/infra/infra/+log/{}..{}/go/src/infra/foo",
-          git_branch_name="fleet_foo_promoter",
           commit_message_title="foo: push to prod",
       ),
   )
@@ -205,7 +201,6 @@ def GenTests(api):
           image_name_template="gcr.io/chops-public-images-prod/foo/{service}",
           channels_path_template="projects/foo/{service}/channels.json",
           chromium_link_template="https://chromium.googlesource.com/infra/infra/+log/{}..{}/go/src/infra/foo",
-          git_branch_name="fleet_foo_promoter",
           commit_message_title="foo: push to prod",
       ),
       api.override_step_data(
