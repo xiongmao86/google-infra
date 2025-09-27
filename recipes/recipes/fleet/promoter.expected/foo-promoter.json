@@ -114,7 +114,7 @@
       "git",
       "branch",
       "-D",
-      "fleet_foo_promoter"
+      "fleet_promoter_20120514125321"
     ],
     "cwd": "[START_DIR]/infra-data-cloud-run",
     "infra_step": true,
@@ -130,7 +130,7 @@
       "-t",
       "origin/main",
       "-b",
-      "fleet_foo_promoter"
+      "fleet_promoter_20120514125321"
     ],
     "cwd": "[START_DIR]/infra-data-cloud-run",
     "infra_step": true,
