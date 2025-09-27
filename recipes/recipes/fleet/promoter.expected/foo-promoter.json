@@ -112,25 +112,11 @@
   {
     "cmd": [
       "git",
-      "branch",
-      "-D",
-      "fleet_foo_promoter"
-    ],
-    "cwd": "[START_DIR]/infra-data-cloud-run",
-    "infra_step": true,
-    "name": "create local branch.git branch",
-    "~followup_annotations": [
-      "@@@STEP_NEST_LEVEL@1@@@"
-    ]
-  },
-  {
-    "cmd": [
-      "git",
       "checkout",
       "-t",
       "origin/main",
       "-b",
-      "fleet_foo_promoter"
+      "fleet_promoter_20120514125321"
     ],
     "cwd": "[START_DIR]/infra-data-cloud-run",
     "infra_step": true,
