@@ -16,6 +16,75 @@
       "message": "lgtm, I\u0027ll wait for to @Srinivas take a look at this for final pass.",
       "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821aea2c_944e9855",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-27T00:22:13Z",
+      "side": 1,
+      "message": "can we do this in the caller of this method? \n\nWe are calling insertModule()(http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go?l\u003d366) and then calling this for the results. This way, we are making an additional API call to add the props. Instead, we should create the module workunit with props and then call insert in the caller itself and then call this method.\n\nOR maybe just update this - http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go?l\u003d113",
+      "range": {
+        "startLine": 156,
+        "startChar": 13,
+        "endLine": 156,
+        "endChar": 43
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21519ad0_1ab5d96e",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-27T00:22:13Z",
+      "side": 1,
+      "message": "seems complicated and hard to read. Can we simplify this?\n\n1) Update existing params into a map\n2) Check if props exists in the map\n3) Return if no new params. Else, return the updated params",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 10
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25b640d_a0b7a5d5",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-09-27T00:22:13Z",
+      "side": 1,
+      "message": "This is not needed if we add the props in the insertModule call itself.",
+      "range": {
+        "startLine": 340,
+        "startChar": 39,
+        "endLine": 340,
+        "endChar": 45
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
