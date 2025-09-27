@@ -1,0 +1,446 @@
+[
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[depot_tools::bot_update]/resources/bot_update.py",
+      "--spec-path",
+      "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra-data-cloud-run', 'url': 'https://chrome-internal.googlesource.com/infradata/cloud-run.git'}]",
+      "--revision_mapping_file",
+      "{\"got_revision\": \"infra-data-cloud-run\"}",
+      "--git-cache-dir",
+      "[CACHE]/git",
+      "--cleanup-dir",
+      "[CLEANUP]/bot_update",
+      "--output_json",
+      "/path/to/tmp/json",
+      "--revision",
+      "infra-data-cloud-run@HEAD"
+    ],
+    "env": {
+      "DEPOT_TOOLS_COLLECT_METRICS": "0",
+      "GIT_BACKENDINFO": "1",
+      "GIT_DAPPER_TRACE": "1",
+      "GIT_HTTP_LOW_SPEED_LIMIT": "102400",
+      "GIT_HTTP_LOW_SPEED_TIME": "1800",
+      "GIT_SSH_COMMAND": "ssh -o SendEnv=GIT_DAPPER_TRACE -o SendEnv=GIT_BACKENDINFO",
+      "GIT_TRACE2_EVENT": "[CLEANUP]/trace2-event",
+      "GIT_TRACE_CURL": "[CLEANUP]/trace-curl",
+      "GIT_TRACE_CURL_NO_DATA": "1",
+      "GIT_TRACE_PACKET": "[CLEANUP]/trace-packet"
+    },
+    "env_suffixes": {
+      "DEPOT_TOOLS_UPDATE": [
+        "0"
+      ],
+      "PATH": [
+        "RECIPE_REPO[depot_tools]"
+      ]
+    },
+    "infra_step": true,
+    "name": "bot_update",
+    "~followup_annotations": [
+      "@@@STEP_TEXT@Some step text@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"did_run\": true,@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"fixed_revisions\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"infra-data-cloud-run\": \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  },@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"manifest\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"infra-data-cloud-run\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"repository\": \"https://fake.org/infra-data-cloud-run.git\",@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"revision\": \"cf63414dcbbbfd0ac7c0e49397d42bf48e4cb3ef\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    }@@@",
+      "@@@STEP_LOG_LINE@json.output@  },@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"patch_root\": null,@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"properties\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"got_revision\": \"cf63414dcbbbfd0ac7c0e49397d42bf48e4cb3ef\",@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"got_revision_cp\": \"refs/heads/main@{#288493}\"@@@",
+      "@@@STEP_LOG_LINE@json.output@  },@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"root\": \"infra-data-cloud-run\",@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"source_manifest\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"directories\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@      \"infra-data-cloud-run\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"git_checkout\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"repo_url\": \"https://fake.org/infra-data-cloud-run.git\",@@@",
+      "@@@STEP_LOG_LINE@json.output@          \"revision\": \"cf63414dcbbbfd0ac7c0e49397d42bf48e4cb3ef\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        }@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    },@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"version\": 0@@@",
+      "@@@STEP_LOG_LINE@json.output@  },@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"step_text\": \"Some step text\"@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@SET_BUILD_PROPERTY@got_revision@\"cf63414dcbbbfd0ac7c0e49397d42bf48e4cb3ef\"@@@",
+      "@@@SET_BUILD_PROPERTY@got_revision_cp@\"refs/heads/main@{#288493}\"@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "cipd",
+      "ensure",
+      "-root",
+      "[CLEANUP]/packages",
+      "-ensure-file",
+      "infra/tools/luci/lucicfg/${platform} latest",
+      "-max-threads",
+      "0",
+      "-json-output",
+      "/path/to/tmp/json"
+    ],
+    "infra_step": true,
+    "name": "ensure_installed",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
+      "@@@STEP_LOG_LINE@json.output@      {@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-latest----------\",@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/luci/lucicfg/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@      }@@@",
+      "@@@STEP_LOG_LINE@json.output@    ]@@@",
+      "@@@STEP_LOG_LINE@json.output@  }@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "create local branch"
+  },
+  {
+    "cmd": [
+      "git",
+      "branch",
+      "-D",
+      "fleet_promoter_20120514125321"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "create local branch.git branch",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "-t",
+      "origin/main",
+      "-b",
+      "fleet_promoter_20120514125321"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "create local branch.git checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "check/update channels json"
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/infra-data-cloud-run/projects/foo/foo-service/channels.json",
+      "/path/to/tmp/"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "check/update channels json.read channels json for service foo-service",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@channels.json@{@@@",
+      "@@@STEP_LOG_LINE@channels.json@  \"images\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@    \"gcr.io/chops-public-images-prod/foo/foo-service\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"canary\": \"v2\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"stable\": \"v3\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"staging\": \"v1\"@@@",
+      "@@@STEP_LOG_LINE@channels.json@    }@@@",
+      "@@@STEP_LOG_LINE@channels.json@  }@@@",
+      "@@@STEP_LOG_LINE@channels.json@}@@@",
+      "@@@STEP_LOG_END@channels.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "{\n  \"images\": {\n    \"gcr.io/chops-public-images-prod/foo/foo-service\": {\n      \"canary\": \"v1\",\n      \"stable\": \"v1\",\n      \"staging\": \"v1\"\n    }\n  }\n}\n",
+      "[START_DIR]/infra-data-cloud-run/projects/foo/foo-service/channels.json"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "check/update channels json.update channles json for service foo-service",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@channels.json@{@@@",
+      "@@@STEP_LOG_LINE@channels.json@  \"images\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@    \"gcr.io/chops-public-images-prod/foo/foo-service\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"canary\": \"v1\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"stable\": \"v1\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"staging\": \"v1\"@@@",
+      "@@@STEP_LOG_LINE@channels.json@    }@@@",
+      "@@@STEP_LOG_LINE@channels.json@  }@@@",
+      "@@@STEP_LOG_LINE@channels.json@}@@@",
+      "@@@STEP_LOG_END@channels.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "[START_DIR]/infra-data-cloud-run/projects/foo/bar-service/channels.json",
+      "/path/to/tmp/"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "check/update channels json.read channels json for service bar-service",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@channels.json@{@@@",
+      "@@@STEP_LOG_LINE@channels.json@  \"images\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@    \"gcr.io/chops-public-images-prod/foo/bar-service\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"canary\": \"v2\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"stable\": \"v3\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"staging\": \"v1\"@@@",
+      "@@@STEP_LOG_LINE@channels.json@    }@@@",
+      "@@@STEP_LOG_LINE@channels.json@  }@@@",
+      "@@@STEP_LOG_LINE@channels.json@}@@@",
+      "@@@STEP_LOG_END@channels.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "copy",
+      "{\n  \"images\": {\n    \"gcr.io/chops-public-images-prod/foo/bar-service\": {\n      \"canary\": \"v1\",\n      \"stable\": \"v1\",\n      \"staging\": \"v1\"\n    }\n  }\n}\n",
+      "[START_DIR]/infra-data-cloud-run/projects/foo/bar-service/channels.json"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "check/update channels json.update channles json for service bar-service",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@channels.json@{@@@",
+      "@@@STEP_LOG_LINE@channels.json@  \"images\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@    \"gcr.io/chops-public-images-prod/foo/bar-service\": {@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"canary\": \"v1\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"stable\": \"v1\",@@@",
+      "@@@STEP_LOG_LINE@channels.json@      \"staging\": \"v1\"@@@",
+      "@@@STEP_LOG_LINE@channels.json@    }@@@",
+      "@@@STEP_LOG_LINE@channels.json@  }@@@",
+      "@@@STEP_LOG_LINE@channels.json@}@@@",
+      "@@@STEP_LOG_END@channels.json@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "lucicfg",
+      "generate",
+      "main.star"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "name": "generate files"
+  },
+  {
+    "cmd": [],
+    "name": "upload CL",
+    "~followup_annotations": [
+      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/1234567@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "config",
+      "--get",
+      "remote.origin.pushurl"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "upload CL.git config remote.origin.pushurl",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "remote",
+      "set-url",
+      "origin",
+      ""
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "upload CL.git remote",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "add",
+      "."
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "upload CL.git add",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
+      "--url",
+      "https://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo?format=json",
+      "--status-json",
+      "/path/to/tmp/json",
+      "--outfile",
+      "/path/to/tmp/json",
+      "--strip-prefix",
+      "\")]}'\\n\""
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "name": "upload CL.GET https://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo?format=json",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@{@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  \"log\": [@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"author\": {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@        \"name\": \"AUTHOR\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      },@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"commit\": \"aaabbbccc\",@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"committer\": {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@        \"time\": \"2024-01-01\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      },@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"message\": \"title\\n\\ndetails\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    }@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@}@@@",
+      "@@@STEP_LOG_END@json.output[output]@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::url]/resources/pycurl.py",
+      "--url",
+      "https://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo?format=json",
+      "--status-json",
+      "/path/to/tmp/json",
+      "--outfile",
+      "/path/to/tmp/json",
+      "--strip-prefix",
+      "\")]}'\\n\""
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "name": "upload CL.GET https://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo?format=json (2)",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@{@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  \"log\": [@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"author\": {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@        \"name\": \"AUTHOR\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      },@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"commit\": \"aaabbbccc\",@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"committer\": {@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@        \"time\": \"2024-01-01\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      },@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@      \"message\": \"title\\n\\ndetails\"@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@    }@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@  ]@@@",
+      "@@@STEP_LOG_LINE@json.output[output]@}@@@",
+      "@@@STEP_LOG_END@json.output[output]@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "commit",
+      "-m",
+      "foo: push to prod\n\nfoo-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n\nbar-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "infra_step": true,
+    "name": "upload CL.git commit",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "upload",
+      "--force",
+      "--bypass-hooks",
+      "--use-commit-queue",
+      "--set-bot-commit",
+      "--message-file",
+      "foo: push to prod\n\nfoo-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n\nbar-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "name": "upload CL.git cl upload",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "vpython3",
+      "RECIPE_REPO[depot_tools]/git_cl.py",
+      "issue",
+      "--json",
+      "/path/to/tmp/json"
+    ],
+    "cwd": "[START_DIR]/infra-data-cloud-run",
+    "name": "upload CL.git cl issue",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@",
+      "@@@STEP_LOG_LINE@json.output@{@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"issue\": 123456789,@@@",
+      "@@@STEP_LOG_LINE@json.output@  \"issue_url\": \"https://chromium-review.googlesource.com/c/1234567\"@@@",
+      "@@@STEP_LOG_LINE@json.output@}@@@",
+      "@@@STEP_LOG_END@json.output@@@",
+      "@@@STEP_LINK@Issue 123456789@https://chromium-review.googlesource.com/c/1234567@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "name": "foo-promoter push to prod: done"
+  },
+  {
+    "name": "$result",
+    "summaryMarkdown": "foo: push to prod\n\nfoo-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n\nbar-service\nhttps://chromium.googlesource.com/infra/infra/+log/v3..v1/go/src/infra/foo\naaabbbc: 'title' by AUTHOR@2024-01-01\n"
+  }
+]
