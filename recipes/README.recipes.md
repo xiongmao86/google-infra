@@ -1822,7 +1822,7 @@ same version w/ the staging.
 &mdash; **def [RunSteps](/recipes/recipes/fleet/fleet_console_backend_promoter.py#47)(api):**
 ### *recipes* / [fleet/promoter](/recipes/recipes/fleet/promoter.py)
 
-[DEPS](/recipes/recipes/fleet/promoter.py#32): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+[DEPS](/recipes/recipes/fleet/promoter.py#32): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time], [recipe\_engine/url][recipe_engine/recipe_modules/url]
 
 
 A generic promoter for fleet services.
@@ -1845,7 +1845,7 @@ It is configured by the following properties:
   - commit_message_title: the title for the commit message. E.g.,
     "device-manager: push to prod"
 
-&mdash; **def [RunSteps](/recipes/recipes/fleet/promoter.py#87)(api, promoter_name, services, image_name_template, channels_path_template, chromium_link_template, git_branch_name, commit_message_title):**
+&mdash; **def [RunSteps](/recipes/recipes/fleet/promoter.py#84)(api, promoter_name, services, image_name_template, channels_path_template, chromium_link_template, commit_message_title):**
 ### *recipes* / [fleet/rotate\_service\_account\_key](/recipes/recipes/fleet/rotate_service_account_key.py)
 
 [DEPS](/recipes/recipes/fleet/rotate_service_account_key.py#22): [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
