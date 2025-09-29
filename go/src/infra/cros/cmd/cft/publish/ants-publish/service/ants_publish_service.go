@@ -36,6 +36,7 @@ const (
 	defaultChunkSize  = 1000
 	internalAccountID = "1"
 	abiKey            = "abi"
+	moduleAbiKeyName  = "module-abi"
 	logFileSuffix     = "log.txt"
 	accountIDPropName = "account_id"
 )
@@ -433,9 +434,11 @@ func (aps *AntsPublishService) testProperties(result *api.TestCaseResult) ([]*at
 	for _, tag := range result.GetTags() {
 		tags := strings.SplitN(tag.GetValue(), ":", 2)
 		if len(tags) == 2 {
-			props = append(props, &atp.Property{Name: tags[0], Value: tags[1]})
 			if tags[0] == abiKey {
-				testIdentifierProps = append(testIdentifierProps, &atp.Property{Name: abiKey, Value: tags[1]})
+				props = append(props, &atp.Property{Name: moduleAbiKeyName, Value: tags[1]})
+				testIdentifierProps = append(testIdentifierProps, &atp.Property{Name: moduleAbiKeyName, Value: tags[1]})
+			} else {
+				props = append(props, &atp.Property{Name: tags[0], Value: tags[1]})
 			}
 		}
 	}

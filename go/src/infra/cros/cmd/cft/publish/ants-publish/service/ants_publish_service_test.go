@@ -423,7 +423,7 @@ func TestTestProperties(t *testing.T) {
 			result := &api.TestCaseResult{}
 			if tc.abiTag != nil {
 				result.Tags = []*api.TestCase_Tag{tc.abiTag}
-				tc.wantIdentifierProps = append(tc.wantIdentifierProps, &atp.Property{Name: abiKey, Value: "x86"})
+				tc.wantIdentifierProps = append(tc.wantIdentifierProps, &atp.Property{Name: moduleAbiKeyName, Value: "x86"})
 			}
 			tc.wantIdentifierProps = append(tc.wantIdentifierProps, skuProp)
 			tc.wantProps = append(tc.wantProps, tc.wantIdentifierProps...)
@@ -459,7 +459,7 @@ func TestResultEntries(t *testing.T) {
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
-	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: abiKey, Value: "x86"})
+	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: moduleAbiKeyName, Value: "x86"})
 
 	luciInvID := "inv/12345678"
 	trProps := []*atp.Property{
@@ -469,7 +469,7 @@ func TestResultEntries(t *testing.T) {
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
-	trPropsWithAbi := append(slices.Clone(trProps), &atp.Property{Name: abiKey, Value: "x86"})
+	trPropsWithAbi := append(slices.Clone(trProps), &atp.Property{Name: moduleAbiKeyName, Value: "x86"})
 
 	executionInfo := &artifact.ExecutionInfo{
 		DutInfo: &artifact.DutInfo{
