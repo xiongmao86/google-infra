@@ -50,6 +50,7 @@
   * [docker_image_builder](#recipes-docker_image_builder)
   * [fleet/device_manager_promoter](#recipes-fleet_device_manager_promoter) &mdash; Promote the fleet Device Manager to canary/prod.
   * [fleet/fleet_console_backend_promoter](#recipes-fleet_fleet_console_backend_promoter) &mdash; Promote the Fleet Console UI backend to canary/prod.
+  * [fleet/promoter](#recipes-fleet_promoter) &mdash; A generic promoter for fleet services.
   * [fleet/rotate_service_account_key](#recipes-fleet_rotate_service_account_key) &mdash; Recipe to check and rotate a Google Cloud service account key.
   * [fleet:examples/full](#recipes-fleet_examples_full)
   * [fleet_systems/dhcp](#recipes-fleet_systems_dhcp) &mdash; Test chrome-golo repo DHCP configs using dhcpd binaries via docker.
@@ -1819,6 +1820,32 @@ The recipe parse the channel.json to update the canary/prod docker image to the
 same version w/ the staging.
 
 &mdash; **def [RunSteps](/recipes/recipes/fleet/fleet_console_backend_promoter.py#47)(api):**
+### *recipes* / [fleet/promoter](/recipes/recipes/fleet/promoter.py)
+
+[DEPS](/recipes/recipes/fleet/promoter.py#32): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+
+
+A generic promoter for fleet services.
+
+The recipe parse the channel.json to update the canary/prod docker image to the
+same version w/ the staging.
+
+It is configured by the following properties:
+  - promoter_name: unique name of the promoter. E.g., "device-manager"
+  - services: a json array of service names. E.g.,
+    `["device-lease-service", "notifier-service"]`
+  - image_name_template: the template for the gcr image name. E.g.,
+    "gcr.io/chops-public-images-prod/device-manager/{service}"
+  - channels_path_template: the template for the channels.json path. E.g.,
+    "projects/device-manager/{service}/channels.json"
+  - chromium_link_template: the template for the chromium link. E.g.,
+    "https://chromium.googlesource.com/infra/infra/+log/{}..{}/go/src/infra/device_manager"
+  - git_branch_name: the name for the git branch. E.g.,
+    "fleet_device_manager_promoter"
+  - commit_message_title: the title for the commit message. E.g.,
+    "device-manager: push to prod"
+
+&mdash; **def [RunSteps](/recipes/recipes/fleet/promoter.py#87)(api, promoter_name, services, image_name_template, channels_path_template, chromium_link_template, git_branch_name, commit_message_title):**
 ### *recipes* / [fleet/rotate\_service\_account\_key](/recipes/recipes/fleet/rotate_service_account_key.py)
 
 [DEPS](/recipes/recipes/fleet/rotate_service_account_key.py#22): [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
