@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea3a9b6_5d0f8acd",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-29T17:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "821aea2c_944e9855",
+      "range": {
+        "startLine": 156,
+        "startChar": 13,
+        "endLine": 156,
+        "endChar": 43
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21519ad0_1ab5d96e",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d218950_0fcf0676",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-29T17:05:47Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "21519ad0_1ab5d96e",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 10
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a25b640d_a0b7a5d5",
@@ -111,6 +159,30 @@
       "writtenOn": "2025-09-27T00:22:13Z",
       "side": 1,
       "message": "This is not needed if we add the props in the insertModule call itself.",
+      "range": {
+        "startLine": 340,
+        "startChar": 39,
+        "endLine": 340,
+        "endChar": 45
+      },
+      "revId": "7806bf047c496d54b3c58afba350a9ac277d184b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb4a8d5_231df09d",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-09-29T17:05:47Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "a25b640d_a0b7a5d5",
       "range": {
         "startLine": 340,
         "startChar": 39,
