@@ -118,13 +118,6 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	if err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
-	dutCopy, err := deepCopyDUT(dut)
-	if err != nil {
-		log.Debugf(ctx, "Unable to add original_dut_info in the context: %s", err)
-	} else {
-		log.Debugf(ctx, "Successfully added original_dut_info in the context.")
-		scopes.PutConfigParam(ctx, "original_dut_info", dutCopy)
-	}
 	if runMetric != nil {
 		runMetric.Board = dut.GetBoard()
 		runMetric.Model = dut.GetModel()
@@ -147,6 +140,13 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	}
 	// Create common scope each configuration as shared map.
 	ctx = scopes.WithConfigScope(ctx)
+	// Saving deep copy of dut using common scope.
+	if dutCopy, err := deepCopyDUT(dut); err != nil {
+		log.Debugf(ctx, "Unable to add original_dut_info in the context: %s", err)
+	} else {
+		log.Debugf(ctx, "Successfully added original_dut_info in the context.")
+		scopes.PutConfigParam(ctx, "original_dut_info", dutCopy)
+	}
 	// In any case update inventory to update data back, even execution failed.
 	var errs []error
 	if err := runDUTPlans(ctx, dut, config, args); err != nil {
