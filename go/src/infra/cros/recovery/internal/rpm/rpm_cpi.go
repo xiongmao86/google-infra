@@ -161,7 +161,7 @@ func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 	}
 
 	type responseBody struct {
-		Id         int
+		Id         string
 		Name       string
 		State      string
 		ResultCode int

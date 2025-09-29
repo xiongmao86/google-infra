@@ -227,7 +227,10 @@ func TestSetState(t *testing.T) {
 			w.WriteHeader(http.StatusOK)
 			json.NewEncoder(w).Encode([]map[string]any{
 				{
-					"ResultCode": 200,
+					"id":         "1",
+					"message":    "OK",
+					"resultCode": 200,
+					"state":      "on",
 				},
 			})
 		}))
@@ -254,8 +257,9 @@ func TestSetState(t *testing.T) {
 			w.WriteHeader(http.StatusOK)
 			json.NewEncoder(w).Encode([]map[string]any{
 				{
-					"ResultCode": 500,
-					"Message":    "Internal Server Error",
+					"id":         "1",
+					"resultCode": 500,
+					"message":    "Internal Server Error",
 				},
 			})
 		}))
