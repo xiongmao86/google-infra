@@ -459,7 +459,18 @@ func TestResultEntries(t *testing.T) {
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
+<<<<<<< PATCH SET (c58da5f48e3452fe9564b73e053f272da69ca990 ants-publish: Update module work unit properties with test m)
+	moduleParametersWithAbi := []*atp.Property{
+		{Name: "board", Value: "brya"},
+		{Name: "model", Value: "vell"},
+		{Name: "sku", Value: "pujj_10G"},
+		{Name: abiKey, Value: "x86"},
+	}
+||||||| BASE      (d654e29362ff670d7705c8c16b5423d47f19fe7e Add recipe for rotating service account keys)
+	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: abiKey, Value: "x86"})
+=======
 	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: moduleAbiKeyName, Value: "x86"})
+>>>>>>> BASE      (241a96e5293bf0b59424729eef87dd470a2bf037 recovery: Fix request body for CPI RPM set state and add log)
 
 	luciInvID := "inv/12345678"
 	trProps := []*atp.Property{
@@ -605,7 +616,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierPropsWithAbi,
+						ModuleParameters: moduleParametersWithAbi,
 						TestClass:        "testcase",
 						Method:           "test1a#test1b",
 					},
