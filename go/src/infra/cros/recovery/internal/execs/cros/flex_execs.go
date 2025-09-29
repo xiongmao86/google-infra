@@ -48,7 +48,7 @@ func getFlexAMTClient(ctx context.Context, info *execs.ExecInfo) (*amt.AMTClient
 		return nil, err
 	}
 	useTLS := dut.GetChromeos().GetAmtManager().GetUseTls()
-	// b/353671548: Store the AMT password somewhere else.
+	// TODO(b/353671548): Store the AMT password somewhere else.
 	return amt.NewAMTClient(ctx, hostname, "admin", "P@ssword1", useTLS), nil
 }
 
