@@ -79,9 +79,9 @@ Run the cros-dut server from infra repo (outside chroot). The cache address is
 required but never used.
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-dut) && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+(cd go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/dut/cros-dut) && \
 cros-dut -cache_address 192.168.100.1:8082 -dut_address ${D?} -port 8123
 ```
 
@@ -89,12 +89,13 @@ Run the lsnexus server from infra repo (outside chroot)
 
 Instructions for using a lab/satlab DUT:
 
-Set up a ssh tunnel for `localhost:9100` (for labstation) or `bols:9100` (for satlab), then run this command.
+Set up a ssh tunnel for `localhost:9100` (for labstation) or `bols:9100` (for
+satlab), then run this command.
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+(cd go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
 lsnexus_testing server -working_dir=/tmp/lsnexus -port=8888 -bols_addr=localhost:${LOCAL_BOLS_PORT} \
   -servod_port=${SERVO_PORT?} \
   -servo_serial=${SERVO_SERIAL?} -board=${BOARD?} -model=${MODEL?} \
@@ -104,9 +105,9 @@ lsnexus_testing server -working_dir=/tmp/lsnexus -port=8888 -bols_addr=localhost
 Instructions for a local DUT:
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+(cd go/src/infra && go install go.chromium.org/infra/cros/cmd/cft/testing/lsnexus_testing) && \
 lsnexus_testing server -working_dir=/tmp/lsnexus -port=8888 -local_bols_port=9100 \
   -servod_port=9999 -servo_serial=${SERVO_SERIAL?} -board=${BOARD?} \
   -model=${MODEL?} -servod_container=${SERVO_SERIAL?}-docker_servod
@@ -231,9 +232,9 @@ cros-fw-provision will need the cache server started.
 ## Lint and formatting
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-cd infra/go/src/infra && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+cd go/src/infra && \
 go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
   go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/... && \
 golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... \
@@ -245,21 +246,22 @@ golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... \
 Run the test with go test:
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-(cd infra/go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+(cd go/src/infra && go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... \
 go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...)
 ```
 
 ## All in one command for local test and build
 
 ```
-cd ~/infra && \
-eval `infra/go/env.py` && \
-( cd infra/go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...  && \
+cd ~/infra/infra && \
+eval `go/env.py` && \
+( cd go/src/infra && go fmt go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...  && \
 golangci-lint run --fix cros/cmd/cft/provision/cros-fw-provision/... cros/cmd/provision/cros-fw-provision/...  && \
 go test go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision/... go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/...  && \
-go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision) && \
+go install go.chromium.org/infra/cros/cmd/cft/provision/cros-fw-provision && \
+mdformat --compatibility --in_place cros/cmd/provision/cros-fw-provision/README.md ) && \
 echo SUCCESS
 ```
 
@@ -272,17 +274,21 @@ echo SUCCESS
     This builder is triggered after every commit.
 2.  The CIPD package is tagged `staging` by
     [firmware-uprev-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-staging)
-    [every 30 minutes](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star). This same builder also builds the docker container
-    at
+    [once a day at 0:00 UTC](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:infra/config/firmware_uprev/main.star).
+    This same builder also builds the docker container at
     [us-docker.pkg.dev/cros-registry/test-services/cros-fw-provision](http://us-docker.pkg.dev/cros-registry/test-services/cros-fw-provision)
     and labels it `staging_cros-fw-provision`.
-3.  The CIPD package is tagged `prod` & docker container is tagged
-    `prod_cros-fw-provision` by
+3.  Some tests are run with the suite name
+    [fw_ctp_staging](https://cros-test-analytics.appspot.com/p/chromeos/search?filters=suite%7Efw_ctp_staging&exclude_cts=false&exclude_non_critical=false&exclude_non_production=false&exclude_not_run=false&exclude_tauto_sub_test=false&rowAxes=test&columnAxes=build&statusAggregation=RAW&union=AND&viewMode=Matrix&accountId=1&days=1)
+4.  If those tests look good, then run the command `bb add
+    "chromeos/infra/firmware-uprev-prod"` to launch
     [firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod).
-    This is started manually by running the command `bb add "chromeos/infra/firmware-uprev-prod"`.
-4.  When a Ctpv2 test runs it picks the cros-fw-provision sha256 sum to use by
-    the `prod_cros-fw-provision` label. If a test is run with [cros_test_platform-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/testplatform/cros_test_platform-staging), it
-    uses the `staging_cros-fw-provision` label instead.
+    That will tag the CIPD package `prod` and the docker container
+    `prod_cros-fw-provision`.
+5.  When a Ctpv2 test runs it picks the cros-fw-provision sha256 sum to use by
+    the `prod_cros-fw-provision` label. If a test is run with
+    [cros_test_platform-staging](https://luci-milo.appspot.com/ui/p/chromeos/builders/testplatform/cros_test_platform-staging),
+    it uses the `staging_cros-fw-provision` label instead.
 
 ### Finding the current prod version
 
@@ -290,8 +296,7 @@ If you want to know, is my change in production yet?
 
 Look at the latest
 [firmware-uprev-prod](https://luci-milo.appspot.com/ui/p/chromeos/builders/infra/firmware-uprev-prod)
-build, and find the `
-` step.
+build, and find the ` ` step.
 
 Open the `stdout` of the `apply the "prod" ref of the
 "chromiumos/infra/cft/provision/cros-fw-provision/linux-amd64" package to
@@ -303,3 +308,9 @@ and click on the instance with the id from the `stdout` file. It will be tagged
 with all the commit ids that build this instance. If one of those commit ids is
 equal to or later than your change, then your change is included in that
 instance.
+
+## Reformat this file
+
+```
+mdformat --compatibility --in_place go/src/infra/cros/cmd/provision/cros-fw-provision/README.md
+```

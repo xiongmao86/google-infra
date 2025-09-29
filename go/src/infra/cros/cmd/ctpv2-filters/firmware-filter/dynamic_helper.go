@@ -120,11 +120,11 @@ func (DH *DynamicFirmwareProvisionHelper) GenerateProvisionRequest(ctx context.C
 		crosDutContainer.ContainerImagePath = crosDutPath
 		containerBuilders = append(containerBuilders, crosDutContainer)
 
-		crosFwProvisionContainer := newFirmwareProvisionContainer(taskID)
+		crosFwProvisionContainer := newFirmwareProvisionContainer(taskID, DH.specs.FWProvTag)
 		crosFwProvisionContainer.ContainerImagePath = crosFwProvisionPath
 		containerBuilders = append(containerBuilders, crosFwProvisionContainer)
 	} else {
-		containerBuilders = append(containerBuilders, newFirmwareProvisionContainer(taskID))
+		containerBuilders = append(containerBuilders, newFirmwareProvisionContainer(taskID, DH.specs.FWProvTag))
 	}
 
 	err := GenerateFWProvisionRequest(
@@ -221,9 +221,13 @@ func (DH *DynamicFirmwareProvisionHelper) newFirmwareInstallRequest(isAndroid, f
 
 // newFirmwareProvisionContainer creates a default generic container
 // to run the cros-fw-provision container.
-func newFirmwareProvisionContainer(taskID *common.TaskIdentifier) *builders.ContainerBuilder {
+func newFirmwareProvisionContainer(taskID *common.TaskIdentifier, tag string) *builders.ContainerBuilder {
+	imagePath := ""
+	if tag != "" {
+		imagePath = "us-docker.pkg.dev/cros-registry/test-services/cros-fw-provision:" + tag
+	}
 	container := builders.NewContainerBuilder(
-		taskID.Id, CrosFwProvision, "",
+		taskID.Id, CrosFwProvision, imagePath,
 		CrosFwProvisionArtifactDir,
 		fmt.Sprintf("%s %s", CrosFwProvision, CrosFwProvisionArgs),
 	)

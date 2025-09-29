@@ -54,6 +54,7 @@ type FirmwareSpecs struct {
 	// TestArgReplacements are user requested test args that need resolved to paths.
 	TestArgReplacements map[string]string
 	ForceFlash          bool
+	FWProvTag           string
 }
 
 // Specification strings for the Ro, Rw, ECRO, and ECRW specs above.
@@ -120,6 +121,7 @@ func (specs *FirmwareSpecs) Init(fs *flag.FlagSet, args []string) error {
 		specs.TestArgReplacements[key] = val
 		return nil
 	})
+	fs.StringVar(&specs.FWProvTag, "fw-prov-tag", "", "The tag to use for cros-fw-provision (defaults to prod_cros-fw-provision)")
 
 	return fs.Parse(args)
 }
