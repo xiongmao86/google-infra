@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fb52a0_5ffdd4c8",
+        "filename": "go/src/infra/cros/recovery/internal/execs/amt.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-29T18:03:32Z",
+      "side": 1,
+      "message": "please put this in a TODO, but not in this CL this CL is just a move.",
+      "revId": "3f5d777a14a32bbbaaf85384cf6ca8d28f2308cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
