@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92519566_c4aecef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-09-29T06:08:20Z",
+      "side": 1,
+      "message": "@kimjae@chromium.org\n\nI cherry picked the first two changes to do my testing - crrev/c/6782904 (adding template) and crrev/c/6779901 (fastboot setup state)\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8702417860371998417/overview\n\nThe [logs](https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8702417860371998417/+/u/cros_test_runner/u/step/15/log/3) show the expected flow:\n\n```\n2025/09/29 05:44:55 fastboot_setup_state.go:40: \u003cfoil-provision\u003eExecuting Fastboot Setup State\n2025/09/29 05:44:55 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb connect chromeos8-row8-rack10-host23:5555\n2025/09/29 05:44:59 adb_cmds.go:42: \u003cfoil-provision\u003eadb connected!: * daemon not running; starting now at tcp:5037\n* daemon started successfully\nconnected to chromeos8-row8-rack10-host23:5555\n\n2025/09/29 05:44:59 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb devices\n2025/09/29 05:44:59 adb_cmds.go:86: \u003cfoil-provision\u003eDevice online\n2025/09/29 05:44:59 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row8-rack10-host23:5555 shell getprop sys.boot_completed\n2025/09/29 05:44:59 adb_cmds.go:93: \u003cfoil-provision\u003eDevice has booted\n2025/09/29 05:44:59 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row8-rack10-host23:5555 shell su root futility gbb --set --flash --flags +0x9\n2025/09/29 05:45:00 fastboot_setup_state.go:48: \u003cfoil-provision\u003esuccessfully set GBB flags\n2025/09/29 05:45:00 fastboot_reboot_state.go:29: \u003cfoil-provision\u003eExecuting Fastboot Reboot State\n2025/09/29 05:45:00 fastboot_image_state.go:29: \u003cfoil-provision\u003eExecuting Fastboot Image State\n2025/09/29 05:45:00 fastboot_flash_state.go:29: \u003cfoil-provision\u003eExecuting Fastboot Flash State\n2025/09/29 05:45:00 validate_state.go:44: \u003cfoil-provision\u003eExecuting Validate State\n2025/09/29 05:45:00 validate_state.go:48: \u003cfoil-provision\u003ePerforming validation check for AL.\n```\n\nHowever, there were a few DUTs where I ran into these two issues:\n\n- failed to start servod [job link](https://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8702418907973652113/overview)\n- adb connect failed [job link](https://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8702421833861142577/overview)",
+      "revId": "53cfde6cc9172264e083770fe7a494ef425e2f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
