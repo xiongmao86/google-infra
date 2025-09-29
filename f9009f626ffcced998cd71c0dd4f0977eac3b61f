@@ -68,6 +68,24 @@
       "message": "Friendly ping. Can this be reviewed today? Thanks",
       "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95d33d2_da6d7d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-09-29T23:20:11Z",
+      "side": 1,
+      "message": "Not seeing potential issues, each adb connection is isolated if the container itself is on a custom network other than host. Don\u0027t believe there are any cases in which the adb server should be shared across containers.",
+      "parentUuid": "7e370e1c_4abbad87",
+      "revId": "f9009f626ffcced998cd71c0dd4f0977eac3b61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
