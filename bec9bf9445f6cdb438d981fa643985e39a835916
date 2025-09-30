@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56195e7a_17b2cb97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-09-30T22:55:27Z",
+      "side": 1,
+      "message": "You are good to go. I hope you don\u0027t break the infra with your 3pp integration test.",
+      "revId": "bec9bf9445f6cdb438d981fa643985e39a835916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
