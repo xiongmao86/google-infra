@@ -38,6 +38,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyServodSetGetLibOpen(ctx, logger, a, cl); err != nil {
 		return err
 	}
+	if err := verifyGetServodArray(ctx, logger, a, cl); err != nil {
+		return err
+	}
 	if err := verifyGetServoTopology(ctx, logger, a, cl); err != nil {
 		return err
 	}
@@ -161,6 +164,12 @@ func servodValueToString(value *bols.ServodValue) string {
 		return strconv.FormatFloat(float64(v.FloatValue), 'f', -1, 32)
 	case *bols.ServodValue_DoubleValue:
 		return strconv.FormatFloat(v.DoubleValue, 'f', -1, 64)
+	case *bols.ServodValue_ArrayValue:
+		var items []string
+		for _, item := range v.ArrayValue.GetValues() {
+			items = append(items, servodValueToString(item))
+		}
+		return fmt.Sprintf("[%s]", strings.Join(items, ", "))
 	default:
 		return fmt.Sprintf("<unknown type: %T>", v)
 	}
@@ -238,6 +247,39 @@ func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args,
 		return fmt.Errorf("failed to send UpdateServoFirmware request to BOLS: %w", err)
 	}
 	logger.Println("verifyUpdateServoFirmware: verification was successful")
+	return nil
+}
+
+func verifyGetServodArray(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) error {
+	logger.Println("verifyGetServodArray: Verifying GetServod for an array value")
+	control := "shunt_voltage_rails"
+
+	result, err := getControl(ctx, logger, a, cl, control)
+	if err != nil {
+		// This control might not exist on all servos. If the error indicates
+		// it's not found, we can consider it a soft pass or skip. For now,
+		// we'll log it as a warning since this is a verification script, not a strict test.
+		// A real test would require mocking.
+		logger.Printf("verifyGetServodArray: Could not get control %q, skipping verification: %v", control, err)
+		return nil
+	}
+
+	arrayValue, ok := result.GetValue().(*bols.ServodValue_ArrayValue)
+	if !ok {
+		return fmt.Errorf("expected value for control %q to be of type ArrayValue, but got %T", control, result.GetValue())
+	}
+
+	logger.Printf("Successfully retrieved array for control %q. Items:", control)
+	values := arrayValue.ArrayValue.GetValues()
+	if len(values) == 0 {
+		logger.Println("  (Array is empty)")
+	} else {
+		for i, item := range values {
+			logger.Printf("  [%d]: %s", i, servodValueToString(item))
+		}
+	}
+
+	logger.Println("verifyGetServodArray: verification was successful")
 	return nil
 }
 

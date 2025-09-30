@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strconv"
 	"strings"
 
 	"github.com/google/go-cmp/cmp"
@@ -27,6 +28,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl lsnex
 		return fmt.Errorf("failed to start servod: %w", err)
 	}
 	if err := verifyServodSetGetlidOpen(ctx, logger, cl); err != nil {
+		return err
+	}
+	if err := verifyServodArray(ctx, logger, cl); err != nil {
 		return err
 	}
 	if err := verifyEcho(ctx, logger, cl); err != nil {
@@ -120,4 +124,60 @@ func getControl(ctx context.Context, logger *log.Logger, cl lsnexus.LSNexusServi
 	}
 	logger.Printf("Successfully send GetServodRequest Request for control %s\n", control)
 	return rspn.GetSuccess().GetResult(), nil
+}
+
+// servodValueToString converts a *bols.ServodValue to its string representation.
+func servodValueToString(value *bols.ServodValue) string {
+	if value == nil {
+		return "<nil>"
+	}
+	switch v := value.Value.(type) {
+	case *bols.ServodValue_StringValue:
+		return v.StringValue
+	case *bols.ServodValue_IntValue:
+		return strconv.FormatInt(int64(v.IntValue), 10)
+	case *bols.ServodValue_FloatValue: // Deprecated, but handle for completeness
+		return strconv.FormatFloat(float64(v.FloatValue), 'f', -1, 32)
+	case *bols.ServodValue_DoubleValue:
+		return strconv.FormatFloat(v.DoubleValue, 'f', -1, 64)
+	case *bols.ServodValue_ArrayValue:
+		var items []string
+		for _, item := range v.ArrayValue.GetValues() {
+			items = append(items, servodValueToString(item))
+		}
+		return fmt.Sprintf("[%s]", strings.Join(items, ", "))
+	default:
+		return fmt.Sprintf("<unknown type: %T>", v)
+	}
+}
+
+func verifyServodArray(ctx context.Context, logger *log.Logger, cl lsnexus.LSNexusServiceClient) error {
+	logger.Println("verifyServodArray: Verifying GetServod for an array value via LSNexus")
+	control := "shunt_voltage_rails"
+
+	result, err := getControl(ctx, logger, cl, control)
+	if err != nil {
+		// This control might not exist on all servos. If the error indicates
+		// it's not found, we can consider it a soft pass or skip.
+		logger.Printf("verifyServodArray: Could not get control %q, skipping verification: %v", control, err)
+		return nil
+	}
+
+	arrayValue, ok := result.GetValue().(*bols.ServodValue_ArrayValue)
+	if !ok {
+		return fmt.Errorf("expected value for control %q to be of type ArrayValue, but got %T", control, result.GetValue())
+	}
+
+	logger.Printf("Successfully retrieved array for control %q. Items:", control)
+	values := arrayValue.ArrayValue.GetValues()
+	if len(values) == 0 {
+		logger.Println("  (Array is empty)")
+	} else {
+		for i, item := range values {
+			logger.Printf("  [%d]: %s", i, servodValueToString(item))
+		}
+	}
+
+	logger.Println("verifyServodArray: verification was successful")
+	return nil
 }

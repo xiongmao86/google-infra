@@ -149,17 +149,23 @@ func xmlValueToServodValue(params *[]xmlrpc.Param) (*bols.ServodValue, error) {
 		return &bols.ServodValue{
 			Value: &bols.ServodValue_StringValue{StringValue: *src.Value.Base64},
 		}, nil
-	case src.Value.Base64 != nil:
-		return &bols.ServodValue{
-			Value: &bols.ServodValue_StringValue{StringValue: *src.Value.Base64},
-		}, nil
 	case src.Value.Array != nil:
-		data, err := xml.Marshal(src.Value.Array)
-		if err != nil {
-			return nil, fmt.Errorf("failed to convert array to xml string: %w", err)
+		var subValues []*bols.ServodValue
+		for _, subVal := range src.Value.Array.Values {
+			// Wrap the xmlrpc.Value in a []xmlrpc.Param to recursively call the function.
+			subParam := &[]xmlrpc.Param{{Value: subVal}}
+			convertedVal, err := xmlValueToServodValue(subParam)
+			if err != nil {
+				return nil, fmt.Errorf("failed to convert element in array: %w", err)
+			}
+			subValues = append(subValues, convertedVal)
 		}
 		return &bols.ServodValue{
-			Value: &bols.ServodValue_StringValue{StringValue: string(data)},
+			Value: &bols.ServodValue_ArrayValue{
+				ArrayValue: &bols.ServodValueArray{
+					Values: subValues,
+				},
+			},
 		}, nil
 	case src.Value.Struct != nil:
 		data, err := xml.Marshal(src.Value.Struct)
