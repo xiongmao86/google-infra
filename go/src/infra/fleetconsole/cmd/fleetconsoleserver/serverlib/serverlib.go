@@ -247,7 +247,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 	if err != nil {
 		return nil, errors.Fmt("setting up UFS client: %w", err)
 	}
-	logging.Infof(ctx, "Authenticating against UFS as: %s", auth.CurrentUser(ctx).Email)
+	logging.Infof(ctx, "current user: %s", auth.CurrentUser(ctx).Email)
 	httpClient := &http.Client{
 		Transport: t,
 	}

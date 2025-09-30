@@ -336,3 +336,19 @@ is deployed automatically after CLs land.
 
 [fleet-console-prod](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-prod/metrics?inv=1&invt=Abh2rA&project=fleet-console-prod)
 must have deployment triggered using a CL.
+
+## Troubleshooting
+
+### Authentication Errors
+
+When running the server locally, you may encounter an authentication error like this:
+
+```sh
+error: failed to initialize auth: failed to initialize the token source: interactive login is required
+```
+
+To resolve this, run the following command to set up your credentials:
+
+```sh
+luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
+```
