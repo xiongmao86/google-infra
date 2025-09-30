@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/chromiumos/lro"
 
 	"go.chromium.org/infra/cros/cmd/cft/common/portdiscovery"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	ashchromeservice "go.chromium.org/infra/cros/cmd/provision/ash-chrome-provision/service"
 	state_machine "go.chromium.org/infra/cros/cmd/provision/ash-chrome-provision/state-machine"
 	"go.chromium.org/infra/cros/cmd/provision/common-utils/cache"
@@ -78,6 +79,9 @@ func (ps *AshChromeProvisionServer) Start() error {
 func (ps *AshChromeProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStartupRequest) (*api.ProvisionStartupResponse, error) {
 	ps.log.Println("Received api.ProvisionStartupRequest: ", req)
 	response := api.ProvisionStartupResponse{}
+	if ver, ok := common.VersionSummary(); ok {
+		response.VersionInfo = ver
+	}
 
 	if err := ps.validateStartupRequest(req); err != nil {
 		response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST

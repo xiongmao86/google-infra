@@ -20,6 +20,8 @@ import (
 	"go.chromium.org/chromiumos/config/go/longrunning"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/lro"
+
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 // VMLeaserServiceServer is implementation of vm_leaser.proto
@@ -55,6 +57,9 @@ func NewServer(logger *log.Logger, authTokenFilePath string) (*grpc.Server, func
 func (s *VMLeaserServiceServer) StartUp(ctx context.Context, req *api.ProvisionStartupRequest) (*api.ProvisionStartupResponse, error) {
 	s.logger.Println("Received api.ProvisionStartupRequest: ", req)
 	response := api.ProvisionStartupResponse{}
+	if ver, ok := common.VersionSummary(); ok {
+		response.VersionInfo = ver
+	}
 	response.Status = api.ProvisionStartupResponse_STATUS_SUCCESS
 	return &response, nil
 }

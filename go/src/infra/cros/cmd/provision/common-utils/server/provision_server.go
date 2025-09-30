@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/chromiumos/lro"
 
 	"go.chromium.org/infra/cros/cmd/cft/common/portdiscovery"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/common-utils/metadata"
 )
@@ -84,6 +85,9 @@ func (ps *ProvisionServer) Start() error {
 func (ps *ProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStartupRequest) (*api.ProvisionStartupResponse, error) {
 	ps.options.Log.Println("Received api.ProvisionStartupRequest: ", req)
 	response := api.ProvisionStartupResponse{}
+	if ver, ok := common.VersionSummary(); ok {
+		response.VersionInfo = ver
+	}
 
 	if err := ps.executor.Validate(req); err != nil {
 		response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST
