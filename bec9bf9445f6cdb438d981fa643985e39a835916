@@ -16,6 +16,24 @@
       "message": "You are good to go. I hope you don\u0027t break the infra with your 3pp integration test.",
       "revId": "bec9bf9445f6cdb438d981fa643985e39a835916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d46f3d_f1db305e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-30T22:55:55Z",
+      "side": 1,
+      "message": "No promises.",
+      "parentUuid": "56195e7a_17b2cb97",
+      "revId": "bec9bf9445f6cdb438d981fa643985e39a835916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
