@@ -11,7 +11,6 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
-	"go.chromium.org/infra/cros/recovery/internal/components/cros/amt"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/tlw"
@@ -41,7 +40,7 @@ func setAMTStateExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // healthCheckExec checks if we can retrieve the power state.
 func healthCheckExec(ctx context.Context, info *execs.ExecInfo) error {
-	client, err := getFlexAMTClient(ctx, info)
+	client, err := info.FlexAMTClient(ctx)
 	if err != nil {
 		return errors.Reason("AMT health check: failed to create client").Err()
 	}
@@ -60,30 +59,6 @@ func amtManagerNotPresentExec(ctx context.Context, info *execs.ExecInfo) error {
 		return errors.Reason("amt_manager not present: hostname exists").Err()
 	}
 	return nil
-}
-
-// Configure and return an AMTClient.
-func getFlexAMTClient(ctx context.Context, info *execs.ExecInfo) (*amt.AMTClient, error) {
-	dut := info.GetDut()
-	hostname, err := retrieveAMTHostname(ctx, dut)
-	if err != nil {
-		return nil, err
-	}
-	useTLS := dut.GetChromeos().GetAmtManager().GetUseTls()
-	// TODO(b/353671548): Store the AMT password somewhere else.
-	return amt.NewAMTClient(ctx, hostname, "admin", "P@ssword1", useTLS), nil
-}
-
-// Retrieve the AMT hostname.
-func retrieveAMTHostname(ctx context.Context, dut *tlw.Dut) (string, error) {
-	if dut.GetChromeos().GetAmtManager() == nil {
-		return "", errors.Reason("flex get AMT client: amt_manager is not supported").Err()
-	}
-	hostname := dut.GetChromeos().GetAmtManager().GetHostname()
-	if hostname == "" {
-		return "", errors.Reason("flex get AMT client: hostname is empty").Err()
-	}
-	return hostname, nil
 }
 
 func init() {
