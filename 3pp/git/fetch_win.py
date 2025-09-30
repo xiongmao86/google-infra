@@ -37,10 +37,9 @@ def do_latest():
     return
 
   print(
-      json.load(
-          urllib.request.urlopen(
-              'https://api.github.com/repos/git-for-windows/git/releases/latest'
-          ))['tag_name'].lstrip('v'))
+      urllib.request.urlopen(
+          'https://github.com/git-for-windows/git/releases/latest').geturl()
+      .split('/')[-1].lstrip('v'))
 
 
 def get_download_url(version, platform):
