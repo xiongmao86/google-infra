@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229a5f8f_e4b4d17c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "that?",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1bc4a0_93840e47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "If CSV files in GCS works, can we just use uploaded siso_metrics.json from builders?\n\ne.g. https://storage.cloud.google.com/chrome-build-logs/2025/09/30/siso/reports.20250930T051530Z.846ed050-8989-4b89-96b1-17c572b8f99c/siso_metrics.json\nfrom \u0027upload siso reports|gsutil upload siso_metrics.json\u0027 step in \nhttps://ci.chromium.org/ui/p/chromium/builders/ci/Linux%20Builder/208649/overview",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a134e3_e7f383eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "Can I ask you to add README.md to explain how the container image is used?",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb13b53b_ce5f248f",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/siso-bq-to-gcs-mover.yaml",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "I think it is better to add OWNERS file for better ownership tracking in this directory.",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2773a6e2_7254706e",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/src/Dockerfile",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "It is better to do apt-get step before copying the files to utilize docker\u0027s build cache when you modify files in this direcotory.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d7a755_4b4d6775",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/src/sisobqtogcsmover.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "Why not import this in top level of the file?",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c654db_94d04b81",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/src/sisobqtogcsmover.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "We don\u0027t need to have this if this is not set from other functions?",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3a3592_f3a4ca9d",
+        "filename": "build/images/deterministic/siso-bq-to-gcs-mover/src/sisobqtogcsmover.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-09-30T05:40:36Z",
+      "side": 1,
+      "message": "I feel snake case is more common for python arguments.",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
