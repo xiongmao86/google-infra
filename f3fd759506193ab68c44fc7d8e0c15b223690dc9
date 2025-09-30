@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a46a6bf_3ccce126",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-09-30T06:51:16Z",
+      "side": 1,
+      "message": "It can be skipped for our fastboot flow as we are relying on the adb to issue commands instead of servo.",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 70
+      },
+      "revId": "f3fd759506193ab68c44fc7d8e0c15b223690dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
