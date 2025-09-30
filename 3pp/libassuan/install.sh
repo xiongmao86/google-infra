@@ -33,3 +33,8 @@ sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}"
 make -j3
 make install
+
+cat src/libassuan-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/libassuan-config.NEW
+rm src/libassuan-config
+mv src/libassuan-config.NEW src/libassuan-config
+install -c -m 755 src/libassuan-config "$PREFIX"/bin
