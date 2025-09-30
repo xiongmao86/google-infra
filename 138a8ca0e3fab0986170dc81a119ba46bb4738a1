@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9a687a_a7230125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-09-30T22:02:26Z",
+      "side": 1,
+      "message": "What is the default prefix here? What line is awk replacing?. Is there no way to pass this info directly to gnupg?",
+      "revId": "138a8ca0e3fab0986170dc81a119ba46bb4738a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
