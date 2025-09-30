@@ -16,6 +16,46 @@
       "message": "This CL adds support Array for GetServod. Please review. Thanks.",
       "revId": "85dafa04d57675b3707c030639aaa3c15b1f4891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586ac714_43db5007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-30T23:36:16Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "85dafa04d57675b3707c030639aaa3c15b1f4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265fa454_cf478d04",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-30T23:36:16Z",
+      "side": 1,
+      "message": "nits: probably gettet to use GetArrayValue() in case is it nil.",
+      "range": {
+        "startLine": 273,
+        "startChar": 22,
+        "endLine": 273,
+        "endChar": 32
+      },
+      "revId": "85dafa04d57675b3707c030639aaa3c15b1f4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
