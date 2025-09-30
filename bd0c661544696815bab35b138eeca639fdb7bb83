@@ -231,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63488c08_2af0b68f",
+        "filename": "go/src/infra/siso_bq_to_gcs_mover/src/main/java/com/google/chrome/build/bottleneckdetector/gcptogcsmigrator/GcpToGcsMigratorFlexTemplate.kt",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-09-30T05:26:31Z",
+      "side": 1,
+      "message": "Forgot to close the loop here - we don\u0027t have access to cr-buildbucket, and the pipeline is already performant enough, so IMO we can keep it as is.",
+      "parentUuid": "0f86099d_b162810d",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "bd0c661544696815bab35b138eeca639fdb7bb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17bdba3e_f8422869",
