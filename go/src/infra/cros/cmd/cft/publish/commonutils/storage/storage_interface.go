@@ -20,7 +20,7 @@ var ErrObjectNotExist = errors.New("object does not exist")
 
 // actionTimeout is the timeout that pertains to reading or writing
 // a single file from/to GCS.
-const actionTimeout = 60 * time.Second
+const actionTimeout = 120 * time.Second
 
 // This file exists to provide a mockable interface to the google storage client
 type StorageClientInterface interface {
