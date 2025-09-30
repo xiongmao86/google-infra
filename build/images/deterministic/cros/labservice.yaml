@@ -1,6 +1,46 @@
----
-name: cros/labservice
-extends: ../../base.yaml
+# Automatically build labservice container used for al-ate labservice sidecar
+#
+# To test this config run:
+#    cloudbuildhelper build labservice.yaml -infra prod
+
+name: labservice
+imagepins: ../../pins.yaml
+
+# Build using "linux" Cloud Build configuration by default.
+cloudbuild:
+  builder: linux
+
+infra:
+  # Set of infra services used when building release images on production
+  # release builders. Nominally only release builders have access to these
+  # services.
+  #
+  # Canonical image tags are based on git commits they were built from.
+  #
+  # Images built using this set of services can be used anywhere, including
+  # in production clusters.
+  prod:
+    storage: gs://chromeos-drone-images_cloudbuild
+    registry: gcr.io/chromeos-drone-images
+    cloudbuild:
+      linux:
+        project: chromeos-drone-images
+        executable: gcr.io/cloud-builders/docker:18.09.6
+    notify:
+      # Roll the built production images into the repos with deployment configs.
+      # This YAML section is interpreted by images_builder.py recipe.
+      - kind: git
+        repo: https://chrome-internal.googlesource.com/infradata/k8s
+        script: scripts/roll_images.py
+      # For GAE Flex modules that uses "custom" runtime.
+      - kind: git
+        repo: https://chrome-internal.googlesource.com/infradata/gae
+        script: scripts/roll_images.py
+      # Rolling the images for Cloud Run
+      - kind: git
+        repo: https://chrome-internal.googlesource.com/infradata/cloud-run
+        script: scripts/roll_images.py
+
 
 dockerfile: ../../../../go/src/infra/cros/cmd/labservice/docker/Dockerfile
 deterministic: true
