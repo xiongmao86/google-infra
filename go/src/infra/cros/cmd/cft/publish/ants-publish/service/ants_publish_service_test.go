@@ -179,34 +179,44 @@ func TestValidateAntsPublishRequest(t *testing.T) {
 
 func TestArtifactMetadata(t *testing.T) {
 	testCases := []struct {
-		name      string
-		path      string
-		wantPath  string
-		wantTypes []string
+		name             string
+		path             string
+		testResultId     string
+		wantPath         string
+		wantTestResultId string
+		wantTypes        []string
 	}{
 		{
-			name:      "log",
-			path:      "cros-publish-1234/log.txt",
-			wantPath:  "cros-publish-1234_log.txt",
-			wantTypes: []string{"text/plain"},
+			name:             "log",
+			path:             "cros-publish-1234/log.txt",
+			testResultId:     "",
+			wantPath:         "cros-publish-1234_log.txt",
+			wantTestResultId: "",
+			wantTypes:        []string{"text/plain"},
 		},
 		{
-			name:      "xml",
-			path:      "test/tf/result.xml",
-			wantPath:  "test/tf/result.xml",
-			wantTypes: []string{"text/xml"},
+			name:             "xml",
+			path:             "test/tf/result.xml",
+			testResultId:     "TR1",
+			wantPath:         "test/tf/result.xml",
+			wantTestResultId: "TR1",
+			wantTypes:        []string{"text/xml"},
 		},
 		{
-			name:      "perfetto-trace",
-			path:      "foo.perfetto-trace",
-			wantPath:  "foo.perfetto-trace",
-			wantTypes: []string{"application/octet-stream"},
+			name:             "perfetto-trace",
+			path:             "foo.perfetto-trace",
+			testResultId:     "TR2",
+			wantPath:         "foo.perfetto-trace",
+			wantTestResultId: "TR2",
+			wantTypes:        []string{"application/octet-stream"},
 		},
 		{
-			name:      "zip",
-			path:      "abc/foo.tar.gz",
-			wantPath:  "abc/foo.tar.gz",
-			wantTypes: []string{"application/gzip"},
+			name:             "zip",
+			path:             "abc/foo.tar.gz",
+			testResultId:     "NO_MATCH",
+			wantPath:         "abc/foo.tar.gz",
+			wantTestResultId: "",
+			wantTypes:        []string{"application/gzip"},
 		},
 	}
 	aps := &AntsPublishService{
@@ -217,12 +227,15 @@ func TestArtifactMetadata(t *testing.T) {
 	}
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			got := aps.artifactMetadata(tc.path)
+			got := aps.artifactMetadata(tc.path, tc.testResultId)
 			if got.Name != tc.wantPath {
 				t.Errorf("Unexpected name. want %s got %s", tc.wantPath, got.Name)
 			}
 			if !slices.Contains(tc.wantTypes, got.ContentType) {
 				t.Errorf("Unexpected content type. want %s got %s", tc.wantTypes, got.ContentType)
+			}
+			if got.TestResultId != tc.wantTestResultId {
+				t.Errorf("Unexpected test resultid. want %s got %s", tc.wantTestResultId, got.TestResultId)
 			}
 		})
 	}
@@ -845,6 +858,131 @@ func TestUpdateParentWorkUnitProperties(t *testing.T) {
 			err := aps.updateParentWorkUnitProperties()
 			if tc.wantErr != (err != nil) {
 				t.Errorf("Unexpected error: %v", err)
+			}
+		})
+	}
+}
+
+func TestHandleBatchInsertResponse(t *testing.T) {
+	tests := []struct {
+		name             string
+		response         *atp.TestResultBatchInsertResponse
+		wantMap          map[string]string
+		expectedMapCount int
+	}{
+		{
+			name: "Nominal_Two_Successful_Inserts",
+			response: &atp.TestResultBatchInsertResponse{
+				TestResults: []*atp.BatchInsertEntry{
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "result_id_1",
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "com.android.TestA",
+								Method:    "testCaseOne",
+							},
+						},
+					},
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "result_id_2",
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "com.android.TestB",
+								Method:    "testCaseTwo",
+							},
+						},
+					},
+				},
+			},
+			expectedMapCount: 2,
+			wantMap: map[string]string{
+				"com.android.TestA/testCaseOne": "result_id_1",
+				"com.android.TestB/testCaseTwo": "result_id_2",
+			},
+		},
+		{
+			name: "Empty_Response",
+			response: &atp.TestResultBatchInsertResponse{
+				TestResults: nil,
+			},
+			expectedMapCount: 0,
+			wantMap:          map[string]string{},
+		},
+		{
+			name: "Results_With_Missing_IDs_Skipped",
+			response: &atp.TestResultBatchInsertResponse{
+				TestResults: []*atp.BatchInsertEntry{
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "result_id_3", // Should be mapped
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "GoodClass",
+								Method:    "goodCase",
+							},
+						},
+					},
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "", // Should be skipped (e.g., failed insert)
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "BadClass",
+								Method:    "badCase",
+							},
+						},
+					},
+				},
+			},
+			expectedMapCount: 1,
+			wantMap: map[string]string{
+				"GoodClass/goodCase": "result_id_3",
+			},
+		},
+		{
+			name: "Duplicate_Test_Result_ID_Overwrites",
+			response: &atp.TestResultBatchInsertResponse{
+				TestResults: []*atp.BatchInsertEntry{
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "first_id",
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "ConflictClass",
+								Method:    "conflictMethod",
+							},
+						},
+					},
+					{
+						TestResult: &atp.TestResult{
+							TestResultId: "second_id", // This one should overwrite 'first_id'
+							TestIdentifier: &atp.TestIdentifier{
+								TestClass: "ConflictClass",
+								Method:    "conflictMethod",
+							},
+						},
+					},
+				},
+			},
+			expectedMapCount: 1,
+			wantMap: map[string]string{
+				"ConflictClass/conflictMethod": "second_id",
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			aps := &AntsPublishService{testResultIDMap: make(map[string]string)}
+			err := aps.handleBatchInsertResponse(tt.response)
+
+			if err != nil {
+				t.Fatalf("handleBatchInsertResponse() returned an unexpected error: %v", err)
+			}
+
+			if diff := cmp.Diff(tt.wantMap, aps.testResultIDMap); diff != "" {
+				t.Errorf("Mismatch in testResultIDMap (-want +got):\n%s", diff)
+			}
+
+			if len(aps.testResultIDMap) != tt.expectedMapCount {
+				t.Errorf("Map count mismatch. Got %d entries, want %d", len(aps.testResultIDMap), tt.expectedMapCount)
 			}
 		})
 	}
