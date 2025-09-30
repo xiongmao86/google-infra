@@ -49,12 +49,17 @@ func (s *DownloadArtifactsState) Execute(ctx context.Context, log *log.Logger) (
 		}
 		log.Printf("Downloaded artifact '%s' to container at path '%s'", pi, localPath)
 		s.service.LocalArtifactPaths[pi.GetImagePath().GetPath()] = localPath
+		// If this is a whole partition image, add it to the flash map directly.
+		// Ramdisk fragments will be handled by a later state.
+		if pi.GetRamdiskName() == "" {
+			s.service.ImagesToFlash[pi.GetPartitionName()] = localPath
+		}
 	}
 	if err := s.downloadFastboot(log, cacheClient); err != nil {
 		return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("downloading fastboot executable: %w", err)
 	}
-	if err := s.downloadAVBTool(log, cacheClient); err != nil {
-		return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("downloading avbtool executable: %w", err)
+	if err := s.downloadOtaTools(log, cacheClient); err != nil {
+		return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("downloading ota tools: %w", err)
 	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
@@ -88,11 +93,9 @@ func (s *DownloadArtifactsState) downloadFastboot(log *log.Logger, cacheClient *
 	return nil
 }
 
-// downloadAVBTool downloads the avbtool binary from the Android OS build, makes it executable,
-// and saves the local path in the KernelProvisionService.
-func (s *DownloadArtifactsState) downloadAVBTool(log *log.Logger, cacheClient *cache.Client) error {
-	// `avbtool` should be included in `otatools.zip`, which should be an artifact of the same build
-	// that produced the OS image.
+// downloadOtaTools downloads otatools.zip, extracts it, and makes the tools available.
+func (s *DownloadArtifactsState) downloadOtaTools(log *log.Logger, cacheClient *cache.Client) error {
+	// `otatools.zip` should be an artifact of the same build that produced the OS image.
 	buildID, buildTarget, _, err := common.ParseAndroidPath(s.service.OSImagePath.GetPath())
 	if err != nil {
 		return fmt.Errorf("parsing AL OS image path: %w", err)
@@ -102,15 +105,37 @@ func (s *DownloadArtifactsState) downloadAVBTool(log *log.Logger, cacheClient *c
 		return fmt.Errorf("downloading otatools.zip: %w", err)
 	}
 	log.Printf("Downloaded otatools.zip to local path: %s\n", otaToolsPath)
-	extractedFile, err := extractFileFromZip(otaToolsPath, "bin/avbtool")
+
+	extractDir, err := os.MkdirTemp("", "otatools-*")
 	if err != nil {
-		return fmt.Errorf("failed to extract bin/avbtool from otatools.zip: %w", err)
+		return fmt.Errorf("failed to create temp dir for otatools extraction: %w", err)
 	}
-	log.Printf("Downloaded avbtool binary to local path: %s\n", extractedFile)
-	if err := makeExecutable(extractedFile); err != nil {
-		return fmt.Errorf("making avbtool binary executable: %w", err)
+
+	if err := extractZip(otaToolsPath, extractDir); err != nil {
+		return fmt.Errorf("failed to extract otatools.zip: %w", err)
 	}
-	s.service.AVBToolPath = extractedFile
+
+	binDir := filepath.Join(extractDir, "bin")
+	if _, err := os.Stat(binDir); os.IsNotExist(err) {
+		return fmt.Errorf("bin directory not found in extracted otatools.zip at %s", binDir)
+	}
+
+	files, err := os.ReadDir(binDir)
+	if err != nil {
+		return fmt.Errorf("failed to read bin directory %s: %w", binDir, err)
+	}
+	for _, file := range files {
+		if !file.IsDir() {
+			toolPath := filepath.Join(binDir, file.Name())
+			if err := makeExecutable(toolPath); err != nil {
+				return fmt.Errorf("making %s executable: %w", toolPath, err)
+			}
+		}
+	}
+
+	s.service.OtaToolsBinDir = binDir
+	s.service.AVBToolPath = filepath.Join(binDir, "avbtool")
+	log.Printf("Extracted otatools to %s, bin directory is at %s", extractDir, binDir)
 	return nil
 }
 
@@ -131,37 +156,47 @@ func makeExecutable(path string) error {
 	return nil
 }
 
-// extractFileFromZip searches for a specific file within a zip archive,
-// extracts it, and saves it to a new temporary file.
-// It returns the path to the extracted file.
-func extractFileFromZip(zipPath, fileToExtract string) (string, error) {
+// extractZip extracts all files from a zip archive to a specified destination directory.
+func extractZip(zipPath, destDir string) error {
 	r, err := zip.OpenReader(zipPath)
 	if err != nil {
-		return "", fmt.Errorf("failed to open zip file %s: %w", zipPath, err)
+		return fmt.Errorf("failed to open zip file %s: %w", zipPath, err)
 	}
 	defer r.Close()
 
 	for _, f := range r.File {
-		if f.Name != fileToExtract {
+		fpath := filepath.Join(destDir, f.Name)
+
+		if f.FileInfo().IsDir() {
+			os.MkdirAll(fpath, os.ModePerm)
 			continue
 		}
-		zippedFile, err := f.Open()
-		if err != nil {
-			return "", fmt.Errorf("failed to open file %s inside zip: %w", fileToExtract, err)
+
+		if err := os.MkdirAll(filepath.Dir(fpath), os.ModePerm); err != nil {
+			return err
 		}
-		defer zippedFile.Close()
-		tempFile, err := os.CreateTemp("", fmt.Sprintf("extracted-*-%s", filepath.Base(fileToExtract)))
+
+		outFile, err := os.OpenFile(fpath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, f.Mode())
 		if err != nil {
-			return "", fmt.Errorf("failed to create temporary file: %w", err)
+			return err
 		}
-		defer tempFile.Close()
-		_, err = io.Copy(tempFile, zippedFile)
+
+		rc, err := f.Open()
 		if err != nil {
-			return "", fmt.Errorf("failed to copy zip member to temporary file: %w", err)
+			outFile.Close()
+			return err
 		}
-		return tempFile.Name(), nil
+
+		_, err = io.Copy(outFile, rc)
+
+		outFile.Close()
+		rc.Close()
+
+		if err != nil {
+			return err
+		}
 	}
-	return "", fmt.Errorf("file %s not found in zip archive %s", fileToExtract, zipPath)
+	return nil
 }
 
 func (s *DownloadArtifactsState) Next() commonutils.ServiceState {

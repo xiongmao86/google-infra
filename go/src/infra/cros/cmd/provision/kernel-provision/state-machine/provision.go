@@ -10,6 +10,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
@@ -32,45 +33,33 @@ func NewKernelProvisionProvisionState(service *service.KernelProvisionService) c
 }
 
 func (s *KernelProvisionProvisionState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	for _, pi := range s.service.KPRequest.GetPartitionImages() {
-		// s.LocalArtifactPaths should have been populated during DownloadArtifactsState.
-		imagePath, ok := s.service.LocalArtifactPaths[pi.GetImagePath().GetPath()]
-		if !ok {
-			return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("no local path found for partition image %+v; only have %+v", pi, s.service.LocalArtifactPaths)
-		}
-
+	for partition, imagePath := range s.service.ImagesToFlash {
 		if err := common.CheckIfFileExists(imagePath); err != nil {
-			return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("local image file not found: %s", imagePath)
+			return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("local image file not found for partition %s: %s", partition, imagePath)
 		}
 
-		if err := s.flashPartition(ctx, log, pi, imagePath); err != nil {
-			return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("provisioning partition %s: %w", pi.GetPartitionName(), err)
+		if err := s.flashPartition(ctx, log, partition, imagePath); err != nil {
+			return nil, api.InstallResponse_STATUS_PROVISIONING_FAILED, fmt.Errorf("provisioning partition %s: %w", partition, err)
 		}
 	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
-// flashPartition provisions a single kernel partition image (or ramdisk fragment image) onto the DUT.
-func (s *KernelProvisionProvisionState) flashPartition(ctx context.Context, log *log.Logger, pi *api.KernelPrebuilts_PartitionImage, imagePath string) error {
-	var targetPartition string
-	if pi.GetRamdiskName() == "" {
-		targetPartition = pi.GetPartitionName()
-	} else {
-		targetPartition = fmt.Sprintf("%s:%s", pi.GetPartitionName(), pi.GetRamdiskName())
-	}
-
-	fastbootArgs := []string{"flash", targetPartition, imagePath}
+// flashPartition provisions a single partition image onto the DUT.
+func (s *KernelProvisionProvisionState) flashPartition(ctx context.Context, log *log.Logger, partition string, imagePath string) error {
+	fastbootArgs := []string{"flash", partition, imagePath}
+	log.Printf("Executing: fastboot %s", strings.Join(fastbootArgs, " "))
 	cmd := fastboot.CommandContext(ctx, s.service.FastbootPath, fastbootArgs, s.service.GetDUTAddress())
 	if out, err := cmd.CombinedOutput(); err != nil {
 		log.Printf("Error running fastboot with args %+v:\n%s\n", fastbootArgs, out)
-		return fmt.Errorf("error running fastboot flash for partition %s: %w", targetPartition, err)
+		return fmt.Errorf("error running fastboot flash for partition %s: %w", partition, err)
 	}
-	log.Printf("Flashed partition %s with image file %s.", targetPartition, imagePath)
+	log.Printf("Flashed partition %s with image file %s.", partition, imagePath)
 	return nil
 }
 
 func (s *KernelProvisionProvisionState) Next() commonutils.ServiceState {
-	return NewUpdateAVBMetadataState(s.service)
+	return NewExitFastbootdState(s.service)
 }
 
 func (s *KernelProvisionProvisionState) Name() string {
