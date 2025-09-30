@@ -56,6 +56,30 @@
       },
       "revId": "85dafa04d57675b3707c030639aaa3c15b1f4891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436de215_033660e8",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-09-30T23:51:08Z",
+      "side": 1,
+      "message": "arrayValue can\u0027t be nil because of the ok check on 267.\n\nIf ArrayValue is nil, GetValues will check for it.\n\n```\nfunc (x *ServodValueArray) GetValues() []*ServodValue {\n\tif x !\u003d nil {\n\t\treturn x.Values\n\t}\n\treturn nil\n}\n```\n\nTherefore, it is not nesseccary to check for nil here.",
+      "parentUuid": "265fa454_cf478d04",
+      "range": {
+        "startLine": 273,
+        "startChar": 22,
+        "endLine": 273,
+        "endChar": 32
+      },
+      "revId": "85dafa04d57675b3707c030639aaa3c15b1f4891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
