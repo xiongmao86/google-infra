@@ -68,6 +68,24 @@
       "parentUuid": "7375e9fe_12f7db85",
       "revId": "de96d8bb9b1328405bcc0014ded665cf49464e2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6cce1c_210bcc65",
+        "filename": "3pp/libksba/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-30T21:44:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119a3fa1_046cbb40",
+      "revId": "de96d8bb9b1328405bcc0014ded665cf49464e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
