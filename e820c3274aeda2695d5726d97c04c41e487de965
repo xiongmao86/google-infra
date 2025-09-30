@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa2c0546_39f039f1",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-30T18:35:28Z",
+      "side": 1,
+      "message": "can i ask to add details like:\n- need to be run only once per device. the data are stay in servo memory",
+      "parentUuid": "1ebdbe89_3f81dccf",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c07d77ad_78cc9316",
         "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_preboot_setup.go",
         "patchSetId": 3
@@ -174,6 +198,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "c07d77ad_78cc9316",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163eacc9_f09b9a03",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_preboot_setup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-09-30T18:35:28Z",
+      "side": 1,
+      "message": "is it expect to use `execute_expect_reboot` as value for set?",
+      "parentUuid": "ef149e48_144b64b9",
       "range": {
         "startLine": 19,
         "startChar": 28,
