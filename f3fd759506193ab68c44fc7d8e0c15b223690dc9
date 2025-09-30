@@ -22,6 +22,30 @@
       },
       "revId": "f3fd759506193ab68c44fc7d8e0c15b223690dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789cd80a_461e579a",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-09-30T08:52:17Z",
+      "side": 1,
+      "message": "Actually, we have this `callServodRetry(ctx, log, \"power_state\", \"reset\", s.params)` in flash state.",
+      "parentUuid": "9a46a6bf_3ccce126",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 70
+      },
+      "revId": "f3fd759506193ab68c44fc7d8e0c15b223690dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
