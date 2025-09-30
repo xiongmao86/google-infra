@@ -29,15 +29,11 @@ make install
 
 # Install a gpg-error-config script that is relocatable.
 # This thing works by computing the "prefix" relative to where it is installed.
-# 
+#
 # Note that we are intentionally modifying gpg-error-config in the source tree
 # before installing it in the destination ($PREFIX).
 # This is to avoid weird permission errors when you try to copy or move files
 # around in the destination.
-if test -e "$prefix/bin/gpg-error-config"; then
-  printf '%s\n' "gpg-error-config already exists in \$PREFIX! ($PREFIX) please update the build script" 1>&2
-  exit 10
-fi
 cat src/gpg-error-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/gpg-error-config.NEW
 rm src/gpg-error-config
 mv src/gpg-error-config.NEW src/gpg-error-config
