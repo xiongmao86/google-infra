@@ -28,3 +28,8 @@ sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}"
 make -j"$(nproc || echo 3)"
 make install
+
+cat src/libgcrypt-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/libgcrypt-config.NEW
+rm src/libgcrypt-config
+mv src/libgcrypt-config.NEW src/libgcrypt-config
+install -c -m 755 src/libgcrypt-config "$PREFIX"/bin
