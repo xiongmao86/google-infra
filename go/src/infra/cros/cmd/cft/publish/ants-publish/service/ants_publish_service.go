@@ -59,6 +59,8 @@ type AntsPublishService struct {
 	results   []*api.CrosTestResponse_GivenTestResult
 	service   *androidlib.Service
 	buildInfo *atp.BuildDescriptor
+	// Map of test name to test result id
+	testResultIDMap map[string]string
 }
 
 // NewAntsPublishService creates a new publish service to interact with Ants.
@@ -89,10 +91,11 @@ func NewAntsPublishService(ctx context.Context, req *api.PublishRequest) (*AntsP
 	}
 
 	return &AntsPublishService{
-		metadata:  m,
-		results:   req.GetTestResponse().GetGivenTestResults(),
-		service:   s,
-		buildInfo: buildInfo,
+		metadata:        m,
+		results:         req.GetTestResponse().GetGivenTestResults(),
+		service:         s,
+		buildInfo:       buildInfo,
+		testResultIDMap: make(map[string]string),
 	}, nil
 }
 
@@ -254,6 +257,23 @@ func (aps *AntsPublishService) antsResult(result *api.TestCaseResult, props []*a
 	}
 }
 
+func (aps *AntsPublishService) handleBatchInsertResponse(
+	resp *atp.TestResultBatchInsertResponse,
+) error {
+	if len(resp.TestResults) > 0 {
+		for _, entry := range resp.TestResults {
+			if resultID := entry.TestResult.TestResultId; resultID != "" {
+				testID := entry.TestResult.TestIdentifier
+
+				// Construct the map key: Class/Method
+				key := fmt.Sprintf("%s/%s", testID.TestClass, testID.Method)
+				aps.testResultIDMap[key] = resultID
+			}
+		}
+	}
+	return nil
+}
+
 func (aps *AntsPublishService) uploadResults(ctx context.Context, entries []*atp.BatchInsertEntry, chunkSize int) error {
 	start := time.Now()
 	defer timeTrack(start, "upload test results")
@@ -268,6 +288,8 @@ func (aps *AntsPublishService) uploadResults(ctx context.Context, entries []*atp
 	}
 
 	g, ctx := errgroup.WithContext(ctx)
+	var mu sync.Mutex
+
 	for i, chunk := range chunks {
 		request := &atp.TestResultBatchInsertRequest{
 			TestResults:     chunk,
@@ -284,11 +306,17 @@ func (aps *AntsPublishService) uploadResults(ctx context.Context, entries []*atp
 					log.Printf("Response code: %v \n InsertErrors: %v", resp.ServerResponse, resp.InsertErrors)
 				}
 
+				mu.Lock()
+				defer mu.Unlock()
+				aps.handleBatchInsertResponse(resp)
 				return err
 			})
 		} else {
 			log.Printf("Non-Prod env. Making requests one by one so as to not overload the android service.")
-			_, err := aps.service.TestResultService.BatchInsert(ctx, aps.metadata.AntsInvocationId, request)
+			resp, err := aps.service.TestResultService.BatchInsert(ctx, aps.metadata.AntsInvocationId, request)
+			mu.Lock()
+			aps.handleBatchInsertResponse(resp)
+			mu.Unlock()
 			if err != nil {
 				return err
 			}
@@ -467,6 +495,7 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 	if shouldSkipTradefedPaths {
 		log.Printf("TF Plugin is enabled, will skip paths containing %s", skipPathFragment)
 	}
+	testIDCache := make(map[string]string)
 
 	return filepath.Walk(artifactsDir, func(path string, info fs.FileInfo, err error) error {
 		if err != nil {
@@ -495,7 +524,32 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 			return nil
 		}
 
-		artifactMetadata, err := aps.uploadArtifact(path)
+		var testResultId = ""
+		relativePath := strings.TrimPrefix(path, artifactsDir)
+		parts := strings.SplitN(relativePath, "LocalTestBed/", 2)
+
+		if len(parts) == 2 {
+			pathAfterTestBed := parts[1]
+			dirPath := filepath.Dir(pathAfterTestBed)
+			if cachedId, ok := testIDCache[dirPath]; ok {
+				testResultId = cachedId
+			} else {
+				for pathFragment, resultId := range aps.testResultIDMap {
+					if strings.Contains(dirPath, pathFragment) {
+						testResultId = resultId
+						testIDCache[dirPath] = resultId
+						break
+					}
+				}
+				if testIDCache[dirPath] == "" {
+					testIDCache[dirPath] = "NO_MATCH"
+				} else {
+					log.Printf("Artifact: %s is associated with test result id: %s", path, testResultId)
+				}
+			}
+		}
+
+		artifactMetadata, err := aps.uploadArtifact(path, testResultId)
 		if err != nil {
 			log.Printf("Cannot open file: %s due to error: %q. Skipping upload", path, err)
 		} else {
@@ -505,18 +559,18 @@ func (aps *AntsPublishService) UploadArtifacts(ctx context.Context) error {
 	})
 }
 
-func (aps *AntsPublishService) uploadArtifact(path string) (*atp.BuildArtifactMetadata, error) {
+func (aps *AntsPublishService) uploadArtifact(path string, testResultId string) (*atp.BuildArtifactMetadata, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
 
-	am := aps.artifactMetadata(path)
+	am := aps.artifactMetadata(path, testResultId)
 	return aps.service.TestArtifactsService.Update(am.Name, f, am)
 }
 
-func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactMetadata {
+func (aps *AntsPublishService) artifactMetadata(path string, testResultId string) *atp.BuildArtifactMetadata {
 	// Retrieve content type based on mapping in tradefed tests
 	contentType := contentType(path)
 	artName := strings.TrimPrefix(path, artifactsDir)
@@ -525,14 +579,19 @@ func (aps *AntsPublishService) artifactMetadata(path string) *atp.BuildArtifactM
 	if strings.HasSuffix(artName, logFileSuffix) {
 		artName = strings.ReplaceAll(artName, "/", "_")
 	}
-
-	return &atp.BuildArtifactMetadata{
+	metadata := &atp.BuildArtifactMetadata{
 		Name:         artName,
 		InvocationId: aps.metadata.AntsInvocationId,
 		WorkUnitId:   aps.metadata.ParentWorkUnitId,
 		ContentType:  contentType,
 		ArtifactType: artifactType(path),
 	}
+
+	if testResultId != "" && testResultId != "NO_MATCH" {
+		metadata.TestResultId = testResultId
+	}
+
+	return metadata
 }
 
 // contentType gets the content type for the given file
