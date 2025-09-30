@@ -22,6 +22,30 @@
       },
       "revId": "971cd22d6db8c57688bacc9fac7218e5b988fe9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0283fc9a_4a3da70e",
+        "filename": "3pp/libgpg-error/install.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-30T20:25:18Z",
+      "side": 1,
+      "message": "Done. I blame Emacs. I switched to it three days ago and I literally can\u0027t see trailing whitespace anymore.",
+      "parentUuid": "23b305ba_f95c9e67",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "971cd22d6db8c57688bacc9fac7218e5b988fe9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
