@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebdbe89_3f81dccf",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-09-30T17:49:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "059c3f11_ce976032",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c07d77ad_78cc9316",
@@ -126,6 +150,30 @@
       "writtenOn": "2025-09-30T11:36:20Z",
       "side": 1,
       "message": "Only such invocation will work:\n``` dut-control -- servo_pre_boot_settings:execute_expect_reboot```",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef149e48_144b64b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_preboot_setup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-09-30T17:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c07d77ad_78cc9316",
       "range": {
         "startLine": 19,
         "startChar": 28,
