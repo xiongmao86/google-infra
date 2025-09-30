@@ -72,5 +72,6 @@ func formatTags(tags []string) (tagList []*api.TestCase_Tag) {
 func createExtraInfo(testInfo TestInfo) map[string]string {
 	extraInfo := make(map[string]string)
 	extraInfo["executable_name"] = testInfo.ExtraInfo.ExecutableName
+	extraInfo["module_name"] = testInfo.ExtraInfo.ModuleName
 	return extraInfo
 }
