@@ -20,6 +20,8 @@ from recipe_engine import recipe_api
 from recipe_engine.recipe_api import Property
 
 DEPS = [
+    'recipe_engine/cipd',
+    'recipe_engine/context',
     'recipe_engine/file',
     'recipe_engine/json',
     'recipe_engine/path',
@@ -53,6 +55,15 @@ PROPERTIES = {
 def RunSteps(api, service_account_email, secret_manager_project, secret_name,
              threshold_days, max_keys):
   """Checks and rotates the service account key if needed."""
+
+  def ensure_gcloud():
+    """Ensures gcloud is installed and returns the path to its bin directory."""
+    gcloud_path = api.path.cache_dir.joinpath('builder', 'gcloudsdk')
+    ensure_file = api.cipd.EnsureFile()
+    ensure_file.add_package('infra/3pp/tools/gcloud/${platform}',
+                            'version:2@463.0.0.chromium.4')
+    api.cipd.ensure(gcloud_path, ensure_file)
+    return gcloud_path
 
   def fetch_secret():
     """Fetches the latest secret version."""
@@ -230,31 +241,33 @@ def RunSteps(api, service_account_email, secret_manager_project, secret_name,
       finally:
         api.file.remove('remove temp key', temp_key_file)
 
-  if not check_rotation_needed():
+  gcloud_path = ensure_gcloud()
+  with api.context(env_prefixes={'PATH': [gcloud_path.joinpath('bin')]}):
+    if not check_rotation_needed():
+      api.step(
+          'result', cmd=None).presentation.step_text = (
+              'Key in Secret Manager is still valid. No rotation needed.')
+      return
+
+    key_count = count_keys()
     api.step(
-        'result', cmd=None).presentation.step_text = (
-            'Key in Secret Manager is still valid. No rotation needed.')
-    return
+        'key count result',
+        cmd=None).presentation.step_text = f'Current key count: {key_count}'
 
-  key_count = count_keys()
-  api.step(
-      'key count result',
-      cmd=None).presentation.step_text = f'Current key count: {key_count}'
+    if key_count >= max_keys:
+      delete_oldest_key()
 
-  if key_count > max_keys:  # Max number is 10.
-    delete_oldest_key()
+    new_key_id = create_and_upload_key()
 
-  new_key_id = create_and_upload_key()
-
-  if new_key_id:
-    new_expiration = get_key_expiration(
-        new_key_id, step_name='get new key expiration')
-    summary = (f'Service account key rotated.\n'
-               f'New Key ID: {new_key_id}\n'
-               f'New Expiration: {new_expiration}')
-    api.step('rotation complete', cmd=None).presentation.step_text = summary
-  else:
-    raise api.step.StepFailure('Failed to create and upload new key.')
+    if new_key_id:
+      new_expiration = get_key_expiration(
+          new_key_id, step_name='get new key expiration')
+      summary = (f'Service account key rotated.\n'
+                 f'New Key ID: {new_key_id}\n'
+                 f'New Expiration: {new_expiration}')
+      api.step('rotation complete', cmd=None).presentation.step_text = summary
+    else:
+      raise api.step.StepFailure('Failed to create and upload new key.')
 
 
 def GenTests(api):
