@@ -16,6 +16,24 @@
       "message": "It seems odd that you have to manually edit the built configs in order to install it the second  time. Add some justification for doing this in the commit message. Is there any reason that it couldn\u0027t be built again with the new prefix?",
       "revId": "da2359694a9987ac09cbf2e6a37dca21543b97f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cb9e9c_1773e62d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-09-30T22:40:05Z",
+      "side": 1,
+      "message": "The right way to do this is to update `[[name-of-library]]-config.in`, but if I do that, I want to do it the same way in all 3pp packages.\n\nThe 3pp packages don\u0027t really have a lot of consistency right now. Some of them remove the `.pc` files some of them don\u0027t. Some have an extensive patch series, some don\u0027t.\n\n---------------------------\n\nThe solution that we discussed in person, going in and modifying stuff in the deps directory during a build is, I think, worse than modifying the package that the installation script produces. We\u0027re trying to build a package that can be mounted into the file system at a not-previously-known location on another machine with the same OS and architecture, and that requires messing with the build system a bit. There\u0027s a possibility that it will also require patching the source itself.",
+      "parentUuid": "06117762_789bac3f",
+      "revId": "da2359694a9987ac09cbf2e6a37dca21543b97f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
