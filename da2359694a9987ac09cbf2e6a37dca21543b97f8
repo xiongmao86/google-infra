@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06117762_789bac3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-09-30T21:10:59Z",
+      "side": 1,
+      "message": "It seems odd that you have to manually edit the built configs in order to install it the second  time. Add some justification for doing this in the commit message. Is there any reason that it couldn\u0027t be built again with the new prefix?",
+      "revId": "da2359694a9987ac09cbf2e6a37dca21543b97f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
