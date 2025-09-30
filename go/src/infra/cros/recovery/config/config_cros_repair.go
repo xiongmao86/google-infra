@@ -3314,6 +3314,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Mark as ChromeOS based",
+				"Flex: Perform AMT health check",
 				"Flex: Is BIOS version supported",
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
@@ -5413,6 +5414,37 @@ func crosRepairActions() map[string]*Action {
 			ExecName:      "cros_flex_check_bios_version",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_ALWAYS_RUN,
+		},
+		"Flex: Perform AMT health check": {
+			Docs: []string{
+				"Make sure that the AMT manager state is properly set.",
+			},
+			Dependencies: []string{
+				"Flex: Set AMT state to BROKEN",
+				"Flex: Intel AMT is working",
+				"Flex: Set AMT state to WORKING",
+			},
+			ExecName:      "sample_pass",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Flex: Intel AMT is working": {
+			ExecName:      "cros_flex_amt_is_healthy",
+			ExecTimeout:   &durationpb.Duration{Seconds: 15},
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Flex: Set AMT state to BROKEN": {
+			ExecName: "cros_flex_set_amt_manager_state",
+			ExecExtraArgs: []string{
+				"state:BROKEN",
+			},
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Flex: Set AMT state to WORKING": {
+			ExecName: "cros_flex_set_amt_manager_state",
+			ExecExtraArgs: []string{
+				"state:WORKING",
+			},
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
 		"FPMCU is working": {
 			Docs: []string{

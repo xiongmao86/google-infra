@@ -2925,6 +2925,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -3493,6 +3498,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -4780,6 +4790,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -5242,6 +5257,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -5723,6 +5743,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -6159,6 +6184,11 @@ plans:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                  dependencies:
+                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                   conditions:
@@ -6955,6 +6985,11 @@ plans:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                  dependencies:
+                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                   conditions:
@@ -7447,6 +7482,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -7896,6 +7936,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -8345,6 +8390,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -8794,6 +8844,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -9261,6 +9316,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -9723,6 +9783,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -10371,6 +10436,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -11595,6 +11665,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -12240,6 +12315,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -13042,6 +13122,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -13505,6 +13590,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -14060,6 +14150,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:
@@ -14734,6 +14829,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -15518,6 +15618,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -16807,6 +16912,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -17642,6 +17752,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -18651,6 +18766,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -19119,6 +19239,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -19587,6 +19712,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -20065,6 +20195,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -20543,6 +20678,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -21024,6 +21164,11 @@ plans:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                       conditions:
@@ -21503,6 +21648,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -21980,6 +22130,11 @@ plans:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                       conditions:
@@ -22456,6 +22611,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -22909,6 +23069,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -23380,6 +23545,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -23833,6 +24003,11 @@ plans:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                       conditions:
@@ -24307,6 +24482,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -24764,6 +24944,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -25213,6 +25398,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -25666,6 +25856,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -26136,6 +26331,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -26883,6 +27083,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -27693,6 +27898,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -28171,6 +28381,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -29174,6 +29389,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -29633,6 +29853,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -30556,6 +30781,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -31061,6 +31291,11 @@ plans:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                        - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                            - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                            - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                         - name: Servo USB-Key needs to be reflashed ('sample_pass')
                           conditions:
@@ -31628,6 +31863,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -32085,6 +32325,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -32534,6 +32779,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -32983,6 +33233,11 @@ plans:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                            - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                             - name: Servo USB-Key needs to be reflashed ('sample_pass')
                               conditions:
@@ -33432,6 +33687,11 @@ plans:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                                - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                                    - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                                    - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                                 - name: Servo USB-Key needs to be reflashed ('sample_pass')
                                   conditions:
@@ -34780,6 +35040,11 @@ plans:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
+                    - name: 'Flex: Perform AMT health check (''sample_pass'')'
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN (''cros_flex_set_amt_manager_state'')'
+                        - name: 'Flex: Intel AMT is working (''cros_flex_amt_is_healthy'') (time:''15s'')'
+                        - name: 'Flex: Set AMT state to WORKING (''cros_flex_set_amt_manager_state'')'
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
                     - name: Servo USB-Key needs to be reflashed ('sample_pass')
                       conditions:

@@ -8922,6 +8922,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -10861,6 +10876,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -15125,6 +15155,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -16696,6 +16741,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -18318,6 +18378,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -19767,6 +19842,21 @@ plans:
                   exec_name: cros_set_as_chrome_based
                   docs:
                     - Mark DUT as Chrome based.
+                - name: 'Flex: Perform AMT health check'
+                  exec_name: sample_pass
+                  docs:
+                    - Make sure that the AMT manager state is properly set.
+                  dependencies:
+                    - name: 'Flex: Set AMT state to BROKEN'
+                      exec_name: cros_flex_set_amt_manager_state
+                      exec_args:
+                        - state:BROKEN
+                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                      exec_name: cros_flex_amt_is_healthy
+                    - name: 'Flex: Set AMT state to WORKING'
+                      exec_name: cros_flex_set_amt_manager_state
+                      exec_args:
+                        - state:WORKING
                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                   exec_name: cros_flex_check_bios_version
                   docs:
@@ -22416,6 +22506,21 @@ plans:
                   exec_name: cros_set_as_chrome_based
                   docs:
                     - Mark DUT as Chrome based.
+                - name: 'Flex: Perform AMT health check'
+                  exec_name: sample_pass
+                  docs:
+                    - Make sure that the AMT manager state is properly set.
+                  dependencies:
+                    - name: 'Flex: Set AMT state to BROKEN'
+                      exec_name: cros_flex_set_amt_manager_state
+                      exec_args:
+                        - state:BROKEN
+                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                      exec_name: cros_flex_amt_is_healthy
+                    - name: 'Flex: Set AMT state to WORKING'
+                      exec_name: cros_flex_set_amt_manager_state
+                      exec_args:
+                        - state:WORKING
                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                   exec_name: cros_flex_check_bios_version
                   docs:
@@ -24104,6 +24209,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -25637,6 +25757,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -27170,6 +27305,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -28703,6 +28853,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -30333,6 +30498,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -31919,6 +32099,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -34139,6 +34334,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -38389,6 +38599,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -40590,6 +40815,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -43318,6 +43558,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -44891,6 +45146,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -46796,6 +47066,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
@@ -49094,6 +49379,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -51780,6 +52080,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -56231,6 +56546,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -59118,6 +59448,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -62616,6 +62961,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -64197,6 +64557,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -65779,6 +66154,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -67390,6 +67780,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -68999,6 +69404,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -70621,6 +71041,21 @@ plans:
                                       exec_name: cros_set_as_chrome_based
                                       docs:
                                         - Mark DUT as Chrome based.
+                                    - name: 'Flex: Perform AMT health check'
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Make sure that the AMT manager state is properly set.
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:BROKEN
+                                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                          exec_name: cros_flex_amt_is_healthy
+                                        - name: 'Flex: Set AMT state to WORKING'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:WORKING
                                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                       exec_name: cros_flex_check_bios_version
                                       docs:
@@ -72232,6 +72667,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -73839,6 +74289,21 @@ plans:
                                       exec_name: cros_set_as_chrome_based
                                       docs:
                                         - Mark DUT as Chrome based.
+                                    - name: 'Flex: Perform AMT health check'
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Make sure that the AMT manager state is properly set.
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:BROKEN
+                                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                          exec_name: cros_flex_amt_is_healthy
+                                        - name: 'Flex: Set AMT state to WORKING'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:WORKING
                                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                       exec_name: cros_flex_check_bios_version
                                       docs:
@@ -75447,6 +75912,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -76992,6 +77472,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -78586,6 +79081,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -80131,6 +80641,21 @@ plans:
                                       exec_name: cros_set_as_chrome_based
                                       docs:
                                         - Mark DUT as Chrome based.
+                                    - name: 'Flex: Perform AMT health check'
+                                      exec_name: sample_pass
+                                      docs:
+                                        - Make sure that the AMT manager state is properly set.
+                                      dependencies:
+                                        - name: 'Flex: Set AMT state to BROKEN'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:BROKEN
+                                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                          exec_name: cros_flex_amt_is_healthy
+                                        - name: 'Flex: Set AMT state to WORKING'
+                                          exec_name: cros_flex_set_amt_manager_state
+                                          exec_args:
+                                            - state:WORKING
                                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                       exec_name: cros_flex_check_bios_version
                                       docs:
@@ -81732,6 +82257,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -83300,6 +83840,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -84838,6 +85393,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -86386,6 +86956,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -88022,6 +88607,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -90584,6 +91184,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -93368,6 +93983,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -94980,6 +95610,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -98465,6 +99110,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -100030,6 +100690,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -103283,6 +103958,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -105024,6 +105714,21 @@ plans:
                           exec_name: cros_set_as_chrome_based
                           docs:
                             - Mark DUT as Chrome based.
+                        - name: 'Flex: Perform AMT health check'
+                          exec_name: sample_pass
+                          docs:
+                            - Make sure that the AMT manager state is properly set.
+                          dependencies:
+                            - name: 'Flex: Set AMT state to BROKEN'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:BROKEN
+                            - name: 'Flex: Intel AMT is working (time:''15s'')'
+                              exec_name: cros_flex_amt_is_healthy
+                            - name: 'Flex: Set AMT state to WORKING'
+                              exec_name: cros_flex_set_amt_manager_state
+                              exec_args:
+                                - state:WORKING
                         - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                           exec_name: cros_flex_check_bios_version
                           docs:
@@ -106975,6 +107680,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -108538,6 +109258,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -110071,6 +110806,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -111604,6 +112354,21 @@ plans:
                               exec_name: cros_set_as_chrome_based
                               docs:
                                 - Mark DUT as Chrome based.
+                            - name: 'Flex: Perform AMT health check'
+                              exec_name: sample_pass
+                              docs:
+                                - Make sure that the AMT manager state is properly set.
+                              dependencies:
+                                - name: 'Flex: Set AMT state to BROKEN'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:BROKEN
+                                - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                  exec_name: cros_flex_amt_is_healthy
+                                - name: 'Flex: Set AMT state to WORKING'
+                                  exec_name: cros_flex_set_amt_manager_state
+                                  exec_args:
+                                    - state:WORKING
                             - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                               exec_name: cros_flex_check_bios_version
                               docs:
@@ -113137,6 +113902,21 @@ plans:
                                   exec_name: cros_set_as_chrome_based
                                   docs:
                                     - Mark DUT as Chrome based.
+                                - name: 'Flex: Perform AMT health check'
+                                  exec_name: sample_pass
+                                  docs:
+                                    - Make sure that the AMT manager state is properly set.
+                                  dependencies:
+                                    - name: 'Flex: Set AMT state to BROKEN'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:BROKEN
+                                    - name: 'Flex: Intel AMT is working (time:''15s'')'
+                                      exec_name: cros_flex_amt_is_healthy
+                                    - name: 'Flex: Set AMT state to WORKING'
+                                      exec_name: cros_flex_set_amt_manager_state
+                                      exec_args:
+                                        - state:WORKING
                                 - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                                   exec_name: cros_flex_check_bios_version
                                   docs:
@@ -117726,6 +118506,21 @@ plans:
                       exec_name: cros_set_as_chrome_based
                       docs:
                         - Mark DUT as Chrome based.
+                    - name: 'Flex: Perform AMT health check'
+                      exec_name: sample_pass
+                      docs:
+                        - Make sure that the AMT manager state is properly set.
+                      dependencies:
+                        - name: 'Flex: Set AMT state to BROKEN'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:BROKEN
+                        - name: 'Flex: Intel AMT is working (time:''15s'')'
+                          exec_name: cros_flex_amt_is_healthy
+                        - name: 'Flex: Set AMT state to WORKING'
+                          exec_name: cros_flex_set_amt_manager_state
+                          exec_args:
+                            - state:WORKING
                     - name: 'Flex: Is BIOS version supported (ALWAYS_RUN)'
                       exec_name: cros_flex_check_bios_version
                       docs:
