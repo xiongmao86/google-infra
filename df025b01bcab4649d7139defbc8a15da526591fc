@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99b6973_28969b2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-30T20:05:16Z",
+      "side": 1,
+      "message": "Friendly ping! Or let me know if you\u0027d prefer a revert of https://crrev.com/c/6978970 and a combined CL.",
+      "revId": "df025b01bcab4649d7139defbc8a15da526591fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
