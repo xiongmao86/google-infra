@@ -1846,7 +1846,7 @@ It is configured by the following properties:
 &mdash; **def [RunSteps](/recipes/recipes/fleet/promoter.py#81)(api, promoter_name, services, image_name_template, channels_path_template, chromium_link_template, commit_message_title):**
 ### *recipes* / [fleet/rotate\_service\_account\_key](/recipes/recipes/fleet/rotate_service_account_key.py)
 
-[DEPS](/recipes/recipes/fleet/rotate_service_account_key.py#22): [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
+[DEPS](/recipes/recipes/fleet/rotate_service_account_key.py#22): [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time]
 
 
 Recipe to check and rotate a Google Cloud service account key.
@@ -1859,7 +1859,7 @@ to stay under the limit, and secret creation if needed.
 If the current key is valid for longer than the specified threshold, this
 recipe is a no-op.
 
-&mdash; **def [RunSteps](/recipes/recipes/fleet/rotate_service_account_key.py#53)(api, service_account_email, secret_manager_project, secret_name, threshold_days, max_keys):**
+&mdash; **def [RunSteps](/recipes/recipes/fleet/rotate_service_account_key.py#55)(api, service_account_email, secret_manager_project, secret_name, threshold_days, max_keys):**
 
 Checks and rotates the service account key if needed.
 ### *recipes* / [fleet:examples/full](/recipes/recipe_modules/fleet/examples/full.py)
