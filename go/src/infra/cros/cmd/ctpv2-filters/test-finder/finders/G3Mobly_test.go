@@ -6,6 +6,7 @@
 package finders
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"testing"
@@ -16,27 +17,43 @@ import (
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/test-finder/common"
 )
 
-// intentionally commented out. Useful for debugging E2E on real artifacts, but not suited for a real unittest.
-// func TestFoo(t *testing.T) {
-// 	te, err := getSourceData(context.Background(), "mobly_priv_artifacts/out")
-// 	fmt.Println(err)
+func TestTranslateG3SrcToMetadata(t *testing.T) {
+	testInfo := TestInfo{
+		Name: "fakeTest1",
+		Tags: []string{"suite:billy_demo"},
+		ExtraInfo: ExtraInfo{
+			ExecutableName: "fake_executable",
+			ModuleName:     "fake_module",
+		},
+	}
+	src, err := json.Marshal([]TestInfo{testInfo})
+	if err != nil {
+		t.Fatalf("failed to marshal test info: %v", err)
+	}
 
-// 	metadata := translateSrcToMetadata(te)
-// 	// fmt.Println(metadata)
+	metadata, err := TranslateG3SrcToMetadata([][]byte{src})
+	if err != nil {
+		t.Fatalf("failed to translate metadata: %v", err)
+	}
 
-// 	internalTestPlan := &api.InternalTestplan{
-// 		SuiteInfo: common.GenerateSuiteInfo(),
-// 	}
-// 	tests, err := matchTests(metadata, internalTestPlan)
-// 	if err != nil {
-// 		fmt.Println(err)
-// 	}
-// 	fmt.Println(tests)
+	if len(metadata) != 1 {
+		t.Fatalf("expected 1 test case metadata, got %d", len(metadata))
+	}
 
-// 	t.Fatalf("intentionalFail")
+	tc := metadata[0]
+	if tc.GetTestCase().GetName() != "fakeTest1" {
+		t.Errorf("expected test case name 'fakeTest1', got '%s'", tc.GetTestCase().GetName())
+	}
 
-// 	return
-// }
+	extraInfo := tc.GetTestCaseInfo().GetExtraInfo()
+	if extraInfo["module_name"] != "fake_module" {
+		t.Errorf("expected module_name 'fake_module', got '%s'", extraInfo["module_name"])
+	}
+	if extraInfo["executable_name"] != "fake_executable" {
+		t.Errorf("expected executable_name 'fake_executable', got '%s'", extraInfo["executable_name"])
+	}
+}
+
 
 func TestSuiteFromTestplan(t *testing.T) {
 	internalTestPlan := &api.InternalTestplan{
