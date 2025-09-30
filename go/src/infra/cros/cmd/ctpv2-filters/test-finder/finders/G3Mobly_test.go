@@ -6,6 +6,7 @@
 package finders
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"testing"
@@ -60,4 +61,41 @@ func TestSuiteFromTestplan(t *testing.T) {
 		t.Fatalf("wrong test matched")
 	}
 
+}
+
+func TestTranslateG3SrcToMetadata(t *testing.T) {
+	testInfo := TestInfo{
+		Name: "fakeTest1",
+		Tags: []string{"suite:billy_demo"},
+		ExtraInfo: ExtraInfo{
+			ExecutableName: "fake_executable",
+			ModuleName:     "fake_module",
+		},
+	}
+	src, err := json.Marshal([]TestInfo{testInfo})
+	if err != nil {
+		t.Fatalf("failed to marshal test info: %v", err)
+	}
+
+	metadata, err := TranslateG3SrcToMetadata([][]byte{src})
+	if err != nil {
+		t.Fatalf("failed to translate metadata: %v", err)
+	}
+
+	if len(metadata) != 1 {
+		t.Fatalf("expected 1 test case metadata, got %d", len(metadata))
+	}
+
+	tc := metadata[0]
+	if tc.GetTestCase().GetName() != "fakeTest1" {
+		t.Errorf("expected test case name 'fakeTest1', got '%s'", tc.GetTestCase().GetName())
+	}
+
+	extraInfo := tc.GetTestCaseInfo().GetExtraInfo()
+	if extraInfo["module_name"] != "fake_module" {
+		t.Errorf("expected module_name 'fake_module', got '%s'", extraInfo["module_name"])
+	}
+	if extraInfo["executable_name"] != "fake_executable" {
+		t.Errorf("expected executable_name 'fake_executable', got '%s'", extraInfo["executable_name"])
+	}
 }
