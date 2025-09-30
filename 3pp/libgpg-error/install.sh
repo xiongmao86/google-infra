@@ -34,10 +34,6 @@ make install
 # before installing it in the destination ($PREFIX).
 # This is to avoid weird permission errors when you try to copy or move files
 # around in the destination.
-if test -e "$prefix/bin/gpg-error-config"; then
-  printf '%s\n' "gpg-error-config already exists in \$PREFIX! ($PREFIX) please update the build script" 1>&2
-  exit 10
-fi
 cat src/gpg-error-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > src/gpg-error-config.NEW
 rm src/gpg-error-config
 mv src/gpg-error-config.NEW src/gpg-error-config
