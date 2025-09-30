@@ -68,8 +68,26 @@ func flexCheckBIOSVersionExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// flexSetAMTManagerStateExec sets the state of AMTManager to the value passed in
+// the action arguments.
+func flexSetAMTManagerStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	args := info.GetActionArgs(ctx)
+	newState := strings.ToUpper(args.AsString(ctx, "state", ""))
+	if newState == "" {
+		return errors.Reason("flex set amt_manager state: state is not provided").Err()
+	}
+	return info.FlexAMTSetState(ctx, newState)
+}
+
+// flexAMTGealthCheckExec checks if we can retrieve the power state.
+func flexAMTHealthCheckExec(ctx context.Context, info *execs.ExecInfo) error {
+	return info.FlexAMTHealthCheck(ctx)
+}
+
 func init() {
 	execs.Register("cros_flex_amt_known", flexAMTKnownExec)
 	execs.Register("cros_flex_set_amt_power_state", flexSetAMTPowerStateExec)
 	execs.Register("cros_flex_check_bios_version", flexCheckBIOSVersionExec)
+	execs.Register("cros_flex_set_amt_manager_state", flexSetAMTManagerStateExec)
+	execs.Register("cros_flex_amt_is_healthy", flexAMTHealthCheckExec)
 }
