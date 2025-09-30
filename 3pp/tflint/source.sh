@@ -7,11 +7,9 @@ set -e
 set -x
 set -o pipefail
 
-# Get latest release tag through github API
+# Get latest release tag following GitHub redirect
 github_latest_release() {
-  curl --silent "https://api.github.com/repos/$1/releases/latest" |
-    grep '"tag_name":' |
-    sed -E 's/.*"([^"]+)".*/\1/'
+  basename "$(curl --silent --location --head -o /dev/null -w '%{url_effective}' "https://github.com/$1/releases/latest")"
 }
 
 CMD="$1"
