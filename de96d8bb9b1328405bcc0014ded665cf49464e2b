@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b0e22f_d19d24a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-30T20:58:04Z",
+      "side": 1,
+      "message": "I don\u0027t have enough context",
+      "revId": "de96d8bb9b1328405bcc0014ded665cf49464e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119a3fa1_046cbb40",
+        "filename": "3pp/libksba/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-30T20:58:04Z",
+      "side": 1,
+      "message": "Please add a comment explaining this stanza.",
+      "revId": "de96d8bb9b1328405bcc0014ded665cf49464e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7375e9fe_12f7db85",
+        "filename": "3pp/libksba/install.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-09-30T20:58:04Z",
+      "side": 1,
+      "message": "Is `ksba-config` a bash script?",
+      "revId": "de96d8bb9b1328405bcc0014ded665cf49464e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
