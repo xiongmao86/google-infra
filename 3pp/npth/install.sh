@@ -26,3 +26,8 @@ sh autogen.sh
 ./configure "${_CONFIG_ARGS[@]}"
 make -j"$(nproc || echo 3)"
 make install
+
+cat ./npth-config | awk '/^prefix=/ { print "prefix=$(cd -P \"$(dirname -- \"$0\")\" && cd .. && pwd -P)"; next } 1 { print }' > ./npth-config.NEW
+rm ./npth-config
+mv ./npth-config.NEW ./npth-config
+install -c -m 755 ./npth-config "$PREFIX"/bin
