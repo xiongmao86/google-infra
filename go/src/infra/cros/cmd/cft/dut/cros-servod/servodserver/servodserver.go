@@ -79,7 +79,7 @@ func NewServodService(ctx context.Context, logger *log.Logger, commandexecutor c
 // inside the container if servod is containerized. Otherwise, it simply
 // starts the servod daemon.
 func (s *ServodService) StartServod(ctx context.Context, req *api.StartServodRequest) (*longrunning.Operation, error) {
-	s.logger.Printf("Received api.StartServodRequest: %#v\n", req)
+	s.logger.Printf("Received api.StartServodRequest: %s", req.String())
 	op := s.manager.NewOperation()
 
 	a := model.CliArgs{
@@ -119,7 +119,7 @@ func (s *ServodService) StartServod(ctx context.Context, req *api.StartServodReq
 // servod Docker container if servod is containerized. Otherwise, it simply
 // stops the servod daemon.
 func (s *ServodService) StopServod(ctx context.Context, req *api.StopServodRequest) (*longrunning.Operation, error) {
-	s.logger.Printf("Received api.StopServodRequest: %#v\n", req)
+	s.logger.Printf("Received api.StopServodRequest: %s", req.String())
 	op := s.manager.NewOperation()
 
 	a := model.CliArgs{
@@ -156,7 +156,7 @@ func (s *ServodService) StopServod(ctx context.Context, req *api.StopServodReque
 // Otherwise, it executes the command directly inside the host that the servo
 // is physically connected to.
 func (s *ServodService) ExecCmd(ctx context.Context, req *api.ExecCmdRequest) (*api.ExecCmdResponse, error) {
-	s.logger.Printf("Received api.ExecCmdRequest: %#v\n", req)
+	s.logger.Printf("Received api.ExecCmdRequest: %s", req.String())
 
 	a := model.CliArgs{
 		ServoHostPath:             req.ServoHostPath,
@@ -187,7 +187,7 @@ func (s *ServodService) ExecCmd(ctx context.Context, req *api.ExecCmdRequest) (*
 // is physically connected to.
 // Allowed methods: doc, get, set, and hwinit.
 func (s *ServodService) CallServod(ctx context.Context, req *api.CallServodRequest) (*api.CallServodResponse, error) {
-	s.logger.Printf("Received api.CallServodRequest: %#v\n", req)
+	s.logger.Printf("Received api.CallServodRequest: %s", req.String())
 	servoHostPath := req.ServoHostPath
 	isSatlab := false
 	if strings.Contains(req.ServoHostPath, "satlab") {
@@ -253,7 +253,7 @@ func (s *ServodService) CallServod(ctx context.Context, req *api.CallServodReque
 // allow SaveLogs to save the portion only relevant to the current
 // testing session.
 func (s *ServodService) LogCheckPoint(ctx context.Context, req *api.LogCheckPointRequest) (*api.LogCheckPointResponse, error) {
-	s.logger.Printf("Received api.LogCheckPointRequest: %#v\n", req)
+	s.logger.Printf("Received api.LogCheckPointRequest: %s", req.String())
 	return nil, errors.New("the service LogCheckPoint has not be implemented")
 }
 
@@ -267,7 +267,7 @@ func (s *ServodService) LogCheckPoint(ctx context.Context, req *api.LogCheckPoin
 //	The output of  "dmesg -H"  from the servod host.
 //	The extraction of the MCU console logs from latest.DEBUG
 func (s *ServodService) SaveLogs(ctx context.Context, req *api.SaveLogsRequest) (*api.SaveLogsResponse, error) {
-	s.logger.Printf("Received api.SaveLogsRequest: %#v\n", req)
+	s.logger.Printf("Received api.SaveLogsRequest: %s", req.String())
 	var sshClient *crypto_ssh.Client
 	var err error
 	if !strings.Contains(req.GetServodDockerContainerName(), "satlab") {
