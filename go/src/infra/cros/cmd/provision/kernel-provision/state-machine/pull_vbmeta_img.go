@@ -47,9 +47,27 @@ func (s *PullVBMetaImgState) Execute(ctx context.Context, log *log.Logger) (*any
 	}
 
 	// We must be root for this.
-	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "root"}, log, 3, 30); err != nil {
+	var err error
+	var out string
+	addr := s.service.GetDUTAddress()
+	for i := range 3 {
+		log.Printf("Attempting to get root access (attempt %d/%d)...", i+1, 3)
+		out, err = adb.AdbCmd([]string{"-s", adb.FmtAddr(addr), "root"}, log, 1, 45)
+		if err == nil {
+			log.Printf("Successfully got root access.")
+			break
+		}
+		if i < 2 { // Don't reconnect on the last attempt
+			log.Printf("Failed to get root access on attempt %d. Trying to reconnect...", i+1)
+			// The device might have disconnected. Let's try to connect again.
+			// We don't care about the error here, as it might fail if already connected.
+			adb.AdbCmd([]string{"connect", addr}, log, 1, 15)
+			time.Sleep(5 * time.Second) // Give it a moment to settle after reconnecting.
+		}
+	}
+	if err != nil {
 		fmt.Printf("%s\n", out)
-		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("running adb root: %w", err)
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("failed to run 'adb root' after 3 attempts: %w", err)
 	}
 
 	// Wait a moment, as rooting sometimes isn't immediate.
