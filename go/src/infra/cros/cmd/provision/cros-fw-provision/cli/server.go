@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/chromiumos/lro"
 
 	"go.chromium.org/infra/cros/cmd/cft/common/portdiscovery"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/infra/cros/cmd/provision/common-utils/cache"
 	firmwareservice "go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/service"
 	state_machine "go.chromium.org/infra/cros/cmd/provision/cros-fw-provision/state-machine"
@@ -86,6 +87,9 @@ func (ps *FWProvisionServer) Start() error {
 func (ps *FWProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStartupRequest) (*api.ProvisionStartupResponse, error) {
 	ps.log.Println("Received api.ProvisionStartupRequest: ", req)
 	response := api.ProvisionStartupResponse{}
+	if ver, ok := common.VersionSummary(); ok {
+		response.VersionInfo = ver
+	}
 
 	if err := ps.validateStartupRequest(req); err != nil {
 		response.Status = api.ProvisionStartupResponse_STATUS_INVALID_REQUEST
@@ -114,7 +118,7 @@ func (ps *FWProvisionServer) StartUp(ctx context.Context, req *api.ProvisionStar
 		dutModel = dutType.Android.DutModel
 		servoConfig = dutType.Android.GetServo()
 	default:
-		return nil, errors.New("StartUp: dut.chromeos or dut.android is required")
+		return &response, errors.New("StartUp: dut.chromeos or dut.android is required")
 	}
 
 	ps.board = dutModel.BuildTarget
