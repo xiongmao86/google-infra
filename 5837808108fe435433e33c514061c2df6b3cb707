@@ -52,6 +52,24 @@
       "parentUuid": "7d2a598e_e63ca9a2",
       "revId": "5837808108fe435433e33c514061c2df6b3cb707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be8407c_dbfe8579",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-01T17:24:48Z",
+      "side": 1,
+      "message": "Yes, `PlanNames` defines the order. You can have two short plans at the front and one at the end, or just add AMT actions in the closing plan. You can also set context info which can trigger marking the device for manual repair and generate details.\n\nfeel free to try and keep as it is if you think that is the best option.",
+      "parentUuid": "533fcec9_147895fd",
+      "revId": "5837808108fe435433e33c514061c2df6b3cb707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
