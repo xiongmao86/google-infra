@@ -33,6 +33,24 @@
       "message": "Has there been an attempt to reduce the runtime of the suite first? At this moment we are not granting any suite limits exemptions unless all other options have been exhausted.",
       "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2b9c10_563606b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-10-01T05:27:31Z",
+      "side": 1,
+      "message": "(Sorry for late reply)\n\nThe suite in question here is [Dynamic STS][1], which as its name suggests runs a dynamic set of tests following remote Business Logic (server-side configs by Google). Specifically the \"incremental\" suite, IIUC, reads the security patch level of the device at runtime and selects tests covering last 6 months\u0027 security patches.\n\nThe incremental suite used to fit well in the 3-hour limit, until the most recent SPL bump. We are probably just unlucky with the latest 6-month window that happens to include more tests. Due to the dynamic nature we don\u0027t really have a way to chop this test job down into more granular ones.\n\n[1]: https://docs.partner.android.com/security/test-suite/dynamic-sts",
+      "parentUuid": "f3fd2522_a8f419d3",
+      "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
