@@ -18,7 +18,7 @@ import (
 
 const FIELDS_PER_DEVICE = 7
 
-func updateAndroidDevicesTable(ctx context.Context, db *sql.DB, devices []*androiddevicedb.DeviceDAO) error {
+func upsertAndroidDevices(ctx context.Context, db *sql.DB, devices []*androiddevicedb.DeviceDAO) error {
 	if len(devices) == 0 {
 		return nil
 	}

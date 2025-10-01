@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
-func updateAndroidHostsTable(ctx context.Context, db *sql.DB, host *host) error {
+func upsertAndroidHost(ctx context.Context, db *sql.DB, host *host) error {
 	query := `
 		INSERT INTO android_hosts
 			(hostname, host_group, state)

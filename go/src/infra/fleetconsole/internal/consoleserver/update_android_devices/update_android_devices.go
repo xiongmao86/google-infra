@@ -5,6 +5,7 @@
 package updateandroiddevices
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"maps"
@@ -29,7 +30,15 @@ func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_
 		return nil
 	}
 
-	err = updateAndroidDevicesTable(ctx, db, devices)
+	// CRITICAL: Sort by the primary key (`id`) to prevent deadlocks.
+	// The `INSERT ... ON CONFLICT` statement can cause deadlocks if two concurrent
+	// transactions try to update the same set of rows in a different order.
+	// By sorting, we guarantee a consistent lock acquisition order for all transactions.
+	slices.SortFunc(devices, func(a, b *androiddevicedb.DeviceDAO) int {
+		return cmp.Compare(a.Id, b.Id)
+	})
+
+	err = upsertAndroidDevices(ctx, db, devices)
 	if err != nil {
 		return err
 	}
@@ -39,7 +48,7 @@ func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_
 		return err
 	}
 
-	err = updateAndroidHostsTable(ctx, db, host)
+	err = upsertAndroidHost(ctx, db, host)
 	if err != nil {
 		return err
 	}

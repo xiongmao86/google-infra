@@ -44,7 +44,7 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 			hostGroup: []string{"group1", "group2"},
 			state:     "state1",
 		}
-		err = updateAndroidHostsTable(ctx, db, mockHost)
+		err = upsertAndroidHost(ctx, db, mockHost)
 		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
