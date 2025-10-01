@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e54d1b_3d7a46be",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/service/kernelservice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "nit: per go/go-style/decisions#initialisms, \"Words in names that are initialisms or acronyms (e.g., URL and NATO) should have the same case. URL should appear as URL or url (as in urlPony, or URLPony), never as Url.\" So in this case, `OTAToolsBinDir`.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc59ab73_30866ef5",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/service/kernelservice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "nit: as above, `OTAToolCommand`",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 47
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e425d05_1c862694",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "nit: as elsewhere, `downloadOTATools`",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 49
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e49e99_f3093313",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "`otatools` is 1.3GB total, and just `bin/` is 713MB. Could we instead specify the specific tools we need and extract those, similar to https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:vendor/google/tools/build_mixed_kernels_ramdisk;drc\u003d2e1525b70c36867e6782364b8b039ec7aee66a2e;l\u003d469 ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 21
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5540a823_0ab3d699",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "At this point we can stop tracking `AVBToolPath` separately, and just use `OTAToolCommand()`.",
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6b5cc1_32109946",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "This is a good candidate for moving to `file.go`.",
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ee91c8_88b9064f",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/modify_vendor_boot_image.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "This field isn\u0027t actually used today. Do we want to keep it? If so, please add a lil comment documenting it.",
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399f8073_ea519db2",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/modify_vendor_boot_image.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "`repackAndSignPartitions` has grown to be quite large (\u003e100 lines!). Can we extract functions for each of the numbered steps? (`fetchImagePath`, `unpack`, `replaceRamdisks`, `repack`, `addHashFooter`)",
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcac5a57_76b8ba72",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/modify_vendor_boot_image.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "The 6x indentation is a code smell - can you extract L101–113 into a separate function? i.e.:\n\n```\nif s.enableSerialConsole {\n    mkbootimgArgs, modified :\u003d addSerialConsoleleArgs(mkbootimgArgs)\n    if modified {\n        log.Printf(\"Modified vendor_cmdline to enable serial console.\")\n    } else {\n        log.Printf(\"Serial console already enabled.\")\n    }\n}\n\nfunc addSerialConsoleArgs(mkbootimgArgs []string) ([]string, bool) {\n    ...\n}\n```",
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569e3a2a_f348942c",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/modify_vendor_boot_image.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "Is it even legal for the last arg to be \"--vendor_cmdline\"? If so, it looks like this wouldn\u0027t be doing what it\u0027s supposed to. Should we append the serial console arg in the `i+1 \u003d\u003d len(mkkbotimgArgs)` case?",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d159125_a027cd61",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T20:04:44Z",
+      "side": 1,
+      "message": "consider using your new `s.FastbootCommand`",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
