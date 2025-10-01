@@ -12,6 +12,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/tlw"
+	"go.chromium.org/infra/cros/recovery/version"
 )
 
 // isCrosAndroidBasedExec checks if ChromeOS is based on Android.
@@ -43,6 +44,31 @@ func isNotCrosAndroidBasedExec(ctx context.Context, info *execs.ExecInfo) error 
 }
 
 func setCrosAsAndroidBasedExec(ctx context.Context, info *execs.ExecInfo) error {
+	dut := info.GetDut()
+	if dut == nil {
+		return errors.Reason("set cros as android based: dut is not provided").Err()
+	}
+
+	// Check if a stable Android OS version exists for this DUT.
+	// We use version.AndroidOSType to query for Android-specific stable version info.
+	stableVersion, err := version.ByResource(ctx, version.AndroidOSType, dut, dut.Name)
+	if err != nil {
+		log.Debugf(ctx, "Failed to get stable Android OS version for %q: %v", dut.Name, err)
+		log.Infof(ctx, "No stable Android OS version found for %q, DUT will remain marked as ChromeOS based.", dut.Name)
+		// Explicitly ensure it's marked as ChromeOS based. This should be the state
+		// set by the "Mark as ChromeOS based" action that runs before this.
+		info.GetChromeos().IsAndroidBased = false
+		return nil // Return nil to allow the repair plan to continue.
+	}
+
+	// Check if the version or image path is actually populated.
+	if stableVersion.GetOsVersion() == "" && stableVersion.GetOsImagePath() == "" {
+		log.Infof(ctx, "Stable Android OS version and image path are empty for %q, DUT will remain marked as ChromeOS based.", dut.Name)
+		info.GetChromeos().IsAndroidBased = false
+		return nil
+	}
+
+	log.Infof(ctx, "Stable Android OS version found for %q: %s. DUT marked as Android based device!", dut.Name, stableVersion.GetOsVersion())
 	info.GetChromeos().IsAndroidBased = true
 	log.Infof(ctx, "DUT marked as Android based device!")
 	return nil
