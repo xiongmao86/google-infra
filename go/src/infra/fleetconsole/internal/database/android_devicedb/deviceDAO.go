@@ -7,6 +7,7 @@ package androiddevicedb
 import (
 	"database/sql"
 	"encoding/json"
+	"strings"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
@@ -92,5 +93,12 @@ func FromDbRows(rows *sql.Rows) (*DeviceDAO, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	for _, v := range device.Labels {
+		for i, label := range v.Values {
+			v.Values[i] = strings.ReplaceAll(label, `\u0000`, "")
+		}
+	}
+
 	return &device, nil
 }
