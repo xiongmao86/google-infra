@@ -200,7 +200,47 @@ func FmtAddr(addr string) string {
 }
 
 func AdbShellCmd(cmdStr []string, addr string, log *log.Logger, retryCount, deadlineSeconds int) (string, error) {
-	return AdbCmd(append([]string{"-s", FmtAddr(addr), "shell"}, cmdStr...), log, retryCount, deadlineSeconds)
+	var outStr string
+	var err error
+
+	for i := 0; i < retryCount; i++ {
+		if i > 0 {
+			log.Printf("Retrying ADB shell command, attempt %d/%d...", i+1, retryCount)
+		}
+
+		// Check if the device is connected before trying to execute a command.
+		found, _ := AdbDeviceFound(addr, log)
+		if !found {
+			log.Printf("Device %s not found before attempt %d, trying to reconnect.", addr, i+1)
+			if reconnectErr := SetupAdb(log, addr); reconnectErr != nil {
+				log.Printf("Failed to reconnect to %s: %v. Continuing to next retry.", addr, reconnectErr)
+				// Sleep before the next attempt in the loop
+				if i < retryCount-1 {
+					time.Sleep(retryInterval)
+				}
+				continue
+			}
+			log.Printf("Successfully reconnected to %s.", addr)
+		}
+
+		// Attempt to run the command. We pass a retryCount of 1 to AdbCmd because
+		// we are handling the more intelligent retry logic here.
+		outStr, err = AdbCmd(append([]string{"-s", FmtAddr(addr), "shell"}, cmdStr...), log, 1, deadlineSeconds)
+		if err == nil {
+			// Success, exit the loop.
+			return outStr, nil
+		}
+
+		log.Printf("ADB shell command failed on attempt %d/%d: %v", i+1, retryCount, err)
+
+		// Sleep before the next attempt in the loop
+		if i < retryCount-1 {
+			time.Sleep(retryInterval)
+		}
+	}
+
+	// If we've exited the loop, it means all attempts failed.
+	return outStr, fmt.Errorf("ADB shell command failed after %d attempts: %w", retryCount, err)
 }
 
 func GetBuildVersion(addr string, log *log.Logger) (string, error) {
