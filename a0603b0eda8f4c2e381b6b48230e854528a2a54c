@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0cc732_fde6b410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-01T23:53:11Z",
+      "side": 1,
+      "message": "This CL add version number to all BOLS/LSNexus related executable. The version format follows what we did for provision tools.\n\nPlease review. Thanks.",
+      "revId": "a0603b0eda8f4c2e381b6b48230e854528a2a54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
