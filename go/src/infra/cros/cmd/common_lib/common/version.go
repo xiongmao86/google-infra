@@ -30,6 +30,7 @@ func getBuildInfo() (revision, date, modified string, ok bool) {
 				modified = " (modified)"
 			}
 		}
+		log.Printf("buildInfo.Settings: %s", buildInfo.Settings)
 	}
 	return revision, date, modified, true
 }
