@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7d46240_efebc92b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-10-01T09:41:37Z",
+      "side": 1,
+      "message": "Thank you Takuto for pointing this out! We lost a way at some point... The initial idea is to reuse the BigQuery data exported from Cloud logging, so that developers will be able to use the same pipeline without changing anything after enabling Cloud logging for developers. But, it turned out that the BigQuery shuffling cost is big. Now, the best strategy is to reuse the Siso logs as you suggests. Developers will also have to upload it to the same bucket, which shouldn\u0027t be a problem.",
+      "parentUuid": "431c3222_f8dce45f",
+      "revId": "8b353a1da319aa37d9abebf7fdb2f3a9e5ab66b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84a134e3_e7f383eb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
