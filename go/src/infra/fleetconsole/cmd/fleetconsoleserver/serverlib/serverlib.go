@@ -68,7 +68,6 @@ var ACLMap rpcacl.Map = map[string]string{
 	"/fleetconsole.FleetConsole/ExportDevicesToCSV":  "googlers",
 	"/fleetconsole.FleetConsole/GetDeviceDimensions": "googlers",
 	"/fleetconsole.FleetConsole/ListDevices":         "googlers",
-	"/fleetconsole.FleetConsole/LogFrontend":         "googlers",
 
 	// ************** RESOURCE REQUEST INSIGHTS *********************
 	"/fleetconsole.FleetConsole/ListResourceRequests":                       "googlers",

@@ -179,55 +179,6 @@ func (Platform) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{2}
 }
 
-type LogFrontendRequest_Severity int32
-
-const (
-	LogFrontendRequest_INFO    LogFrontendRequest_Severity = 0
-	LogFrontendRequest_WARNING LogFrontendRequest_Severity = 1
-	LogFrontendRequest_ERROR   LogFrontendRequest_Severity = 2
-)
-
-// Enum value maps for LogFrontendRequest_Severity.
-var (
-	LogFrontendRequest_Severity_name = map[int32]string{
-		0: "INFO",
-		1: "WARNING",
-		2: "ERROR",
-	}
-	LogFrontendRequest_Severity_value = map[string]int32{
-		"INFO":    0,
-		"WARNING": 1,
-		"ERROR":   2,
-	}
-)
-
-func (x LogFrontendRequest_Severity) Enum() *LogFrontendRequest_Severity {
-	p := new(LogFrontendRequest_Severity)
-	*p = x
-	return p
-}
-
-func (x LogFrontendRequest_Severity) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (LogFrontendRequest_Severity) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[3].Descriptor()
-}
-
-func (LogFrontendRequest_Severity) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[3]
-}
-
-func (x LogFrontendRequest_Severity) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use LogFrontendRequest_Severity.Descriptor instead.
-func (LogFrontendRequest_Severity) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{8, 0}
-}
-
 type ScheduleAutorepairRequest_AutorepairFlag int32
 
 const (
@@ -258,11 +209,11 @@ func (x ScheduleAutorepairRequest_AutorepairFlag) String() string {
 }
 
 func (ScheduleAutorepairRequest_AutorepairFlag) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[4].Descriptor()
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[3].Descriptor()
 }
 
 func (ScheduleAutorepairRequest_AutorepairFlag) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[4]
+	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[3]
 }
 
 func (x ScheduleAutorepairRequest_AutorepairFlag) Number() protoreflect.EnumNumber {
@@ -271,7 +222,7 @@ func (x ScheduleAutorepairRequest_AutorepairFlag) Number() protoreflect.EnumNumb
 
 // Deprecated: Use ScheduleAutorepairRequest_AutorepairFlag.Descriptor instead.
 func (ScheduleAutorepairRequest_AutorepairFlag) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{33, 0}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{31, 0}
 }
 
 type ResourceRequest_Status int32
@@ -307,11 +258,11 @@ func (x ResourceRequest_Status) String() string {
 }
 
 func (ResourceRequest_Status) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[5].Descriptor()
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[4].Descriptor()
 }
 
 func (ResourceRequest_Status) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[5]
+	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[4]
 }
 
 func (x ResourceRequest_Status) Number() protoreflect.EnumNumber {
@@ -320,7 +271,7 @@ func (x ResourceRequest_Status) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResourceRequest_Status.Descriptor instead.
 func (ResourceRequest_Status) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{40, 0}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{38, 0}
 }
 
 type RepairMetric_Priority int32
@@ -362,11 +313,11 @@ func (x RepairMetric_Priority) String() string {
 }
 
 func (RepairMetric_Priority) Descriptor() protoreflect.EnumDescriptor {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[6].Descriptor()
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[5].Descriptor()
 }
 
 func (RepairMetric_Priority) Type() protoreflect.EnumType {
-	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[6]
+	return &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes[5]
 }
 
 func (x RepairMetric_Priority) Number() protoreflect.EnumNumber {
@@ -375,7 +326,7 @@ func (x RepairMetric_Priority) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RepairMetric_Priority.Descriptor instead.
 func (RepairMetric_Priority) EnumDescriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{48, 0}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{46, 0}
 }
 
 // PingRequest intentionally contains nothing.
@@ -674,144 +625,6 @@ func (*PingUfsResponse) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{7}
 }
 
-type LogFrontendRequest struct {
-	state   protoimpl.MessageState `protogen:"open.v1"`
-	Message string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
-	Source  string                 `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
-	Lineno  int32                  `protobuf:"varint,3,opt,name=lineno,proto3" json:"lineno,omitempty"`
-	Colno   int32                  `protobuf:"varint,4,opt,name=colno,proto3" json:"colno,omitempty"`
-	Stack   string                 `protobuf:"bytes,5,opt,name=stack,proto3" json:"stack,omitempty"`
-	// Captures which react component contains the error
-	ComponentStack string                      `protobuf:"bytes,6,opt,name=component_stack,json=componentStack,proto3" json:"component_stack,omitempty"`
-	Url            string                      `protobuf:"bytes,7,opt,name=url,proto3" json:"url,omitempty"`
-	Severity       LogFrontendRequest_Severity `protobuf:"varint,8,opt,name=severity,proto3,enum=fleetconsole.LogFrontendRequest_Severity" json:"severity,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *LogFrontendRequest) Reset() {
-	*x = LogFrontendRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LogFrontendRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LogFrontendRequest) ProtoMessage() {}
-
-func (x *LogFrontendRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LogFrontendRequest.ProtoReflect.Descriptor instead.
-func (*LogFrontendRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *LogFrontendRequest) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-func (x *LogFrontendRequest) GetSource() string {
-	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-func (x *LogFrontendRequest) GetLineno() int32 {
-	if x != nil {
-		return x.Lineno
-	}
-	return 0
-}
-
-func (x *LogFrontendRequest) GetColno() int32 {
-	if x != nil {
-		return x.Colno
-	}
-	return 0
-}
-
-func (x *LogFrontendRequest) GetStack() string {
-	if x != nil {
-		return x.Stack
-	}
-	return ""
-}
-
-func (x *LogFrontendRequest) GetComponentStack() string {
-	if x != nil {
-		return x.ComponentStack
-	}
-	return ""
-}
-
-func (x *LogFrontendRequest) GetUrl() string {
-	if x != nil {
-		return x.Url
-	}
-	return ""
-}
-
-func (x *LogFrontendRequest) GetSeverity() LogFrontendRequest_Severity {
-	if x != nil {
-		return x.Severity
-	}
-	return LogFrontendRequest_INFO
-}
-
-// LogFrontendResponse intentionally contains nothing.
-type LogFrontendResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LogFrontendResponse) Reset() {
-	*x = LogFrontendResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LogFrontendResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LogFrontendResponse) ProtoMessage() {}
-
-func (x *LogFrontendResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LogFrontendResponse.ProtoReflect.Descriptor instead.
-func (*LogFrontendResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{9}
-}
-
 type Device struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// In the case of VMs, device id could be the GCE instance name. For physical
@@ -831,7 +644,7 @@ type Device struct {
 
 func (x *Device) Reset() {
 	*x = Device{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -843,7 +656,7 @@ func (x *Device) String() string {
 func (*Device) ProtoMessage() {}
 
 func (x *Device) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[10]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -856,7 +669,7 @@ func (x *Device) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Device.ProtoReflect.Descriptor instead.
 func (*Device) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{10}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Device) GetId() string {
@@ -913,7 +726,7 @@ type DeviceAddress struct {
 
 func (x *DeviceAddress) Reset() {
 	*x = DeviceAddress{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -925,7 +738,7 @@ func (x *DeviceAddress) String() string {
 func (*DeviceAddress) ProtoMessage() {}
 
 func (x *DeviceAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[11]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -938,7 +751,7 @@ func (x *DeviceAddress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceAddress.ProtoReflect.Descriptor instead.
 func (*DeviceAddress) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{11}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *DeviceAddress) GetHost() string {
@@ -976,7 +789,7 @@ type ListDevicesRequest struct {
 
 func (x *ListDevicesRequest) Reset() {
 	*x = ListDevicesRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[12]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -988,7 +801,7 @@ func (x *ListDevicesRequest) String() string {
 func (*ListDevicesRequest) ProtoMessage() {}
 
 func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[12]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1001,7 +814,7 @@ func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesRequest.ProtoReflect.Descriptor instead.
 func (*ListDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{12}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListDevicesRequest) GetPageSize() int32 {
@@ -1053,7 +866,7 @@ type ListDevicesResponse struct {
 
 func (x *ListDevicesResponse) Reset() {
 	*x = ListDevicesResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[13]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1065,7 +878,7 @@ func (x *ListDevicesResponse) String() string {
 func (*ListDevicesResponse) ProtoMessage() {}
 
 func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[13]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1078,7 +891,7 @@ func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesResponse.ProtoReflect.Descriptor instead.
 func (*ListDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{13}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListDevicesResponse) GetDevices() []*Device {
@@ -1112,7 +925,7 @@ type DeviceSpec struct {
 
 func (x *DeviceSpec) Reset() {
 	*x = DeviceSpec{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[14]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1124,7 +937,7 @@ func (x *DeviceSpec) String() string {
 func (*DeviceSpec) ProtoMessage() {}
 
 func (x *DeviceSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[14]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1137,7 +950,7 @@ func (x *DeviceSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceSpec.ProtoReflect.Descriptor instead.
 func (*DeviceSpec) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{14}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DeviceSpec) GetLabels() map[string]*LabelValues {
@@ -1156,7 +969,7 @@ type GetDeviceDimensionsRequest struct {
 
 func (x *GetDeviceDimensionsRequest) Reset() {
 	*x = GetDeviceDimensionsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[15]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1168,7 +981,7 @@ func (x *GetDeviceDimensionsRequest) String() string {
 func (*GetDeviceDimensionsRequest) ProtoMessage() {}
 
 func (x *GetDeviceDimensionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[15]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1181,7 +994,7 @@ func (x *GetDeviceDimensionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceDimensionsRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceDimensionsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{15}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetDeviceDimensionsRequest) GetPlatform() Platform {
@@ -1201,7 +1014,7 @@ type GetDeviceDimensionsResponse struct {
 
 func (x *GetDeviceDimensionsResponse) Reset() {
 	*x = GetDeviceDimensionsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[16]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1213,7 +1026,7 @@ func (x *GetDeviceDimensionsResponse) String() string {
 func (*GetDeviceDimensionsResponse) ProtoMessage() {}
 
 func (x *GetDeviceDimensionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[16]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1226,7 +1039,7 @@ func (x *GetDeviceDimensionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceDimensionsResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceDimensionsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{16}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetDeviceDimensionsResponse) GetBaseDimensions() map[string]*LabelValues {
@@ -1252,7 +1065,7 @@ type LabelValues struct {
 
 func (x *LabelValues) Reset() {
 	*x = LabelValues{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[17]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1264,7 +1077,7 @@ func (x *LabelValues) String() string {
 func (*LabelValues) ProtoMessage() {}
 
 func (x *LabelValues) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[17]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1277,7 +1090,7 @@ func (x *LabelValues) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LabelValues.ProtoReflect.Descriptor instead.
 func (*LabelValues) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{17}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *LabelValues) GetValues() []string {
@@ -1299,7 +1112,7 @@ type CountDevicesRequest struct {
 
 func (x *CountDevicesRequest) Reset() {
 	*x = CountDevicesRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[18]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1311,7 +1124,7 @@ func (x *CountDevicesRequest) String() string {
 func (*CountDevicesRequest) ProtoMessage() {}
 
 func (x *CountDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[18]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1324,7 +1137,7 @@ func (x *CountDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountDevicesRequest.ProtoReflect.Descriptor instead.
 func (*CountDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{18}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CountDevicesRequest) GetFilter() string {
@@ -1357,7 +1170,7 @@ type CountDevicesResponse struct {
 
 func (x *CountDevicesResponse) Reset() {
 	*x = CountDevicesResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[19]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1369,7 +1182,7 @@ func (x *CountDevicesResponse) String() string {
 func (*CountDevicesResponse) ProtoMessage() {}
 
 func (x *CountDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[19]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1382,7 +1195,7 @@ func (x *CountDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountDevicesResponse.ProtoReflect.Descriptor instead.
 func (*CountDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{19}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CountDevicesResponse) GetTotal() int32 {
@@ -1458,7 +1271,7 @@ type ChromeOSCount struct {
 
 func (x *ChromeOSCount) Reset() {
 	*x = ChromeOSCount{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[20]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1470,7 +1283,7 @@ func (x *ChromeOSCount) String() string {
 func (*ChromeOSCount) ProtoMessage() {}
 
 func (x *ChromeOSCount) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[20]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1483,7 +1296,7 @@ func (x *ChromeOSCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChromeOSCount.ProtoReflect.Descriptor instead.
 func (*ChromeOSCount) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{20}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ChromeOSCount) GetTaskState() *TaskStateCounts {
@@ -1521,7 +1334,7 @@ type AndroidCount struct {
 
 func (x *AndroidCount) Reset() {
 	*x = AndroidCount{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[21]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1533,7 +1346,7 @@ func (x *AndroidCount) String() string {
 func (*AndroidCount) ProtoMessage() {}
 
 func (x *AndroidCount) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[21]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1546,7 +1359,7 @@ func (x *AndroidCount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AndroidCount.ProtoReflect.Descriptor instead.
 func (*AndroidCount) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{21}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AndroidCount) GetTotalDevices() int32 {
@@ -1601,7 +1414,7 @@ type TaskStateCounts struct {
 
 func (x *TaskStateCounts) Reset() {
 	*x = TaskStateCounts{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[22]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +1426,7 @@ func (x *TaskStateCounts) String() string {
 func (*TaskStateCounts) ProtoMessage() {}
 
 func (x *TaskStateCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[22]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +1439,7 @@ func (x *TaskStateCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskStateCounts.ProtoReflect.Descriptor instead.
 func (*TaskStateCounts) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{22}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *TaskStateCounts) GetBusy() int32 {
@@ -1657,7 +1470,7 @@ type DeviceStateCounts struct {
 
 func (x *DeviceStateCounts) Reset() {
 	*x = DeviceStateCounts{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[23]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1669,7 +1482,7 @@ func (x *DeviceStateCounts) String() string {
 func (*DeviceStateCounts) ProtoMessage() {}
 
 func (x *DeviceStateCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[23]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1682,7 +1495,7 @@ func (x *DeviceStateCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceStateCounts.ProtoReflect.Descriptor instead.
 func (*DeviceStateCounts) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{23}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DeviceStateCounts) GetReady() int32 {
@@ -1735,7 +1548,7 @@ type RepopulateCacheRequest struct {
 
 func (x *RepopulateCacheRequest) Reset() {
 	*x = RepopulateCacheRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[24]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1747,7 +1560,7 @@ func (x *RepopulateCacheRequest) String() string {
 func (*RepopulateCacheRequest) ProtoMessage() {}
 
 func (x *RepopulateCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[24]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1760,7 +1573,7 @@ func (x *RepopulateCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepopulateCacheRequest.ProtoReflect.Descriptor instead.
 func (*RepopulateCacheRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{24}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{22}
 }
 
 type RepopulateCacheResponse struct {
@@ -1771,7 +1584,7 @@ type RepopulateCacheResponse struct {
 
 func (x *RepopulateCacheResponse) Reset() {
 	*x = RepopulateCacheResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[25]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1783,7 +1596,7 @@ func (x *RepopulateCacheResponse) String() string {
 func (*RepopulateCacheResponse) ProtoMessage() {}
 
 func (x *RepopulateCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[25]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1796,7 +1609,7 @@ func (x *RepopulateCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepopulateCacheResponse.ProtoReflect.Descriptor instead.
 func (*RepopulateCacheResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{25}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{23}
 }
 
 type PingDBRequest struct {
@@ -1807,7 +1620,7 @@ type PingDBRequest struct {
 
 func (x *PingDBRequest) Reset() {
 	*x = PingDBRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[26]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1819,7 +1632,7 @@ func (x *PingDBRequest) String() string {
 func (*PingDBRequest) ProtoMessage() {}
 
 func (x *PingDBRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[26]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1832,7 +1645,7 @@ func (x *PingDBRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingDBRequest.ProtoReflect.Descriptor instead.
 func (*PingDBRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{26}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{24}
 }
 
 type PingDBResponse struct {
@@ -1843,7 +1656,7 @@ type PingDBResponse struct {
 
 func (x *PingDBResponse) Reset() {
 	*x = PingDBResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[27]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1855,7 +1668,7 @@ func (x *PingDBResponse) String() string {
 func (*PingDBResponse) ProtoMessage() {}
 
 func (x *PingDBResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[27]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1868,7 +1681,7 @@ func (x *PingDBResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingDBResponse.ProtoReflect.Descriptor instead.
 func (*PingDBResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{27}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{25}
 }
 
 type CleanExitRequest struct {
@@ -1879,7 +1692,7 @@ type CleanExitRequest struct {
 
 func (x *CleanExitRequest) Reset() {
 	*x = CleanExitRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[28]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1891,7 +1704,7 @@ func (x *CleanExitRequest) String() string {
 func (*CleanExitRequest) ProtoMessage() {}
 
 func (x *CleanExitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[28]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1904,7 +1717,7 @@ func (x *CleanExitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanExitRequest.ProtoReflect.Descriptor instead.
 func (*CleanExitRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{28}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{26}
 }
 
 type CleanExitResponse struct {
@@ -1915,7 +1728,7 @@ type CleanExitResponse struct {
 
 func (x *CleanExitResponse) Reset() {
 	*x = CleanExitResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[29]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1927,7 +1740,7 @@ func (x *CleanExitResponse) String() string {
 func (*CleanExitResponse) ProtoMessage() {}
 
 func (x *CleanExitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[29]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1940,7 +1753,7 @@ func (x *CleanExitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanExitResponse.ProtoReflect.Descriptor instead.
 func (*CleanExitResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{29}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{27}
 }
 
 type ExportDevicesToCSVRequest struct {
@@ -1957,7 +1770,7 @@ type ExportDevicesToCSVRequest struct {
 
 func (x *ExportDevicesToCSVRequest) Reset() {
 	*x = ExportDevicesToCSVRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[30]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1969,7 +1782,7 @@ func (x *ExportDevicesToCSVRequest) String() string {
 func (*ExportDevicesToCSVRequest) ProtoMessage() {}
 
 func (x *ExportDevicesToCSVRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[30]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1982,7 +1795,7 @@ func (x *ExportDevicesToCSVRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportDevicesToCSVRequest.ProtoReflect.Descriptor instead.
 func (*ExportDevicesToCSVRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{30}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ExportDevicesToCSVRequest) GetColumns() []*Column {
@@ -2023,7 +1836,7 @@ type Column struct {
 
 func (x *Column) Reset() {
 	*x = Column{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[31]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2035,7 +1848,7 @@ func (x *Column) String() string {
 func (*Column) ProtoMessage() {}
 
 func (x *Column) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[31]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2048,7 +1861,7 @@ func (x *Column) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Column.ProtoReflect.Descriptor instead.
 func (*Column) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{31}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Column) GetName() string {
@@ -2074,7 +1887,7 @@ type ExportDevicesToCSVResponse struct {
 
 func (x *ExportDevicesToCSVResponse) Reset() {
 	*x = ExportDevicesToCSVResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[32]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2086,7 +1899,7 @@ func (x *ExportDevicesToCSVResponse) String() string {
 func (*ExportDevicesToCSVResponse) ProtoMessage() {}
 
 func (x *ExportDevicesToCSVResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[32]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2099,7 +1912,7 @@ func (x *ExportDevicesToCSVResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportDevicesToCSVResponse.ProtoReflect.Descriptor instead.
 func (*ExportDevicesToCSVResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{32}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ExportDevicesToCSVResponse) GetCsvData() string {
@@ -2121,7 +1934,7 @@ type ScheduleAutorepairRequest struct {
 
 func (x *ScheduleAutorepairRequest) Reset() {
 	*x = ScheduleAutorepairRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[33]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2133,7 +1946,7 @@ func (x *ScheduleAutorepairRequest) String() string {
 func (*ScheduleAutorepairRequest) ProtoMessage() {}
 
 func (x *ScheduleAutorepairRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[33]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2146,7 +1959,7 @@ func (x *ScheduleAutorepairRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleAutorepairRequest.ProtoReflect.Descriptor instead.
 func (*ScheduleAutorepairRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{33}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ScheduleAutorepairRequest) GetUnitNames() []string {
@@ -2177,7 +1990,7 @@ type ScheduleAutorepairResult struct {
 
 func (x *ScheduleAutorepairResult) Reset() {
 	*x = ScheduleAutorepairResult{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[34]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2189,7 +2002,7 @@ func (x *ScheduleAutorepairResult) String() string {
 func (*ScheduleAutorepairResult) ProtoMessage() {}
 
 func (x *ScheduleAutorepairResult) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[34]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2202,7 +2015,7 @@ func (x *ScheduleAutorepairResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleAutorepairResult.ProtoReflect.Descriptor instead.
 func (*ScheduleAutorepairResult) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{34}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ScheduleAutorepairResult) GetUnitName() string {
@@ -2269,7 +2082,7 @@ type ScheduleAutorepairResponse struct {
 
 func (x *ScheduleAutorepairResponse) Reset() {
 	*x = ScheduleAutorepairResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[35]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2281,7 +2094,7 @@ func (x *ScheduleAutorepairResponse) String() string {
 func (*ScheduleAutorepairResponse) ProtoMessage() {}
 
 func (x *ScheduleAutorepairResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[35]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2294,7 +2107,7 @@ func (x *ScheduleAutorepairResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleAutorepairResponse.ProtoReflect.Descriptor instead.
 func (*ScheduleAutorepairResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{35}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ScheduleAutorepairResponse) GetSessionId() string {
@@ -2319,7 +2132,7 @@ type UpdateAndroidMetricsRequest struct {
 
 func (x *UpdateAndroidMetricsRequest) Reset() {
 	*x = UpdateAndroidMetricsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[36]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2331,7 +2144,7 @@ func (x *UpdateAndroidMetricsRequest) String() string {
 func (*UpdateAndroidMetricsRequest) ProtoMessage() {}
 
 func (x *UpdateAndroidMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[36]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2344,7 +2157,7 @@ func (x *UpdateAndroidMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAndroidMetricsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAndroidMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{36}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{34}
 }
 
 type UpdateAndroidMetricsResponse struct {
@@ -2355,7 +2168,7 @@ type UpdateAndroidMetricsResponse struct {
 
 func (x *UpdateAndroidMetricsResponse) Reset() {
 	*x = UpdateAndroidMetricsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[37]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2367,7 +2180,7 @@ func (x *UpdateAndroidMetricsResponse) String() string {
 func (*UpdateAndroidMetricsResponse) ProtoMessage() {}
 
 func (x *UpdateAndroidMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[37]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2380,7 +2193,7 @@ func (x *UpdateAndroidMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAndroidMetricsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAndroidMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{37}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{35}
 }
 
 type ListResourceRequestsRequest struct {
@@ -2404,7 +2217,7 @@ type ListResourceRequestsRequest struct {
 
 func (x *ListResourceRequestsRequest) Reset() {
 	*x = ListResourceRequestsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[38]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2416,7 +2229,7 @@ func (x *ListResourceRequestsRequest) String() string {
 func (*ListResourceRequestsRequest) ProtoMessage() {}
 
 func (x *ListResourceRequestsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[38]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2429,7 +2242,7 @@ func (x *ListResourceRequestsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResourceRequestsRequest.ProtoReflect.Descriptor instead.
 func (*ListResourceRequestsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{38}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ListResourceRequestsRequest) GetPageSize() int32 {
@@ -2473,7 +2286,7 @@ type ListResourceRequestsResponse struct {
 
 func (x *ListResourceRequestsResponse) Reset() {
 	*x = ListResourceRequestsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[39]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2485,7 +2298,7 @@ func (x *ListResourceRequestsResponse) String() string {
 func (*ListResourceRequestsResponse) ProtoMessage() {}
 
 func (x *ListResourceRequestsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[39]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2498,7 +2311,7 @@ func (x *ListResourceRequestsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResourceRequestsResponse.ProtoReflect.Descriptor instead.
 func (*ListResourceRequestsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{39}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ListResourceRequestsResponse) GetResourceRequests() []*ResourceRequest {
@@ -2569,7 +2382,7 @@ type ResourceRequest struct {
 
 func (x *ResourceRequest) Reset() {
 	*x = ResourceRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[40]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2581,7 +2394,7 @@ func (x *ResourceRequest) String() string {
 func (*ResourceRequest) ProtoMessage() {}
 
 func (x *ResourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[40]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2594,7 +2407,7 @@ func (x *ResourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceRequest.ProtoReflect.Descriptor instead.
 func (*ResourceRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{40}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ResourceRequest) GetName() string {
@@ -2888,7 +2701,7 @@ type CountResourceRequestsRequest struct {
 
 func (x *CountResourceRequestsRequest) Reset() {
 	*x = CountResourceRequestsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[41]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2900,7 +2713,7 @@ func (x *CountResourceRequestsRequest) String() string {
 func (*CountResourceRequestsRequest) ProtoMessage() {}
 
 func (x *CountResourceRequestsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[41]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2913,7 +2726,7 @@ func (x *CountResourceRequestsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountResourceRequestsRequest.ProtoReflect.Descriptor instead.
 func (*CountResourceRequestsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{41}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *CountResourceRequestsRequest) GetFilter() string {
@@ -2938,7 +2751,7 @@ type CountResourceRequestsResponse struct {
 
 func (x *CountResourceRequestsResponse) Reset() {
 	*x = CountResourceRequestsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[42]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2950,7 +2763,7 @@ func (x *CountResourceRequestsResponse) String() string {
 func (*CountResourceRequestsResponse) ProtoMessage() {}
 
 func (x *CountResourceRequestsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[42]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2963,7 +2776,7 @@ func (x *CountResourceRequestsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountResourceRequestsResponse.ProtoReflect.Descriptor instead.
 func (*CountResourceRequestsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{42}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CountResourceRequestsResponse) GetTotal() int32 {
@@ -3023,7 +2836,7 @@ type GetResourceRequestsMultiselectFilterValuesRequest struct {
 
 func (x *GetResourceRequestsMultiselectFilterValuesRequest) Reset() {
 	*x = GetResourceRequestsMultiselectFilterValuesRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[43]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3035,7 +2848,7 @@ func (x *GetResourceRequestsMultiselectFilterValuesRequest) String() string {
 func (*GetResourceRequestsMultiselectFilterValuesRequest) ProtoMessage() {}
 
 func (x *GetResourceRequestsMultiselectFilterValuesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[43]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3048,7 +2861,7 @@ func (x *GetResourceRequestsMultiselectFilterValuesRequest) ProtoReflect() proto
 
 // Deprecated: Use GetResourceRequestsMultiselectFilterValuesRequest.ProtoReflect.Descriptor instead.
 func (*GetResourceRequestsMultiselectFilterValuesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{43}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{41}
 }
 
 type GetResourceRequestsMultiselectFilterValuesResponse struct {
@@ -3077,7 +2890,7 @@ type GetResourceRequestsMultiselectFilterValuesResponse struct {
 
 func (x *GetResourceRequestsMultiselectFilterValuesResponse) Reset() {
 	*x = GetResourceRequestsMultiselectFilterValuesResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[44]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3089,7 +2902,7 @@ func (x *GetResourceRequestsMultiselectFilterValuesResponse) String() string {
 func (*GetResourceRequestsMultiselectFilterValuesResponse) ProtoMessage() {}
 
 func (x *GetResourceRequestsMultiselectFilterValuesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[44]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3102,7 +2915,7 @@ func (x *GetResourceRequestsMultiselectFilterValuesResponse) ProtoReflect() prot
 
 // Deprecated: Use GetResourceRequestsMultiselectFilterValuesResponse.ProtoReflect.Descriptor instead.
 func (*GetResourceRequestsMultiselectFilterValuesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{44}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GetResourceRequestsMultiselectFilterValuesResponse) GetRrIds() []string {
@@ -3227,7 +3040,7 @@ type UpdateAndroidDevicesRequest struct {
 
 func (x *UpdateAndroidDevicesRequest) Reset() {
 	*x = UpdateAndroidDevicesRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[45]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3239,7 +3052,7 @@ func (x *UpdateAndroidDevicesRequest) String() string {
 func (*UpdateAndroidDevicesRequest) ProtoMessage() {}
 
 func (x *UpdateAndroidDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[45]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3252,7 +3065,7 @@ func (x *UpdateAndroidDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAndroidDevicesRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAndroidDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{45}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *UpdateAndroidDevicesRequest) GetHost() *omnilab_pubsub.MonitoredRecord {
@@ -3270,7 +3083,7 @@ type UpdateAndroidDevicesResponse struct {
 
 func (x *UpdateAndroidDevicesResponse) Reset() {
 	*x = UpdateAndroidDevicesResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[46]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3282,7 +3095,7 @@ func (x *UpdateAndroidDevicesResponse) String() string {
 func (*UpdateAndroidDevicesResponse) ProtoMessage() {}
 
 func (x *UpdateAndroidDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[46]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3295,7 +3108,7 @@ func (x *UpdateAndroidDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAndroidDevicesResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAndroidDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{46}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{44}
 }
 
 type ListRepairMetricsRequest struct {
@@ -3312,7 +3125,7 @@ type ListRepairMetricsRequest struct {
 
 func (x *ListRepairMetricsRequest) Reset() {
 	*x = ListRepairMetricsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[47]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +3137,7 @@ func (x *ListRepairMetricsRequest) String() string {
 func (*ListRepairMetricsRequest) ProtoMessage() {}
 
 func (x *ListRepairMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[47]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +3150,7 @@ func (x *ListRepairMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepairMetricsRequest.ProtoReflect.Descriptor instead.
 func (*ListRepairMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{47}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListRepairMetricsRequest) GetPlatform() Platform {
@@ -3391,7 +3204,7 @@ type RepairMetric struct {
 
 func (x *RepairMetric) Reset() {
 	*x = RepairMetric{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[48]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3403,7 +3216,7 @@ func (x *RepairMetric) String() string {
 func (*RepairMetric) ProtoMessage() {}
 
 func (x *RepairMetric) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[48]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3416,7 +3229,7 @@ func (x *RepairMetric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepairMetric.ProtoReflect.Descriptor instead.
 func (*RepairMetric) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{48}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *RepairMetric) GetPriority() RepairMetric_Priority {
@@ -3486,7 +3299,7 @@ type ListRepairMetricsResponse struct {
 
 func (x *ListRepairMetricsResponse) Reset() {
 	*x = ListRepairMetricsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[49]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3498,7 +3311,7 @@ func (x *ListRepairMetricsResponse) String() string {
 func (*ListRepairMetricsResponse) ProtoMessage() {}
 
 func (x *ListRepairMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[49]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3511,7 +3324,7 @@ func (x *ListRepairMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepairMetricsResponse.ProtoReflect.Descriptor instead.
 func (*ListRepairMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{49}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListRepairMetricsResponse) GetRepairMetrics() []*RepairMetric {
@@ -3546,7 +3359,7 @@ type CountRepairMetricsRequest struct {
 
 func (x *CountRepairMetricsRequest) Reset() {
 	*x = CountRepairMetricsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[50]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3558,7 +3371,7 @@ func (x *CountRepairMetricsRequest) String() string {
 func (*CountRepairMetricsRequest) ProtoMessage() {}
 
 func (x *CountRepairMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[50]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3571,7 +3384,7 @@ func (x *CountRepairMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountRepairMetricsRequest.ProtoReflect.Descriptor instead.
 func (*CountRepairMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{50}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *CountRepairMetricsRequest) GetPlatform() Platform {
@@ -3604,7 +3417,7 @@ type CountRepairMetricsResponse struct {
 
 func (x *CountRepairMetricsResponse) Reset() {
 	*x = CountRepairMetricsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[51]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3616,7 +3429,7 @@ func (x *CountRepairMetricsResponse) String() string {
 func (*CountRepairMetricsResponse) ProtoMessage() {}
 
 func (x *CountRepairMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[51]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3629,7 +3442,7 @@ func (x *CountRepairMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountRepairMetricsResponse.ProtoReflect.Descriptor instead.
 func (*CountRepairMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{51}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *CountRepairMetricsResponse) GetTotalHosts() int32 {
@@ -3697,7 +3510,7 @@ type GetRepairMetricsDimensionsRequest struct {
 
 func (x *GetRepairMetricsDimensionsRequest) Reset() {
 	*x = GetRepairMetricsDimensionsRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[52]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3709,7 +3522,7 @@ func (x *GetRepairMetricsDimensionsRequest) String() string {
 func (*GetRepairMetricsDimensionsRequest) ProtoMessage() {}
 
 func (x *GetRepairMetricsDimensionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[52]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3722,7 +3535,7 @@ func (x *GetRepairMetricsDimensionsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use GetRepairMetricsDimensionsRequest.ProtoReflect.Descriptor instead.
 func (*GetRepairMetricsDimensionsRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{52}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetRepairMetricsDimensionsRequest) GetPlatform() Platform {
@@ -3741,7 +3554,7 @@ type GetRepairMetricsDimensionsResponse struct {
 
 func (x *GetRepairMetricsDimensionsResponse) Reset() {
 	*x = GetRepairMetricsDimensionsResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[53]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3753,7 +3566,7 @@ func (x *GetRepairMetricsDimensionsResponse) String() string {
 func (*GetRepairMetricsDimensionsResponse) ProtoMessage() {}
 
 func (x *GetRepairMetricsDimensionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[53]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3766,7 +3579,7 @@ func (x *GetRepairMetricsDimensionsResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetRepairMetricsDimensionsResponse.ProtoReflect.Descriptor instead.
 func (*GetRepairMetricsDimensionsResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{53}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetRepairMetricsDimensionsResponse) GetDimensions() map[string]*GetRepairMetricsDimensionsResponse_Values {
@@ -3788,7 +3601,7 @@ type ScheduleBuildRequest struct {
 
 func (x *ScheduleBuildRequest) Reset() {
 	*x = ScheduleBuildRequest{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[54]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3800,7 +3613,7 @@ func (x *ScheduleBuildRequest) String() string {
 func (*ScheduleBuildRequest) ProtoMessage() {}
 
 func (x *ScheduleBuildRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[54]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3813,7 +3626,7 @@ func (x *ScheduleBuildRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleBuildRequest.ProtoReflect.Descriptor instead.
 func (*ScheduleBuildRequest) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{54}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ScheduleBuildRequest) GetUnitId() string {
@@ -3854,7 +3667,7 @@ type ScheduleBuildResponse struct {
 
 func (x *ScheduleBuildResponse) Reset() {
 	*x = ScheduleBuildResponse{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[55]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3866,7 +3679,7 @@ func (x *ScheduleBuildResponse) String() string {
 func (*ScheduleBuildResponse) ProtoMessage() {}
 
 func (x *ScheduleBuildResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[55]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3879,7 +3692,7 @@ func (x *ScheduleBuildResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduleBuildResponse.ProtoReflect.Descriptor instead.
 func (*ScheduleBuildResponse) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{55}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *ScheduleBuildResponse) GetBuildId() int64 {
@@ -3905,7 +3718,7 @@ type GetRepairMetricsDimensionsResponse_Values struct {
 
 func (x *GetRepairMetricsDimensionsResponse_Values) Reset() {
 	*x = GetRepairMetricsDimensionsResponse_Values{}
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[59]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3917,7 +3730,7 @@ func (x *GetRepairMetricsDimensionsResponse_Values) String() string {
 func (*GetRepairMetricsDimensionsResponse_Values) ProtoMessage() {}
 
 func (x *GetRepairMetricsDimensionsResponse_Values) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[59]
+	mi := &file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3930,7 +3743,7 @@ func (x *GetRepairMetricsDimensionsResponse_Values) ProtoReflect() protoreflect.
 
 // Deprecated: Use GetRepairMetricsDimensionsResponse_Values.ProtoReflect.Descriptor instead.
 func (*GetRepairMetricsDimensionsResponse_Values) Descriptor() ([]byte, []int) {
-	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{53, 0}
+	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{51, 0}
 }
 
 func (x *GetRepairMetricsDimensionsResponse_Values) GetValues() []string {
@@ -3952,21 +3765,7 @@ const file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_
 	"\x18PingDeviceManagerRequest\"\x1b\n" +
 	"\x19PingDeviceManagerResponse\"\x10\n" +
 	"\x0ePingUfsRequest\"\x11\n" +
-	"\x0fPingUfsResponse\"\xba\x02\n" +
-	"\x12LogFrontendRequest\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage\x12\x16\n" +
-	"\x06source\x18\x02 \x01(\tR\x06source\x12\x16\n" +
-	"\x06lineno\x18\x03 \x01(\x05R\x06lineno\x12\x14\n" +
-	"\x05colno\x18\x04 \x01(\x05R\x05colno\x12\x14\n" +
-	"\x05stack\x18\x05 \x01(\tR\x05stack\x12'\n" +
-	"\x0fcomponent_stack\x18\x06 \x01(\tR\x0ecomponentStack\x12\x10\n" +
-	"\x03url\x18\a \x01(\tR\x03url\x12E\n" +
-	"\bseverity\x18\b \x01(\x0e2).fleetconsole.LogFrontendRequest.SeverityR\bseverity\",\n" +
-	"\bSeverity\x12\b\n" +
-	"\x04INFO\x10\x00\x12\v\n" +
-	"\aWARNING\x10\x01\x12\t\n" +
-	"\x05ERROR\x10\x02\"\x15\n" +
-	"\x13LogFrontendResponse\"\x80\x02\n" +
+	"\x0fPingUfsResponse\"\x80\x02\n" +
 	"\x06Device\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
 	"\x06dut_id\x18\x06 \x01(\tR\x05dutId\x125\n" +
@@ -4280,13 +4079,12 @@ const file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_
 	"\vUNSPECIFIED\x10\x00\x12\v\n" +
 	"\aANDROID\x10\x01\x12\f\n" +
 	"\bCHROMEOS\x10\x02\x12\f\n" +
-	"\bCHROMIUM\x10\x032\xb9\x11\n" +
+	"\bCHROMIUM\x10\x032\xe5\x10\n" +
 	"\fFleetConsole\x12=\n" +
 	"\x04Ping\x12\x19.fleetconsole.PingRequest\x1a\x1a.fleetconsole.PingResponse\x12U\n" +
 	"\fPingBigQuery\x12!.fleetconsole.PingBigQueryRequest\x1a\".fleetconsole.PingBigQueryResponse\x12d\n" +
 	"\x11PingDeviceManager\x12&.fleetconsole.PingDeviceManagerRequest\x1a'.fleetconsole.PingDeviceManagerResponse\x12F\n" +
-	"\aPingUfs\x12\x1c.fleetconsole.PingUfsRequest\x1a\x1d.fleetconsole.PingUfsResponse\x12R\n" +
-	"\vLogFrontend\x12 .fleetconsole.LogFrontendRequest\x1a!.fleetconsole.LogFrontendResponse\x12T\n" +
+	"\aPingUfs\x12\x1c.fleetconsole.PingUfsRequest\x1a\x1d.fleetconsole.PingUfsResponse\x12T\n" +
 	"\vListDevices\x12 .fleetconsole.ListDevicesRequest\x1a!.fleetconsole.ListDevicesResponse\"\x00\x12j\n" +
 	"\x13GetDeviceDimensions\x12(.fleetconsole.GetDeviceDimensionsRequest\x1a).fleetconsole.GetDeviceDimensionsResponse\x12W\n" +
 	"\fCountDevices\x12!.fleetconsole.CountDevicesRequest\x1a\".fleetconsole.CountDevicesResponse\"\x00\x12`\n" +
@@ -4317,188 +4115,182 @@ func file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_r
 	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescData
 }
 
-var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
-var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
+var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
 var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_goTypes = []any{
-	(DeviceType)(0),                  // 0: fleetconsole.DeviceType
-	(DeviceState)(0),                 // 1: fleetconsole.DeviceState
-	(Platform)(0),                    // 2: fleetconsole.Platform
-	(LogFrontendRequest_Severity)(0), // 3: fleetconsole.LogFrontendRequest.Severity
-	(ScheduleAutorepairRequest_AutorepairFlag)(0),              // 4: fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
-	(ResourceRequest_Status)(0),                                // 5: fleetconsole.ResourceRequest.Status
-	(RepairMetric_Priority)(0),                                 // 6: fleetconsole.RepairMetric.Priority
-	(*PingRequest)(nil),                                        // 7: fleetconsole.PingRequest
-	(*PingResponse)(nil),                                       // 8: fleetconsole.PingResponse
-	(*PingBigQueryRequest)(nil),                                // 9: fleetconsole.PingBigQueryRequest
-	(*PingBigQueryResponse)(nil),                               // 10: fleetconsole.PingBigQueryResponse
-	(*PingDeviceManagerRequest)(nil),                           // 11: fleetconsole.PingDeviceManagerRequest
-	(*PingDeviceManagerResponse)(nil),                          // 12: fleetconsole.PingDeviceManagerResponse
-	(*PingUfsRequest)(nil),                                     // 13: fleetconsole.PingUfsRequest
-	(*PingUfsResponse)(nil),                                    // 14: fleetconsole.PingUfsResponse
-	(*LogFrontendRequest)(nil),                                 // 15: fleetconsole.LogFrontendRequest
-	(*LogFrontendResponse)(nil),                                // 16: fleetconsole.LogFrontendResponse
-	(*Device)(nil),                                             // 17: fleetconsole.Device
-	(*DeviceAddress)(nil),                                      // 18: fleetconsole.DeviceAddress
-	(*ListDevicesRequest)(nil),                                 // 19: fleetconsole.ListDevicesRequest
-	(*ListDevicesResponse)(nil),                                // 20: fleetconsole.ListDevicesResponse
-	(*DeviceSpec)(nil),                                         // 21: fleetconsole.DeviceSpec
-	(*GetDeviceDimensionsRequest)(nil),                         // 22: fleetconsole.GetDeviceDimensionsRequest
-	(*GetDeviceDimensionsResponse)(nil),                        // 23: fleetconsole.GetDeviceDimensionsResponse
-	(*LabelValues)(nil),                                        // 24: fleetconsole.LabelValues
-	(*CountDevicesRequest)(nil),                                // 25: fleetconsole.CountDevicesRequest
-	(*CountDevicesResponse)(nil),                               // 26: fleetconsole.CountDevicesResponse
-	(*ChromeOSCount)(nil),                                      // 27: fleetconsole.ChromeOSCount
-	(*AndroidCount)(nil),                                       // 28: fleetconsole.AndroidCount
-	(*TaskStateCounts)(nil),                                    // 29: fleetconsole.TaskStateCounts
-	(*DeviceStateCounts)(nil),                                  // 30: fleetconsole.DeviceStateCounts
-	(*RepopulateCacheRequest)(nil),                             // 31: fleetconsole.RepopulateCacheRequest
-	(*RepopulateCacheResponse)(nil),                            // 32: fleetconsole.RepopulateCacheResponse
-	(*PingDBRequest)(nil),                                      // 33: fleetconsole.PingDBRequest
-	(*PingDBResponse)(nil),                                     // 34: fleetconsole.PingDBResponse
-	(*CleanExitRequest)(nil),                                   // 35: fleetconsole.CleanExitRequest
-	(*CleanExitResponse)(nil),                                  // 36: fleetconsole.CleanExitResponse
-	(*ExportDevicesToCSVRequest)(nil),                          // 37: fleetconsole.ExportDevicesToCSVRequest
-	(*Column)(nil),                                             // 38: fleetconsole.Column
-	(*ExportDevicesToCSVResponse)(nil),                         // 39: fleetconsole.ExportDevicesToCSVResponse
-	(*ScheduleAutorepairRequest)(nil),                          // 40: fleetconsole.ScheduleAutorepairRequest
-	(*ScheduleAutorepairResult)(nil),                           // 41: fleetconsole.ScheduleAutorepairResult
-	(*ScheduleAutorepairResponse)(nil),                         // 42: fleetconsole.ScheduleAutorepairResponse
-	(*UpdateAndroidMetricsRequest)(nil),                        // 43: fleetconsole.UpdateAndroidMetricsRequest
-	(*UpdateAndroidMetricsResponse)(nil),                       // 44: fleetconsole.UpdateAndroidMetricsResponse
-	(*ListResourceRequestsRequest)(nil),                        // 45: fleetconsole.ListResourceRequestsRequest
-	(*ListResourceRequestsResponse)(nil),                       // 46: fleetconsole.ListResourceRequestsResponse
-	(*ResourceRequest)(nil),                                    // 47: fleetconsole.ResourceRequest
-	(*CountResourceRequestsRequest)(nil),                       // 48: fleetconsole.CountResourceRequestsRequest
-	(*CountResourceRequestsResponse)(nil),                      // 49: fleetconsole.CountResourceRequestsResponse
-	(*GetResourceRequestsMultiselectFilterValuesRequest)(nil),  // 50: fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
-	(*GetResourceRequestsMultiselectFilterValuesResponse)(nil), // 51: fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
-	(*UpdateAndroidDevicesRequest)(nil),                        // 52: fleetconsole.UpdateAndroidDevicesRequest
-	(*UpdateAndroidDevicesResponse)(nil),                       // 53: fleetconsole.UpdateAndroidDevicesResponse
-	(*ListRepairMetricsRequest)(nil),                           // 54: fleetconsole.ListRepairMetricsRequest
-	(*RepairMetric)(nil),                                       // 55: fleetconsole.RepairMetric
-	(*ListRepairMetricsResponse)(nil),                          // 56: fleetconsole.ListRepairMetricsResponse
-	(*CountRepairMetricsRequest)(nil),                          // 57: fleetconsole.CountRepairMetricsRequest
-	(*CountRepairMetricsResponse)(nil),                         // 58: fleetconsole.CountRepairMetricsResponse
-	(*GetRepairMetricsDimensionsRequest)(nil),                  // 59: fleetconsole.GetRepairMetricsDimensionsRequest
-	(*GetRepairMetricsDimensionsResponse)(nil),                 // 60: fleetconsole.GetRepairMetricsDimensionsResponse
-	(*ScheduleBuildRequest)(nil),                               // 61: fleetconsole.ScheduleBuildRequest
-	(*ScheduleBuildResponse)(nil),                              // 62: fleetconsole.ScheduleBuildResponse
-	nil,                                                        // 63: fleetconsole.DeviceSpec.LabelsEntry
-	nil,                                                        // 64: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
-	nil,                                                        // 65: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
-	(*GetRepairMetricsDimensionsResponse_Values)(nil),          // 66: fleetconsole.GetRepairMetricsDimensionsResponse.Values
-	nil,                                    // 67: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
-	(*DateOnly)(nil),                       // 68: fleetconsole.DateOnly
-	(*omnilab_pubsub.MonitoredRecord)(nil), // 69: mobileharness.infra.monitoring.MonitoredRecord
+	(DeviceType)(0),  // 0: fleetconsole.DeviceType
+	(DeviceState)(0), // 1: fleetconsole.DeviceState
+	(Platform)(0),    // 2: fleetconsole.Platform
+	(ScheduleAutorepairRequest_AutorepairFlag)(0),              // 3: fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
+	(ResourceRequest_Status)(0),                                // 4: fleetconsole.ResourceRequest.Status
+	(RepairMetric_Priority)(0),                                 // 5: fleetconsole.RepairMetric.Priority
+	(*PingRequest)(nil),                                        // 6: fleetconsole.PingRequest
+	(*PingResponse)(nil),                                       // 7: fleetconsole.PingResponse
+	(*PingBigQueryRequest)(nil),                                // 8: fleetconsole.PingBigQueryRequest
+	(*PingBigQueryResponse)(nil),                               // 9: fleetconsole.PingBigQueryResponse
+	(*PingDeviceManagerRequest)(nil),                           // 10: fleetconsole.PingDeviceManagerRequest
+	(*PingDeviceManagerResponse)(nil),                          // 11: fleetconsole.PingDeviceManagerResponse
+	(*PingUfsRequest)(nil),                                     // 12: fleetconsole.PingUfsRequest
+	(*PingUfsResponse)(nil),                                    // 13: fleetconsole.PingUfsResponse
+	(*Device)(nil),                                             // 14: fleetconsole.Device
+	(*DeviceAddress)(nil),                                      // 15: fleetconsole.DeviceAddress
+	(*ListDevicesRequest)(nil),                                 // 16: fleetconsole.ListDevicesRequest
+	(*ListDevicesResponse)(nil),                                // 17: fleetconsole.ListDevicesResponse
+	(*DeviceSpec)(nil),                                         // 18: fleetconsole.DeviceSpec
+	(*GetDeviceDimensionsRequest)(nil),                         // 19: fleetconsole.GetDeviceDimensionsRequest
+	(*GetDeviceDimensionsResponse)(nil),                        // 20: fleetconsole.GetDeviceDimensionsResponse
+	(*LabelValues)(nil),                                        // 21: fleetconsole.LabelValues
+	(*CountDevicesRequest)(nil),                                // 22: fleetconsole.CountDevicesRequest
+	(*CountDevicesResponse)(nil),                               // 23: fleetconsole.CountDevicesResponse
+	(*ChromeOSCount)(nil),                                      // 24: fleetconsole.ChromeOSCount
+	(*AndroidCount)(nil),                                       // 25: fleetconsole.AndroidCount
+	(*TaskStateCounts)(nil),                                    // 26: fleetconsole.TaskStateCounts
+	(*DeviceStateCounts)(nil),                                  // 27: fleetconsole.DeviceStateCounts
+	(*RepopulateCacheRequest)(nil),                             // 28: fleetconsole.RepopulateCacheRequest
+	(*RepopulateCacheResponse)(nil),                            // 29: fleetconsole.RepopulateCacheResponse
+	(*PingDBRequest)(nil),                                      // 30: fleetconsole.PingDBRequest
+	(*PingDBResponse)(nil),                                     // 31: fleetconsole.PingDBResponse
+	(*CleanExitRequest)(nil),                                   // 32: fleetconsole.CleanExitRequest
+	(*CleanExitResponse)(nil),                                  // 33: fleetconsole.CleanExitResponse
+	(*ExportDevicesToCSVRequest)(nil),                          // 34: fleetconsole.ExportDevicesToCSVRequest
+	(*Column)(nil),                                             // 35: fleetconsole.Column
+	(*ExportDevicesToCSVResponse)(nil),                         // 36: fleetconsole.ExportDevicesToCSVResponse
+	(*ScheduleAutorepairRequest)(nil),                          // 37: fleetconsole.ScheduleAutorepairRequest
+	(*ScheduleAutorepairResult)(nil),                           // 38: fleetconsole.ScheduleAutorepairResult
+	(*ScheduleAutorepairResponse)(nil),                         // 39: fleetconsole.ScheduleAutorepairResponse
+	(*UpdateAndroidMetricsRequest)(nil),                        // 40: fleetconsole.UpdateAndroidMetricsRequest
+	(*UpdateAndroidMetricsResponse)(nil),                       // 41: fleetconsole.UpdateAndroidMetricsResponse
+	(*ListResourceRequestsRequest)(nil),                        // 42: fleetconsole.ListResourceRequestsRequest
+	(*ListResourceRequestsResponse)(nil),                       // 43: fleetconsole.ListResourceRequestsResponse
+	(*ResourceRequest)(nil),                                    // 44: fleetconsole.ResourceRequest
+	(*CountResourceRequestsRequest)(nil),                       // 45: fleetconsole.CountResourceRequestsRequest
+	(*CountResourceRequestsResponse)(nil),                      // 46: fleetconsole.CountResourceRequestsResponse
+	(*GetResourceRequestsMultiselectFilterValuesRequest)(nil),  // 47: fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
+	(*GetResourceRequestsMultiselectFilterValuesResponse)(nil), // 48: fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
+	(*UpdateAndroidDevicesRequest)(nil),                        // 49: fleetconsole.UpdateAndroidDevicesRequest
+	(*UpdateAndroidDevicesResponse)(nil),                       // 50: fleetconsole.UpdateAndroidDevicesResponse
+	(*ListRepairMetricsRequest)(nil),                           // 51: fleetconsole.ListRepairMetricsRequest
+	(*RepairMetric)(nil),                                       // 52: fleetconsole.RepairMetric
+	(*ListRepairMetricsResponse)(nil),                          // 53: fleetconsole.ListRepairMetricsResponse
+	(*CountRepairMetricsRequest)(nil),                          // 54: fleetconsole.CountRepairMetricsRequest
+	(*CountRepairMetricsResponse)(nil),                         // 55: fleetconsole.CountRepairMetricsResponse
+	(*GetRepairMetricsDimensionsRequest)(nil),                  // 56: fleetconsole.GetRepairMetricsDimensionsRequest
+	(*GetRepairMetricsDimensionsResponse)(nil),                 // 57: fleetconsole.GetRepairMetricsDimensionsResponse
+	(*ScheduleBuildRequest)(nil),                               // 58: fleetconsole.ScheduleBuildRequest
+	(*ScheduleBuildResponse)(nil),                              // 59: fleetconsole.ScheduleBuildResponse
+	nil,                                                        // 60: fleetconsole.DeviceSpec.LabelsEntry
+	nil,                                                        // 61: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
+	nil,                                                        // 62: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
+	(*GetRepairMetricsDimensionsResponse_Values)(nil),          // 63: fleetconsole.GetRepairMetricsDimensionsResponse.Values
+	nil,                                    // 64: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
+	(*DateOnly)(nil),                       // 65: fleetconsole.DateOnly
+	(*omnilab_pubsub.MonitoredRecord)(nil), // 66: mobileharness.infra.monitoring.MonitoredRecord
 }
 var file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_depIdxs = []int32{
-	3,  // 0: fleetconsole.LogFrontendRequest.severity:type_name -> fleetconsole.LogFrontendRequest.Severity
-	18, // 1: fleetconsole.Device.address:type_name -> fleetconsole.DeviceAddress
-	0,  // 2: fleetconsole.Device.type:type_name -> fleetconsole.DeviceType
-	1,  // 3: fleetconsole.Device.state:type_name -> fleetconsole.DeviceState
-	21, // 4: fleetconsole.Device.device_spec:type_name -> fleetconsole.DeviceSpec
-	2,  // 5: fleetconsole.ListDevicesRequest.platform:type_name -> fleetconsole.Platform
-	17, // 6: fleetconsole.ListDevicesResponse.devices:type_name -> fleetconsole.Device
-	63, // 7: fleetconsole.DeviceSpec.labels:type_name -> fleetconsole.DeviceSpec.LabelsEntry
-	2,  // 8: fleetconsole.GetDeviceDimensionsRequest.platform:type_name -> fleetconsole.Platform
-	64, // 9: fleetconsole.GetDeviceDimensionsResponse.base_dimensions:type_name -> fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
-	65, // 10: fleetconsole.GetDeviceDimensionsResponse.labels:type_name -> fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
-	2,  // 11: fleetconsole.CountDevicesRequest.platform:type_name -> fleetconsole.Platform
-	29, // 12: fleetconsole.CountDevicesResponse.task_state:type_name -> fleetconsole.TaskStateCounts
-	30, // 13: fleetconsole.CountDevicesResponse.device_state:type_name -> fleetconsole.DeviceStateCounts
-	27, // 14: fleetconsole.CountDevicesResponse.chromeos_count:type_name -> fleetconsole.ChromeOSCount
-	28, // 15: fleetconsole.CountDevicesResponse.android_count:type_name -> fleetconsole.AndroidCount
-	29, // 16: fleetconsole.ChromeOSCount.task_state:type_name -> fleetconsole.TaskStateCounts
-	30, // 17: fleetconsole.ChromeOSCount.device_state:type_name -> fleetconsole.DeviceStateCounts
-	38, // 18: fleetconsole.ExportDevicesToCSVRequest.columns:type_name -> fleetconsole.Column
-	4,  // 19: fleetconsole.ScheduleAutorepairRequest.flags:type_name -> fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
-	41, // 20: fleetconsole.ScheduleAutorepairResponse.results:type_name -> fleetconsole.ScheduleAutorepairResult
-	47, // 21: fleetconsole.ListResourceRequestsResponse.resource_requests:type_name -> fleetconsole.ResourceRequest
-	68, // 22: fleetconsole.ResourceRequest.procurement_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 23: fleetconsole.ResourceRequest.procurement_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 24: fleetconsole.ResourceRequest.procurement_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 25: fleetconsole.ResourceRequest.procurement_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 26: fleetconsole.ResourceRequest.build_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 27: fleetconsole.ResourceRequest.build_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 28: fleetconsole.ResourceRequest.build_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 29: fleetconsole.ResourceRequest.build_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 30: fleetconsole.ResourceRequest.qa_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 31: fleetconsole.ResourceRequest.qa_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 32: fleetconsole.ResourceRequest.qa_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 33: fleetconsole.ResourceRequest.qa_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 34: fleetconsole.ResourceRequest.config_target_start_date:type_name -> fleetconsole.DateOnly
-	68, // 35: fleetconsole.ResourceRequest.config_actual_start_date:type_name -> fleetconsole.DateOnly
-	68, // 36: fleetconsole.ResourceRequest.config_target_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 37: fleetconsole.ResourceRequest.config_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 38: fleetconsole.ResourceRequest.expected_eta:type_name -> fleetconsole.DateOnly
-	5,  // 39: fleetconsole.ResourceRequest.fulfillment_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 40: fleetconsole.ResourceRequest.material_sourcing_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 41: fleetconsole.ResourceRequest.build_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 42: fleetconsole.ResourceRequest.qa_status:type_name -> fleetconsole.ResourceRequest.Status
-	5,  // 43: fleetconsole.ResourceRequest.config_status:type_name -> fleetconsole.ResourceRequest.Status
-	68, // 44: fleetconsole.ResourceRequest.resource_request_actual_delivery_date:type_name -> fleetconsole.DateOnly
-	68, // 45: fleetconsole.ResourceRequest.resource_request_target_delivery_date:type_name -> fleetconsole.DateOnly
-	5,  // 46: fleetconsole.ResourceRequest.resource_request_status:type_name -> fleetconsole.ResourceRequest.Status
-	69, // 47: fleetconsole.UpdateAndroidDevicesRequest.host:type_name -> mobileharness.infra.monitoring.MonitoredRecord
-	2,  // 48: fleetconsole.ListRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
-	6,  // 49: fleetconsole.RepairMetric.priority:type_name -> fleetconsole.RepairMetric.Priority
-	55, // 50: fleetconsole.ListRepairMetricsResponse.repair_metrics:type_name -> fleetconsole.RepairMetric
-	2,  // 51: fleetconsole.CountRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
-	2,  // 52: fleetconsole.GetRepairMetricsDimensionsRequest.platform:type_name -> fleetconsole.Platform
-	67, // 53: fleetconsole.GetRepairMetricsDimensionsResponse.dimensions:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
-	24, // 54: fleetconsole.DeviceSpec.LabelsEntry.value:type_name -> fleetconsole.LabelValues
-	24, // 55: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry.value:type_name -> fleetconsole.LabelValues
-	24, // 56: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry.value:type_name -> fleetconsole.LabelValues
-	66, // 57: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry.value:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.Values
-	7,  // 58: fleetconsole.FleetConsole.Ping:input_type -> fleetconsole.PingRequest
-	9,  // 59: fleetconsole.FleetConsole.PingBigQuery:input_type -> fleetconsole.PingBigQueryRequest
-	11, // 60: fleetconsole.FleetConsole.PingDeviceManager:input_type -> fleetconsole.PingDeviceManagerRequest
-	13, // 61: fleetconsole.FleetConsole.PingUfs:input_type -> fleetconsole.PingUfsRequest
-	15, // 62: fleetconsole.FleetConsole.LogFrontend:input_type -> fleetconsole.LogFrontendRequest
-	19, // 63: fleetconsole.FleetConsole.ListDevices:input_type -> fleetconsole.ListDevicesRequest
-	22, // 64: fleetconsole.FleetConsole.GetDeviceDimensions:input_type -> fleetconsole.GetDeviceDimensionsRequest
-	25, // 65: fleetconsole.FleetConsole.CountDevices:input_type -> fleetconsole.CountDevicesRequest
-	31, // 66: fleetconsole.FleetConsole.RepopulateCache:input_type -> fleetconsole.RepopulateCacheRequest
-	33, // 67: fleetconsole.FleetConsole.PingDB:input_type -> fleetconsole.PingDBRequest
-	35, // 68: fleetconsole.FleetConsole.CleanExit:input_type -> fleetconsole.CleanExitRequest
-	37, // 69: fleetconsole.FleetConsole.ExportDevicesToCSV:input_type -> fleetconsole.ExportDevicesToCSVRequest
-	40, // 70: fleetconsole.FleetConsole.ScheduleAutorepair:input_type -> fleetconsole.ScheduleAutorepairRequest
-	43, // 71: fleetconsole.FleetConsole.UpdateAndroidMetrics:input_type -> fleetconsole.UpdateAndroidMetricsRequest
-	45, // 72: fleetconsole.FleetConsole.ListResourceRequests:input_type -> fleetconsole.ListResourceRequestsRequest
-	48, // 73: fleetconsole.FleetConsole.CountResourceRequests:input_type -> fleetconsole.CountResourceRequestsRequest
-	50, // 74: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:input_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
-	52, // 75: fleetconsole.FleetConsole.UpdateAndroidDevices:input_type -> fleetconsole.UpdateAndroidDevicesRequest
-	54, // 76: fleetconsole.FleetConsole.ListRepairMetrics:input_type -> fleetconsole.ListRepairMetricsRequest
-	57, // 77: fleetconsole.FleetConsole.CountRepairMetrics:input_type -> fleetconsole.CountRepairMetricsRequest
-	59, // 78: fleetconsole.FleetConsole.GetRepairMetricsDimensions:input_type -> fleetconsole.GetRepairMetricsDimensionsRequest
-	61, // 79: fleetconsole.FleetConsole.ScheduleBuild:input_type -> fleetconsole.ScheduleBuildRequest
-	8,  // 80: fleetconsole.FleetConsole.Ping:output_type -> fleetconsole.PingResponse
-	10, // 81: fleetconsole.FleetConsole.PingBigQuery:output_type -> fleetconsole.PingBigQueryResponse
-	12, // 82: fleetconsole.FleetConsole.PingDeviceManager:output_type -> fleetconsole.PingDeviceManagerResponse
-	14, // 83: fleetconsole.FleetConsole.PingUfs:output_type -> fleetconsole.PingUfsResponse
-	16, // 84: fleetconsole.FleetConsole.LogFrontend:output_type -> fleetconsole.LogFrontendResponse
-	20, // 85: fleetconsole.FleetConsole.ListDevices:output_type -> fleetconsole.ListDevicesResponse
-	23, // 86: fleetconsole.FleetConsole.GetDeviceDimensions:output_type -> fleetconsole.GetDeviceDimensionsResponse
-	26, // 87: fleetconsole.FleetConsole.CountDevices:output_type -> fleetconsole.CountDevicesResponse
-	32, // 88: fleetconsole.FleetConsole.RepopulateCache:output_type -> fleetconsole.RepopulateCacheResponse
-	34, // 89: fleetconsole.FleetConsole.PingDB:output_type -> fleetconsole.PingDBResponse
-	36, // 90: fleetconsole.FleetConsole.CleanExit:output_type -> fleetconsole.CleanExitResponse
-	39, // 91: fleetconsole.FleetConsole.ExportDevicesToCSV:output_type -> fleetconsole.ExportDevicesToCSVResponse
-	42, // 92: fleetconsole.FleetConsole.ScheduleAutorepair:output_type -> fleetconsole.ScheduleAutorepairResponse
-	44, // 93: fleetconsole.FleetConsole.UpdateAndroidMetrics:output_type -> fleetconsole.UpdateAndroidMetricsResponse
-	46, // 94: fleetconsole.FleetConsole.ListResourceRequests:output_type -> fleetconsole.ListResourceRequestsResponse
-	49, // 95: fleetconsole.FleetConsole.CountResourceRequests:output_type -> fleetconsole.CountResourceRequestsResponse
-	51, // 96: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:output_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
-	53, // 97: fleetconsole.FleetConsole.UpdateAndroidDevices:output_type -> fleetconsole.UpdateAndroidDevicesResponse
-	56, // 98: fleetconsole.FleetConsole.ListRepairMetrics:output_type -> fleetconsole.ListRepairMetricsResponse
-	58, // 99: fleetconsole.FleetConsole.CountRepairMetrics:output_type -> fleetconsole.CountRepairMetricsResponse
-	60, // 100: fleetconsole.FleetConsole.GetRepairMetricsDimensions:output_type -> fleetconsole.GetRepairMetricsDimensionsResponse
-	62, // 101: fleetconsole.FleetConsole.ScheduleBuild:output_type -> fleetconsole.ScheduleBuildResponse
-	80, // [80:102] is the sub-list for method output_type
-	58, // [58:80] is the sub-list for method input_type
-	58, // [58:58] is the sub-list for extension type_name
-	58, // [58:58] is the sub-list for extension extendee
-	0,  // [0:58] is the sub-list for field type_name
+	15, // 0: fleetconsole.Device.address:type_name -> fleetconsole.DeviceAddress
+	0,  // 1: fleetconsole.Device.type:type_name -> fleetconsole.DeviceType
+	1,  // 2: fleetconsole.Device.state:type_name -> fleetconsole.DeviceState
+	18, // 3: fleetconsole.Device.device_spec:type_name -> fleetconsole.DeviceSpec
+	2,  // 4: fleetconsole.ListDevicesRequest.platform:type_name -> fleetconsole.Platform
+	14, // 5: fleetconsole.ListDevicesResponse.devices:type_name -> fleetconsole.Device
+	60, // 6: fleetconsole.DeviceSpec.labels:type_name -> fleetconsole.DeviceSpec.LabelsEntry
+	2,  // 7: fleetconsole.GetDeviceDimensionsRequest.platform:type_name -> fleetconsole.Platform
+	61, // 8: fleetconsole.GetDeviceDimensionsResponse.base_dimensions:type_name -> fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry
+	62, // 9: fleetconsole.GetDeviceDimensionsResponse.labels:type_name -> fleetconsole.GetDeviceDimensionsResponse.LabelsEntry
+	2,  // 10: fleetconsole.CountDevicesRequest.platform:type_name -> fleetconsole.Platform
+	26, // 11: fleetconsole.CountDevicesResponse.task_state:type_name -> fleetconsole.TaskStateCounts
+	27, // 12: fleetconsole.CountDevicesResponse.device_state:type_name -> fleetconsole.DeviceStateCounts
+	24, // 13: fleetconsole.CountDevicesResponse.chromeos_count:type_name -> fleetconsole.ChromeOSCount
+	25, // 14: fleetconsole.CountDevicesResponse.android_count:type_name -> fleetconsole.AndroidCount
+	26, // 15: fleetconsole.ChromeOSCount.task_state:type_name -> fleetconsole.TaskStateCounts
+	27, // 16: fleetconsole.ChromeOSCount.device_state:type_name -> fleetconsole.DeviceStateCounts
+	35, // 17: fleetconsole.ExportDevicesToCSVRequest.columns:type_name -> fleetconsole.Column
+	3,  // 18: fleetconsole.ScheduleAutorepairRequest.flags:type_name -> fleetconsole.ScheduleAutorepairRequest.AutorepairFlag
+	38, // 19: fleetconsole.ScheduleAutorepairResponse.results:type_name -> fleetconsole.ScheduleAutorepairResult
+	44, // 20: fleetconsole.ListResourceRequestsResponse.resource_requests:type_name -> fleetconsole.ResourceRequest
+	65, // 21: fleetconsole.ResourceRequest.procurement_target_start_date:type_name -> fleetconsole.DateOnly
+	65, // 22: fleetconsole.ResourceRequest.procurement_actual_start_date:type_name -> fleetconsole.DateOnly
+	65, // 23: fleetconsole.ResourceRequest.procurement_target_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 24: fleetconsole.ResourceRequest.procurement_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 25: fleetconsole.ResourceRequest.build_target_start_date:type_name -> fleetconsole.DateOnly
+	65, // 26: fleetconsole.ResourceRequest.build_actual_start_date:type_name -> fleetconsole.DateOnly
+	65, // 27: fleetconsole.ResourceRequest.build_target_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 28: fleetconsole.ResourceRequest.build_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 29: fleetconsole.ResourceRequest.qa_target_start_date:type_name -> fleetconsole.DateOnly
+	65, // 30: fleetconsole.ResourceRequest.qa_actual_start_date:type_name -> fleetconsole.DateOnly
+	65, // 31: fleetconsole.ResourceRequest.qa_target_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 32: fleetconsole.ResourceRequest.qa_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 33: fleetconsole.ResourceRequest.config_target_start_date:type_name -> fleetconsole.DateOnly
+	65, // 34: fleetconsole.ResourceRequest.config_actual_start_date:type_name -> fleetconsole.DateOnly
+	65, // 35: fleetconsole.ResourceRequest.config_target_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 36: fleetconsole.ResourceRequest.config_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 37: fleetconsole.ResourceRequest.expected_eta:type_name -> fleetconsole.DateOnly
+	4,  // 38: fleetconsole.ResourceRequest.fulfillment_status:type_name -> fleetconsole.ResourceRequest.Status
+	4,  // 39: fleetconsole.ResourceRequest.material_sourcing_status:type_name -> fleetconsole.ResourceRequest.Status
+	4,  // 40: fleetconsole.ResourceRequest.build_status:type_name -> fleetconsole.ResourceRequest.Status
+	4,  // 41: fleetconsole.ResourceRequest.qa_status:type_name -> fleetconsole.ResourceRequest.Status
+	4,  // 42: fleetconsole.ResourceRequest.config_status:type_name -> fleetconsole.ResourceRequest.Status
+	65, // 43: fleetconsole.ResourceRequest.resource_request_actual_delivery_date:type_name -> fleetconsole.DateOnly
+	65, // 44: fleetconsole.ResourceRequest.resource_request_target_delivery_date:type_name -> fleetconsole.DateOnly
+	4,  // 45: fleetconsole.ResourceRequest.resource_request_status:type_name -> fleetconsole.ResourceRequest.Status
+	66, // 46: fleetconsole.UpdateAndroidDevicesRequest.host:type_name -> mobileharness.infra.monitoring.MonitoredRecord
+	2,  // 47: fleetconsole.ListRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
+	5,  // 48: fleetconsole.RepairMetric.priority:type_name -> fleetconsole.RepairMetric.Priority
+	52, // 49: fleetconsole.ListRepairMetricsResponse.repair_metrics:type_name -> fleetconsole.RepairMetric
+	2,  // 50: fleetconsole.CountRepairMetricsRequest.platform:type_name -> fleetconsole.Platform
+	2,  // 51: fleetconsole.GetRepairMetricsDimensionsRequest.platform:type_name -> fleetconsole.Platform
+	64, // 52: fleetconsole.GetRepairMetricsDimensionsResponse.dimensions:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry
+	21, // 53: fleetconsole.DeviceSpec.LabelsEntry.value:type_name -> fleetconsole.LabelValues
+	21, // 54: fleetconsole.GetDeviceDimensionsResponse.BaseDimensionsEntry.value:type_name -> fleetconsole.LabelValues
+	21, // 55: fleetconsole.GetDeviceDimensionsResponse.LabelsEntry.value:type_name -> fleetconsole.LabelValues
+	63, // 56: fleetconsole.GetRepairMetricsDimensionsResponse.DimensionsEntry.value:type_name -> fleetconsole.GetRepairMetricsDimensionsResponse.Values
+	6,  // 57: fleetconsole.FleetConsole.Ping:input_type -> fleetconsole.PingRequest
+	8,  // 58: fleetconsole.FleetConsole.PingBigQuery:input_type -> fleetconsole.PingBigQueryRequest
+	10, // 59: fleetconsole.FleetConsole.PingDeviceManager:input_type -> fleetconsole.PingDeviceManagerRequest
+	12, // 60: fleetconsole.FleetConsole.PingUfs:input_type -> fleetconsole.PingUfsRequest
+	16, // 61: fleetconsole.FleetConsole.ListDevices:input_type -> fleetconsole.ListDevicesRequest
+	19, // 62: fleetconsole.FleetConsole.GetDeviceDimensions:input_type -> fleetconsole.GetDeviceDimensionsRequest
+	22, // 63: fleetconsole.FleetConsole.CountDevices:input_type -> fleetconsole.CountDevicesRequest
+	28, // 64: fleetconsole.FleetConsole.RepopulateCache:input_type -> fleetconsole.RepopulateCacheRequest
+	30, // 65: fleetconsole.FleetConsole.PingDB:input_type -> fleetconsole.PingDBRequest
+	32, // 66: fleetconsole.FleetConsole.CleanExit:input_type -> fleetconsole.CleanExitRequest
+	34, // 67: fleetconsole.FleetConsole.ExportDevicesToCSV:input_type -> fleetconsole.ExportDevicesToCSVRequest
+	37, // 68: fleetconsole.FleetConsole.ScheduleAutorepair:input_type -> fleetconsole.ScheduleAutorepairRequest
+	40, // 69: fleetconsole.FleetConsole.UpdateAndroidMetrics:input_type -> fleetconsole.UpdateAndroidMetricsRequest
+	42, // 70: fleetconsole.FleetConsole.ListResourceRequests:input_type -> fleetconsole.ListResourceRequestsRequest
+	45, // 71: fleetconsole.FleetConsole.CountResourceRequests:input_type -> fleetconsole.CountResourceRequestsRequest
+	47, // 72: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:input_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesRequest
+	49, // 73: fleetconsole.FleetConsole.UpdateAndroidDevices:input_type -> fleetconsole.UpdateAndroidDevicesRequest
+	51, // 74: fleetconsole.FleetConsole.ListRepairMetrics:input_type -> fleetconsole.ListRepairMetricsRequest
+	54, // 75: fleetconsole.FleetConsole.CountRepairMetrics:input_type -> fleetconsole.CountRepairMetricsRequest
+	56, // 76: fleetconsole.FleetConsole.GetRepairMetricsDimensions:input_type -> fleetconsole.GetRepairMetricsDimensionsRequest
+	58, // 77: fleetconsole.FleetConsole.ScheduleBuild:input_type -> fleetconsole.ScheduleBuildRequest
+	7,  // 78: fleetconsole.FleetConsole.Ping:output_type -> fleetconsole.PingResponse
+	9,  // 79: fleetconsole.FleetConsole.PingBigQuery:output_type -> fleetconsole.PingBigQueryResponse
+	11, // 80: fleetconsole.FleetConsole.PingDeviceManager:output_type -> fleetconsole.PingDeviceManagerResponse
+	13, // 81: fleetconsole.FleetConsole.PingUfs:output_type -> fleetconsole.PingUfsResponse
+	17, // 82: fleetconsole.FleetConsole.ListDevices:output_type -> fleetconsole.ListDevicesResponse
+	20, // 83: fleetconsole.FleetConsole.GetDeviceDimensions:output_type -> fleetconsole.GetDeviceDimensionsResponse
+	23, // 84: fleetconsole.FleetConsole.CountDevices:output_type -> fleetconsole.CountDevicesResponse
+	29, // 85: fleetconsole.FleetConsole.RepopulateCache:output_type -> fleetconsole.RepopulateCacheResponse
+	31, // 86: fleetconsole.FleetConsole.PingDB:output_type -> fleetconsole.PingDBResponse
+	33, // 87: fleetconsole.FleetConsole.CleanExit:output_type -> fleetconsole.CleanExitResponse
+	36, // 88: fleetconsole.FleetConsole.ExportDevicesToCSV:output_type -> fleetconsole.ExportDevicesToCSVResponse
+	39, // 89: fleetconsole.FleetConsole.ScheduleAutorepair:output_type -> fleetconsole.ScheduleAutorepairResponse
+	41, // 90: fleetconsole.FleetConsole.UpdateAndroidMetrics:output_type -> fleetconsole.UpdateAndroidMetricsResponse
+	43, // 91: fleetconsole.FleetConsole.ListResourceRequests:output_type -> fleetconsole.ListResourceRequestsResponse
+	46, // 92: fleetconsole.FleetConsole.CountResourceRequests:output_type -> fleetconsole.CountResourceRequestsResponse
+	48, // 93: fleetconsole.FleetConsole.GetResourceRequestsMultiselectFilterValues:output_type -> fleetconsole.GetResourceRequestsMultiselectFilterValuesResponse
+	50, // 94: fleetconsole.FleetConsole.UpdateAndroidDevices:output_type -> fleetconsole.UpdateAndroidDevicesResponse
+	53, // 95: fleetconsole.FleetConsole.ListRepairMetrics:output_type -> fleetconsole.ListRepairMetricsResponse
+	55, // 96: fleetconsole.FleetConsole.CountRepairMetrics:output_type -> fleetconsole.CountRepairMetricsResponse
+	57, // 97: fleetconsole.FleetConsole.GetRepairMetricsDimensions:output_type -> fleetconsole.GetRepairMetricsDimensionsResponse
+	59, // 98: fleetconsole.FleetConsole.ScheduleBuild:output_type -> fleetconsole.ScheduleBuildResponse
+	78, // [78:99] is the sub-list for method output_type
+	57, // [57:78] is the sub-list for method input_type
+	57, // [57:57] is the sub-list for extension type_name
+	57, // [57:57] is the sub-list for extension extendee
+	0,  // [0:57] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_init() }
@@ -4507,22 +4299,22 @@ func file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_i
 		return
 	}
 	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_common_types_proto_init()
-	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[19].OneofWrappers = []any{
+	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[17].OneofWrappers = []any{
 		(*CountDevicesResponse_ChromeosCount)(nil),
 		(*CountDevicesResponse_AndroidCount)(nil),
 	}
-	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[34].OneofWrappers = []any{
+	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[32].OneofWrappers = []any{
 		(*ScheduleAutorepairResult_TaskUrl)(nil),
 		(*ScheduleAutorepairResult_ErrorMessage)(nil),
 	}
-	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[40].OneofWrappers = []any{}
+	file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_msgTypes[38].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDesc), len(file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDesc)),
-			NumEnums:      7,
-			NumMessages:   61,
+			NumEnums:      6,
+			NumMessages:   59,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

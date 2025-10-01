@@ -27,7 +27,6 @@ const (
 	FleetConsole_PingBigQuery_FullMethodName                               = "/fleetconsole.FleetConsole/PingBigQuery"
 	FleetConsole_PingDeviceManager_FullMethodName                          = "/fleetconsole.FleetConsole/PingDeviceManager"
 	FleetConsole_PingUfs_FullMethodName                                    = "/fleetconsole.FleetConsole/PingUfs"
-	FleetConsole_LogFrontend_FullMethodName                                = "/fleetconsole.FleetConsole/LogFrontend"
 	FleetConsole_ListDevices_FullMethodName                                = "/fleetconsole.FleetConsole/ListDevices"
 	FleetConsole_GetDeviceDimensions_FullMethodName                        = "/fleetconsole.FleetConsole/GetDeviceDimensions"
 	FleetConsole_CountDevices_FullMethodName                               = "/fleetconsole.FleetConsole/CountDevices"
@@ -63,8 +62,6 @@ type FleetConsoleClient interface {
 	// PingUfs attempts to contact UFS through Fleet Console. Useful for
 	// debugging.
 	PingUfs(ctx context.Context, in *PingUfsRequest, opts ...grpc.CallOption) (*PingUfsResponse, error)
-	// LogFrontend used to collect logs from the frontend
-	LogFrontend(ctx context.Context, in *LogFrontendRequest, opts ...grpc.CallOption) (*LogFrontendResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
@@ -143,16 +140,6 @@ func (c *fleetConsoleClient) PingUfs(ctx context.Context, in *PingUfsRequest, op
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PingUfsResponse)
 	err := c.cc.Invoke(ctx, FleetConsole_PingUfs_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *fleetConsoleClient) LogFrontend(ctx context.Context, in *LogFrontendRequest, opts ...grpc.CallOption) (*LogFrontendResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LogFrontendResponse)
-	err := c.cc.Invoke(ctx, FleetConsole_LogFrontend_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -345,8 +332,6 @@ type FleetConsoleServer interface {
 	// PingUfs attempts to contact UFS through Fleet Console. Useful for
 	// debugging.
 	PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error)
-	// LogFrontend used to collect logs from the frontend
-	LogFrontend(context.Context, *LogFrontendRequest) (*LogFrontendResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
@@ -402,9 +387,6 @@ func (UnimplementedFleetConsoleServer) PingDeviceManager(context.Context, *PingD
 }
 func (UnimplementedFleetConsoleServer) PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PingUfs not implemented")
-}
-func (UnimplementedFleetConsoleServer) LogFrontend(context.Context, *LogFrontendRequest) (*LogFrontendResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method LogFrontend not implemented")
 }
 func (UnimplementedFleetConsoleServer) ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListDevices not implemented")
@@ -546,24 +528,6 @@ func _FleetConsole_PingUfs_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FleetConsoleServer).PingUfs(ctx, req.(*PingUfsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _FleetConsole_LogFrontend_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LogFrontendRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(FleetConsoleServer).LogFrontend(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: FleetConsole_LogFrontend_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(FleetConsoleServer).LogFrontend(ctx, req.(*LogFrontendRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -896,10 +860,6 @@ var FleetConsole_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PingUfs",
 			Handler:    _FleetConsole_PingUfs_Handler,
-		},
-		{
-			MethodName: "LogFrontend",
-			Handler:    _FleetConsole_LogFrontend_Handler,
 		},
 		{
 			MethodName: "ListDevices",
