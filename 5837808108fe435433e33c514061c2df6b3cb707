@@ -16,6 +16,24 @@
       "message": "LGTM % do we want to just move ATM plan before cros plan so it can check the health and also recover it if required?",
       "revId": "5837808108fe435433e33c514061c2df6b3cb707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2a598e_e63ca9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-10-01T12:55:15Z",
+      "side": 1,
+      "message": "That is a good idea and would probably be the most compact solution. I can revert the other CLs in the chain. I am currently trying to figure out how to reorder the plans.\n\nI see in [config_cros.go](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_cros.go) that we construct new `Configuration` objects by passing an array of `PlanNames` and a map of `Plans`. Maps should be unordered, but is the array were we should be reordering the plans, or does that take place in some other file?",
+      "parentUuid": "4d753b42_65d558f0",
+      "revId": "5837808108fe435433e33c514061c2df6b3cb707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
