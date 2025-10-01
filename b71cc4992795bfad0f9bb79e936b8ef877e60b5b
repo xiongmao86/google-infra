@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6bf66b_149f5629",
+        "filename": "go/src/infra/fleetconsole/internal/database/android_devicedb/deviceDAO.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-01T16:23:06Z",
+      "side": 1,
+      "message": "```suggestion\n\t// https://stackoverflow.com/questions/31671634/handling-unicode-sequences-in-postgresql\n\tfor _, v :\u003d range device.Labels {\n```",
+      "revId": "b71cc4992795bfad0f9bb79e936b8ef877e60b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
