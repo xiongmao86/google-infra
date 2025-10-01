@@ -16,6 +16,24 @@
       "message": "Per offline discussion, this may affect some Satlab use case unexpectedly.",
       "revId": "72a2c8dc4e1e8a31e2ffe505017907bd7416e83d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c188bce_17dde777",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/cros_android_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-10-01T23:04:56Z",
+      "side": 1,
+      "message": "Updated as per our discussion to fall back to Cros version.",
+      "parentUuid": "42c53760_c119d9d9",
+      "revId": "72a2c8dc4e1e8a31e2ffe505017907bd7416e83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
