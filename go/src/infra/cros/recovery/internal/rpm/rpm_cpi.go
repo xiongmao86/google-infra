@@ -13,7 +13,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"strconv"
 
 	"go.chromium.org/luci/common/errors"
 
@@ -71,7 +70,7 @@ func setPowerStateCPI(ctx context.Context, req *RPMPowerRequest) error {
 // login performs a login for the CPI PDU and sets the sessionId
 //
 //	ie. $ curl -X POST --insecure -H "Content-Type:application/json" \
-//		-d "{\"user\": \"${user}\", \"passwordj\": \"${password}\"}" \
+//		-d "{\"user\": \"${user}\", \"password\": \"${password}\"}" \
 //		https://${r.PowerUnitHostname}/bulk/login
 func (r *cpiRPMPowerRequest) login(ctx context.Context) error {
 	serverURL := fmt.Sprintf("https://%s/bulk/login", r.BaseRequest.PowerUnitHostname)
@@ -122,17 +121,13 @@ func (r *cpiRPMPowerRequest) login(ctx context.Context) error {
 //
 //	ie. $ curl -X POST --insecure -H "SessionID:${r.SessionId}" \
 //		-H "Content-Type:application/json" \
-//		-d "{\"id\": \"${r.PowerunitOutlet}\", \"state\": \"${r.State}\"}" \
+//		-d "[{\"id\": \"${r.PowerunitOutlet}\", \"state\": \"${r.State}\"}]" \
 //		https://${PowerUnitHostname}/bulk/outlet
 func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 	serverURL := fmt.Sprintf("https://%s/bulk/outlet", r.BaseRequest.PowerUnitHostname)
-	outletId, err := strconv.Atoi(r.BaseRequest.PowerunitOutlet)
-	if err != nil {
-		return errors.Fmt("setState: Error parsing CPI RPM outlet id: %w", err)
-	}
 	reqBody := []map[string]any{
 		{
-			"id":    outletId,
+			"id":    r.BaseRequest.PowerunitOutlet,
 			"state": cpiStateMap[r.BaseRequest.State],
 		},
 	}
@@ -157,7 +152,7 @@ func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 		}
 	}()
 	if resp.StatusCode != http.StatusOK {
-		return errors.Fmt("setState: Failed login. Got HTTP response %d", resp.StatusCode)
+		return errors.Fmt("setState: Request failed. Got HTTP response %d", resp.StatusCode)
 	}
 
 	type responseBody struct {
@@ -172,9 +167,11 @@ func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 		return errors.Fmt("setState: Error while reading response body: %w", err)
 	}
 	var respBody []responseBody
+	log.Debugf(ctx, "setState: raw response body: %s", body)
 	if err = json.Unmarshal(body, &respBody); err != nil {
 		return errors.Fmt("setState: Error while parsing response body: %w", err)
 	}
+	log.Debugf(ctx, "setState: unmarshalled response body: %s", respBody)
 	if len(respBody) == 0 {
 		return errors.New("setState: Error while parsing response body. Response was empty")
 	}
