@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f597710_d363a661",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-01T19:38:42Z",
+      "side": 1,
+      "message": "rename this to result. This method should not care if it has module parameters or not and should handle both cases.",
+      "range": {
+        "startLine": 111,
+        "startChar": 116,
+        "endLine": 111,
+        "endChar": 150
+      },
+      "revId": "c58da5f48e3452fe9564b73e053f272da69ca990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
