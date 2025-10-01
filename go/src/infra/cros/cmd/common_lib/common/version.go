@@ -28,7 +28,7 @@ func VersionSummary() (version string, ok bool) {
 			}
 		}
 		ver := fmt.Sprintf("%s%s @ %s", version, modified, date)
-		log.Printf("Version Info: %s", ver)
+		log.Printf("Version Info: %s", buildInfo.Settings)
 		return ver, true
 	}
 	return "", false
