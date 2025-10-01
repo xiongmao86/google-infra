@@ -126,8 +126,15 @@ func version(ctx context.Context, deviceName string, versionType Type, board, mo
 	res, err := c.GetRecoveryVersion(ctx, req)
 	if err != nil {
 		if status.Code(err) == codes.NotFound {
+			// If unable to get the stable version for Android OS type, fallback to ChromeOS type
+			if versionType == AndroidOSType {
+				log.Infof(ctx, "Uanble to find version for AndroidOSType, fallback to CrOSType for device %q", deviceName)
+				return version(ctx, deviceName, CrOSType, board, model, pools)
+			}
+			// Not AndroidOSType or fallback already attempted, return not found error.
 			return nil, errors.Reason("version: record not found").Err()
 		}
+
 		return nil, errors.Annotate(err, "version").Err()
 	}
 	v := res.GetVersion()
