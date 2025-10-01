@@ -268,6 +268,18 @@ func GetAPCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 	}
 	filenames = append(filenames, "image.bin")
 	filenames = append(filenames, "bios.bin")
+	// b/445749664 - There are some old archives with relative paths
+	if fws.CorebootName != "" {
+		filenames = append(filenames, fmt.Sprintf("./image-%v.bin", fws.CorebootName))
+	}
+	if len(fws.GetModel()) > 0 {
+		filenames = append(filenames, fmt.Sprintf("./image-%v.bin", fws.GetModel()))
+	}
+	if len(fws.GetBoard()) > 0 {
+		filenames = append(filenames, fmt.Sprintf("./image-%v.bin", fws.GetBoard()))
+	}
+	filenames = append(filenames, "./image.bin")
+	filenames = append(filenames, "./bios.bin")
 	candidates = append(candidates, ImageCandidate{
 		GSURL:     gsPath,
 		Filenames: filenames,
@@ -331,6 +343,17 @@ func GetECCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 		filenames = append(filenames, path.Join(fws.GetBoard(), "ec.bin"))
 	}
 	filenames = append(filenames, "ec.bin")
+	// b/445749664 - There are some old archives with relative paths
+	if ecName != "" {
+		filenames = append(filenames, "./"+path.Join(ecName, "ec.bin"))
+	}
+	if len(fws.GetModel()) > 0 {
+		filenames = append(filenames, "./"+path.Join(fws.GetModel(), "ec.bin"))
+	}
+	if len(fws.GetBoard()) > 0 {
+		filenames = append(filenames, "./"+path.Join(fws.GetBoard(), "ec.bin"))
+	}
+	filenames = append(filenames, "./ec.bin")
 	candidates = append(candidates, ImageCandidate{
 		GSURL:     gsPath,
 		Filenames: filenames,

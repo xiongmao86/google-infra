@@ -40,7 +40,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brya-14505.B-branch/R100-14505.832.0-1-8730368903603296945/brya/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-omnigul.bin" /* exists */, "image-omniknight.bin", "image-brya.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-omnigul.bin" /* exists */, "image-omniknight.bin", "image-brya.bin", "image.bin", "bios.bin", "./image-omnigul.bin", "./image-omniknight.bin", "./image-brya.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -54,7 +54,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brya-14505.B-branch/R100-14505.832.0-1-8730368903603296945/brya/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"omnigul/ec.bin" /* exists */, "omniknight/ec.bin", "brya/ec.bin" /* exists */, "ec.bin"},
+					Filenames: []string{"omnigul/ec.bin" /* exists */, "omniknight/ec.bin", "brya/ec.bin" /* exists */, "ec.bin", "./omnigul/ec.bin", "./omniknight/ec.bin", "./brya/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -77,7 +77,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brya-14505.B-branch/R100-14505.832.0-1-8730368903603296945/brya/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-skolas.bin" /* exists */, "image-aviko.bin", "image-brya.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-skolas.bin" /* exists */, "image-aviko.bin", "image-brya.bin", "image.bin", "bios.bin", "./image-skolas.bin", "./image-aviko.bin", "./image-brya.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -91,7 +91,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brya-14505.B-branch/R100-14505.832.0-1-8730368903603296945/brya/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"brya/ec.bin" /* exists */, "aviko/ec.bin", "brya/ec.bin" /* exists */, "ec.bin"},
+					Filenames: []string{"brya/ec.bin" /* exists */, "aviko/ec.bin", "brya/ec.bin" /* exists */, "ec.bin", "./brya/ec.bin", "./aviko/ec.bin", "./brya/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -114,7 +114,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brox-16080.B-branch/R132-16080.159.0-1-8718833705983315281/brox/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-brox_ec_ish.bin" /* exists */, "image-brox.bin" /* exists */, "image-brox.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-brox_ec_ish.bin" /* exists */, "image-brox.bin" /* exists */, "image-brox.bin", "image.bin", "bios.bin", "./image-brox_ec_ish.bin", "./image-brox.bin", "./image-brox.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -128,7 +128,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-brox-16080.B-branch/R132-16080.159.0-1-8718833705983315281/brox/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"brox_ec_ish/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "ec.bin"},
+					Filenames: []string{"brox_ec_ish/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "ec.bin", "./brox_ec_ish/ec.bin", "./brox/ec.bin", "./brox/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -151,7 +151,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-ec-R135-16209.5.B-branch/R135-16209.5.9-1-8720478693255597665/brox/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-brox_ec_ish.bin", "image-brox.bin", "image-brox.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-brox_ec_ish.bin", "image-brox.bin", "image-brox.bin", "image.bin", "bios.bin", "./image-brox_ec_ish.bin", "./image-brox.bin", "./image-brox.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -165,7 +165,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-ec-R135-16209.5.B-branch/R135-16209.5.9-1-8720478693255597665/brox/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"brox-ish-ec/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "ec.bin"},
+					Filenames: []string{"brox-ish-ec/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "brox/ec.bin" /* exists */, "ec.bin", "./brox-ish-ec/ec.bin", "./brox/ec.bin", "./brox/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -188,7 +188,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/rex/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-karis.bin", "image-karis.bin", "image-rex.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-karis.bin", "image-karis.bin", "image-rex.bin", "image.bin", "bios.bin", "./image-karis.bin", "./image-karis.bin", "./image-rex.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -202,7 +202,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/rex/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"karis/ec.bin" /* exists */, "karis/ec.bin" /* exists */, "rex/ec.bin" /* exists */, "ec.bin"},
+					Filenames: []string{"karis/ec.bin" /* exists */, "karis/ec.bin" /* exists */, "rex/ec.bin" /* exists */, "ec.bin", "./karis/ec.bin", "./karis/ec.bin", "./rex/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -225,7 +225,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/karis.16181.3.14.tar.bz2",
-					Filenames: []string{"image-karis.bin", "image-karis.bin", "image-rex.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-karis.bin", "image-karis.bin", "image-rex.bin", "image.bin", "bios.bin", "./image-karis.bin", "./image-karis.bin", "./image-rex.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -239,7 +239,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://firmware-image-archive/firmware-ec-R134-16181.3.B/16181.3.14/karis.16181.3.14.tar.bz2",
-					Filenames: []string{"karis/ec.bin", "karis/ec.bin", "rex/ec.bin", "ec.bin"},
+					Filenames: []string{"karis/ec.bin", "karis/ec.bin", "rex/ec.bin", "ec.bin", "./karis/ec.bin", "./karis/ec.bin", "./rex/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -262,7 +262,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-rex-15709.B-branch-firmware/R122-15709.59.0/rex/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"image-karis.bin" /* exists */, "image-karis.bin" /* exists */, "image-rex.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-karis.bin" /* exists */, "image-karis.bin" /* exists */, "image-rex.bin", "image.bin", "bios.bin", "./image-karis.bin", "./image-karis.bin", "./image-rex.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -276,7 +276,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					GSURL:     "gs://chromeos-image-archive/firmware-rex-15709.B-branch-firmware/R122-15709.59.0/rex/firmware_from_source.tar.bz2", // exists
-					Filenames: []string{"karis/ec.bin" /* exists */, "karis/ec.bin" /* exists */, "rex/ec.bin", "ec.bin"},
+					Filenames: []string{"karis/ec.bin" /* exists */, "karis/ec.bin" /* exists */, "rex/ec.bin", "ec.bin", "./karis/ec.bin", "./karis/ec.bin", "./rex/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -357,13 +357,13 @@ func TestGetCandidateURLs(t *testing.T) {
 			expectedAPCandidates: []ImageCandidate{
 				{
 					GSURL:     "gs://chromeos-releases/canary-channel/zork/13433.0.0/ChromeOS-firmware-R87-13433.0.0-zork.tar.bz2", // exists
-					Filenames: []string{"image-vilboz.bin" /* exists */, "image-vilboz.bin" /* exists */, "image-zork.bin", "image.bin", "bios.bin"},
+					Filenames: []string{"image-vilboz.bin" /* exists */, "image-vilboz.bin" /* exists */, "image-zork.bin", "image.bin", "bios.bin", "./image-vilboz.bin", "./image-vilboz.bin", "./image-zork.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
 				{
 					GSURL:     "gs://chromeos-releases/canary-channel/zork/13433.0.0/ChromeOS-firmware-R87-13433.0.0-zork.tar.bz2", // exists
-					Filenames: []string{"vilboz/ec.bin" /* exists */, "vilboz/ec.bin" /* exists */, "zork/ec.bin", "ec.bin"},
+					Filenames: []string{"vilboz/ec.bin" /* exists */, "vilboz/ec.bin" /* exists */, "zork/ec.bin", "ec.bin", "./vilboz/ec.bin", "./vilboz/ec.bin", "./zork/ec.bin", "./ec.bin"},
 				},
 			},
 		},
@@ -386,7 +386,7 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					"gs://chromeos-image-archive/firmware-nissa-15217.B-branch/R109-15217.916.0-1-8714961020606258097/nissa/firmware_from_source.tar.bz2",
-					[]string{"image-glassway_hdmi_ufs.bin", "image-glassway.bin", "image-nissa.bin", "image.bin", "bios.bin"},
+					[]string{"image-glassway_hdmi_ufs.bin", "image-glassway.bin", "image-nissa.bin", "image.bin", "bios.bin", "./image-glassway_hdmi_ufs.bin", "./image-glassway.bin", "./image-nissa.bin", "./image.bin", "./bios.bin"},
 				},
 			},
 			expectedECCandidates: []ImageCandidate{
@@ -400,7 +400,28 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 				{
 					"gs://chromeos-image-archive/firmware-nissa-15217.B-branch/R109-15217.916.0-1-8714961020606258097/nissa/firmware_from_source.tar.bz2",
-					[]string{"glassway_hdmi_ufs/ec.bin" /* exists */, "glassway/ec.bin" /* exists */, "nissa/ec.bin", "ec.bin"},
+					[]string{"glassway_hdmi_ufs/ec.bin" /* exists */, "glassway/ec.bin" /* exists */, "nissa/ec.bin", "ec.bin", "./glassway_hdmi_ufs/ec.bin", "./glassway/ec.bin", "./nissa/ec.bin", "./ec.bin"},
+				},
+			},
+		},
+		// Some old puff archives have ./ in the filenames.
+		{
+			inputGsUrl:       "gs://chromeos-image-archive/puff-firmware/R86-13324.71.0/firmware_from_source.tar.bz2",
+			board:            "puff",
+			model:            "duffy",
+			corebootName:     "duffy",
+			legacyECName:     "puff",
+			standaloneECName: "puff",
+			expectedAPCandidates: []ImageCandidate{
+				{
+					GSURL:     "gs://chromeos-image-archive/puff-firmware/R86-13324.71.0/firmware_from_source.tar.bz2",
+					Filenames: []string{"image-duffy.bin", "image-duffy.bin", "image-puff.bin", "image.bin", "bios.bin", "./image-duffy.bin", "./image-duffy.bin", "./image-puff.bin", "./image.bin", "./bios.bin"},
+				},
+			},
+			expectedECCandidates: []ImageCandidate{
+				{
+					GSURL:     "gs://chromeos-image-archive/puff-firmware/R86-13324.71.0/firmware_from_source.tar.bz2",
+					Filenames: []string{"puff/ec.bin", "duffy/ec.bin", "puff/ec.bin", "ec.bin", "./puff/ec.bin", "./duffy/ec.bin", "./puff/ec.bin", "./ec.bin"},
 				},
 			},
 		},
