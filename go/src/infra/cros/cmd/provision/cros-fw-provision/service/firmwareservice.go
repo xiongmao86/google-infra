@@ -324,7 +324,7 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 				Params: []string{"read", tempFile},
 			})
 			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed: %s", string(out.Output.Stderr))
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed: %s", string(out.GetOutput().GetStderr()))
 			}
 			log.Printf("Writing BIOS")
 			out, err = fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
