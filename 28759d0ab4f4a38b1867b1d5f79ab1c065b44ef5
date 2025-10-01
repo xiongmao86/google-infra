@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66694592_ce5a1edf",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-10-01T12:48:10Z",
+      "side": 1,
+      "message": "great finding and thanks for the comment!",
+      "revId": "28759d0ab4f4a38b1867b1d5f79ab1c065b44ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
