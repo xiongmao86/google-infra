@@ -103,6 +103,9 @@ func LabstationDeployConfig() *Configuration {
 			},
 			ExecName:    "rpm_audit_without_battery",
 			ExecTimeout: &durationpb.Duration{Seconds: 900},
+			ExecExtraArgs: []string{
+				"boot_timeout:600",
+			},
 			RecoveryActions: []string{
 				"Power cycle by RPM",
 			},

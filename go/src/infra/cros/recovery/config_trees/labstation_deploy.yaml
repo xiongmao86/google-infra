@@ -160,6 +160,8 @@ plans:
             - Update OS version for provision info.
         - name: Validate RPM info (time:'15m0s')
           exec_name: rpm_audit_without_battery
+          exec_args:
+            - boot_timeout:600
           docs:
             - Validate and update rpm_state.
             - The execs is not ready yet.
