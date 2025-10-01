@@ -19,12 +19,11 @@ visit the [ChOps Status Dashboard] first. If the "Current Status" of the service
 shows red/yellow, that means there is a known disruption or outage, and the
 trooper is already aware. No need to contact us further!
 
-The primary way to contact a trooper is via [issues.chromium.org] using
-the templates and priorities established below. If you need to find the current
-trooper for a specific service, check [build.chromium.org], or
-[vi/chrome_infra] (internal link). If crbug.com is down
-and you are unable to file a bug, please contact the team on
-[infra-dev@chromium.org].
+The primary way to contact a trooper is via the templates and priorities
+established [below](#bug-templates). If you need to find the current trooper for
+a specific service, check [build.chromium.org], or [vi/chrome_infra] (internal
+link). If crbug.com is down and you are unable to file a bug, please contact the
+team on [infra-dev@chromium.org].
 
 Small or non-urgent questions can also be posted in the [#ops] Chromium slack
 channel or the [chops-hangout channel] (internal).
