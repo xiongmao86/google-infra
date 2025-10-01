@@ -15,6 +15,7 @@ type suiteFilter struct {
 
 var (
 	permanentExemption = time.Date(2050, time.July, 30, 0, 0, 0, 0, time.UTC)
+	duopExemption      = time.Date(2025, time.December, 1, 0, 0, 0, 0, time.UTC)
 )
 
 // exemptions stores all granted exemptions from the SuiteLimits project. go/sl-tracking-sheet for more information.
@@ -150,8 +151,7 @@ var exemptions = []suiteFilter{
 		suiteName:  "dma-per-build",
 		expiration: permanentExemption,
 	},
-	// Release specific exemptions, giving an extra year of time so the
-	// exemption doesn't unexpectedly expire.
+	// Release specific exemptions
 	{
 		suiteName:  "paygen_au_stable",
 		expiration: permanentExemption,
@@ -171,5 +171,87 @@ var exemptions = []suiteFilter{
 	{
 		suiteName:  "cq-medium",
 		expiration: permanentExemption,
+	},
+
+	//
+	{
+		suiteName:  "duop_golden_tier1",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier2",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier3",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier4",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier5",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier6",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier7",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier8",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier9",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier10",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary1",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary2",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary3",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary4",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary5",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary6",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary7",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary8",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary9",
+		expiration: duopExemption,
+	},
+	{
+		suiteName:  "duop_golden_tier_secondary10",
+		expiration: duopExemption,
 	},
 }
