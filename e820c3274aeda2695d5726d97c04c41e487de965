@@ -278,6 +278,30 @@
       },
       "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc125ed5_af8687ac",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_preboot_setup.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1520718
+      },
+      "writtenOn": "2025-10-01T10:26:04Z",
+      "side": 1,
+      "message": "seems like still the same, I think we should go for:\n```\nservod.Set(ctx, \"servo_pre_boot_settings\", \"execute_expect_reboot\")\n```",
+      "parentUuid": "22d4deef_460f7d43",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 51
+      },
+      "revId": "e820c3274aeda2695d5726d97c04c41e487de965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

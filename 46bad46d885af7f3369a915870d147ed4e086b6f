@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf88a35_37d4688c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1520718
+      },
+      "writtenOn": "2025-10-01T10:26:04Z",
+      "side": 1,
+      "message": "this should stay without value",
+      "revId": "46bad46d885af7f3369a915870d147ed4e086b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
