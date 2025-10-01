@@ -192,10 +192,11 @@ func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestRespo
 
 	for _, result := range results {
 		testCaseId := result.TestCaseId.GetValue()
-		module, testCaseName := parseTestCaseId(testCaseId)
+		// Assume module = test class
+		module, _ := parseTestCaseId(testCaseId)
 
 		childTestCase := &api.TestCaseResult{
-			TestCaseId:  &api.TestCase_Id{Value: testCaseName},
+			TestCaseId:  &api.TestCase_Id{Value: testCaseId},
 			StartTime:   result.StartTime,
 			Duration:    result.Duration,
 			Verdict:     result.Verdict,
@@ -210,7 +211,7 @@ func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestRespo
 		childTestCase.TestCaseMetadata = &api.TestCaseMetadata{
 			TestCase: &api.TestCase{
 				Id:   childTestCase.TestCaseId,
-				Name: testCaseName,
+				Name: testCaseId,
 			},
 			TestCaseExec: &api.TestCaseExec{TestHarness: result.TestHarness},
 		}

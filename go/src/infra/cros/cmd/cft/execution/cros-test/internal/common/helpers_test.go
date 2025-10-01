@@ -245,7 +245,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 			ParentTest: "MultiDeviceTest",
 			ChildTestCaseResults: []*api.TestCaseResult{
 				{
-					TestCaseId: &api.TestCase_Id{Value: "test_hello"},
+					TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
 					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
 					TestHarness: &api.TestHarness{
 						TestHarnessType: &api.TestHarness_Mobly_{
@@ -256,8 +256,8 @@ func TestTranslateMoblyResults(t *testing.T) {
 					Duration:  durationpb.New(duration1),
 					TestCaseMetadata: &api.TestCaseMetadata{
 						TestCase: &api.TestCase{
-							Id:   &api.TestCase_Id{Value: "test_hello"},
-							Name: "test_hello",
+							Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
+							Name: "MultiDeviceTest.test_hello",
 						},
 						TestCaseExec: &api.TestCaseExec{
 							TestHarness: &api.TestHarness{
@@ -269,7 +269,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 					},
 				},
 				{
-					TestCaseId: &api.TestCase_Id{Value: "test_multidevice"},
+					TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
 					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
 					TestHarness: &api.TestHarness{
 						TestHarnessType: &api.TestHarness_Mobly_{
@@ -280,8 +280,8 @@ func TestTranslateMoblyResults(t *testing.T) {
 					Duration:  durationpb.New(duration2),
 					TestCaseMetadata: &api.TestCaseMetadata{
 						TestCase: &api.TestCase{
-							Id:   &api.TestCase_Id{Value: "test_multidevice"},
-							Name: "test_multidevice",
+							Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
+							Name: "MultiDeviceTest.test_multidevice",
 						},
 						TestCaseExec: &api.TestCaseExec{
 							TestHarness: &api.TestHarness{
@@ -453,7 +453,7 @@ Type: Summary
 			ParentTest: "SimpleConnectTest_Unstable",
 			ChildTestCaseResults: []*api.TestCaseResult{
 				{
-					TestCaseId: &api.TestCase_Id{Value: "test_wifi_with_wpa2_tkip"},
+					TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
 					Verdict:    &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
 					Reason:     "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
 					Errors: []*api.TestCaseResult_Error{
@@ -471,8 +471,8 @@ Type: Summary
 					Duration:  durationpb.New(duration),
 					TestCaseMetadata: &api.TestCaseMetadata{
 						TestCase: &api.TestCase{
-							Id:   &api.TestCase_Id{Value: "test_wifi_with_wpa2_tkip"},
-							Name: "test_wifi_with_wpa2_tkip",
+							Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+							Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
 						},
 						TestCaseExec: &api.TestCaseExec{
 							TestHarness: &api.TestHarness{
