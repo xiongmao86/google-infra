@@ -34,6 +34,24 @@
       "parentUuid": "4d753b42_65d558f0",
       "revId": "5837808108fe435433e33c514061c2df6b3cb707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533fcec9_147895fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-10-01T13:52:43Z",
+      "side": 1,
+      "message": "On second thought I think we want to keep the _health check_ accessible to the cros repair plan, so we can fail [this action](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_cros_repair.go#3301) with a more descriptive error in the case where AMT in unhealthy.\n\nIIUC the AMT repair plan sets allowFail to true so if we only have a failure in there, our lab tech might not see it. We also don\u0027t want to set allowFail to false because that would prevent subsequent repair plans from running, and there are elements of the cros repair plan that are still capable of recovering the DUT in most cases.\n\nSo if we reorder the plans, we should be able to avoid needing to change the state of the peripheral from inside the cros plan, but the health check itself should be accessible to both repair plans. Does that make sense?",
+      "parentUuid": "7d2a598e_e63ca9a2",
+      "revId": "5837808108fe435433e33c514061c2df6b3cb707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
