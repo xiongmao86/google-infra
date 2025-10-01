@@ -7,6 +7,7 @@ package androiddevicedb
 import (
 	"database/sql"
 	"encoding/json"
+	"strings"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
@@ -92,5 +93,13 @@ func FromDbRows(rows *sql.Rows) (*DeviceDAO, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	// https://stackoverflow.com/questions/31671634/handling-unicode-sequences-in-postgresql
+	for _, v := range device.Labels {
+		for i, label := range v.Values {
+			v.Values[i] = strings.ReplaceAll(label, `\u0000`, "")
+		}
+	}
+
 	return &device, nil
 }
