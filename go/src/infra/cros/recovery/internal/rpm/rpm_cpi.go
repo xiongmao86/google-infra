@@ -167,11 +167,9 @@ func (r *cpiRPMPowerRequest) setState(ctx context.Context) error {
 		return errors.Fmt("setState: Error while reading response body: %w", err)
 	}
 	var respBody []responseBody
-	log.Debugf(ctx, "setState: raw response body: %s", body)
 	if err = json.Unmarshal(body, &respBody); err != nil {
 		return errors.Fmt("setState: Error while parsing response body: %w", err)
 	}
-	log.Debugf(ctx, "setState: unmarshalled response body: %s", respBody)
 	if len(respBody) == 0 {
 		return errors.New("setState: Error while parsing response body. Response was empty")
 	}
