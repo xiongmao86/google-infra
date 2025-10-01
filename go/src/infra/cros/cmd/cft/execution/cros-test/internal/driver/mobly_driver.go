@@ -28,11 +28,17 @@ import (
 // MoblyDriver runs Mobly tests.
 type MoblyDriver struct {
 	logger *log.Logger
+	// mergedResults stores the aggregated test results, keyed by ParentTest,
+	// to ensure unique grouping across multiple processed result files.
+	mergedResults map[string]*api.CrosTestResponse_GivenTestResult
 }
 
 // NewMoblyDriver creates a new Mobly driver.
 func NewMoblyDriver(logger *log.Logger) *MoblyDriver {
-	return &MoblyDriver{logger: logger}
+	return &MoblyDriver{
+		logger:        logger,
+		mergedResults: make(map[string]*api.CrosTestResponse_GivenTestResult),
+	}
 }
 
 // Name returns the name of the driver.
@@ -113,7 +119,16 @@ func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *ap
 		return fmt.Errorf("translating Mobly results: %w", err)
 	}
 	resp.TestCaseResults = append(resp.TestCaseResults, allTestCaseResults...)
-	resp.GivenTestResults = append(resp.GivenTestResults, givenTestCaseResults...)
+	for _, newResult := range givenTestCaseResults {
+		if existingGroup, ok := md.mergedResults[newResult.ParentTest]; ok {
+			existingGroup.ChildTestCaseResults = append(
+				existingGroup.ChildTestCaseResults,
+				newResult.ChildTestCaseResults...,
+			)
+		} else {
+			md.mergedResults[newResult.ParentTest] = newResult
+		}
+	}
 	return nil
 }
 
@@ -158,6 +173,11 @@ func (md *MoblyDriver) RunTests(ctx context.Context, resultsDir string, req *api
 		if err := md.processMoblyResults(resDir, test.GetTestCase().GetName(), resp); err != nil {
 			return nil, fmt.Errorf("processing Mobly Results: %w", err)
 		}
+	}
+
+	resp.GivenTestResults = make([]*api.CrosTestResponse_GivenTestResult, 0, len(md.mergedResults))
+	for _, result := range md.mergedResults {
+		resp.GivenTestResults = append(resp.GivenTestResults, result)
 	}
 
 	return resp, nil
