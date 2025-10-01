@@ -35,10 +35,12 @@ type ProvisionServer struct {
 }
 
 func NewProvisionServer(options *metadata.ServerMetadata, executor ProvisionExecutor) (*ProvisionServer, func(), error) {
+	manager := lro.New()
 	ps := &ProvisionServer{
 		options:  options,
 		executor: executor,
 		conns:    []*grpc.ClientConn{},
+		manager:  manager,
 	}
 
 	if options.DutAddress != "" {
@@ -58,6 +60,8 @@ func (ps *ProvisionServer) closeProvisionServer() {
 		conn.Close()
 	}
 	ps.conns = nil
+
+	ps.manager.Close()
 }
 
 func (ps *ProvisionServer) Start() error {
@@ -72,8 +76,6 @@ func (ps *ProvisionServer) Start() error {
 		ps.options.Log.Println("Warning: error when writing to metadata file: ", err)
 	}
 
-	ps.manager = lro.New()
-	defer ps.manager.Close()
 	server := grpc.NewServer()
 	api.RegisterGenericProvisionServiceServer(server, ps)
 	longrunning.RegisterOperationsServer(server, ps.manager)
