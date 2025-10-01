@@ -14,8 +14,11 @@ import (
 func main() {
 	opt, err := provcli.ParseInputs()
 	if err != nil {
-		fmt.Printf("unable to parse inputs: %s", err)
+		fmt.Printf("unable to parse inputs: %s\n", err)
 		os.Exit(2)
 	}
-	opt.Run()
+	if err := opt.Run(); err != nil {
+		fmt.Printf("foil-provision failed: %v\n", err)
+		os.Exit(1)
+	}
 }
