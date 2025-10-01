@@ -459,7 +459,12 @@ func TestResultEntries(t *testing.T) {
 		{Name: "model", Value: "vell"},
 		{Name: "sku", Value: "pujj_10G"},
 	}
-	testIdentifierPropsWithAbi := append(slices.Clone(moduleParameters), &atp.Property{Name: moduleAbiKeyName, Value: "x86"})
+	moduleParametersWithAbi := []*atp.Property{
+		{Name: "board", Value: "brya"},
+		{Name: "model", Value: "vell"},
+		{Name: "sku", Value: "pujj_10G"},
+		{Name: moduleAbiKeyName, Value: "x86"},
+	}
 
 	luciInvID := "inv/12345678"
 	trProps := []*atp.Property{
@@ -605,7 +610,7 @@ func TestResultEntries(t *testing.T) {
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
-						ModuleParameters: testIdentifierPropsWithAbi,
+						ModuleParameters: moduleParametersWithAbi,
 						TestClass:        "testcase",
 						Method:           "test1a#test1b",
 					},
