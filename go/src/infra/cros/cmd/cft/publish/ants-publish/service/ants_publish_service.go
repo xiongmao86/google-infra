@@ -150,6 +150,11 @@ func (aps *AntsPublishService) resultEntries(ctx context.Context, module *atp.Wo
 		}
 
 		names := strings.SplitN(result.GetTestCaseId().GetValue(), "#", 2)
+		if result.GetTestHarness().GetMobly() != nil {
+			// Mobly test results are split on '.'
+			names = strings.SplitN(result.GetTestCaseId().GetValue(), ".", 2)
+		}
+
 		var parentWUID string
 		var testID *atp.TestIdentifier
 		if len(names) == 2 {
