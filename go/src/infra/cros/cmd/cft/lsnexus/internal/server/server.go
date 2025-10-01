@@ -62,7 +62,7 @@ func NewServer(logger *log.Logger, artifactDir string) (*LsNexus, *grpc.Server) 
 // getVersion returns a summary of the current executable's version information,
 // falling back to "unknown" if build information is not available.
 func getVersion() string {
-	if v, ok := common.Version(); ok {
+	if v, _, ok := common.Version(); ok {
 		return v
 	}
 	return "unknown"

@@ -28,7 +28,7 @@ var Version = "<unknown>"
 
 func init() {
 	if Version == "<unknown>" {
-		if v, ok := common.Version(); ok {
+		if v, _, ok := common.Version(); ok {
 			Version = v
 		}
 	}
