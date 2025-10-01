@@ -110,7 +110,7 @@ func (s *service) Run(ctx context.Context) error {
 	}()
 	logger := newLogger(logFile)
 	s.logger = logger
-	logger.Println("Starting bols version ", version.Version)
+	logger.Println("Starting bols version ", version.GetVersion())
 	logger.Println("Starting bols on port ", s.port)
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", s.port))
 	if err != nil {
