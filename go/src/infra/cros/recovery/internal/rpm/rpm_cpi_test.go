@@ -282,10 +282,24 @@ func TestSetState(t *testing.T) {
 	// Test case 3: Invalid outlet ID
 	t.Run("invalid outlet id", func(t *testing.T) {
 		t.Parallel()
+		server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusOK)
+			json.NewEncoder(w).Encode([]map[string]any{
+				{
+					"id":         "9999",
+					"message":    "Out-of-bounds or invalid 'outletID' specified",
+					"resultCode": 400,
+					"state":      "on",
+				},
+			})
+		}))
+		defer server.Close()
+
 		req := &cpiRPMPowerRequest{
 			BaseRequest: &RPMPowerRequest{
-				PowerunitOutlet: "not-a-number",
+				PowerunitOutlet: "9999",
 			},
+			HttpClient: server.Client(),
 		}
 
 		err := req.setState(context.Background())
