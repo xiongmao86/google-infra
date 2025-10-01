@@ -59,6 +59,15 @@ func NewServer(logger *log.Logger, artifactDir string) (*LsNexus, *grpc.Server) 
 	return s, server
 }
 
+// getVersion returns a summary of the current executable's version information,
+// falling back to "unknown" if build information is not available.
+func getVersion() string {
+	if v, ok := common.Version(); ok {
+		return v
+	}
+	return "unknown"
+}
+
 func Start(ctx context.Context, name, defaultLogDir string) error {
 	args := parseInputArgs(name, defaultLogDir)
 	if err := args.validate(); err != nil {
@@ -72,6 +81,7 @@ func Start(ctx context.Context, name, defaultLogDir string) error {
 	defer logFile.Close()
 
 	logger := common.NewLogger(logFile)
+	logger.Printf("%s version: %s", name, getVersion())
 	logger.Printf("User specified\n\tport: %d\n\tlog-dir: %s", args.port, args.logDir)
 
 	ls, server := NewServer(logger, args.logDir)

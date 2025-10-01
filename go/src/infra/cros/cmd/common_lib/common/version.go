@@ -10,26 +10,45 @@ import (
 	"runtime/debug"
 )
 
-// VersionSummary returns a summary of the current executable's version information.
-func VersionSummary() (version string, ok bool) {
-	if buildInfo, ok := debug.ReadBuildInfo(); ok {
-		version := "unknown"
-		date := ""
-		modified := ""
-		for _, tag := range buildInfo.Settings {
-			if tag.Key == "vcs.revision" {
-				version = tag.Value
-			}
-			if tag.Key == "vcs.time" {
-				date = tag.Value
-			}
-			if tag.Key == "vcs.modified" && tag.Value == "true" {
+// getBuildInfo reads build information from the running binary.
+// It extracts the VCS revision, commit time, and modified status.
+func getBuildInfo() (revision, date, modified string, ok bool) {
+	buildInfo, ok := debug.ReadBuildInfo()
+	if !ok {
+		return "", "", "", false
+	}
+
+	revision = "unknown" // Default revision if not found in build settings
+	for _, setting := range buildInfo.Settings {
+		switch setting.Key {
+		case "vcs.revision":
+			revision = setting.Value
+		case "vcs.time":
+			date = setting.Value
+		case "vcs.modified":
+			if setting.Value == "true" {
 				modified = " (modified)"
 			}
 		}
-		ver := fmt.Sprintf("%s%s @ %s", version, modified, date)
-		log.Printf("Version Info: %s", ver)
-		return ver, true
 	}
-	return "", false
+	return revision, date, modified, true
+}
+
+// Version returns a formatted version string from the build info, if available.
+// It returns the version string and a boolean indicating if the info was found.
+func Version() (version string, ok bool) {
+	revision, date, modified, ok := getBuildInfo()
+	if !ok {
+		return "", false
+	}
+	return fmt.Sprintf("%s%s @ %s", revision, modified, date), true
+}
+
+// VersionSummary returns a summary of the current executable's version information and logs it.
+func VersionSummary() (version string, ok bool) {
+	ver, ok := Version()
+	if ok {
+		log.Printf("Version Info: %s", ver)
+	}
+	return ver, ok
 }
