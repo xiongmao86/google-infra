@@ -68,8 +68,8 @@ func (p *Pool) init(servoAddr string, servodPort int32, getParams getServoParams
 	if servoAddr == "" {
 		return nil, errors.New("init servod: servoAddr is empty")
 	}
-	if servodPort > 9999 || servodPort < 1 {
-		return nil, errors.New("init servod: servodPort expected to in range 1-9999")
+	if servodPort > 65535 || servodPort < 1 {
+		return nil, errors.New("init servod: servodPort expected to in range 1-65535")
 	}
 	s := &servod{
 		host:      servoAddr,
