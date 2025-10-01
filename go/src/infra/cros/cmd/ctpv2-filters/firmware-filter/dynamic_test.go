@@ -55,12 +55,23 @@ func TestGoldenFile(t *testing.T) {
 		FirmwareByBoard: "brya/firmware_from_source.tar.bz2",
 		ArtifactLink:    "gs://chromeos-image-archive/firmware-brya-14505.B-branch-firmware/R100-14505.682.0",
 	}
+	firmwareBuilds["guybrush"] = FirmwareBranchBuild{
+		Builder:         "firmware-guybrush-14500.B-branch",
+		FirmwareByBoard: "guybrush/firmware_from_source.tar.bz2",
+		ArtifactLink:    "gs://chromeos-image-archive/firmware-guybrush-14500.B-branch/R100-14500.483.0-1-8703138523004754817",
+	}
 	ecMilestoneBuilds := make(map[string]map[int]FirmwareBranchBuild)
 	ecMilestoneBuilds["rex"] = make(map[int]FirmwareBranchBuild)
 	ecMilestoneBuilds["rex"][134] = FirmwareBranchBuild{
 		Builder:         "firmware-ec-R134-16181.3.B-branch",
 		FirmwareByBoard: "rex/firmware_from_source.tar.bz2",
 		ArtifactLink:    "gs://chromeos-image-archive/firmware-ec-R134-16181.3.B-branch/R134-16181.3.19-1-8721865933425388673",
+	}
+	ecMilestoneBuilds["guybrush"] = make(map[int]FirmwareBranchBuild)
+	ecMilestoneBuilds["guybrush"][141] = FirmwareBranchBuild{
+		Builder:         "firmware-ec-R141-16404.2.B-branch",
+		FirmwareByBoard: "guybrush/firmware_from_source.tar.bz2",
+		ArtifactLink:    "gs://chromeos-image-archive/firmware-ec-R141-16404.2.B-branch/R141-16404.2.19-1-8702897516451571185",
 	}
 	// bucket is the storage bucket, i.e. chromeos-image-archive
 	// branchPrefix is the branch up through the major version and dot, i.e. firmware-brya-14505.
@@ -137,6 +148,15 @@ func TestGoldenFile(t *testing.T) {
 			Rw:             "gs://chromeos-image-archive/firmware-android-brya-14505.782.B-branch-firmware/R100-14505.782.212/brya/firmware_from_source.tar.bz2",
 			ECRW:           "gs://chromeos-image-archive/firmware-android-brya-14505.782.B-branch-firmware/R100-14505.782.212/brya/firmware_from_source.tar.bz2",
 			FirmwareBuilds: firmwareBuilds,
+		}},
+		// [6] This should not pick the files found in gs://chromeos-image-archive/firmware-ec-R141
+		{"testdata/dewatt_input.textpb", "testdata/dewatt_output.textpb", &FirmwareSpecs{
+			Ro:                LatestFirmwareBranch + "," + OSSource,
+			ECRO:              "M-1," + LatestFirmwareBranch + "," + OSSource,
+			ECRW:              "M-1," + LatestFirmwareBranch + "," + OSSource,
+			FirmwareBuilds:    firmwareBuilds,
+			ECMilestoneBuilds: ecMilestoneBuilds,
+			LatestMilestone:   142,
 		}},
 	} {
 		// Read the input file

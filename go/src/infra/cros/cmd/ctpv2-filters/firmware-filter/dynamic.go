@@ -245,6 +245,11 @@ func resolveSpec(ctx context.Context, spec string, specs *FirmwareSpecs, swarmin
 				log.Printf("No milestone R%d builds for board %q", targetMilestone, board)
 				continue
 			}
+			// HACK: The EC milestone builds only contain zephyr images (for now) and some CROS-EC boards are detecting the zephyr fingerprint images and picking the wrong archive.
+			if board == "brya" || board == "guybrush" {
+				log.Printf("Skipping zephyr milestone R%d builds for board %q", targetMilestone, board)
+				continue
+			}
 			url, err := url.JoinPath(build.ArtifactLink, build.FirmwareByBoard)
 			if err != nil {
 				return "", err
