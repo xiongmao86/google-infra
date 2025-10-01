@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4d10fc_66b6585e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T23:55:52Z",
+      "side": 1,
+      "message": "over to Otabek for OWNERS review, as PDEIO Fleet Software team are the new owners of provisioning",
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

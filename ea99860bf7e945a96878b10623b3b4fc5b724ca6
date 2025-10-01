@@ -413,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f15f7fd_a0c53aa1",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/modify_vendor_boot_image.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-01T23:55:52Z",
+      "side": 1,
+      "message": "Sorry, I may not have communicated my question clearly. I\u0027m trying to understand why this `if` block is necessary at all. It seems like you\u0027re avoiding matching the case where the _last_ arg is `--vendor_cmdline`, because then the next line would fail at `mkbootimgArgs[i+1]`. Is that even a legal scenario worth guarding against? If so, I\u0027m wondering whether should we handle that scenario rather than silently ignoring it.",
+      "parentUuid": "30ef7884_21261f6c",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "ea99860bf7e945a96878b10623b3b4fc5b724ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d159125_a027cd61",
         "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
         "patchSetId": 3
