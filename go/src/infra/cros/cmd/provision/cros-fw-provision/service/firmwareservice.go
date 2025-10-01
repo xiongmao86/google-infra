@@ -318,8 +318,8 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 					status = api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED
 				}
 			}()
-			tempFile := fmt.Sprintf("%s/bios.bin", tempDir)
-			log.Printf("Reading BIOS")
+			tempFile := fmt.Sprintf("%s/bios.bin", tempDir.GetPath())
+			log.Printf("Reading BIOS into %s", tempFile)
 			out, err := fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
 				Params: []string{"read", tempFile},
 			})
