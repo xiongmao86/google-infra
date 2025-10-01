@@ -73,3 +73,27 @@ func (r *BolsExecutor) GetDolosVersion(ctx context.Context, uartname string, ser
 	}
 	return decoded.GetVersion(), nil
 }
+
+// UpdateDolosVersion will update the Dolos version if version does not match expected one.
+func (r *BolsExecutor) UpdateDolosVersion(ctx context.Context, uartname string, serial string, fwVersion string) (string, error) {
+	r.logger.Printf("Executing doloscmd update-firmware --firmware_version - %s", fwVersion)
+
+	const dolosSubCmdUpdateVersion = "update-firmware"
+	var args []string
+	if uartname != "" {
+		args = []string{dolosSubCmdUpdateVersion, "--uartname", uartname, "--firmware_version", fwVersion}
+	} else {
+		args = []string{dolosSubCmdUpdateVersion, "--serial", serial, "--firmware_version", fwVersion}
+	}
+	out, err := r.Executor.RunCommand(ctx, 20*time.Second, dolosCmd, args...)
+	if err != nil {
+		return "", errors.Annotate(err, "doloscmd update-firmware version failed with output %q", string(out)).Err()
+	}
+	r.logger.Printf("doloscmd update-firmware version output: %s", string(out))
+
+	var decoded bols.UpdateDolosVersionResponse
+	if err := protojson.Unmarshal(out, &decoded); err != nil {
+		return "", errors.Annotate(err, "failed to unmarshal dolos updateDolosVersion").Err()
+	}
+	return decoded.GetVersion(), nil
+}

@@ -141,3 +141,88 @@ func TestGetDolosVersion(t *testing.T) {
 		t.Errorf("Expected version %q, but got %q", expectedVersion, version)
 	}
 }
+
+func TestUpdateDolosVersion(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	tests := []struct {
+		name         string
+		uartname     string
+		serial       string
+		fwVersion    string
+		mockResponse []byte
+		mockError    error
+		expectedResp string
+		expectErr    bool
+		expectedErr  string
+		dolosCmdArgs []string
+	}{
+		{
+			name:         "Success with uartname",
+			uartname:     "UART_01234",
+			fwVersion:    "1.2.3",
+			mockResponse: []byte(`{"version": "1.2.3"}`),
+			expectedResp: "1.2.3",
+			dolosCmdArgs: []string{"update-firmware", "--uartname", "UART_01234", "--firmware_version", "1.2.3"},
+		},
+		{
+			name:         "Success with serial",
+			serial:       "SERIAL123",
+			fwVersion:    "4.5.6",
+			mockResponse: []byte(`{"version": "4.5.6"}`),
+			expectedResp: "4.5.6",
+			dolosCmdArgs: []string{"update-firmware", "--serial", "SERIAL123", "--firmware_version", "4.5.6"},
+		},
+		{
+			name:         "Command execution error",
+			uartname:     "UART_01234",
+			fwVersion:    "1.2.3",
+			mockError:    errors.New("command failed"),
+			expectErr:    true,
+			expectedErr:  "doloscmd update-firmware version failed",
+			dolosCmdArgs: []string{"update-firmware", "--uartname", "UART_01234", "--firmware_version", "1.2.3"},
+		},
+		{
+			name:         "Unmarshal error",
+			uartname:     "UART_01234",
+			fwVersion:    "1.2.3",
+			mockResponse: []byte(`{"invalid_json": "true"}`),
+			expectErr:    true,
+			expectedErr:  "failed to unmarshal dolos updateDolosVersion",
+			dolosCmdArgs: []string{"update-firmware", "--uartname", "UART_01234", "--firmware_version", "1.2.3"},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mockExec := newMockCommandExecutor(t)
+			logger := log.New(ioutil.Discard, "", 0)
+			executor := NewBolsExecutor(mockExec, logger)
+
+			if tt.mockError != nil {
+				mockExec.addError("/usr/bin/doloscmd", tt.dolosCmdArgs, tt.mockError)
+			} else {
+				mockExec.addResponse("/usr/bin/doloscmd", tt.dolosCmdArgs, tt.mockResponse)
+			}
+
+			resp, err := executor.UpdateDolosVersion(ctx, tt.uartname, tt.serial, tt.fwVersion)
+
+			if tt.expectErr {
+				if err == nil {
+					t.Fatalf("Expected an error, but got nil")
+				}
+				if !strings.Contains(err.Error(), tt.expectedErr) {
+					t.Errorf("Expected error to contain %q, but got %q", tt.expectedErr, err.Error())
+				}
+			} else {
+				if err != nil {
+					t.Fatalf("Expected no error, but got %v", err)
+				}
+				if diff := cmp.Diff(tt.expectedResp, resp); diff != "" {
+					t.Errorf("UpdateDolosVersion mismatch (-want +got):\n%s", diff)
+				}
+			}
+		})
+	}
+}
