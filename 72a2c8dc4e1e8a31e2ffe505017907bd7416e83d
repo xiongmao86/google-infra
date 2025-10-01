@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c53760_c119d9d9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/cros_android_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-10-01T22:37:39Z",
+      "side": 1,
+      "message": "Per offline discussion, this may affect some Satlab use case unexpectedly.",
+      "revId": "72a2c8dc4e1e8a31e2ffe505017907bd7416e83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
