@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d47918c_135c4d3c",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_cpi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-01T18:38:37Z",
+      "side": 0,
+      "message": "I tested this via curl, and it really should not matter. Perhaps Go handles it differently. :shrug:",
+      "revId": "dd7522ad4969f37168470f2df5d3b1f1bf8c6e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
