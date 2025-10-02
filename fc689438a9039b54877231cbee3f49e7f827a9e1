@@ -16,6 +16,57 @@
       "message": "Sorry, I have a few place that call Version. I think they will fail.",
       "revId": "fc689438a9039b54877231cbee3f49e7f827a9e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b5dc2f_3eed55a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-02T21:28:13Z",
+      "side": 1,
+      "message": "Sorry, I was not clear in my last review.",
+      "revId": "fc689438a9039b54877231cbee3f49e7f827a9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08351920_342cc2fb",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-02T21:28:13Z",
+      "side": 1,
+      "message": "What I meant is like this\n\n```\nrevision, date, modified, _, ok :\u003d getBuildInfo()\n```",
+      "revId": "fc689438a9039b54877231cbee3f49e7f827a9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d9e15a_9c5d1a39",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/version.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-02T21:28:13Z",
+      "side": 1,
+      "message": "```\nrevision, date, modified, buildSettings, ok :\u003d getBuildInfo()\nver :\u003d fmt.Sprintf(\"%s%s @ %s\", revision, modified, date)\n```",
+      "revId": "fc689438a9039b54877231cbee3f49e7f827a9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
