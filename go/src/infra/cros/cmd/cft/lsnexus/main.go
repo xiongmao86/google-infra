@@ -7,6 +7,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log"
 	"os"
 
@@ -19,8 +20,26 @@ const (
 )
 
 func main() {
+	if len(os.Args) < 2 {
+		log.Println("Error: command not provided.")
+		log.Println("Usage: lsnexus <command> [arguments]")
+		log.Println("Available commands: server, version")
+		os.Exit(1)
+	}
+
 	ctx := context.Background()
-	err := server.Start(ctx, name, defaultLogDir)
+	var err error
+	switch cmd := os.Args[1]; cmd {
+	case "server":
+		err = server.Start(ctx, name, defaultLogDir)
+	case "version":
+		fmt.Println(server.GetVersion())
+	default:
+		log.Printf("Error: unknown command %q\n", cmd)
+		log.Println("Usage: lsnexus <command> [arguments]")
+		log.Println("Available commands: server, version")
+		os.Exit(1)
+	}
 	if err != nil {
 		log.Println(err.Error())
 		os.Exit(1)
