@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fdea8c_a8f697f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-02T06:59:54Z",
+      "side": 1,
+      "message": "I mean we can use pkgbuild directly - the problem is it will try too fetch latest version for all packages and trigger GitHub rate limitation.\n\nIn theory (just for test purpose) the script could add only related packages to a temp pool and call pkgbuild. At the end of the day pkgbuild (or 3pp recipe) is just doing things similar to this script, with tons of edge cases handling.",
+      "parentUuid": "94a88a67_05f65739",
+      "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a3abd5_0710f104",
