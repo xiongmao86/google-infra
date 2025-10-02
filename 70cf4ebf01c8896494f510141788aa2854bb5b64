@@ -16,6 +16,24 @@
       "message": "Can you please attach a bug or add some context about what this change is for?",
       "revId": "70cf4ebf01c8896494f510141788aa2854bb5b64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d57df2_42063e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-02T14:28:13Z",
+      "side": 1,
+      "message": "I added another line.",
+      "parentUuid": "30fc403f_111fa70b",
+      "revId": "70cf4ebf01c8896494f510141788aa2854bb5b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
