@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f794bb_6481a088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T02:16:46Z",
+      "side": 1,
+      "message": "So, this program, as it stands now, is not very good.\n\nBut I think the idea is solid.\n\nIt\u0027s easier to hack on a third-party package if you can fetch tarballs or git repos (currently just tarballs are supported), create a temporary directory for doing the build, and setting the DEPS_PREFIX to \"/\" so you just use dependencies that you already have on the system.",
+      "revId": "b70c8c1673eff4745ae02bc8e3c8c830c9b5cd9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
