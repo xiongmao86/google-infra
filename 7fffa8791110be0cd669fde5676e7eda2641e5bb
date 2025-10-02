@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5adbdc07_1c89812e",
+        "filename": "3pp/libksba/test_fast.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T20:44:24Z",
+      "side": 1,
+      "message": "I imagine the logic for a quick-and-dirty local build of a package will be somewhat package specific.\n\nIt might not be worth packaging it up into a script instead of having one `test_fast.sh` per package (if it\u0027s convenient enough to provide a `test_fast.sh`)",
+      "revId": "7fffa8791110be0cd669fde5676e7eda2641e5bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
