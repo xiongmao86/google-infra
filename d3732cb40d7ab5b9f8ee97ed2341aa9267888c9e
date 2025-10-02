@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bbb6d4f_0bfe61da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T19:15:08Z",
+      "side": 1,
+      "message": "That\u0027s a good suggestion, and I rev\u0027d the script to use that.\n\nThere may still be a niche though for a quick and dirty tester since running the new version of `run_naively.sh` takes a long time.",
+      "parentUuid": "7c6a13e7_d2735bba",
+      "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a3abd5_0710f104",
