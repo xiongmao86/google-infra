@@ -16,6 +16,86 @@
       "message": "over to Otabek for OWNERS review, as PDEIO Fleet Software team are the new owners of provisioning",
       "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee07a9cd_2c283f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:34:21Z",
+      "side": 1,
+      "message": "LGTM % very complicated defer to Greg as export",
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9188af_73994f39",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:34:21Z",
+      "side": 1,
+      "message": "nits: please add log to flag if that happened.",
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb72450_cbcd20a3",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/download_artifacts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:34:21Z",
+      "side": 1,
+      "message": "nits: we need remove files from tmp directory after they are used.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 11
+      },
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5061c6f2_7171a11a",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:34:21Z",
+      "side": 1,
+      "message": "q: is there reason why this is twice Provision? 😊",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
