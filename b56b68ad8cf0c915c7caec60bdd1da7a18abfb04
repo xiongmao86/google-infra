@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee369c4_bf8ecd80",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T18:47:27Z",
+      "side": 1,
+      "message": "Better to add some simple words to explain it, which will be especially helpful for readers not very familiar w/ the whole setup.",
+      "parentUuid": "30d4ffe2_583db7c1",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047f677c_a40742f7",
