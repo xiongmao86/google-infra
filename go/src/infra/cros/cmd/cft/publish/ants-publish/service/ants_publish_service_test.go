@@ -554,21 +554,36 @@ func TestResultEntries(t *testing.T) {
 			name: "Mobly_Pass",
 			results: []*api.TestCaseResult{
 				{
-					TestCaseId: &api.TestCase_Id{Value: "testmethod"},
+					TestCaseId: &api.TestCase_Id{Value: "testclass.testmethod"},
 					Verdict:    &api.TestCaseResult_Pass_{},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
 				},
+			},
+			expectWU: &atp.WorkUnit{
+				Name:       "testclass",
+				ParentId:   parentWU.Id,
+				Type:       "TF_TEST_RUN",
+				Properties: trProps, ModuleInfo: &atp.ModuleInfo{
+					Name:             "testclass",
+					ModuleParameters: moduleParameters,
+				},
+				RunCount: 1,
 			},
 			wantResults: []*atp.TestResult{
 				{
 					TestIdentifier: &atp.TestIdentifier{
 						Module:           parentWU.Name,
 						ModuleParameters: moduleParameters,
-						TestClass:        parentWU.Name,
+						TestClass:        "testclass",
 						Method:           "testmethod",
 					},
 					TestStatus:       "pass",
 					Properties:       trProps,
-					WorkUnitId:       parentWU.Id,
+					WorkUnitId:       returnWUID,
 					Timing:           &atp.Timing{},
 					PrimaryBuildInfo: buildInfo,
 				},
