@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2e202e_2137022f",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-02T22:03:47Z",
+      "side": 1,
+      "message": "Should this be a constant? or should it be input from user?",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 42
+      },
+      "revId": "e5aa94a990c2baf34383a79766d7763750ed7d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0567c55f_d5e4cc3b",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/verify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-02T22:03:47Z",
+      "side": 1,
+      "message": "Add a boolean flag in https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/cmd/cft/testing/bols_testing/exec/run.go to indicate whether a Dolos device is expcted and pass all the necessary arguments to the verify function.",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "e5aa94a990c2baf34383a79766d7763750ed7d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9ebb92_119208a4",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/verify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-02T22:03:47Z",
+      "side": 1,
+      "message": "Now we have DolosAPI checks, let\u0027s remove the previous implemented and commented out code blocks in l\u003d50-52,286-301 https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go;",
+      "revId": "e5aa94a990c2baf34383a79766d7763750ed7d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
