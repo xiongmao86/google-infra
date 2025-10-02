@@ -96,6 +96,30 @@
       },
       "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10eba18c_dbb573dd",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/provision.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-02T00:37:47Z",
+      "side": 1,
+      "message": "Julio wrote this initially. When he set up the basic skeleton of `kernel-provision` for us, he created three states: init, provision, and cleanup. He prefixed their names each with `KernelProvision`, I guess to distinguish them from their equivalents in other projects: so `KernelProvisionInitState`, `KernelProvisionProvisionState`, and `KernelProvisionCleanupState`.\n\nTbh though, we can remove those prefixes. That\u0027s the whole point of namespaces -- kernel provisioning\u0027s `InitState` and `ProvisionState` are different than foil provisioning\u0027s `InitState` and `ProvisionState`. But let\u0027s handle that in a separate CL.",
+      "parentUuid": "5061c6f2_7171a11a",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "1581f89cdf7fecc8d7faaa1d9026e331b3ff859a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
