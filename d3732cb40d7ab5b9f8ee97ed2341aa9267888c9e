@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a88a67_05f65739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-02T05:31:17Z",
+      "side": 1,
+      "message": "If this is useful, then it\u0027s useful - however I wouldn\u0027t expect this to work with more than the simplest packages, and then probably only on linux.\n\nfancl@ is there a way to do something less-bad directly with the stuff in luci-go?",
+      "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a3abd5_0710f104",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-02T05:31:17Z",
+      "side": 1,
+      "message": "sh or bash?",
+      "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
