@@ -16,6 +16,178 @@
       "message": "Handing off to the new owners of provisioning to make a decision here.",
       "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95b2c46_95fa0106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "LGTM % comments\n\nspecial thanks for readme file 😎",
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4b6209_de9ba812",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/server/provision_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "i think we create it always in the start of the server. so why we need it here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83adbd3c_799b0a69",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/server/provision_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "i think it need to be called only if managed is not nil.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c8ff07_0c9cbc08",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "should it be a `cli`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed0468d_3d8576cc",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "can we rename it to dut-topology-file or testbed-config? i think it will be describe the meaning of the data.",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff10b47_385e0fad",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "i think we can replace with equal comparing instead to check for prefix.\n```suggestion\n\treturn strings.EqualFold(group, \"cli\")\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2090979_da6b0b8d",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "if there is an example of the file? if so we need to add it here in flag description\n\n\nalso do we want to validate internal data of the file?",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 63
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4070bad6_12feacef",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:52:57Z",
+      "side": 1,
+      "message": "if there is an example of the file? if so we need to add it here in flag description\n\nalso do we want to validate internal data of the file?",
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
