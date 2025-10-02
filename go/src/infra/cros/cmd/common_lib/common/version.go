@@ -12,10 +12,10 @@ import (
 
 // getBuildInfo reads build information from the running binary.
 // It extracts the VCS revision, commit time, and modified status.
-func getBuildInfo() (revision, date, modified string, ok bool) {
+func getBuildInfo() (revision, date, modified string, buildSettings []debug.BuildSetting, ok bool) {
 	buildInfo, ok := debug.ReadBuildInfo()
 	if !ok {
-		return "", "", "", false
+		return "", "", "", nil, false
 	}
 
 	revision = "unknown" // Default revision if not found in build settings
@@ -31,13 +31,13 @@ func getBuildInfo() (revision, date, modified string, ok bool) {
 			}
 		}
 	}
-	return revision, date, modified, true
+	return revision, date, modified, buildInfo.Settings, true
 }
 
 // Version returns a formatted version string from the build info, if available.
 // It returns the version string and a boolean indicating if the info was found.
 func Version() (version string, ok bool) {
-	revision, date, modified, ok := getBuildInfo()
+	revision, date, modified, _, ok := getBuildInfo()
 	if !ok {
 		return "", false
 	}
@@ -46,9 +46,11 @@ func Version() (version string, ok bool) {
 
 // VersionSummary returns a summary of the current executable's version information and logs it.
 func VersionSummary() (version string, ok bool) {
-	ver, ok := Version()
+	revision, date, modified, buildSettings, ok := getBuildInfo()
+	ver := fmt.Sprintf("%s%s @ %s", revision, modified, date)
 	if ok {
 		log.Printf("Version Info: %s", ver)
+		log.Printf("buildSettings: %v", buildSettings)
 	}
 	return ver, ok
 }
