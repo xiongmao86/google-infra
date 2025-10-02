@@ -33,6 +33,24 @@
       "message": "Is it okay to long it in VersionSummary instead? I prefer not to have any log message when I call \"Version\". I think we can add one more value in t getBuildInfo to run buildInfo, I think VersionSummary can call getBuildInfo() directly.",
       "revId": "a858ad864cc4066c5611d46286bda313660b7816",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fd4091_ca864e68",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-10-02T21:22:06Z",
+      "side": 1,
+      "message": "Done. And I\u0027ll revert this change once I know why the version is coming out as \"unknown @ \"",
+      "parentUuid": "e8b9d463_6d419cb0",
+      "revId": "a858ad864cc4066c5611d46286bda313660b7816",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
