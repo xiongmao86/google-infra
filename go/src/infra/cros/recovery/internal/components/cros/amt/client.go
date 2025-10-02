@@ -111,7 +111,7 @@ func (c AMTClient) uri() string {
 // element in the response body or the HTTP status isn't 200.
 func (c AMTClient) post(ctx context.Context, request string) (string, error) {
 	log.Debugf(ctx, "Posting HTTP request: %s", request)
-	response, err := c.roundTrip("", request)
+	response, err := c.roundTrip(ctx, "", request)
 	if err != nil {
 		return "", err
 	}
@@ -131,7 +131,7 @@ func (c AMTClient) post(ctx context.Context, request string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		response, err = c.roundTrip(da.String(), request)
+		response, err = c.roundTrip(ctx, da.String(), request)
 		if err != nil {
 			return "", err
 		}
@@ -161,8 +161,8 @@ type httpResponse struct {
 }
 
 // roundTrip posts the given envelope XML and returns an httpResponse.
-func (c AMTClient) roundTrip(authHdr, body string) (httpResponse, error) {
-	req, err := http.NewRequest(http.MethodPost, c.uri(), strings.NewReader(body))
+func (c AMTClient) roundTrip(ctx context.Context, authHdr, body string) (httpResponse, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.uri(), strings.NewReader(body))
 	if err != nil {
 		return httpResponse{}, err
 	}
