@@ -146,7 +146,13 @@ func (aps *AntsPublishService) resultEntries(ctx context.Context, moduleWorkUnit
 			log.Printf("Cannot find dut properties due to: %q", err)
 		}
 
+		// By default, split on '#'
 		names := strings.SplitN(result.GetTestCaseId().GetValue(), "#", 2)
+
+		// If mobly test, split on '.'
+		if result.GetTestHarness().GetMobly() != nil {
+			names = strings.SplitN(result.GetTestCaseId().GetValue(), ".", 2)
+		}
 		var parentWUID string
 		var testID *atp.TestIdentifier
 		if len(names) == 2 {
