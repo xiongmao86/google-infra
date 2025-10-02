@@ -3,11 +3,10 @@
 # found in the LICENSE file.
 
 
-from . import api as _api
 DEPS = [
     'recipe_engine/cipd',
     'recipe_engine/path',
     'recipe_engine/step',
 ]
 
-API = _api.CloudKMSApi
+from .api import CloudKMSApi as API

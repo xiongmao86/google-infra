@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from . import api as _api
 DEPS = [
   'recipe_engine/raw_io',
   'recipe_engine/url',
@@ -12,4 +11,4 @@ DEPS = [
 # TODO(phajdan.jr): provide coverage (http://crbug.com/693058).
 DISABLE_STRICT_COVERAGE = True
 
-API = _api.OmahaproxyApi
+from .api import OmahaproxyApi as API

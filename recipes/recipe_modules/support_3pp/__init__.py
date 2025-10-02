@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 
-from . import api as _api
 DEPS = [
     'recipe_engine/archive',
     'recipe_engine/buildbucket',
@@ -29,4 +28,4 @@ DEPS = [
     'infra_checkout',
 ]
 
-API = _api.Support3ppApi
+from .api import Support3ppApi as API

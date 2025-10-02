@@ -3,7 +3,6 @@
 # found in the LICENSE file.
 
 
-from . import api as _api
 DEPS = [
     'recipe_engine/buildbucket',
     'recipe_engine/context',
@@ -21,4 +20,4 @@ DEPS = [
     'depot_tools/presubmit',
 ]
 
-API = _api.InfraCheckoutApi
+from .api import InfraCheckoutApi as API
