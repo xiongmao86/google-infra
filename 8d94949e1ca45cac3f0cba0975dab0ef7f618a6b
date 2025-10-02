@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21aa8b96_4acb111f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:15:17Z",
+      "side": 1,
+      "message": "Julio, still need your OWNERS approval.",
+      "revId": "8d94949e1ca45cac3f0cba0975dab0ef7f618a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
