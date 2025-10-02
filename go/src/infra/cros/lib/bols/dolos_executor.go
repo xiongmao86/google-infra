@@ -6,6 +6,7 @@ package bols
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/encoding/protojson"
@@ -44,8 +45,13 @@ func (r *BolsExecutor) GetDolosStatus(ctx context.Context, uartname string, seri
 		return nil, errors.Annotate(err, "doloscmd get-status failed with output %q", string(out)).Err()
 	}
 	r.logger.Printf("doloscmd get-status output: %s", string(out))
+	jsonByte, err := r.getJsonByte(string(out))
+	r.logger.Printf("doloscmd update-firmware version jsonByte: %s", string(jsonByte))
+	if err != nil {
+		return nil, errors.Annotate(err, "dolos status failed to retrieve jsonByte").Err()
+	}
 	var dolosStatus bols.GetDolosStatusResponse
-	if err := protojson.Unmarshal(out, &dolosStatus); err != nil {
+	if err := protojson.Unmarshal(jsonByte, &dolosStatus); err != nil {
 		return nil, errors.Annotate(err, "failed to unmarshal dolos status").Err()
 	}
 	return &dolosStatus, nil
@@ -67,9 +73,41 @@ func (r *BolsExecutor) GetDolosVersion(ctx context.Context, uartname string, ser
 		return "", errors.Annotate(err, "doloscmd version failed with output %q", string(out)).Err()
 	}
 	r.logger.Printf("doloscmd version output: %s", string(out))
+	jsonByte, err := r.getJsonByte(string(out))
+	if err != nil {
+		return "", errors.Annotate(err, "dolos version failed to retrieve jsonByte").Err()
+	}
+	r.logger.Printf("doloscmd version jsonByte: %s", string(jsonByte))
 	var decoded bols.GetDolosVersionResponse
-	if err := protojson.Unmarshal(out, &decoded); err != nil {
+	if err := protojson.Unmarshal(jsonByte, &decoded); err != nil {
 		return "", errors.Annotate(err, "failed to unmarshal dolos version").Err()
 	}
 	return decoded.GetVersion(), nil
+}
+
+func (r *BolsExecutor) getJsonByte(rawOutput string) ([]byte, error) {
+	// Convert to string to find JSON boundaries
+	outStr := string(rawOutput)
+
+	// Find the start of the JSON object
+	jsonStart := strings.LastIndex(outStr, "{")
+	if jsonStart == -1 {
+		r.logger.Println("ERROR: Could not find the start of the JSON object ({)")
+		return nil, errors.New("error parsing string: could not find the start of the JSON object")
+	}
+	// Find the end of the JSON object
+	jsonEnd := strings.LastIndex(outStr, "}")
+	if jsonEnd == -1 {
+		r.logger.Println("ERROR: Could not find the end of the JSON object (})")
+		return nil, errors.New("error parsing string: could not find the end of the JSON object")
+	}
+	if jsonStart > jsonEnd {
+		r.logger.Println("ERROR: Found closing brace } before opening brace {")
+		return nil, errors.New("error parsing string: closing brace } before opening brace")
+	}
+	// Extract the JSON part
+	jsonStr := outStr[jsonStart : jsonEnd+1]
+	r.logger.Printf("Extracted JSON string: %s\n", jsonStr)
+
+	return []byte(jsonStr), nil
 }
