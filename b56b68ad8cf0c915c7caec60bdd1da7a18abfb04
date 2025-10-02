@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047f677c_a40742f7",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T03:37:59Z",
+      "side": 1,
+      "message": "This is pretty rough, creating a temporary executable that mimics the API of npth-config, ksba-config, and other configs.\n\nI will clean this up later but for now I\u0027d just like to get a working formula as a baseline.",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
