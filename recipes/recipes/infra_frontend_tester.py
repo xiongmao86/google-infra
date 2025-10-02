@@ -145,10 +145,12 @@ def BuildAndLintFrontend(api, cwd, app_name):
      To use this step your UI must have:
        1. A `Makefile` that contains a `build` command.
        2. A `lint` npm script in the `package.json` file.
+       3. A `type-check` npm script in the `package.json` file.
   """
 
   with api.context(cwd=cwd):
     api.step(('%s lint' % app_name), ['make', 'lint'])
+    api.step(('%s type-check' % app_name), ['make', 'type-check'])
     api.step(('%s build' % app_name), ['make', 'build'])
 
 
