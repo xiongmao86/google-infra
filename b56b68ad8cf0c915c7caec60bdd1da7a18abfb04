@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b41d1af_c2e8914f",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T18:13:39Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "68301358_43459516",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da0ccead_62907871",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ead708_75199739",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T18:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0ccead_62907871",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8d877b_d3bf71eb",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-10-02T04:59:33Z",
       "side": 1,
       "message": "what\u0027s this?",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d4ffe2_583db7c1",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T18:13:39Z",
+      "side": 1,
+      "message": "I\u0027m working on a tool to run these things locally to make it easier to edit them. I don\u0027t know what the ultimate result will look like, but I think that claiming this environment variable is a good idea.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/7005487",
+      "parentUuid": "0c8d877b_d3bf71eb",
       "range": {
         "startLine": 96,
         "startChar": 13,
@@ -111,6 +177,42 @@
       "writtenOn": "2025-10-02T04:59:33Z",
       "side": 1,
       "message": "add your LDAP or bug number to TODO please",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae47c534_19e01620",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T18:13:39Z",
+      "side": 1,
+      "message": "b/448910248",
+      "parentUuid": "ae79d56f_06014791",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61432724_5f659443",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T18:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047f677c_a40742f7",
       "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
