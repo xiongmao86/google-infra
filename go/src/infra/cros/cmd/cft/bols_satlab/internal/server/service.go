@@ -7,6 +7,7 @@ package server
 
 import (
 	"archive/tar"
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -975,27 +976,36 @@ func (s *service) verifyServodDaemonIsUp(ctx context.Context, dockerClient docke
 		"--timeout",
 		fmt.Sprintf("%d", waitTime),
 	}
-	if _, _, err := containerExecCmd(ctx, dockerClient, dockerContainerName, args, 2*time.Minute); err != nil {
-		return fmt.Errorf("failed to exec servodtool: %w", err)
+	if stdout, stderr, err := containerExecCmd(ctx, dockerClient, dockerContainerName, args, 2*time.Minute); err != nil {
+		s.logger.Printf("servodtool wait-for-active failed for %q. stdout: %q, stderr: %q", dockerContainerName, stdout, stderr)
+		return fmt.Errorf("failed to exec servodtool wait-for-active on container %q: %w", dockerContainerName, err)
 	}
 	return nil
 }
 
 func containerExecCmd(ctx context.Context, dockerClient docker.Client, dockerContainerName string, args []string,
 	timeout time.Duration) (stdout, stderr string, err error) {
+	var stdoutBuf, stderrBuf bytes.Buffer
 	eReq := &docker.ExecRequest{
-		Timeout: timeout,
 		Cmd:     args,
+		Timeout: timeout,
+		Stdout:  &stdoutBuf,
+		Stderr:  &stderrBuf,
 	}
+
 	res, err := dockerClient.Exec(ctx, dockerContainerName, eReq)
+	// Always populate stdout and stderr from the buffers, so the caller
+	// receives any partial output even when an error occurs.
+	stdout = stdoutBuf.String()
+	stderr = stderrBuf.String()
 	if err != nil {
-		return "", "", fmt.Errorf("failed to exec cmd %q: %w", strings.Join(args, " "), err)
+		return stdout, stderr, err
 	}
-	if res != nil && res.ExitCode != 0 {
-		return res.Stdout, res.Stderr,
-			fmt.Errorf("command %s failed with exit code: %d, stderr: %s", args[0], res.ExitCode, res.Stderr)
+	// The Exec command can succeed but the process can still fail.
+	if res.ExitCode != 0 {
+		return stdout, stderr, fmt.Errorf("command %v exited with code %d", args, res.ExitCode)
 	}
-	return strings.TrimSpace(res.Stdout), strings.TrimSpace(res.Stderr), nil
+	return stdout, stderr, nil
 }
 
 func (s *service) servodStatus(ctx context.Context, dockerClient docker.Client, dockerContainerName string,
