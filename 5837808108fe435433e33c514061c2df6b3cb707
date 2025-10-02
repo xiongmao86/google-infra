@@ -70,6 +70,24 @@
       "parentUuid": "533fcec9_147895fd",
       "revId": "5837808108fe435433e33c514061c2df6b3cb707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d22c051_ce0646de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-10-02T15:19:51Z",
+      "side": 1,
+      "message": "After thinking about it more, here is how I think we should proceed:\n\n* Order `PlanAMT` before `PlanCrOS` in every `PlanNames` array in config_cros.go, without changing the `allowFail` setting. This will (attempt to) run the health check and set the AMT manager peripheral state before running `PlanCrOS`.\n* While running `PlanCrOS`, if an action requires AMT it will check the peripheral state as a prerequisite, instead of running the health check.\n\nThis will have the benefit of making it so that we only run the health check and set the peripheral state from `PlanAMT`, but also so that we can fail `PlanCrOS` with a descriptive error in the case where AMT is broken and we are unable to run some AMT-dependent steps. Does that make sense?",
+      "parentUuid": "4be8407c_dbfe8579",
+      "revId": "5837808108fe435433e33c514061c2df6b3cb707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
