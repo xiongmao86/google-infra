@@ -2,8 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from . import api as _api
-from . import test_api as _test_api
 DEPS = [
   'recipe_engine/buildbucket',
   'recipe_engine/cipd',
@@ -21,5 +19,5 @@ DEPS = [
   'depot_tools/git_cl',
 ]
 
-API = _api.CloudBuildHelperApi
-TEST_API = _test_api.CloudBuildHelperTestApi
+from .api import CloudBuildHelperApi as API
+from .test_api import CloudBuildHelperTestApi as TEST_API

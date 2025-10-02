@@ -3,8 +3,6 @@
 # found in the LICENSE file.
 
 
-from . import api as _api
-from . import test_api as _test_api
 DEPS = [
     'depot_tools/depot_tools',
     'depot_tools/gerrit',
@@ -24,5 +22,5 @@ DEPS = [
     'recipe_engine/time',
 ]
 
-API = _api.RecipeAutorollerApi
-TEST_API = _test_api.RecipeAutorollerTestApi
+from .api import RecipeAutorollerApi as API
+from .test_api import RecipeAutorollerTestApi as TEST_API

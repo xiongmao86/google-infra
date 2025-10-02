@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from . import api as _api
 DEPS = [
     'recipe_engine/cipd',
     'recipe_engine/context',
@@ -13,7 +12,6 @@ DEPS = [
 ]
 
 from recipe_engine.recipe_api import Property
-from recipe_engine.config import ConfigGroup, Single
 
 PROPERTIES = {
     'win_adk_refs':
@@ -30,4 +28,4 @@ PROPERTIES = {
             default='latest'),
 }
 
-API = _api.WindowsADKApi
+from .api import WindowsADKApi as API

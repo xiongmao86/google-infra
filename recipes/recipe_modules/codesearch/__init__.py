@@ -2,7 +2,6 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-from . import api as _api
 DEPS = [
     'depot_tools/depot_tools',
     'depot_tools/git',
@@ -22,4 +21,4 @@ DEPS = [
     'recipe_engine/step',
 ]
 
-API = _api.CodesearchApi
+from .api import CodesearchApi as API
