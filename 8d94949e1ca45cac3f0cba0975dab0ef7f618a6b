@@ -16,6 +16,29 @@
       "message": "Julio, still need your OWNERS approval.",
       "revId": "8d94949e1ca45cac3f0cba0975dab0ef7f618a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d821a81_e374a8a3",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/zip.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-10-02T17:30:53Z",
+      "side": 1,
+      "message": "Should start with ExtractZip to match the casing.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "8d94949e1ca45cac3f0cba0975dab0ef7f618a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
