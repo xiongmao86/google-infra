@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5967cb85_6fc87ec4",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/server/provision_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "The `cli` never calls `Start()`. This copies what [cros-fw-provision](https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/provision/cros-fw-provision/cli/server.go;l\u003d56;drc\u003d236db98be3deb71417af1f4393b45d2d6e3de855) does.",
+      "parentUuid": "1b4b6209_de9ba812",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83adbd3c_799b0a69",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-10-02T00:52:57Z",
       "side": 1,
       "message": "i think it need to be called only if managed is not nil.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7661ce91_fdce8d93",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/server/provision_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "The manager should never be nil. It\u0027s set in the constructor now.",
+      "parentUuid": "83adbd3c_799b0a69",
       "range": {
         "startLine": 64,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647fdad7_bed07db7",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c8ff07_0c9cbc08",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed0468d_3d8576cc",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-10-02T00:52:57Z",
       "side": 1,
       "message": "can we rename it to dut-topology-file or testbed-config? i think it will be describe the meaning of the data.",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1462b0_777b2716",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "I\u0027m trying to keep it in sync with [cros-fw-provision](https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/provision/cros-fw-provision/cli/cli_command.go;l\u003d44). I would prefer to not change them since they do match the name of the proto.",
+      "parentUuid": "aed0468d_3d8576cc",
       "range": {
         "startLine": 40,
         "startChar": 40,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36fd8fb_8771aa4f",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff10b47_385e0fad",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2090979_da6b0b8d",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91221420_bfef82a6",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "There are examples in the README. Not sure it makes sense to add a full json blob in the help text.\n\nAs for validating the internal data, I\u0027m not sure it\u0027s worth the effort. The proto is large, and some things are optional. I would rather let the ProvisionServer validate things then do it here.",
+      "parentUuid": "c2090979_da6b0b8d",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 63
+      },
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4070bad6_12feacef",
@@ -186,6 +330,24 @@
       "writtenOn": "2025-10-02T00:52:57Z",
       "side": 1,
       "message": "if there is an example of the file? if so we need to add it here in flag description\n\nalso do we want to validate internal data of the file?",
+      "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36d245c_c9b1b96a",
+        "filename": "go/src/infra/cros/cmd/provision/foil-provision/cli/cli_command.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-02T17:14:08Z",
+      "side": 1,
+      "message": "There is an example in the README.\n\nAs for validating see above.",
+      "parentUuid": "4070bad6_12feacef",
       "revId": "ca98c237b95ca7850af4c1d6e96608dd53cbe7d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
