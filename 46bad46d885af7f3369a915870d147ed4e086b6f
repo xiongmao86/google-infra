@@ -16,6 +16,24 @@
       "message": "this should stay without value",
       "revId": "46bad46d885af7f3369a915870d147ed4e086b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856eb760_cb5b0177",
+        "filename": "go/src/infra/cros/recovery/internal/execs/servo/servo_poweron_default.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1119399
+      },
+      "writtenOn": "2025-10-02T02:19:33Z",
+      "side": 1,
+      "message": "Yeah I was thinking about this file so I can ask you the question in chat and edited the wrong file.",
+      "parentUuid": "4bf88a35_37d4688c",
+      "revId": "46bad46d885af7f3369a915870d147ed4e086b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
