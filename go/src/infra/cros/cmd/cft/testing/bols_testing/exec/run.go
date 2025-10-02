@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"go.chromium.org/infra/cros/cmd/cft/common/errors"
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
 const (
@@ -53,6 +54,14 @@ func newLogger(logFiles ...*os.File) *log.Logger {
 
 // Version is the version info of this command. It is filled in during emerge.
 var Version = "<unknown>"
+
+func init() {
+	if Version == "<unknown>" {
+		if v, ok := common.Version(); ok {
+			Version = v
+		}
+	}
+}
 
 type args struct {
 	// Common input params.

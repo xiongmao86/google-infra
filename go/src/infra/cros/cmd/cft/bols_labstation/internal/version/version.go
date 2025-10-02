@@ -8,11 +8,18 @@ package version
 import (
 	"context"
 	"log"
+
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 )
 
-const (
-	Version = "undefined!"
-)
+// GetVersion returns a summary of the current executable's version information,
+// falling back to "unknown" if build information is not available.
+func GetVersion() string {
+	if v, ok := common.Version(); ok {
+		return v
+	}
+	return "unknown"
+}
 
 type versioner struct {
 }
@@ -22,6 +29,6 @@ func New() *versioner {
 }
 
 func (v *versioner) Run(ctx context.Context) error {
-	log.Printf("Version: %q", Version)
+	log.Printf("Version: %q", GetVersion())
 	return nil
 }

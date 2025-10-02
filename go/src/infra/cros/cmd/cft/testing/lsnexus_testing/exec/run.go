@@ -26,6 +26,14 @@ const (
 // Version is the version info of this command. It is filled in during emerge.
 var Version = "<unknown>"
 
+func init() {
+	if Version == "<unknown>" {
+		if v, ok := common.Version(); ok {
+			Version = v
+		}
+	}
+}
+
 type args struct {
 	// Common input params.
 	workingDir      string
