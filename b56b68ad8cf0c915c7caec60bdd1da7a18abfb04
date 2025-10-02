@@ -1,6 +1,86 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b70a9ed_2a2922b1",
+        "filename": "3pp/gnupg/3pp.pb",
+        "patchSetId": 22
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T04:59:33Z",
+      "side": 1,
+      "message": "nit: verify hash if possible",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68301358_43459516",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T04:59:33Z",
+      "side": 1,
+      "message": "set_host?",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 23
+      },
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0ccead_62907871",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T04:59:33Z",
+      "side": 1,
+      "message": "Prefer [[ over test\n\ngo/shell-style#tests",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8d877b_d3bf71eb",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T04:59:33Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047f677c_a40742f7",
@@ -14,6 +94,23 @@
       "writtenOn": "2025-10-02T03:37:59Z",
       "side": 1,
       "message": "This is pretty rough, creating a temporary executable that mimics the API of npth-config, ksba-config, and other configs.\n\nI will clean this up later but for now I\u0027d just like to get a working formula as a baseline.",
+      "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae79d56f_06014791",
+        "filename": "3pp/gnupg/install.sh",
+        "patchSetId": 22
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-02T04:59:33Z",
+      "side": 1,
+      "message": "add your LDAP or bug number to TODO please",
       "revId": "b56b68ad8cf0c915c7caec60bdd1da7a18abfb04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
