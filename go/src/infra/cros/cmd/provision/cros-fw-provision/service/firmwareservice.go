@@ -210,10 +210,10 @@ func (fws *FirmwareService) GetBoard() string {
 	return fws.board
 }
 
-// WaitForReconnect attempts to ssh to the DUT until it connects
+// WaitForReconnect attempts to ssh to the DUT until it connects, up to 6.6m
 func (fws *FirmwareService) WaitForReconnect(ctx context.Context) error {
 	// Attempts to run `true` on the DUT over SSH until |reconnectRetries| attempts.
-	const reconnectRetries = 10
+	const reconnectRetries = 20
 	const reconnectAttemptWait = 10 * time.Second
 	const reconnectFailPause = 10 * time.Second
 	var connectErr error
@@ -299,7 +299,11 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 	if err != nil && strings.Contains(err.Error(), "CSME_LOCKED") {
 		if fws.LSNexusClient != nil {
 			log.Printf("Attempting to unlock CSME via servo")
-			_, err := fws.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
+			_, _, err := RunDUTCommand(ctx, fws.DUTServer, time.Minute, "sync", []string{"-d", "/var/tmp", "/usr/local/tmp"}, nil)
+			if err != nil {
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to sync tmp dirs on dut")
+			}
+			_, err = fws.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
 				ReuseExisting: true,
 			})
 			if err != nil {
