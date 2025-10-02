@@ -10,6 +10,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 
+	buildapi "go.chromium.org/chromiumos/config/go/build/api"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/ctp/builder"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -55,7 +56,7 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{})
+var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{}, api.TestSuite_TestCaseTagCriteria{}, api.CTPFilter{}, api.ContainerInfo{}, buildapi.ContainerImageInfo{})
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.
@@ -330,6 +331,52 @@ func TestCreateCTPBuilder(t *testing.T) {
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				SkipProvisioning:    false,
+			},
+		},
+		{
+			&Run{ // desktop suite run
+				Board:       "zork",
+				Build:       "1234567890",
+				Desktop:     true,
+				CFT:         true,
+				TagIncludes: []string{"suite:cts"},
+				TargetType:  "trunk_staging-userdebug",
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &opt,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "testplatform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:  map[string]string{},
+				Image:       "android-build/build_explorer/artifacts_list/1234567890/zork-trunk_staging-userdebug/attempts/latest/artifacts/android-desktop_image.bin.gz",
+				ImageBucket: "chromeos-image-archive",
+				TestPlan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "AL.TestSuite",
+						},
+					},
+					TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+						Tags:             []string{"suite:cts"},
+						TestNameExcludes: []string{"*-header"},
+					},
+				},
+				TimeoutMins:         360,
+				CTPBuildTags:        map[string]string{"label-suite": "AL.TestSuite", "test-type": "suite"},
+				TestRunnerBuildTags: map[string]string{"label-suite": "AL.TestSuite", "test-type": "suite"},
+				SkipProvisioning:    false,
+				CFT:                 true,
+				TRV2:                true,
+				DynamicTRV2:         true,
+				UserDefinedFilters: []*api.CTPFilter{
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "al-provision-filter"}}},
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "ants-publish-filter"}}},
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "test-finder"}}},
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "foil-filter"}}},
+				},
 			},
 		},
 	}

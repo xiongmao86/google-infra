@@ -464,6 +464,10 @@ func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 		c.adaptSuiteName()
 	}
 	if c.Suite != "" {
+		if c.Desktop {
+			// For desktop xTS we don't want to call '*-header' tests directly
+			c.TestNameExcludes = append(c.TestNameExcludes, "*-header")
+		}
 		tp = builder.TestPlanForSuites([]string{c.Suite})
 		if len(c.TagIncludes) > 0 || len(c.TagExcludes) > 0 || len(c.TestNameIncludes) > 0 || len(c.TestNameExcludes) > 0 {
 			tp.TagCriteria = &api.TestSuite_TestCaseTagCriteria{
