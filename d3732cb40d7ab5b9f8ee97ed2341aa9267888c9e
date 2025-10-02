@@ -69,6 +69,24 @@
       "message": "sh or bash?",
       "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5aa04e_855535f9",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-02T19:09:01Z",
+      "side": 1,
+      "message": "It was sh-compatible. (No arrays, not even local) but the new version is bashy.",
+      "parentUuid": "27a3abd5_0710f104",
+      "revId": "d3732cb40d7ab5b9f8ee97ed2341aa9267888c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
