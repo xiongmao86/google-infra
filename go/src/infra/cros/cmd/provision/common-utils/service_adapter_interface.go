@@ -99,7 +99,7 @@ func (s ServiceAdapter) RunCmd(ctx context.Context, cmd string, args []string) (
 
 	select {
 	case <-ctxTimeout.Done():
-		return "", fmt.Errorf("<cros-provision> Timeout %s reached", timeout)
+		return "", fmt.Errorf("timeout reached")
 	case result := <-ch:
 		return result.response, result.err
 	}
