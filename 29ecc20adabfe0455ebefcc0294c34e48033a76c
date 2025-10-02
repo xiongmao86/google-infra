@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a781a9_23cd48dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4391033
+      },
+      "writtenOn": "2025-10-02T23:35:04Z",
+      "side": 1,
+      "message": "git cl patch -b change-6532953 6532953",
+      "revId": "29ecc20adabfe0455ebefcc0294c34e48033a76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
