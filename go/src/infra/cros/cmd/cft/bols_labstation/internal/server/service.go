@@ -694,7 +694,7 @@ func (s *service) GetDolosVersion(ctx context.Context, req *bols.GetDolosVersion
 	uartname := req.GetDolosId().GetDolosUartName()
 	serial := req.GetStationId().GetServoSerial()
 	if uartname == "" && serial == "" {
-		return nil, errors.New("validate get dolos version: either dolos_id or should not be empty")
+		return nil, errors.New("validate get dolos version: either dolos_id or serial should not be empty")
 	}
 	version, err := s.bolsExecutor.GetDolosVersion(ctx, uartname, serial)
 	if err != nil {
@@ -705,10 +705,29 @@ func (s *service) GetDolosVersion(ctx context.Context, req *bols.GetDolosVersion
 	return &bols.GetDolosVersionResponse{Version: version}, nil
 }
 
-// UpdateDolosVersion will update the Dolos version if version does
-// not match expected one.
-func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+// UpdateDolosVersion will update the Dolos version if version does not match expected one.
+func (s *service) UpdateDolosVersion(ctx context.Context, req *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
+	uartname := req.GetDolosId().GetDolosUartName()
+	serial := req.GetStationId().GetServoSerial()
+	if uartname == "" && serial == "" {
+		return nil, errors.New("update dolos version: either dolos_id or serial should not be empty")
+	}
+	currentVersion, err := s.bolsExecutor.GetDolosVersion(ctx, uartname, serial)
+	if err != nil {
+		s.logger.Printf("failed UpdateDolosVersion because unable to determine current dolos version")
+		return nil, err
+	}
+	expectedVersion := req.GetExpectedVersion()
+	if expectedVersion == "" || expectedVersion == currentVersion {
+		s.logger.Printf("abort UpdateDolosVersion because no new version provided")
+		return &bols.UpdateDolosVersionResponse{Version: currentVersion}, nil
+	}
+	version, err := s.bolsExecutor.UpdateDolosVersion(ctx, uartname, serial, req.GetExpectedVersion())
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "get dolos version: %s", err)
+	}
+	s.logger.Println("Served UpdateDolosVersion request successfully")
+	return &bols.UpdateDolosVersionResponse{Version: version}, nil
 }
 
 // GetDolosStatus read the status of the Dolos.
