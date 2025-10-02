@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe45adf5_60d1b437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-02T23:16:18Z",
+      "side": 1,
+      "message": "This CL adds a subcommand version for LsNexus. Please review. Thanks.",
+      "revId": "1ec8bd7c8d3cc9751fdce900eb18283a315729a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
