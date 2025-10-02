@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63930621_9aec0232",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-02T17:36:05Z",
+      "side": 1,
+      "message": "Is this change still relevant? \nI see same change here https://chromium-review.googlesource.com/c/infra/infra/+/6963196",
+      "revId": "416e13ab75b83d63fbfc3ac45cedb4c76939a6e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
