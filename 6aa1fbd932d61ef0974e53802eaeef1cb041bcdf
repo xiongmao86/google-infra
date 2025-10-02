@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70bdcef_53b2e83a",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-02T00:35:59Z",
+      "side": 1,
+      "message": "if we use cros version when request for Android then we can have another issue.",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 133,
+        "endChar": 4
+      },
+      "revId": "6aa1fbd932d61ef0974e53802eaeef1cb041bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
