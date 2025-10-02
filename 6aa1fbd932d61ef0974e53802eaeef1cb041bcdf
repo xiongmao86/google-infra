@@ -22,6 +22,30 @@
       },
       "revId": "6aa1fbd932d61ef0974e53802eaeef1cb041bcdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3e99ce_88a68376",
+        "filename": "go/src/infra/cros/recovery/version/version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-10-02T00:51:34Z",
+      "side": 1,
+      "message": "Yes, I discussed this with @xianuowang@chromium.org. Do you know any possible issues this might cause? Or any suggestions for alternate approaches?",
+      "parentUuid": "f70bdcef_53b2e83a",
+      "range": {
+        "startLine": 130,
+        "startChar": 3,
+        "endLine": 133,
+        "endChar": 4
+      },
+      "revId": "6aa1fbd932d61ef0974e53802eaeef1cb041bcdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
