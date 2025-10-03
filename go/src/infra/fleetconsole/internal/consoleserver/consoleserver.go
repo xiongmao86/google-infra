@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 )
@@ -32,6 +33,7 @@ type FleetConsoleFrontend struct {
 	cipdVersion             buildbucket.CIPDVersion
 
 	deviceManagerClient func(context.Context, bool) (*devicemanagerclient.Client, error)
+	swarmingClient      func(context.Context, bool) (swarmingclient.Client, error)
 	ufsClient           func(context.Context, bool) (ufsclient.Client, error)
 }
 
@@ -52,6 +54,11 @@ func SetDeviceManagerClient(consoleFrontend *FleetConsoleFrontend, deviceManager
 // SetUFSClient sets the UFS client.
 func SetUFSClient(consoleFrontend *FleetConsoleFrontend, ufsClient func(context.Context, bool) (ufsclient.Client, error)) {
 	consoleFrontend.ufsClient = ufsClient
+}
+
+// SetSwarmingClient sets the swarming client.
+func SetSwarmingClient(consoleFrontend *FleetConsoleFrontend, swarmingClient func(context.Context, bool) (swarmingclient.Client, error)) {
+	consoleFrontend.swarmingClient = swarmingClient
 }
 
 // SetCloudProject sets the cloud project.

@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/flags"
 	"go.chromium.org/infra/fleetconsole/internal/consoleserver"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
@@ -100,6 +101,7 @@ func ServerMain(srv *server.Server) error {
 	consoleserver.InstallServices(consoleFrontend, srv)
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
 	consoleserver.SetUFSClient(consoleFrontend, GetUfsClient)
+	consoleserver.SetSwarmingClient(consoleFrontend, GetSwarmingClient)
 
 	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
 	if err != nil {
@@ -258,6 +260,14 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 
 	logging.Infof(ctx, "Initializing ufs client with address: %s:%d", ufsAddr, ufsPort)
 	return ufsClient, nil
+}
+
+func GetSwarmingClient(ctx context.Context, isProd bool) (swarmingclient.Client, error) {
+	swarmingAddr := swarmingclient.SwarmingDevURL
+	if isProd {
+		swarmingAddr = swarmingclient.SwarmingProdURL
+	}
+	return swarmingclient.NewClient(ctx, swarmingAddr)
 }
 
 // GetAdminServiceAddress returns the Admin Service address.
