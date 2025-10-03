@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64396ede_79dbcbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-03T01:41:55Z",
+      "side": 1,
+      "message": "I think (I may be wrong) only UpdateServoFirmware needs a servod container without servod running. I think this is a possible solution. I will test it after it lands and a container image is created.\n\nPlease feel free to comment. Thanks.",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
