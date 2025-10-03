@@ -336,10 +336,23 @@ func (aps *AntsPublishService) removeModulePrefix(moduleName string) string {
 	return matches[0][1]
 }
 
+func (aps *AntsPublishService) IsTradeFedHarness() bool {
+	for _, result := range aps.results {
+		testCaseResults := result.GetChildTestCaseResults()
+		if len(testCaseResults) > 0 && testCaseResults[0] != nil &&
+			testCaseResults[0].GetTestHarness().GetTradefed() != nil {
+			return true
+		}
+	}
+
+	return false
+}
+
 // UploadToAnts uploads test results to Ants.
 func (aps *AntsPublishService) UploadToAnts(ctx context.Context) error {
-	//Skip uploading test results using ants-publish when TF plugin is enabled.
-	if aps.metadata.GetIsTfPluginEnabled() {
+	// Skip uploading test results using ants-publish when TF plugin is enabled
+	// and the harness is Tradefed.
+	if aps.metadata.GetIsTfPluginEnabled() && aps.IsTradeFedHarness() {
 		log.Printf("TF AnTS plugin is enabled, skip AnTS-Publish results upload")
 		return nil
 	}
