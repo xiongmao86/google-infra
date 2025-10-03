@@ -16,6 +16,24 @@
       "message": "Is this logging left intentionally or can it be removed? Cause it feels like it is a lot of data to log.",
       "revId": "39419d8871e1109ff76a92672272958f32c8b964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8f0d1c_360bad0e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-03T17:39:03Z",
+      "side": 1,
+      "message": "Removed - it was helpful for debugging but agree that it\u0027s probably a lot for prod. I kept the logging for how many bots we called though.",
+      "parentUuid": "741815a3_ff9a18b3",
+      "revId": "39419d8871e1109ff76a92672272958f32c8b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
