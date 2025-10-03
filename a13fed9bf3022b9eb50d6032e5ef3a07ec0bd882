@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8b237c_1606651c",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/common/servertemplate/filter_rpc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-10-03T23:07:05Z",
+      "side": 1,
+      "message": "This log file is never used. Would you like to delete this code, or start using this log?",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "a13fed9bf3022b9eb50d6032e5ef3a07ec0bd882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
