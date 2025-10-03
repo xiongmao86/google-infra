@@ -748,12 +748,55 @@ func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopolo
 	return topology, nil
 }
 
+// setupTemporaryServodContainer ensures any existing container with the given name is removed,
+// then starts a new, temporary container that stays alive. It returns a cleanup
+// function to be deferred by the caller to ensure the container is stopped.
+func (s *service) setupTemporaryServodContainer(ctx context.Context, stationID *bols.StationIdentifier) (cleanup func(), err error) {
+	containerName := stationID.GetContainerName()
+	servoSerial := stationID.GetServoSerial()
+
+	c, err := s.dockerClient(ctx, containerName)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("setupTemporaryServodContainer: failed to create docker client: %w", err)
+	}
+
+	isUp, err := c.IsUp(ctx, containerName)
+	if err == nil && isUp {
+		s.logger.Printf("setupTemporaryServodContainer: stopping existing container %q", containerName)
+		if err := s.stopContainer(ctx, c, containerName); err != nil {
+			return nil, s.logAndReturnErrorf("setupTemporaryServodContainer: failed to stop existing container: %w", err)
+		}
+	} else if err != nil {
+		s.logger.Printf("setupTemporaryServodContainer: could not check status of container %q, proceeding assuming it is down: %v", containerName, err)
+	}
+
+	execCmd := []string{"tail", "-f", "/dev/null"}
+	if err := s.startServodContainer(ctx, containerName, "", "", servoSerial, "", false, 0, execCmd); err != nil {
+		return nil, s.logAndReturnErrorf("setupTemporaryServodContainer: failed to start temporary container: %w", err)
+	}
+
+	cleanup = func() {
+		s.logger.Printf("Cleaning up temporary container %q", containerName)
+		if err := s.stopContainer(ctx, c, containerName); err != nil {
+			s.logger.Printf("Failed to clean up temporary container %q: %v", containerName, err)
+		}
+	}
+
+	return cleanup, nil
+}
+
 // UpdateServoFirmware updates the firmware of servo devices connected to the same hub as the servo with the given serial.
 // It can update specific servo types or all qualified servo types.
 // The firmware channel (stable, dev, etc.) and whether to force the update can be specified.
 // Note: The servod process must be stopped before calling this API, as the update will fail if servod is running.
 func (s *service) UpdateServoFirmware(ctx context.Context, req *bols.UpdateServoFirmwareRequest) (*bols.UpdateServoFirmwareResponse, error) {
 	s.logger.Println("Receive UpdateServoFirmware Request")
+
+	cleanup, err := s.setupTemporaryServodContainer(ctx, req.GetStationId())
+	if err != nil {
+		return nil, err
+	}
+	defer cleanup()
 
 	containerName := req.GetStationId().GetContainerName()
 	s.mu.Lock()
@@ -889,9 +932,9 @@ func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*b
 
 // Helper functions.
 
-// startServod creates and starts a new servod docker container.
-func (s *service) startServod(ctx context.Context, containerName, board, model, serial, config string,
-	recoveryMode bool, port int32) error {
+// startServodContainer creates and starts a new servod docker container with a specified command.
+func (s *service) startServodContainer(ctx context.Context, containerName, board, model, serial, config string,
+	recoveryMode bool, port int32, execCmd []string) error {
 	const (
 		servodRegistryUri             = "SERVOD_REGISTRY_URI"
 		servodContainerlLabel         = "SERVOD_CONTAINER_LABEL"
@@ -923,7 +966,6 @@ func (s *service) startServod(ctx context.Context, containerName, board, model, 
 	if recoveryMode {
 		containerEnvVars = append(containerEnvVars, "REC_MODE=1")
 	}
-	execCmd := []string{"bash", "/start_servod.sh"}
 
 	vols := []string{
 		"/dev:/dev",
@@ -947,6 +989,20 @@ func (s *service) startServod(ctx context.Context, containerName, board, model, 
 	_, err = c.Start(ctx, containerName, containerArgs, time.Minute)
 	if err != nil {
 		return fmt.Errorf("fail to start docker client: %w", err)
+	}
+	return nil
+}
+
+// startServod creates and starts a new servod docker container.
+func (s *service) startServod(ctx context.Context, containerName, board, model, serial, config string,
+	recoveryMode bool, port int32) error {
+	execCmd := []string{"bash", "/start_servod.sh"}
+	if err := s.startServodContainer(ctx, containerName, board, model, serial, config, recoveryMode, port, execCmd); err != nil {
+		return err
+	}
+	c, err := s.newDockerClient(ctx)
+	if err != nil {
+		return fmt.Errorf("fail to create docker client for verification: %w", err)
 	}
 	if err := s.verifyServodDaemonIsUp(ctx, c, containerName, port, 60); err != nil {
 		return fmt.Errorf("fail to verify docker client: %w", err)
