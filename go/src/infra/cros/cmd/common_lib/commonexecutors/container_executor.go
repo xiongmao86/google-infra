@@ -95,6 +95,7 @@ func (ex *ContainerExecutor) startContainerCommandExecution(
 	}
 
 	common.WriteProtoToStepLog(ctx, step, cmd.ContainerRequest, "container service request")
+	step.AddTagValue("container_image", cmd.ContainerImage)
 
 	containerInstance, endpoint, err := ex.Start(
 		ctx,
@@ -112,6 +113,12 @@ func (ex *ContainerExecutor) startContainerCommandExecution(
 	if err != nil {
 		return errors.Fmt("Failed to get container logs:: %w", err)
 	}
+
+	getContainerResp, err := containerInstance.GetContainer(ctx)
+	if err != nil {
+		return errors.Fmt("Failed to get container: %w", err)
+	}
+	step.AddTagValue("container_image_digest", getContainerResp.GetContainer().Image)
 
 	go func() {
 		// Send container for logs to be read.

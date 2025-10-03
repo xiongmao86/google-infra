@@ -443,12 +443,16 @@ func (s *ContainerServerImpl) GetContainer(ctx context.Context, request *api.Get
 	if err != nil {
 		return nil, err
 	}
+	image, err := s.getImage(ctx, request.Name)
+	if err != nil {
+		return nil, err
+	}
 	portBindings, err := s.getPortBindings(ctx, request.Name)
 	if err != nil {
 		return nil, err
 	}
 	log.Println("success: found container", id)
-	return &api.GetContainerResponse{Container: &api.Container{Name: request.Name, Id: id, Owned: state.ServerState.Containers.HasOwnership(request.Name, id), PortBindings: portBindings}}, nil
+	return &api.GetContainerResponse{Container: &api.Container{Name: request.Name, Id: id, Owned: state.ServerState.Containers.HasOwnership(request.Name, id), PortBindings: portBindings, Image: image}}, nil
 }
 
 func (s *ContainerServerImpl) getContainerId(ctx context.Context, name string) (string, error) {
@@ -456,6 +460,21 @@ func (s *ContainerServerImpl) getContainerId(ctx context.Context, name string) (
 	id, stderr, err := s.executor.Execute(ctx, &getContainerIdCmd)
 	if id == "" {
 		return "", utils.notFound(fmt.Sprintf("Cannot retrieve container ID with name %s", name))
+	}
+	if err != nil && stderr != "" {
+		return "", utils.toStatusError(stderr)
+	}
+	if err != nil {
+		return "", err
+	}
+	return id, nil
+}
+
+func (s *ContainerServerImpl) getImage(ctx context.Context, name string) (string, error) {
+	getContainerIdCmd := commands.ContainerInspect{Names: []string{name}, Format: "{{.Image}}"}
+	id, stderr, err := s.executor.Execute(ctx, &getContainerIdCmd)
+	if id == "" {
+		return "", utils.notFound(fmt.Sprintf("Cannot retrieve container image with name %s", name))
 	}
 	if err != nil && stderr != "" {
 		return "", utils.toStatusError(stderr)
