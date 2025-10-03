@@ -69,6 +69,24 @@
       "parentUuid": "5a2b9c10_563606b6",
       "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc034205_f37ef855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145774
+      },
+      "writtenOn": "2025-10-03T04:34:04Z",
+      "side": 1,
+      "message": "No, as mentioned above the incremental suite will run tests only in the latest 6-month rolling window. Let\u0027s say the most recent Sep ASB introduced tests that run longer than usual; they will go away once Mar \u002726 ASB patches land, IIUC.\n\nAs for new tests that will be introduced in future ASBs, I cannot offer a runtime bound since it\u0027s really not something in our control.",
+      "parentUuid": "03ca2350_81f13a28",
+      "revId": "136c6282f3f9e9f9fb69d50ae7ebfd2647ae6882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
