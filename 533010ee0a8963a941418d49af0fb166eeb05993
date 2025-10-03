@@ -16,6 +16,24 @@
       "message": "I\u0027m approving this to unblock you if you want to proceed with this implementation path but (in line with the comments on the other CL) suggest you might want to consider abandoning this and implement in the existing finalizer service.",
       "revId": "533010ee0a8963a941418d49af0fb166eeb05993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64b8ec1_50d627f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-10-03T02:02:39Z",
+      "side": 1,
+      "message": "Unresolving to make sure you read this.",
+      "parentUuid": "21819ea0_c79a0b78",
+      "revId": "533010ee0a8963a941418d49af0fb166eeb05993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
