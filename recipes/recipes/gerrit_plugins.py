@@ -22,8 +22,8 @@ def _getNode(api):
   with api.step.nest('get node'):
     packages_dir = api.path.start_dir / 'packages'
     ensure_file = api.cipd.EnsureFile()
-    ensure_file.add_package('infra/nodejs/nodejs/${platform}',
-                            'node_version:12.13.0')
+    ensure_file.add_package('infra/3pp/tools/nodejs/${platform}',
+                            'version:3@24.9.0')
     api.cipd.ensure(packages_dir, ensure_file)
     return api.path.start_dir.joinpath('packages', 'bin')
 
@@ -73,8 +73,8 @@ def RunSteps(api):
 
   # Karma requires the binary be named chromium, not chrome when running
   # ChromiumHeadless.
-  chromium_bin = chrome_path / 'chromium'
-  api.step('rename to chromium', ['mv', chrome_bin, chromium_bin])
+  # chromium_bin = chrome_path / 'chromium'
+  # api.step('rename to chromium', ['mv', chrome_bin, chromium_bin])
 
   # TypeScript plugin tests require that the plugin be located within the
   # Gerrit repo. Move and rename the plugin.
@@ -88,7 +88,7 @@ def RunSteps(api):
 
   env = {
       'CHROMIUM_BIN':
-          str(chromium_bin),
+          str(chrome_bin),
       'PATH':
           api.path.pathsep.join(
               [str(bazel_path),
@@ -100,10 +100,13 @@ def RunSteps(api):
     api.step('npm install @open-wc/testing',
              ['npm', 'install', '@open-wc/testing'])
     api.step('bazel clean --expunge', ['bazel', 'clean', '--expunge'])
-    api.step('run karma tests', [
-        'bazel', 'test', '--test_output=all', 'web:karma_test',
-        '--test_arg=ChromiumHeadless'
-    ])
+    # api.step('run karma tests', [
+    #     'bazel', 'test', '--test_output=all', 'web:karma_test',
+    #     '--test_arg=ChromiumHeadless'
+    # ])
+
+    api.step('run web tests',
+             ['bazel', 'test', '--test_output=all', 'web:web_test_runner'])
 
 
 def GenTests(api):
