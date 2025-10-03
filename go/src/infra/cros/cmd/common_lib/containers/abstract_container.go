@@ -128,6 +128,10 @@ func (cont *AbstractContainer) GetContainer(ctx context.Context) (*api.GetContai
 		return nil, fmt.Errorf("container name not found while trying to get the container")
 	}
 
+	// Return cached container if present.
+	if cont.GetContainerResp != nil {
+		return cont.GetContainerResp, nil
+	}
 	var err error
 	cont.GetContainerResp, err = cont.ctr.GetContainer(ctx, cont.Name)
 	if err != nil {
@@ -173,12 +177,13 @@ func (cont *AbstractContainer) ProcessContainer(
 		return "", errors.Fmt("error during starting container: : %w", err)
 	}
 
-	getContResp, err := cont.ConcreteContainer.GetContainer(ctx)
+	var err error
+	cont.GetContainerResp, err = cont.ConcreteContainer.GetContainer(ctx)
 	if err != nil {
 		return "", errors.Fmt("error during getting container: : %w", err)
 	}
 
-	serverAddress, err := common.GetServerAddressFromGetContResponse(getContResp)
+	serverAddress, err := common.GetServerAddressFromGetContResponse(cont.GetContainerResp)
 	if err != nil {
 		return "", errors.Fmt("error getting server address: : %w", err)
 	}
