@@ -1976,10 +1976,11 @@ Build and run ESLint on a UI.
 To use this step your UI must have:
   1. A `Makefile` that contains a `build` command.
   2. A `lint` npm script in the `package.json` file.
+  3. A `type-check` npm script in the `package.json` file.
 
-&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#174)(api, cwd, app_name):**
+&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#176)(api, cwd, app_name):**
 
-&mdash; **def [RunFrontendTests](/recipes/recipes/infra_frontend_tester.py#155)(api, cwd, app_name, module_name=None):**
+&mdash; **def [RunFrontendTests](/recipes/recipes/infra_frontend_tester.py#157)(api, cwd, app_name, module_name=None):**
 
 &mdash; **def [RunInfraFrontendTests](/recipes/recipes/infra_frontend_tester.py#84)(api, root_path):**
 
@@ -2003,7 +2004,7 @@ then this function will run those commands on the UI too.
 
 &mdash; **def [RunSteps](/recipes/recipes/infra_frontend_tester.py#25)(api):**
 
-&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#168)(api, root_path):**
+&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#170)(api, root_path):**
 ### *recipes* / [infra\_repo\_trybot](/recipes/recipes/infra_repo_trybot.py)
 
 [DEPS](/recipes/recipes/infra_repo_trybot.py#10): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/osx\_sdk][depot_tools/recipe_modules/osx_sdk], [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/defer][recipe_engine/recipe_modules/defer], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/resultdb][recipe_engine/recipe_modules/resultdb], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/step][recipe_engine/recipe_modules/step]
