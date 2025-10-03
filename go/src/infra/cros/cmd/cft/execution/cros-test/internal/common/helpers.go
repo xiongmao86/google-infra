@@ -148,7 +148,7 @@ func BuildIDFomSuites(suites []*api.TestSuite) (string, error) {
 
 // TranslateMoblyResults translate a mobly test result yaml output
 // to test results.
-func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {
+func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, moduleName string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {
 	reader := bytes.NewReader(moblyYaml)
 	decoder := yaml.NewDecoder(reader)
 	var allTestCases []*api.TestCaseResult
@@ -169,7 +169,7 @@ func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string) ([]*api.Test
 		allTestCases = append(allTestCases, result)
 	}
 
-	givenTestCases := parseParentChildResults(allTestCases)
+	givenTestCases := parseParentChildResults(allTestCases, moduleName)
 
 	return allTestCases, givenTestCases, nil
 }
@@ -178,24 +178,29 @@ func parseTestCaseId(testCaseId string) (string, string) {
 	if strings.Contains(testCaseId, ".") {
 		parts := strings.Split(testCaseId, ".")
 
-		module := parts[0]
+		testClass := parts[0]
 		testCase := parts[1]
-		return module, testCase
+		return testClass, testCase
 	}
 
 	return "", testCaseId
 }
 
-func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestResponse_GivenTestResult {
+func parseParentChildResults(results []*api.TestCaseResult, moduleName string) []*api.CrosTestResponse_GivenTestResult {
 	var givenTestCases []*api.CrosTestResponse_GivenTestResult
 	givenTestCasesMap := make(map[string]*api.CrosTestResponse_GivenTestResult)
 
 	for _, result := range results {
 		testCaseId := result.TestCaseId.GetValue()
-		module, testCaseName := parseTestCaseId(testCaseId)
+		testClass, _ := parseTestCaseId(testCaseId)
+
+		// If there is no module name, assume test class = module name.
+		if moduleName == "" {
+			moduleName = testClass
+		}
 
 		childTestCase := &api.TestCaseResult{
-			TestCaseId:  &api.TestCase_Id{Value: testCaseName},
+			TestCaseId:  &api.TestCase_Id{Value: testCaseId},
 			StartTime:   result.StartTime,
 			Duration:    result.Duration,
 			Verdict:     result.Verdict,
@@ -210,19 +215,19 @@ func parseParentChildResults(results []*api.TestCaseResult) []*api.CrosTestRespo
 		childTestCase.TestCaseMetadata = &api.TestCaseMetadata{
 			TestCase: &api.TestCase{
 				Id:   childTestCase.TestCaseId,
-				Name: testCaseName,
+				Name: testCaseId,
 			},
 			TestCaseExec: &api.TestCaseExec{TestHarness: result.TestHarness},
 		}
 
-		if givenTestCase, ok := givenTestCasesMap[module]; ok {
+		if givenTestCase, ok := givenTestCasesMap[moduleName]; ok {
 			givenTestCase.ChildTestCaseResults = append(givenTestCase.ChildTestCaseResults, childTestCase)
 		} else {
 			testCase := &api.CrosTestResponse_GivenTestResult{
-				ParentTest:           module,
+				ParentTest:           moduleName,
 				ChildTestCaseResults: []*api.TestCaseResult{childTestCase},
 			}
-			givenTestCasesMap[module] = testCase
+			givenTestCasesMap[moduleName] = testCase
 			givenTestCases = append(givenTestCases, testCase)
 		}
 	}

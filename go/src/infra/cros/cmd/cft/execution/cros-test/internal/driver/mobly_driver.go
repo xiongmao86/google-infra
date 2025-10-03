@@ -93,7 +93,7 @@ func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMet
 }
 
 // processMoblyResults processes the results of a Mobly test.
-func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *api.CrosTestResponse) error {
+func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *api.CrosTestResponse, extraInfo map[string]string) error {
 	defer func() {
 		if r := recover(); r != nil {
 			md.logger.Printf("Panic during Mobly result processing: %v\n%s", r, debug.Stack())
@@ -108,7 +108,12 @@ func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *ap
 		return fmt.Errorf("reading Mobly results: %w", err)
 	}
 
-	allTestCaseResults, givenTestCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd)
+	moduleName, ok := extraInfo["module_name"]
+	if !ok {
+		moduleName = ""
+	}
+
+	allTestCaseResults, givenTestCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd, moduleName)
 	if err != nil {
 		return fmt.Errorf("translating Mobly results: %w", err)
 	}
@@ -155,7 +160,7 @@ func (md *MoblyDriver) RunTests(ctx context.Context, resultsDir string, req *api
 			return nil, fmt.Errorf("running Mobly test: %w", err)
 		}
 
-		if err := md.processMoblyResults(resDir, test.GetTestCase().GetName(), resp); err != nil {
+		if err := md.processMoblyResults(resDir, test.GetTestCase().GetName(), resp, test.GetTestCaseInfo().GetExtraInfo()); err != nil {
 			return nil, fmt.Errorf("processing Mobly Results: %w", err)
 		}
 	}
