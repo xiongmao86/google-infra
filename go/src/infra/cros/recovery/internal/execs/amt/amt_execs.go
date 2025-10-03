@@ -12,6 +12,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
 // setAMTStateExec sets the state of AMTManager to the value passed in
@@ -22,12 +24,32 @@ func setAMTStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	if newState == "" {
 		return errors.Reason("set amt_manager state: state is not provided").Err()
 	}
-	return info.FlexAMTSetState(ctx, newState)
+	// Verify AMT is supported.
+	if info.GetChromeos().GetAmtManager() == nil {
+		return errors.Reason("set amt_manager state: amt_manager is not supported").Err()
+	}
+
+	log.Debugf(ctx, "Old amt_manager state: %s", info.GetChromeos().GetAmtManager().GetState())
+	if value, exists := tlw.AMTManager_State_value[newState]; exists {
+		info.GetChromeos().GetAmtManager().State = tlw.AMTManager_State(value)
+		log.Infof(ctx, "New amt_manager state: %s", newState)
+		return nil
+	}
+	return errors.Reason("set amt_manager state: state %q not found", newState).Err()
 }
 
 // healthCheckExec checks if we can retrieve the power state.
 func healthCheckExec(ctx context.Context, info *execs.ExecInfo) error {
-	return info.FlexAMTHealthCheck(ctx)
+	client, err := info.FlexAMTClient(ctx)
+	if err != nil {
+		return errors.Reason("AMT health check: failed to create client").Err()
+	}
+	//TODO(b/353283943): Implement a more granular AMT health check.
+	//
+	// Use this as a health check for now, since it implicity verifies that we can
+	// authenticate and get responses to our requests.
+	_, err = client.GetPowerState(ctx)
+	return errors.WrapIf(err, "flex AMT is not healthy")
 }
 
 // amtManagerNotPresentExec checks if the AMT manager is absent.
