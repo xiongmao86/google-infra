@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741815a3_ff9a18b3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-10-03T14:19:29Z",
+      "side": 1,
+      "message": "Is this logging left intentionally or can it be removed? Cause it feels like it is a lot of data to log.",
+      "revId": "39419d8871e1109ff76a92672272958f32c8b964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
