@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74fcb706_e85b2e87",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-03T01:47:43Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/7006990/\n\n`test_slow.sh` in the above commit is how I propose to use this script.",
+      "parentUuid": "1e04e69c_03d67ea4",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdb28a8c_eda4eabd",
         "filename": "3pp/run_naively.sh",
         "patchSetId": 11
