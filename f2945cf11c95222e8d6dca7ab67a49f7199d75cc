@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466bba48_913f41c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T22:22:51Z",
+      "side": 1,
+      "message": "LGTM % question with posible change",
+      "revId": "f2945cf11c95222e8d6dca7ab67a49f7199d75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327b70f2_d6138525",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T22:22:51Z",
+      "side": 1,
+      "message": "do we have cases of flex with androidOS today? maybe disable this part for now and enable when android is supported on flex DUTs?",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "f2945cf11c95222e8d6dca7ab67a49f7199d75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49aa4579_02427c9d",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T22:22:51Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 11
+      },
+      "revId": "f2945cf11c95222e8d6dca7ab67a49f7199d75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef268f0_1b839358",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T22:22:51Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 258,
+        "startChar": 3,
+        "endLine": 258,
+        "endChar": 11
+      },
+      "revId": "f2945cf11c95222e8d6dca7ab67a49f7199d75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
