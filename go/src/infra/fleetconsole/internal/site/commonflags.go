@@ -39,7 +39,7 @@ func (c *Subcommand) Done(ctx context.Context, err error) int {
 	if err == nil {
 		return 0
 	}
-	logging.Errorf(ctx, "%w\n", err)
+	logging.Errorf(ctx, "%s\n", err)
 	return 1
 }
 
