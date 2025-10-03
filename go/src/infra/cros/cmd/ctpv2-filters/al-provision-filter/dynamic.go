@@ -120,6 +120,26 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 	if err := generator.AddModification(
 		&api.PartnerMetadata{},
 		map[string]string{
+			"provision.installRequest.executionMetadata": "testRequest.testSuites.0.executionMetadata",
+		},
+	); err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
+	// Update partnermetadata to the install request
+	if err := generator.AddModification(
+		&api.PartnerMetadata{},
+		map[string]string{
+			"provision.startUpRequest.executionMetadata": "testRequest.testSuites.0.executionMetadata",
+		},
+	); err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
+	// Update partnermetadata to the install request
+	if err := generator.AddModification(
+		&api.PartnerMetadata{},
+		map[string]string{
 			"provision.installRequest.partnerMetadata": "",
 		},
 	); err != nil {
