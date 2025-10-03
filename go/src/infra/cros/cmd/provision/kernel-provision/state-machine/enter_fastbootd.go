@@ -38,7 +38,7 @@ func (s *EnterFastbootdState) Execute(ctx context.Context, log *log.Logger) (*an
 }
 
 func (s *EnterFastbootdState) Next() commonutils.ServiceState {
-	return NewKernelProvisionProvisionState(s.service)
+	return NewModifyVendorBootImageState(s.service)
 }
 
 func (s *EnterFastbootdState) Name() string {

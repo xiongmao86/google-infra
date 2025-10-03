@@ -7,9 +7,16 @@
 package service
 
 import (
+	"context"
+	"os"
+	"os/exec"
+	"path/filepath"
+
 	storage_path "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+
+	"go.chromium.org/infra/cros/cmd/cft/common/fastboot"
 )
 
 // KernelProvisionService represents the overall kernel provisioning service.
@@ -24,12 +31,14 @@ type KernelProvisionService struct {
 	// The keys are the full Android Build paths (i.e., partition_image.image_path.Path),
 	// and the values are absolute local paths to the downloaded files.
 	LocalArtifactPaths map[string]string
+	// ImagesToFlash contains the final map of partition names to the local image paths that should be flashed.
+	ImagesToFlash map[string]string
 	// VBMetaImgPath is the local path of the vbmeta.img that was pulled from the DUT.
 	VBMetaImgPath string
 	// FastbootPath contains the local path to the downloaded fastboot executable.
 	FastbootPath string
-	// AVBToolPath contains the local path to the downloaded avbtool executable.
-	AVBToolPath string
+	// OtaToolsBinDir contains the local path to the extracted otatools/bin directory.
+	OTAToolsBinDir string
 	// OriginalGBBFlags contains the DUT's GBB flags before provisioning the kernel.
 	OriginalGBBFlags string
 }
@@ -40,10 +49,25 @@ func NewKernelProvisionService(kp *api.KernelPrebuilts, osImagePath *storage_pat
 		OSImagePath:        osImagePath,
 		DUT:                dut,
 		LocalArtifactPaths: map[string]string{},
+		ImagesToFlash:      map[string]string{},
 	}
 }
 
 // GetDUTAddress returns the SSH address of the DUT.
 func (s *KernelProvisionService) GetDUTAddress() string {
 	return s.DUT.GetChromeos().GetSsh().GetAddress()
+}
+
+// OtaToolCommand creates an exec.Cmd for a tool from the otatools suite.
+// It ensures that the tool can find its dependencies by setting the PATH.
+func (s *KernelProvisionService) OtaToolCommand(ctx context.Context, tool string, args ...string) *exec.Cmd {
+	cmd := exec.CommandContext(ctx, filepath.Join(s.OTAToolsBinDir, tool), args...)
+	// Prepend the otatools bin dir to the path
+	cmd.Env = append(os.Environ(), "PATH="+s.OTAToolsBinDir+":"+os.Getenv("PATH"))
+	return cmd
+}
+
+// FastbootCommand creates an exec.Cmd for a fastboot command.
+func (s *KernelProvisionService) FastbootCommand(ctx context.Context, args ...string) *exec.Cmd {
+	return fastboot.CommandContext(ctx, s.FastbootPath, args, s.GetDUTAddress())
 }
