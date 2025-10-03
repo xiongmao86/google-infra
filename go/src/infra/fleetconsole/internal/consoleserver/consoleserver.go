@@ -13,6 +13,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
+	"go.chromium.org/infra/libs/fleet/admintask"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 )
 
@@ -33,6 +34,8 @@ type FleetConsoleFrontend struct {
 
 	deviceManagerClient func(context.Context, bool) (*devicemanagerclient.Client, error)
 	ufsClient           func(context.Context, bool) (ufsclient.Client, error)
+	adminClient         *admintask.Client
+	bbClientFactory     func(context.Context) (buildbucket.Client, error)
 }
 
 func (frontend *FleetConsoleFrontend) IsProdEnvironment() bool {

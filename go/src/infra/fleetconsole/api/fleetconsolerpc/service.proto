@@ -321,6 +321,7 @@ message ScheduleAutorepairRequest {
   enum AutorepairFlag {
     FLAG_UNSPECIFIED = 0;
     DEEP_REPAIR = 1;
+    LATEST = 2;
   }
 }
 

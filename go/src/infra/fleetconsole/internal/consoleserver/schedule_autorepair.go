@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/infra/libs/fleet/admintask"
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/fleet/scheduling/schedulers"
+	"go.chromium.org/infra/libs/skylab/buildbucket"
 	ufsutil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
@@ -55,13 +56,25 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		return nil, errors.Fmt("failed to create bbclient: %w", err)
 	}
 
+	latest := false
+	for _, flag := range req.Flags {
+		if flag == fleetconsolerpc.ScheduleAutorepairRequest_LATEST {
+			latest = true
+			break
+		}
+	}
+	version := frontend.cipdVersion
+	if latest {
+		version = buildbucket.CIPDLatest
+	}
+
 	adminClient := &admintask.Client{
 		UFSClient:               ufsClient,
 		BBClient:                bbclient,
 		AdminServiceAddress:     frontend.adminServiceAddress,
 		InventoryServiceAddress: frontend.inventoryServiceAddress,
 		InventoryNamespace:      frontend.inventoryNamespace,
-		Version:                 frontend.cipdVersion,
+		Version:                 version,
 	}
 
 	sessionID := uuid.New().String()
@@ -76,8 +89,7 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 
 	deepRepair := false
 	for _, flag := range req.Flags {
-		switch flag {
-		case fleetconsolerpc.ScheduleAutorepairRequest_DEEP_REPAIR:
+		if flag == fleetconsolerpc.ScheduleAutorepairRequest_DEEP_REPAIR {
 			deepRepair = true
 		}
 	}
