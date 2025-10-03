@@ -8,6 +8,9 @@ APP_PATH := $(PROJECT_PATH)
 GCP_PROJECT_DEV = unified-fleet-system-dev
 CURRENT_UID:="$(shell id -u):$(shell id -g)"
 
+HTTP_ADDR := localhost:8180
+ADMIN_ADDR := localhost:8190
+
 # Allow devs to override the command used for docker compose.
 # Most people use `docker compose` some use `docker-compose` or
 # `sudo` + the following command.
@@ -65,7 +68,7 @@ build-dumper:
 # Run service locally
 .PHONY: dev
 dev: build
-	./ufs-service --cloud-project="unified-fleet-system-dev" --auth-service-host="chrome-infra-auth-dev.appspot.com"
+	./ufs-service --http-addr=$(HTTP_ADDR) --admin-addr=$(ADMIN_ADDR) --cloud-project="unified-fleet-system-dev" --auth-service-host="chrome-infra-auth-dev.appspot.com"
 
 .PHONY: dev-local-db
 dev-local-db: build

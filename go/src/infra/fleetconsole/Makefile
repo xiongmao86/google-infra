@@ -4,6 +4,7 @@
 
 MAKEFLAGS += -j4
 
+LOCAL_UFS_ADDR := localhost:8180
 LOCAL_DB_CONNECTION_URL := pgx://postgres@localhost:5432/postgres
 LOCAL_DB_PASSWORD_SECRET := devsecret-text://password
 DEV_DB_CONNECTION_URL := pgx://postgres@localhost:5432/console_db
@@ -72,6 +73,7 @@ run:
 .PHONY: run-local-db
 run-local-db:
 	go run ./cmd/fleetconsoleserver \
+		-ufs-addr=$(LOCAL_UFS_ADDR) \
 		-sqldb-connection-url=$(LOCAL_DB_CONNECTION_URL) \
 		-sqldb-password-secret=$(LOCAL_DB_PASSWORD_SECRET)
 

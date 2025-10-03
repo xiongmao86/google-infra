@@ -68,7 +68,11 @@ func (c *pingUFSCommand) innerRun(ctx context.Context, a subcommands.Application
 		showProto(a.GetOut(), resp)
 		return nil
 	case "direct":
-		ufsClient, err := ufsclients.NewUFSClientFromCLI(ctx, ufsclient.UfsProdURL, &c.AuthFlags, nil)
+		ufsURL := ufsclient.UfsProdURL
+		if c.CommonFlags.Local() {
+			ufsURL = "localhost:8180"
+		}
+		ufsClient, err := ufsclients.NewUFSClientFromCLI(ctx, ufsURL, &c.AuthFlags, nil)
 		if err != nil {
 			return err
 		}

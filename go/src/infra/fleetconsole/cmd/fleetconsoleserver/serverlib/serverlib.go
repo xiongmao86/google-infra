@@ -7,6 +7,7 @@ package serverlib
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -240,6 +241,16 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 			return nil, errors.Fmt("parsing ufs port from flag: %w", err)
 		}
 		ufsPort = port
+	}
+
+	// For a local UFS, don't use HTTPS.
+	if ufsAddr == "localhost" {
+		return ufsAPI.NewFleetPRPCClient(&prpc.Client{
+			Host: fmt.Sprintf("%s:%d", ufsAddr, ufsPort),
+			Options: &prpc.Options{
+				Insecure: true,
+			},
+		}), nil
 	}
 
 	// This stanza is copied from the fleet cost service.
