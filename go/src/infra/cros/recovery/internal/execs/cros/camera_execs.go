@@ -45,7 +45,7 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 
 	shouldRunAudit, err := camera.ShouldRunAudit(ctx, info.GetMetrics(), info.GetDut(), auditIntervalHours)
 	if err != nil {
-		return errors.Annotate(err, "audit camera: unable to fetch metric.").Err()
+		return errors.WrapIf(err, "audit camera: unable to fetch metric.")
 	}
 
 	if !shouldRunAudit {
@@ -64,7 +64,7 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 
 	cameraCount, err := camera.CountByConfig(ctx, ha)
 	if err != nil {
-		return errors.Annotate(err, "audit camera: failed to get camera count.").Err()
+		log.Warningf(ctx, "audit camera: failed to get camera count: %s", err.Error())
 	}
 	if cameraCount == 0 {
 		log.Infof(ctx, "audit camera: no camera is detected.")
@@ -77,8 +77,10 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 		for cameraIndex := range cameraCount {
 			interfaceType, err := camera.InterfaceType(ctx, ha, cameraIndex)
 			if err != nil {
-				err = errors.Annotate(err, interfaceTypeErrorMsg, cameraIndex).Err()
-				errs = append(errs, err)
+				err = errors.WrapIf(err, interfaceTypeErrorMsg, cameraIndex)
+				// if there is error in cros_config, we can ignore this device. ie. no append to errs
+				// this can causes the usb count cross check below to fail.
+				log.Infof(ctx, "audit camera: failed to get interface type, skipping device: %s", err.Error())
 				continue
 			}
 			switch interfaceType {
@@ -96,8 +98,7 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 
 		usbCameraDeviceFiles, err := camera.GetUsbDeviceFiles(ctx, ha)
 		if err != nil {
-			err = errors.Annotate(err, "audit camera: failed to get USB camera device files.").Err()
-			errs = append(errs, err)
+			log.Warningf(ctx, "audit camera: failed to get USB camera device files: %s", err.Error())
 			return
 		}
 
@@ -112,7 +113,7 @@ func auditCameraExec(ctx context.Context, info *execs.ExecInfo) (rErr error) {
 
 		for _, usbCameraDeviceFile := range usbCameraDeviceFiles {
 			if err := camera.TryCaptureFrame(ctx, ha, usbCameraDeviceFile); err != nil {
-				err = errors.Annotate(err, tryCaptureFrameErrorMsg, usbCameraDeviceFile).Err()
+				err = errors.WrapIf(err, tryCaptureFrameErrorMsg, usbCameraDeviceFile)
 				errs = append(errs, err)
 				continue
 			}
