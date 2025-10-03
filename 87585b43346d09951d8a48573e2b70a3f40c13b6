@@ -16,6 +16,40 @@
       "message": "I think (I may be wrong) only UpdateServoFirmware needs a servod container without servod running. I think this is a possible solution. I will test it after it lands and a container image is created.\n\nPlease feel free to comment. Thanks.",
       "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e823da_7975cbe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T02:17:50Z",
+      "side": 1,
+      "message": "set -1 just to make sure this change is not merged.",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b882841_e4668ad5",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-03T02:17:50Z",
+      "side": 1,
+      "message": "Why not create a separate API to prepare the host without servod? This would allow the client to create it as needed, giving them control over whether the host is prepared or not. We have cases where servod can be started, but actions require that servod be stopped.",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
