@@ -148,7 +148,10 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 	if cmd.IsPartnerRun {
 		firestoreDB = common.PartnerTestPlatformFireStore
 	}
+
+	logging.Infof(ctx, "ctpreq:", cmd.CtpReq)
 	for _, filter := range ctpFilters {
+
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
