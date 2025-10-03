@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b34e3c0_749355bd",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_cpi_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-03T19:57:49Z",
+      "side": 0,
+      "message": "This is deprecated.",
+      "revId": "b0e40deef0f0e1c7fa10265e8cffba44b8d1e8b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
