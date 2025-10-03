@@ -34,7 +34,7 @@ in repo {destination_url}.
 If a certain package does not show up in the diffs that means the
 packages are already up-to-date.
 
-The build that created this CL was https://ci.chromium.orh/b/{build_id}
+The build that created this CL was https://ci.chromium.org/b/{build_id}
 """
 
 
