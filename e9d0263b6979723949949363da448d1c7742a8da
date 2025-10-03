@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5888dfdc_ae008fb2",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-03T00:34:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this script is expected to be used. Do you suppose to copy all the scripts manually to this fixed directory?",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb28a8c_eda4eabd",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-03T00:34:31Z",
+      "side": 1,
+      "message": "iirc pkgbuild can determine the target-platform itself?",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
