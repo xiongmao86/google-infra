@@ -148,7 +148,24 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 	if cmd.IsPartnerRun {
 		firestoreDB = common.PartnerTestPlatformFireStore
 	}
+
+	logging.Infof(ctx, "ctpreq:", cmd.CtpReq)
 	for _, filter := range ctpFilters {
+		if filter.ContainerInfo.Container.Name == "al-provision-filter" {
+			jsonFMT, err := json.MarshalIndent(filter, "", "  ")
+			if err != nil {
+				return err
+			}
+			logging.Infof(ctx, "Filter: \n%s", jsonFMT)
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			filter.ContainerInfo.BinaryArgs = append(filter.ContainerInfo.BinaryArgs, "-env", "juahurta-test")
+			filtersQueue.PushBack(filter)
+			continue
+		}
+
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
@@ -161,6 +178,22 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 			addEnableTFPluginFlag(ctx, filter, cmd.Experiments)
 		}
 		filtersQueue.PushBack(filter)
+	}
+
+	for _, filter := range ctpFilters {
+
+		jsonFMT, err := json.MarshalIndent(filter, "", "  ")
+		if err != nil {
+			return err
+		}
+		logging.Infof(ctx, "Filter: \n%s", jsonFMT)
+		if filter.ContainerInfo.Container.Name == "al-provision-filter" {
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			logging.Infof(ctx, "**************************************************")
+			continue
+		}
 	}
 
 	common.WriteStringToStepLog(ctx, step, string(common.ListToJSON(filtersQueue)), "Filters Queue")
