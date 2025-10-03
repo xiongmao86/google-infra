@@ -50,6 +50,24 @@
       "message": "Why not create a separate API to prepare the host without servod? This would allow the client to create it as needed, giving them control over whether the host is prepared or not. We have cases where servod can be started, but actions require that servod be stopped.",
       "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92ca348_e715eac0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-03T17:39:26Z",
+      "side": 1,
+      "message": "\u003e Why not create a separate API to prepare the host without servod? \n\nThe problem is that the future maintain was be difficult. As a service, bos_satlab needs to deal with multiple clients. We may get into a situation that tests couldn\u0027t send request to the servod while the container is up. It will be very hard to debug while the situation arise.\n\nAlso, currently we only need to check for the container is up before we decide we need to start a new container. If we allows users to decide whether to start servod in the container, we also need to check if servod is running in existing container. Sometimes, it is time consuming to check for this.\n\nWith the code in the CL, we can ensure that the container that use by UpdateServoFirmware will not stay.\n\nI think it is probably the cleanest way. Otherwise, we will rely on the clients to coordinate with each other to make sure there is no confusion.",
+      "parentUuid": "9b882841_e4668ad5",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
