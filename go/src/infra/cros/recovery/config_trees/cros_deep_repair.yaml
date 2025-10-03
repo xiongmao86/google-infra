@@ -126,6 +126,18 @@ plans:
                   exec_name: sample_sleep
                   exec_args:
                     - sleep:20
+    - name: amt_manager (Allow to fail)
+      criticalactions:
+        - name: Set AMT state to BROKEN
+          exec_name: amt_manager_set_state
+          exec_args:
+            - state:BROKEN
+        - name: Intel AMT is working (time:'15s')
+          exec_name: amt_manager_is_healthy
+        - name: Set AMT state to WORKING
+          exec_name: amt_manager_set_state
+          exec_args:
+            - state:WORKING
     - name: servo_deep_repair (Allow to fail)
       criticalactions:
         - name: Servod port specified (RUN_ONCE)
@@ -109361,18 +109373,6 @@ plans:
             - Check the state of Touchhost of HMR with XMLRPC API call GetErrors.
         - name: Set state:WORKING (RUN_ONCE) (time:'15s')
           exec_name: set_hmr_state
-          exec_args:
-            - state:WORKING
-    - name: amt_manager (Allow to fail)
-      criticalactions:
-        - name: Set AMT state to BROKEN
-          exec_name: amt_manager_set_state
-          exec_args:
-            - state:BROKEN
-        - name: Intel AMT is working (time:'15s')
-          exec_name: amt_manager_is_healthy
-        - name: Set AMT state to WORKING
-          exec_name: amt_manager_set_state
           exec_args:
             - state:WORKING
     - name: pasit (Allow to fail)
