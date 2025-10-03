@@ -864,3 +864,111 @@ func TestUpdateParentWorkUnitProperties(t *testing.T) {
 		})
 	}
 }
+
+func TestShouldSkipResultUpload(t *testing.T) {
+	tradefedTestResult := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "tradefed",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "tradefed.test_hello"},
+					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Tradefed_{
+							Tradefed: &api.TestHarness_Tradefed{},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	nonTradefedTestResult := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "mobly",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "mobly.test_hello"},
+					Verdict:    &api.TestCaseResult_Pass_{Pass: &api.TestCaseResult_Pass{}},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	tests := []struct {
+		name string
+		aps  *AntsPublishService
+		want bool
+	}{
+		{
+			name: "PluginDisabled_NotTradefed",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: false},
+				results:  nonTradefedTestResult,
+			},
+			want: false,
+		},
+		{
+			name: "PluginDisabled_IsTradefed",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: false},
+				results:  tradefedTestResult,
+			},
+			want: false,
+		},
+		{
+			name: "PluginEnabled_NotTradefed",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: true},
+				results:  nonTradefedTestResult,
+			},
+			want: false,
+		},
+		{
+			name: "PluginEnabled_IsTradefed",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: true},
+				results:  tradefedTestResult,
+			},
+			want: true,
+		},
+		{
+			name: "MetadataNil_IsTradefed",
+			aps: &AntsPublishService{
+				metadata: nil, // GetIsTfPluginEnabled must handle nil
+				results:  tradefedTestResult,
+			},
+			want: false, // Because metadata.GetIsTfPluginEnabled() should be false
+		},
+		{
+			name: "PluginEnabled_NilResults",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: true},
+				results:  nil, // IsTradeFedHarness returns false
+			},
+			want: false,
+		},
+		{
+			name: "PluginEnabled_EmptyResults",
+			aps: &AntsPublishService{
+				metadata: &metadata.PublishAntsMetadata{IsTfPluginEnabled: true},
+				results:  []*api.CrosTestResponse_GivenTestResult{}, // IsTradeFedHarness returns false
+			},
+			want: false,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := tc.aps.shouldSkipResultUpload()
+			if got != tc.want {
+				t.Errorf("shouldSkipResultUpload() = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}

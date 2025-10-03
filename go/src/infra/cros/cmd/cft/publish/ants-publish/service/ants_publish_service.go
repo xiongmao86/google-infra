@@ -336,10 +336,24 @@ func (aps *AntsPublishService) removeModulePrefix(moduleName string) string {
 	return matches[0][1]
 }
 
+// IsTradeFedHarness checks if the test harness is Tradefed.
+func (aps *AntsPublishService) IsTradeFedHarness() bool {
+	return len(aps.results) > 0 && len(aps.results[0].GetChildTestCaseResults()) > 0 &&
+		aps.results[0].GetChildTestCaseResults()[0].GetTestHarness().GetTradefed() != nil
+}
+
+// shouldSkipResultUpload determines whether the results upload should be skipped.
+// Upload is skipped if the metadata indicates the Tradefed plugin is enabled
+// and the test harness is indeed Tradefed.
+func (aps *AntsPublishService) shouldSkipResultUpload() bool {
+	return aps.metadata.GetIsTfPluginEnabled() && aps.IsTradeFedHarness()
+}
+
 // UploadToAnts uploads test results to Ants.
 func (aps *AntsPublishService) UploadToAnts(ctx context.Context) error {
-	//Skip uploading test results using ants-publish when TF plugin is enabled.
-	if aps.metadata.GetIsTfPluginEnabled() {
+	// Skip the ants-publish upload if the Tradefed AnTS plugin is enabled,
+	// as the plugin will handle the results upload instead.
+	if aps.shouldSkipResultUpload() {
 		log.Printf("TF AnTS plugin is enabled, skip AnTS-Publish results upload")
 		return nil
 	}
