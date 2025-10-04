@@ -127,10 +127,6 @@ func ServerMain(srv *server.Server) error {
 	}
 	consoleserver.SetCIPDVersion(consoleFrontend, cipdVersion)
 
-	cron.RegisterHandler("ping-db", func(ctx context.Context) error {
-		_, err := consoleFrontend.PingDB(ctx, &fleetconsolerpc.PingDBRequest{})
-		return err
-	})
 	cron.RegisterHandler("repopulate-cache", func(ctx context.Context) error {
 		_, err := consoleFrontend.RepopulateCache(ctx, &fleetconsolerpc.RepopulateCacheRequest{})
 		return err
