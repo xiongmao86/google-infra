@@ -184,6 +184,7 @@ type ScheduleAutorepairRequest_AutorepairFlag int32
 const (
 	ScheduleAutorepairRequest_FLAG_UNSPECIFIED ScheduleAutorepairRequest_AutorepairFlag = 0
 	ScheduleAutorepairRequest_DEEP_REPAIR      ScheduleAutorepairRequest_AutorepairFlag = 1
+	ScheduleAutorepairRequest_LATEST           ScheduleAutorepairRequest_AutorepairFlag = 2
 )
 
 // Enum value maps for ScheduleAutorepairRequest_AutorepairFlag.
@@ -191,10 +192,12 @@ var (
 	ScheduleAutorepairRequest_AutorepairFlag_name = map[int32]string{
 		0: "FLAG_UNSPECIFIED",
 		1: "DEEP_REPAIR",
+		2: "LATEST",
 	}
 	ScheduleAutorepairRequest_AutorepairFlag_value = map[string]int32{
 		"FLAG_UNSPECIFIED": 0,
 		"DEEP_REPAIR":      1,
+		"LATEST":           2,
 	}
 )
 
@@ -3857,14 +3860,16 @@ const file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_
 	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\"7\n" +
 	"\x1aExportDevicesToCSVResponse\x12\x19\n" +
-	"\bcsv_data\x18\x01 \x01(\tR\acsvData\"\xc1\x01\n" +
+	"\bcsv_data\x18\x01 \x01(\tR\acsvData\"\xcd\x01\n" +
 	"\x19ScheduleAutorepairRequest\x12\x1d\n" +
 	"\n" +
 	"unit_names\x18\x01 \x03(\tR\tunitNames\x12L\n" +
-	"\x05flags\x18\x02 \x03(\x0e26.fleetconsole.ScheduleAutorepairRequest.AutorepairFlagR\x05flags\"7\n" +
+	"\x05flags\x18\x02 \x03(\x0e26.fleetconsole.ScheduleAutorepairRequest.AutorepairFlagR\x05flags\"C\n" +
 	"\x0eAutorepairFlag\x12\x14\n" +
 	"\x10FLAG_UNSPECIFIED\x10\x00\x12\x0f\n" +
-	"\vDEEP_REPAIR\x10\x01\"\x85\x01\n" +
+	"\vDEEP_REPAIR\x10\x01\x12\n" +
+	"\n" +
+	"\x06LATEST\x10\x02\"\x85\x01\n" +
 	"\x18ScheduleAutorepairResult\x12\x1b\n" +
 	"\tunit_name\x18\x01 \x01(\tR\bunitName\x12\x1b\n" +
 	"\btask_url\x18\x02 \x01(\tH\x00R\ataskUrl\x12%\n" +
