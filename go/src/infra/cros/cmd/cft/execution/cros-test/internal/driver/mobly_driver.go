@@ -203,5 +203,9 @@ func launchAndReadMobly(cmd *exec.Cmd, logger *log.Logger) error {
 		common.TestScanner(stdout, logger, "Mobly")
 	}()
 	wg.Wait()
+
+	if err := cmd.Wait(); err != nil {
+		return fmt.Errorf("waiting for Mobly command: %w", err)
+	}
 	return nil
 }
