@@ -19,6 +19,7 @@ type TestInfo struct {
 type ExtraInfo struct {
 	ExecutableName string `json:"executable_name"`
 	ModuleName     string `json:"module_name"`
+	TrendyTeamID   string `json:"trendy_team_id"`
 }
 
 func TranslateG3SrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata, err error) {
@@ -73,5 +74,6 @@ func createExtraInfo(testInfo TestInfo) map[string]string {
 	extraInfo := make(map[string]string)
 	extraInfo["executable_name"] = testInfo.ExtraInfo.ExecutableName
 	extraInfo["module_name"] = testInfo.ExtraInfo.ModuleName
+	extraInfo["trendy_team_id"] = testInfo.ExtraInfo.TrendyTeamID
 	return extraInfo
 }
