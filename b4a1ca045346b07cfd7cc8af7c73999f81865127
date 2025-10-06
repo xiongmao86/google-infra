@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97841f96_529729a9",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-10-06T09:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f43cc054_fe28da12",
+      "revId": "b4a1ca045346b07cfd7cc8af7c73999f81865127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0051993_0546f43e",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-03T14:24:22Z",
       "side": 1,
       "message": "`suite:` prefix is generally used by CFT for both CrOS and Desktop tests. \n\nExample run (ci.chromium.org/b/8702023536188583505/infra) with `suite:` for Classic. \n\nSo just change the function name, to be consistent with its functionality.",
+      "range": {
+        "startLine": 653,
+        "startChar": 14,
+        "endLine": 653,
+        "endChar": 28
+      },
+      "revId": "b4a1ca045346b07cfd7cc8af7c73999f81865127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00aa28bd_b476ff8f",
+        "filename": "go/src/infra/cros/satlab/common/run/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-10-06T09:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0051993_0546f43e",
       "range": {
         "startLine": 653,
         "startChar": 14,
