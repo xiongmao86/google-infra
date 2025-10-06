@@ -1073,7 +1073,7 @@ func GetDevboardType(b *ufspb.Devboard) string {
 	} else if b2 := b.GetDragonclaw(); b2 != nil {
 		m = b2
 	}
-	if b != nil {
+	if m != nil {
 		d := m.ProtoReflect().Descriptor()
 		return string(d.FullName())
 	}
