@@ -226,3 +226,78 @@ func TestUpdateDolosVersion(t *testing.T) {
 		})
 	}
 }
+
+func TestGetJsonByte(t *testing.T) {
+	t.Parallel()
+	logger := log.New(ioutil.Discard, "", 0)
+	executor := NewBolsExecutor(nil, logger)
+	testCases := []struct {
+		name           string
+		input          string
+		expectedOutput string
+		expectErr      bool
+		expectedErrStr string
+	}{
+		{
+			name:           "happy path",
+			input:          `INFO: {"key": "value"}`,
+			expectedOutput: `{"key": "value"}`,
+			expectErr:      false,
+		}, {
+			name:           "happy path",
+			input:          `DEBUG:root:{'Charger': 'Detected', 'E-Fuse Power': 'Good', 'System present': 'Present (signal LOW, polarity LOW)', 'BMS current state': 'BMS_STATE_POWER_OUTPUT_ON', 'BMS next state': 'Next States can be BMS_STATE_POWER_GOOD_WAIT or BMS_STATE_POWER_OUTPUT_OFF', 'SMBus communication': 'Detected', 'Serial number': 'DOLOSV1-C-1720240001', 'EEPROM': 'Successful'} INFO: {"key": "value"}`,
+			expectedOutput: `{"key": "value"}`,
+			expectErr:      false,
+		},
+		{
+			name:           "no JSON object",
+			input:          "this is not a json object",
+			expectErr:      true,
+			expectedErrStr: "could not find the start of the JSON object",
+		},
+		{
+			name:           "malformed JSON object - no closing brace",
+			input:          `INFO: {"key": "value"`,
+			expectErr:      true,
+			expectedErrStr: "could not find the end of the JSON object",
+		},
+		{
+			name:           "empty string",
+			input:          "",
+			expectErr:      true,
+			expectedErrStr: "could not find the start of the JSON object",
+		},
+		{
+			name:           "closing brace before opening brace",
+			input:          "some } content {",
+			expectErr:      true,
+			expectedErrStr: "closing brace } before opening brace",
+		},
+		{
+			name:           "json with extra text before and after",
+			input:          `some text before {"a": 1} and some text after`,
+			expectedOutput: `{"a": 1}`,
+			expectErr:      false,
+		},
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			b, err := executor.getJsonByte(tc.input)
+			if tc.expectErr {
+				if err == nil {
+					t.Errorf("expected an error, but got nil")
+				}
+				if tc.expectedErrStr != "" && !strings.Contains(err.Error(), tc.expectedErrStr) {
+					t.Errorf("expected error to contain %q, but got %q", tc.expectedErrStr, err.Error())
+				}
+			} else {
+				if err != nil {
+					t.Errorf("expected no error, but got: %v", err)
+				}
+				if string(b) != tc.expectedOutput {
+					t.Errorf("expected output %q, but got %q", tc.expectedOutput, string(b))
+				}
+			}
+		})
+	}
+}
