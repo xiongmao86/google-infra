@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a6fb94_5b23b862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408727
+      },
+      "writtenOn": "2025-10-06T20:15:49Z",
+      "side": 1,
+      "message": "Patch #2 adds the change to the 3pp.pb file..",
+      "revId": "6bb8b0e5b6c92612335be3aecf60b036d49915ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
