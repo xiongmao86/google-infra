@@ -7,7 +7,6 @@ package firmwareservice
 import (
 	"bufio"
 	"context"
-	goerrors "errors"
 	"fmt"
 	"log"
 	"net/url"
@@ -297,52 +296,7 @@ func (fws *FirmwareService) ServodDockerContainerName() string {
 func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, futilityImageArgs []string, apImagePath, ecImagePath string) (status api.InstallResponse_Status, retErr error) {
 	err := fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
 	if err != nil && strings.Contains(err.Error(), "CSME_LOCKED") {
-		if fws.LSNexusClient != nil {
-			log.Printf("Attempting to unlock CSME via servo")
-			_, _, err := RunDUTCommand(ctx, fws.DUTServer, time.Minute, "sync", []string{"-d", "/var/tmp", "/usr/local/tmp"}, nil)
-			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to sync tmp dirs on dut")
-			}
-			_, err = fws.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
-				ReuseExisting: true,
-			})
-			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (lsnexus)")
-			}
-			tempDir, err := fws.LSNexusClient.MakeTempDir(ctx, &lsnexus.MakeTempDirRequest{})
-			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to create temp dir")
-			}
-			defer func() {
-				_, err := fws.LSNexusClient.RemoveDir(ctx, &lsnexus.RemoveDirRequest{
-					Path: tempDir.Path,
-				})
-				if err != nil {
-					retErr = goerrors.Join(retErr, errors.Wrap(err, "failed to delete temp dir"))
-					status = api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED
-				}
-			}()
-			tempFile := fmt.Sprintf("%s/bios.bin", tempDir.GetPath())
-			log.Printf("Reading BIOS into %s", tempFile)
-			out, err := fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
-				Params: []string{"read", tempFile},
-			})
-			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed: %s", string(out.GetOutput().GetStderr()))
-			}
-			log.Printf("Writing BIOS")
-			out, err = fws.LSNexusClient.RunFutility(ctx, &lsnexus.RunFutilityRequest{
-				Params: []string{"update", "--quirks=unlock_csme", "-i", tempFile, "--mode=recovery", "--wp=0"},
-			})
-			if err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "update fw failed: %s", string(out.Output.Stderr))
-			}
-			if err := fws.WaitForReconnect(ctx); err != nil {
-				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "DUT not avaliable after CSME unlock")
-			}
-			// Try the ssh flash again
-			return api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
-		}
+		return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "need to unlock csme")
 	}
 	return api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
 }
