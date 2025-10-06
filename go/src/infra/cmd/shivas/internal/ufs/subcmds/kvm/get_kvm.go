@@ -116,7 +116,7 @@ func (c *getKVM) innerRun(a subcommands.Application, args []string, env subcomma
 	if err != nil {
 		return err
 	}
-	if len(res) == 0 {
+	if res == nil {
 		return nil
 	}
 	if c.keysOnly {
