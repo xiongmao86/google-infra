@@ -198,12 +198,9 @@ const (
 
 	// Devboard
 	AndreiboardUltradebugSerialPath string = "devboard.andreiboard.ultradebug_serial"
-	DevboardDtDebuggerPath          string = "devboard.dt.debugger"
-	DevboardDtGscPath               string = "devboard.dt.gsc"
-	DevboardNtDebuggerPath          string = "devboard.nt.debugger"
-	DevboardNtGscPath               string = "devboard.nt.gsc"
-	DevboardH1DebuggerPath          string = "devboard.h1.debugger"
-	DevboardH1GscPath               string = "devboard.h1.gsc"
+	DevboardDebuggerPath            string = "devboard.debugger"
+	DevboardGscPath                 string = "devboard.gsc"
+	DevboardTypePath                string = "devboard.type"
 
 	ChromeosMachineLseDeviceLseDevboardPoolsPath       string = "chromeos_machine_lse.device_lse.devboard.pools"
 	ChromeosMachineLseDeviceLseDevboardPoolsRemovePath string = "chromeos_machine_lse.device_lse.devboard.pools.remove"

@@ -2540,6 +2540,9 @@ func validateUpdateMachineLSEDDevboardMask(mask *field_mask.FieldMask, machinels
 			return status.Error(codes.InvalidArgument, "validateUpdateMachineLSEDevboardUpdateMask - name cannot be updated, delete and create a new machinelse instead.")
 		case util.ChromeosMachineLseDeviceLseDevboardPoolsPath, util.DevboardPoolsPath, util.PoolsDevboardPath:
 		case util.ChromeosMachineLseDeviceLseDevboardPoolsRemovePath, util.DevboardPoolsRemovePath, util.PoolsDevboardRemovePath:
+		case util.DevboardDebuggerPath:
+		case util.DevboardGscPath:
+		case util.DevboardTypePath:
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSEDevboardUpdateMask - unsupported update mask path %q", path)
 		}
@@ -2563,10 +2566,12 @@ func processUpdateMachineLSEDevboardUpdateMask(ctx context.Context, oldMachineLs
 				oldPools = util.RemoveStringEntry(oldPools, p)
 			}
 			oldDevboard.Pools = oldPools
-		case util.DevboardDtDebuggerPath, util.DevboardNtDebuggerPath, util.DevboardH1DebuggerPath:
+		case util.DevboardDebuggerPath:
 			oldDevboard.Debugger = newDevboard.Debugger
-		case util.DevboardDtGscPath, util.DevboardNtGscPath, util.DevboardH1GscPath:
+		case util.DevboardGscPath:
 			oldDevboard.Gsc = newDevboard.Gsc
+		case util.DevboardTypePath:
+			oldDevboard.DevboardType = newDevboard.DevboardType
 		}
 	}
 	// return existing/old machinelse with new updated values.
