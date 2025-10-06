@@ -64,9 +64,9 @@ func (s *ModifyVendorBootImageState) Execute(ctx context.Context, log *log.Logge
 
 // repackAndSignPartition handles the entire host-side modification for a partition.
 func (s *ModifyVendorBootImageState) repackAndSignPartition(ctx context.Context, log *log.Logger, partitionName string, ramdisks []*api.KernelPrebuilts_PartitionImage) error {
-	workDir, err := os.MkdirTemp("", "repack-*")
-	if err != nil {
-		return fmt.Errorf("failed to create work dir: %w", err)
+	workDir := filepath.Join(s.service.TempDir, fmt.Sprintf("repack-%s", partitionName))
+	if err := os.Mkdir(workDir, 0755); err != nil {
+		return fmt.Errorf("failed to create work dir for partition %s: %w", partitionName, err)
 	}
 	log.Printf("Work directory for %s: %s", partitionName, workDir)
 

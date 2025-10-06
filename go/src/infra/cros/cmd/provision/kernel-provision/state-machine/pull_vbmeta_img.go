@@ -77,11 +77,7 @@ func (s *PullVBMetaImgState) Execute(ctx context.Context, log *log.Logger) (*any
 	}
 
 	// Pull the device image.
-	destDir, err := os.MkdirTemp("", "vbmeta-*")
-	if err != nil {
-		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
-	}
-	destPath := filepath.Join(destDir, "vbmeta.img")
+	destPath := filepath.Join(s.service.TempDir, "vbmeta.img")
 	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "pull", "/dev/block/by-name/vbmeta_a", destPath}, log, 3, 60); err != nil {
 		fmt.Printf("%s\n", out)
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("pulling vbmeta image from DUT: %w", err)

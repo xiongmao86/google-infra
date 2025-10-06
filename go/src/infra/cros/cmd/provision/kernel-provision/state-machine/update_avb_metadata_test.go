@@ -8,10 +8,24 @@ import (
 	"bytes"
 	"os"
 	"testing"
+
+	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
 
 func TestWriteKernelSubkeyFile(t *testing.T) {
-	f, err := writeKernelSubkeyFile()
+	tempDir, err := os.MkdirTemp("", "test-")
+	if err != nil {
+		t.Fatalf("failed to create temp dir: %v", err)
+	}
+	defer os.RemoveAll(tempDir)
+
+	s := &UpdateAVBMetadataState{
+		service: &service.KernelProvisionService{
+			TempDir: tempDir,
+		},
+	}
+
+	f, err := s.writeKernelSubkeyFile()
 	if err != nil {
 		t.Fatalf("writeKernelSubkeyFile() failed: %v", err)
 	}

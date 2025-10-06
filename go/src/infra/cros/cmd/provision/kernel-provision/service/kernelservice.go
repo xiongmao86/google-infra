@@ -41,6 +41,8 @@ type KernelProvisionService struct {
 	OTAToolsBinDir string
 	// OriginalGBBFlags contains the DUT's GBB flags before provisioning the kernel.
 	OriginalGBBFlags string
+	// TempDir is the path to the shared temporary directory for the entire run.
+	TempDir string
 }
 
 func NewKernelProvisionService(kp *api.KernelPrebuilts, osImagePath *storage_path.StoragePath, dut *labapi.Dut) *KernelProvisionService {
@@ -70,4 +72,15 @@ func (s *KernelProvisionService) OtaToolCommand(ctx context.Context, tool string
 // FastbootCommand creates an exec.Cmd for a fastboot command.
 func (s *KernelProvisionService) FastbootCommand(ctx context.Context, args ...string) *exec.Cmd {
 	return fastboot.CommandContext(ctx, s.FastbootPath, args, s.GetDUTAddress())
+}
+
+// Cleanup removes the temporary directory and invalidates the path.
+func (s *KernelProvisionService) Cleanup() error {
+	if s.TempDir == "" {
+		return nil
+	}
+	err := os.RemoveAll(s.TempDir)
+	// Invalidate the path to prevent further use.
+	s.TempDir = ""
+	return err
 }
