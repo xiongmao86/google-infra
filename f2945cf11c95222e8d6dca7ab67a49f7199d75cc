@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fec03246_337097ad",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-10-06T15:50:50Z",
+      "side": 1,
+      "message": "The Flex team is actively pursuing hardware testing for FlexAL. We currently have b/431239743 open with the Satlab team to resolve an ACL issue, which is our only blocker AFAIK. If we intentionally break compatibility with Android here, that is another future potential blocker. We should keep this.",
+      "parentUuid": "327b70f2_d6138525",
+      "range": {
+        "startLine": 118,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 11
+      },
+      "revId": "f2945cf11c95222e8d6dca7ab67a49f7199d75cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49aa4579_02427c9d",
         "filename": "go/src/infra/cros/recovery/config/config_cros.go",
         "patchSetId": 2
