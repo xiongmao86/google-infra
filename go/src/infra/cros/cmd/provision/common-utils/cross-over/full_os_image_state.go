@@ -187,7 +187,7 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 	if err := installCommandWithRetry(client, installCommand, log); err != nil {
 		log.Println("Failed to run installCommand: ", installCommand, err)
 		collectUARTLogs(ctx, log, s.params)
-		return commonutils.WrapStringInAny(s.errStatus("FAILED TO RUN CROSOVER INSTALL COMMAND")), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
+		return commonutils.WrapStringInAny(s.errStatus("FAILED TO RUN CROSS OVER INSTALL COMMAND")), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
 	}
 	errStatus, responseStatus, err := s.handleReboot(ctx, client, log)
 	if err != nil {
