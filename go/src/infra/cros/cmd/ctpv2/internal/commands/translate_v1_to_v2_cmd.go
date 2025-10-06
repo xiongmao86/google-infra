@@ -359,11 +359,11 @@ func getQsAccountFromArgs(testJobMsg *common.TestJobMessage) (string, error) {
 func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg *common.TestJobMessage, buildState *build.State) error {
 	var err error
 	triggerType := getTriggerType(testJobMsg)
-	ctpReq.SuiteRequest, err = buildSuiteRequest(testJobMsg, buildState)
+	ctpReq.SuiteRequest, err = buildSuiteRequest(ctx, testJobMsg, buildState)
 	if err != nil {
 		return errors.Fmt("build suite request err: %s: %w", err.Error(), err)
 	}
-	ctpReq.GroupedScheduleTargets, err = buildScheduleTargets(testJobMsg, buildState)
+	ctpReq.GroupedScheduleTargets, err = buildScheduleTargets(ctx, testJobMsg, buildState)
 	if err != nil {
 		return errors.Fmt("build schedule targets err: %s: %w", err.Error(), err)
 	}
@@ -390,7 +390,7 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 	return nil
 }
 
-func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.State) (*api.SuiteRequest, error) {
+func buildSuiteRequest(ctx context.Context, testJobMsg *common.TestJobMessage, buildState *build.State) (*api.SuiteRequest, error) {
 	// Default values
 	suiteName := "adhoc"
 	testCaseTagCriteria := &api.TestSuite_TestCaseTagCriteria{}
@@ -403,6 +403,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 	plan := ""
 	testArgs := ""
 	skipProvisioning := false
+	driverArgsExcludeList := []string{"noskip_provisioning", "qs_account", "karbon_filter_binary_args", "karbon_filter_binary_names", "multi_dut_secondary_boards", "multi_dut_secondary_models", "multi_dut_secondary_build_targets"}
 
 	executionMetadata := &api.ExecutionMetadata{}
 	if testJobMsg.Test != nil {
@@ -455,12 +456,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 				executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: "plan", Value: plan})
 			} else if arg.Key == "test_args" {
 				testArgs = arg.Values[0]
-			} else if arg.Key == "qs_account" {
-				// Ignore qs_account arg, it will be parsed separately to build scheduler info.
-				continue
-			} else if arg.Key == "karbon_filter_binary_args" || arg.Key == "karbon_filter_binary_names" {
-				// Ignore karbon_filter args, they will be parsed separately.
-				continue
 			} else if arg.Key == "timeout_minutes" {
 				// timeout_minutes should have exactly one value.
 				if len(arg.Values) != 1 {
@@ -474,9 +469,6 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 			} else if arg.Key == "skip_provisioning" {
 				// The key being present means the boolean is considered true, otherwise defaults to false.
 				skipProvisioning = true
-			} else if arg.Key == "noskip_provisioning" {
-				// If skip_provisioning = false, the key changes to noskip_provisioning. Ignore to avoid passing as driverArg. See b/445572208.
-				continue
 			} else if arg.Key == "variant_category" {
 				if len(arg.Values) != 1 {
 					return nil, fmt.Errorf("exactly one value is expected for variant_category, found %d", len(arg.Values))
@@ -497,6 +489,10 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 						continue
 					} else if slices.Contains(common.KnownTestArgsToExecutionMetadata, arg.Key) {
 						executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: arg.Key, Value: value})
+						continue
+					}
+					if slices.Contains(driverArgsExcludeList, arg.Key) {
+						// Certain args should be ignored (rather than parsed as driverArgs by default), see b/445572208.
 						continue
 					}
 					// directly plumb through any other args
@@ -533,10 +529,10 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 		case common.OSTestType:
 			// For OS test configs, primary build is OS, extraBuild[0] is testSuites.
 			populatePrimaryBuildInfo(testJobMsg.Build, executionMetadata)
-			if len(testJobMsg.ExtraBuilds) == 1 { // For OS tests we expect exactly 1 extra build
+			if len(testJobMsg.ExtraBuilds) > 0 { // For OS tests we expect at least 1 extra build
 				populateExtraBuildInfo(testJobMsg.ExtraBuilds[0], executionMetadata)
 			} else {
-				return nil, fmt.Errorf("for %s test-type, exactly 1 extra build is expected, found %d", testType, len(testJobMsg.ExtraBuilds))
+				return nil, fmt.Errorf("for %s test-type, at least 1 extra build is expected, found %d", testType, len(testJobMsg.ExtraBuilds))
 			}
 		}
 	}
@@ -660,8 +656,12 @@ func excludeFormatting(exclude string) string {
 	return fmt.Sprintf("--compatibility:exclude-filter,\"%s\"", exclude)
 }
 
-func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.State) ([]*api.GroupedScheduleTargets, error) {
+func buildScheduleTargets(ctx context.Context, testJobMsg *common.TestJobMessage, buildState *build.State) ([]*api.GroupedScheduleTargets, error) {
 	primaryBoard := ""
+	multiDutSecondaryBoards := []string{}
+	multiDutSecondaryModels := []string{}
+	multiDutSecondaryBuildTargets := []string{}
+	multiDutSecondaryBuilds := []*common.BuildMessage{}
 	models := []string{}
 	oneOfModelsList := []string{}
 	swarmingDims := []string{}
@@ -692,15 +692,59 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 		primaryBoard = testJobMsg.TestBench.RunTarget
 	}
 
+	if testJobMsg.Test != nil {
+		for _, arg := range testJobMsg.Test.Args {
+			if arg.Key == "multi_dut_secondary_boards" {
+				multiDutSecondaryBoards = append(multiDutSecondaryBoards, arg.Values[0])
+			} else if arg.Key == "multi_dut_secondary_models" {
+				multiDutSecondaryModels = append(multiDutSecondaryModels, arg.Values[0])
+			} else if arg.Key == "multi_dut_secondary_build_targets" {
+				multiDutSecondaryBuildTargets = append(multiDutSecondaryBuildTargets, arg.Values[0])
+			}
+		}
+	}
+
 	if testJobMsg.Build != nil {
 		buildID = testJobMsg.Build.BuildId
 		buildTarget = testJobMsg.Build.BuildTarget
 		buildType = testJobMsg.Build.BuildType
 	}
 
-	installPath := common.GetABOTAPath(buildID, buildTarget, primaryBoard)
-
 	// Validations
+	if len(multiDutSecondaryModels) > 0 && len(multiDutSecondaryBoards) == 0 {
+		return nil, fmt.Errorf("secondary models provided without secondary boards")
+	}
+	if len(multiDutSecondaryModels) > 0 && len(multiDutSecondaryModels) != len(multiDutSecondaryBoards) {
+		return nil, fmt.Errorf("secondary models and boards must be the same length")
+	}
+	if len(multiDutSecondaryBoards) > 0 && len(multiDutSecondaryBoards) != len(multiDutSecondaryBuildTargets) {
+		return nil, fmt.Errorf("every board must have an associated build target in order to match to the extra build entry")
+	}
+
+	if len(multiDutSecondaryBuildTargets) > 0 {
+		// Received ExtraBuilds is de-duped before being passed to CTP. Therefore, use the list of build target's to
+		// identify relevant extra builds and add them to multiDutSecondaryBuilds. There should be one multiDutSecondaryBuild
+		// per secondary board/model.
+		for _, secondary_build_target := range multiDutSecondaryBuildTargets {
+			foundMatch := false
+			for _, extra_build := range testJobMsg.ExtraBuilds[1:] {
+				if extra_build.BuildTarget == secondary_build_target {
+					multiDutSecondaryBuilds = append(multiDutSecondaryBuilds, extra_build)
+					foundMatch = true
+					break
+				}
+			}
+			if !foundMatch {
+				return nil, fmt.Errorf("no matching build found for secondary build target: %s", secondary_build_target)
+			}
+		}
+		logging.Infof(ctx, "Extra Builds Received: %v", testJobMsg.ExtraBuilds)
+		logging.Infof(ctx, "Multi Dut Secondary Boards: %v", multiDutSecondaryBoards)
+		logging.Infof(ctx, "Multi Dut Secondary Models: %v", multiDutSecondaryModels)
+		logging.Infof(ctx, "Multi Dut Secondary Build Targets: %v", multiDutSecondaryBuildTargets)
+		logging.Infof(ctx, "Populated Multi Dut Secondary Builds: %v", multiDutSecondaryBuilds)
+	}
+
 	if primaryBoard == "" {
 		return nil, fmt.Errorf("no board info found")
 	}
@@ -728,30 +772,32 @@ func buildScheduleTargets(testJobMsg *common.TestJobMessage, buildState *build.S
 		models = append(models, "")
 	}
 
-	// Do not set AL gcs path for staging
-	// so that the filter grabs the latest build from prod
-	if common.IsStaging(buildState.Build().GetBuilder()) {
-		// These are set to avoid validation errors down the line
-		// but these won't really be used anywhere
-		crosBuild := "brya-release/R131-16063.0.0"
-		crosBuildGcsBucket := "chromeos-image-archive"
-		installPath = fmt.Sprintf("gs://%s/%s", crosBuildGcsBucket, crosBuild)
-	}
+	isStaging := common.IsStaging(buildState.Build().GetBuilder())
 
-	groupedScheduleTargetsList := buildGroupedScheduleTargetsList(models, oneOfModelsList, primaryBoard, swarmingDims, buildType, installPath)
+	groupedScheduleTargetsList := buildGroupedScheduleTargetsList(models, oneOfModelsList, primaryBoard, multiDutSecondaryBoards, multiDutSecondaryModels, swarmingDims, buildType, getInstallPath(isStaging, buildID, buildTarget, primaryBoard), multiDutSecondaryBuilds, isStaging)
 	return groupedScheduleTargetsList, nil
 }
 
-// buildGroupedScheduleTargetsList creates grouped schedule targets list based on provided models or oneOfModelsList.
-func buildGroupedScheduleTargetsList(models []string, oneOfModelsList []string, primaryBoard string, swarmingDims []string, buildType string, installPath string) []*api.GroupedScheduleTargets {
-	scheduleTargetsList := []*api.ScheduleTargets{}
-	groupedScheduleTargetsList := []*api.GroupedScheduleTargets{}
+func buildGroupedScheduleTargetsList(models []string, oneOfModelsList []string, primaryBoard string, multiDutSecondaryBoards []string, multiDutSecondaryModels []string, swarmingDims []string, buildType string, installPath string, multiDutSecondaryBuilds []*common.BuildMessage, isStaging bool) []*api.GroupedScheduleTargets {
+	var groupedScheduleTargetsList []*api.GroupedScheduleTargets
+
 	// swTarget is same for all models
 	swTarget := &api.SWTarget{SwTarget: &api.SWTarget_LegacySw{LegacySw: &api.LegacySW{Build: buildType, GcsPath: installPath}}}
+
+	isMultiDut := len(multiDutSecondaryBoards) > 0
+
 	for _, model := range models {
-		schedTarget := getScheduleTarget(primaryBoard, model, swarmingDims, swTarget)
-		// add them as individual schedule target so each of the target gets scheduled. (AND relation)
-		groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: []*api.ScheduleTargets{schedTarget}})
+		primaryTarget := getTarget(primaryBoard, model, swarmingDims, swTarget)
+		if isMultiDut {
+			scheduleTargets := buildMultiDutScheduleTargets(primaryTarget, multiDutSecondaryBoards, multiDutSecondaryModels, multiDutSecondaryBuilds, swarmingDims, isStaging)
+			for _, st := range scheduleTargets {
+				groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: []*api.ScheduleTargets{st}})
+			}
+		} else {
+			// Single DUT case
+			targets := []*api.Targets{primaryTarget}
+			groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: []*api.ScheduleTargets{{Targets: targets}}})
+		}
 	}
 
 	// return if we already have scheduleTargets that we need.
@@ -760,20 +806,65 @@ func buildGroupedScheduleTargetsList(models []string, oneOfModelsList []string, 
 	}
 
 	// If models list isn't provided, consider any models list
+	// The main difference for the oneOfModels case is that we add all of the ScheduleTargets to a single GroupedScheduleTargets list, so that only a single target gets scheduled among them. (OR relation)
+	var scheduleTargetsList []*api.ScheduleTargets
 	for _, model := range oneOfModelsList {
-		schedTarget := getScheduleTarget(primaryBoard, model, swarmingDims, swTarget)
-		// add these all to one scheduletargetlist so that only one single target gets scheduled among them. (OR relation)
-		scheduleTargetsList = append(scheduleTargetsList, schedTarget)
+		primaryTarget := getTarget(primaryBoard, model, swarmingDims, swTarget)
+		if isMultiDut {
+			multiDutTargets := buildMultiDutScheduleTargets(primaryTarget, multiDutSecondaryBoards, multiDutSecondaryModels, multiDutSecondaryBuilds, swarmingDims, isStaging)
+			scheduleTargetsList = append(scheduleTargetsList, multiDutTargets...)
+		} else {
+			// Single DUT case
+			scheduleTargetsList = append(scheduleTargetsList, &api.ScheduleTargets{Targets: []*api.Targets{primaryTarget}})
+		}
 	}
 	groupedScheduleTargetsList = append(groupedScheduleTargetsList, &api.GroupedScheduleTargets{GroupedTargets: scheduleTargetsList})
 
 	return groupedScheduleTargetsList
 }
 
-func getScheduleTarget(board string, model string, swarmingDims []string, swTarget *api.SWTarget) *api.ScheduleTargets {
+// buildMultiDutScheduleTargets is a helper function to build multi-DUT schedule targets.
+func buildMultiDutScheduleTargets(
+	primaryTarget *api.Targets,
+	secondaryBoards []string,
+	secondaryModels []string,
+	multiDutSecondaryBuilds []*common.BuildMessage,
+	swarmingDims []string,
+	isStaging bool) []*api.ScheduleTargets {
+
+	var scheduleTargetsList []*api.ScheduleTargets
+	for idx, board := range secondaryBoards {
+		var model string
+		if len(secondaryModels) > idx {
+			// secondaryModels and secondaryBoards have already been previously validated to be the same length.
+			model = secondaryModels[idx]
+		}
+		secondaryBuild := *multiDutSecondaryBuilds[idx]
+		secondaryInstallPath := getInstallPath(isStaging, secondaryBuild.BuildId, secondaryBuild.BuildTarget, board)
+		secondarySwTarget := &api.SWTarget{SwTarget: &api.SWTarget_LegacySw{LegacySw: &api.LegacySW{Build: secondaryBuild.BuildType, GcsPath: secondaryInstallPath}}}
+		secondaryTarget := getTarget(board, model, swarmingDims, secondarySwTarget)
+		targets := []*api.Targets{primaryTarget, secondaryTarget}
+		scheduleTargetsList = append(scheduleTargetsList, &api.ScheduleTargets{Targets: targets})
+	}
+	return scheduleTargetsList
+}
+
+func getInstallPath(isStaging bool, buildId string, buildTarget string, board string) string {
+	// Do not set AL gcs path for staging
+	// so that the filter grabs the latest build from prod
+	if isStaging {
+		// These are set to avoid validation errors down the line
+		// but these won't really be used anywhere
+		crosBuild := "brya-release/R131-16063.0.0"
+		crosBuildGcsBucket := "chromeos-image-archive"
+		return fmt.Sprintf("gs://%s/%s", crosBuildGcsBucket, crosBuild)
+	}
+	return common.GetABOTAPath(buildId, buildTarget, board)
+}
+
+func getTarget(board string, model string, swarmingDims []string, swTarget *api.SWTarget) *api.Targets {
 	hwTarget := &api.HWTarget{Target: &api.HWTarget_LegacyHw{LegacyHw: &api.LegacyHW{Board: board, Model: model, SwarmingDimensions: swarmingDims}}}
-	target := &api.Targets{HwTarget: hwTarget, SwTarget: swTarget}
-	return &api.ScheduleTargets{Targets: []*api.Targets{target}}
+	return &api.Targets{HwTarget: hwTarget, SwTarget: swTarget}
 }
 
 func getDefaultKarbonFilters() []*api.CTPFilter {
@@ -827,7 +918,7 @@ func parseKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
 	for i, binaryName := range karbonFilterBinaryNames {
 		var binaryArgs []string
 		if i < len(karbonFilterBinaryArgs) && karbonFilterBinaryArgs[i] != "" {
-			binaryArgs = strings.Split(karbonFilterBinaryArgs[i], "\\x1f")
+			binaryArgs = strings.Split(karbonFilterBinaryArgs[i], "\x1f")
 		}
 
 		filters = append(filters, &api.CTPFilter{
