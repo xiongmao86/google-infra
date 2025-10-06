@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c22abf_b14347b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-10-06T20:32:03Z",
+      "side": 1,
+      "message": "I have deprecated the devboard details from machine.proto and will instead use fields in chromeos/lab/device.proto.",
+      "parentUuid": "65577050_8883bdb2",
+      "revId": "ca5d77a3a4a5e08e12d1d980eb2edb2116b774c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9017c2aa_aa138105",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68a05fd_62e1a524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-10-06T20:32:03Z",
+      "side": 1,
+      "message": "Deprecated the details of devboard variants in machine.proto and updated code to used them from chromeos/lab/device.proto.",
+      "revId": "d9faa65a07e4228792323a2b67d3d7f25bfbfdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
