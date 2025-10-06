@@ -44,6 +44,7 @@ const (
 	prodTag                     = "prod"
 	desktopPrefix               = "AL."
 	dummySuiteName              = "TestSuite"
+	suiteTagPrefix              = "suite:"
 	partnerCrosTest             = "foil-test-aosp"
 )
 
@@ -462,6 +463,10 @@ func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 	var tp *test_platform.Request_TestPlan
 	if c.Desktop {
 		c.adaptSuiteName()
+		if c.isSuiteTag() {
+			// For desktop xTS suites we don't want to call '*-header' tests directly
+			c.TestNameExcludes = append(c.TestNameExcludes, "*-header")
+		}
 	}
 	if c.Suite != "" {
 		tp = builder.TestPlanForSuites([]string{c.Suite})
@@ -642,4 +647,14 @@ func (c *Run) adaptImage() {
 		return
 	}
 	c.Image = fmt.Sprintf("%s-release/R%s-%s", c.Board, c.Milestone, c.Build)
+}
+
+// isSuiteTag checks if suite was provided in tag-includes parameter.
+func (c *Run) isSuiteTag() bool {
+	for _, tag := range c.TagIncludes {
+		if strings.HasPrefix(tag, suiteTagPrefix) {
+			return true
+		}
+	}
+	return false
 }
