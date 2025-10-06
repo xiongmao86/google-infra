@@ -215,3 +215,9 @@ func NewLogger(logFile *os.File) *log.Logger {
 	newLog.SetFlags(log.Lshortfile)
 	return newLog
 }
+
+// NewChildLogger creates a logger that logs to the same output source as the parent, but can have a different prefix or flags.
+func NewChildLogger(parent *log.Logger) *log.Logger {
+	newLog := log.New(parent.Writer(), "", log.Lshortfile)
+	return newLog
+}

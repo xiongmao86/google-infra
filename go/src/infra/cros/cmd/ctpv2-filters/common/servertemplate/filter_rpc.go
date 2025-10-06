@@ -10,9 +10,7 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"path/filepath"
 	"runtime/debug"
-	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
@@ -79,19 +77,8 @@ func NewServer(logger *log.Logger, logPath, name string, executorGenerator Execu
 
 // Execute executes s.executor() with the req. The executor method must be provided on startup to NewServer.
 func (s *GenericFilterServiceServer) Execute(ctx context.Context, req *api.InternalTestplan) (*api.InternalTestplan, error) {
-	t := time.Now()
 	suiteName := req.GetSuiteInfo().GetSuiteRequest().GetTestSuite().GetName()
-	logPath := filepath.Join(s.LogPath, suiteName, s.Name, t.Format("20060102-150405"))
-	s.ServerLogger.Printf("Creating Log File at %s", logPath)
-	logFile, err := common.CreateLogFile(logPath)
-	if err != nil {
-		err = fmt.Errorf("failed to create log file: %w", err)
-		s.ServerLogger.Println(err.Error())
-		return req, err
-	}
-	defer logFile.Close()
-	logger := s.ServerLogger
-	logger.SetFlags(log.LstdFlags | log.LUTC | log.Lshortfile)
+	logger := common.NewChildLogger(s.ServerLogger)
 	logger.SetPrefix(fmt.Sprintf("%s: ", suiteName))
 
 	logger.Printf("Received Request: %s", req)
@@ -103,7 +90,7 @@ func (s *GenericFilterServiceServer) Execute(ctx context.Context, req *api.Inter
 	commonFlagset.StringVar(&commonParams.FirestoreDatabaseName, "firestore", TestPlatformFireStore, fmt.Sprintf("Firestore database name to pull from. Default value is %s", TestPlatformFireStore))
 	commonFlagset.StringVar(&commonParams.Environment, "env", "prod", "Environment of the run. Default value is prod")
 	executor := s.ExecutionGenerator()
-	err = executor.Init(commonFlagset, os.Args[2:])
+	err := executor.Init(commonFlagset, os.Args[2:])
 	if err != nil {
 		return nil, errors.Fmt("Init: failed to parse args: %w", err)
 	}
