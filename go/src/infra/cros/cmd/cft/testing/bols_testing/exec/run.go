@@ -71,6 +71,7 @@ type args struct {
 	servodContainer string
 	servoSerial     string
 	dolosSerial     string
+	testDolos       bool
 	testServod      bool
 	board           string
 	model           string
@@ -91,6 +92,7 @@ func runCLI(ctx context.Context, d []string) int {
 	fs.StringVar(&a.servoSerial, "servo_serial", "", "The serial of the servo.")
 	fs.StringVar(&a.dolosSerial, "dolos_serial", "", "The serial of the dolos cable.")
 	fs.BoolVar(&a.testServod, "test_servod", true, "Test servo related APIs.")
+	fs.BoolVar(&a.testDolos, "test_dolos", false, "Test dolos related APIs.")
 	fs.StringVar(&a.board, "board", "", "The board of the DUT")
 	fs.StringVar(&a.model, "model", "", "The model of the DUT")
 	fs.Parse(d)
