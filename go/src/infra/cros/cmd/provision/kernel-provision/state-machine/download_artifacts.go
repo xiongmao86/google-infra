@@ -105,9 +105,9 @@ func (s *DownloadArtifactsState) downloadOTATools(log *log.Logger, cacheClient *
 	}
 	log.Printf("Downloaded otatools.zip to local path: %s\n", otaToolsPath)
 
-	extractDir, err := os.MkdirTemp("", "otatools-*")
-	if err != nil {
-		return fmt.Errorf("failed to create temp dir for otatools extraction: %w", err)
+	extractDir := filepath.Join(s.service.TempDir, "otatools")
+	if err := os.Mkdir(extractDir, 0755); err != nil {
+		return fmt.Errorf("failed to create dir for otatools extraction: %w", err)
 	}
 
 	if err := common.ExtractZip(otaToolsPath, extractDir); err != nil {
