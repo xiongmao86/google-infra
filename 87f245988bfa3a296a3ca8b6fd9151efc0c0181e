@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6692b1_74a2768b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1367998
+      },
+      "writtenOn": "2025-10-06T17:24:17Z",
+      "side": 1,
+      "message": "tested with led: https://ci.chromium.org/b/8701987867841151697/infra\nusing the Gerrit Plugins Tester build from https://crrev.com/c/7008998",
+      "revId": "87f245988bfa3a296a3ca8b6fd9151efc0c0181e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
