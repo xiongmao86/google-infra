@@ -34,6 +34,24 @@
       "parentUuid": "c72289bc_fa97e0b5",
       "revId": "394aba6da6a7edce1367f5c8cc75f3f41b63408c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17cd15a_f9b9585b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546477
+      },
+      "writtenOn": "2025-10-06T22:53:22Z",
+      "side": 1,
+      "message": "Docs updated here as well: go/fsck-windows-drivers#gpu",
+      "parentUuid": "9a50be5b_cf9e75ad",
+      "revId": "394aba6da6a7edce1367f5c8cc75f3f41b63408c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
