@@ -483,7 +483,7 @@ func PickAndExtractECImage(ctx context.Context, dut api.DutServiceClient, imageM
 }
 
 // createStageURL returns the URL to stage a gsPath. Pass to curl on the DUT.
-func createStageURL(ctx context.Context, gsPath string, cacheServer url.URL) url.URL {
+func createStageURL(_ context.Context, gsPath string, cacheServer url.URL) url.URL {
 	stagingURL := cacheServer
 	stagingURL.Path = "/stage/"
 	v := url.Values{}
@@ -494,7 +494,7 @@ func createStageURL(ctx context.Context, gsPath string, cacheServer url.URL) url
 }
 
 // createExtractURL returns the URL to extract a file from a gsPath. Pass to curl on the DUT.
-func createExtractURL(ctx context.Context, gsPath, fileInArchive string, cacheServer url.URL) (url.URL, error) {
+func createExtractURL(_ context.Context, gsPath, fileInArchive string, cacheServer url.URL) (url.URL, error) {
 	gsPathURL, err := url.Parse(gsPath)
 	if err != nil {
 		return url.URL{}, errors.Wrapf(err, "failed to parse %q", gsPath)
@@ -508,7 +508,7 @@ func createExtractURL(ctx context.Context, gsPath, fileInArchive string, cacheSe
 }
 
 // createStaticURL returns the URL to download a file from a gsPath. Pass to curl on the DUT.
-func createStaticURL(ctx context.Context, gsPath string, cacheServer url.URL) (url.URL, error) {
+func createStaticURL(_ context.Context, gsPath string, cacheServer url.URL) (url.URL, error) {
 	gsPathURL, err := url.Parse(gsPath)
 	if err != nil {
 		return url.URL{}, errors.Wrapf(err, "failed to parse %q", gsPath)
