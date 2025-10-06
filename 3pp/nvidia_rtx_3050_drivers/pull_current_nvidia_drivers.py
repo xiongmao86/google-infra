@@ -2,8 +2,7 @@
 # Copyright 2024 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-"""Pulls the most recent NVIDIA RTX 3050 GPU drivers and uploads them to
-CIPD.
+"""Pulls the most recent NVIDIA RTX 3050 GPU driver and uploads them to CIPD.
 
 This is done by querying the endpoint that gets an ordered list of driver
 versions for a specified configuration. If the version is one that we do not
@@ -11,6 +10,7 @@ have, we can grab the download URL from the same endpoint.
 """
 
 import argparse
+import dataclasses
 import json
 import os
 import re
@@ -20,19 +20,60 @@ from typing import Union
 import requests
 
 # The GPU constants were determined by using NVIDIA's advanced driver search at
-# https://www.nvidia.com/en-us/geforce/drivers/
-# for the RTX 3050 , and observing the network calls that are made when the
-# "Search" button is clicked. The other constants were determined by following
-# what https://github.com/lord-carlos/nvidia-update does, which is a third
-# party tool for checking/installing the newest NVIDIA driver.
+# https://www.nvidia.com/Download/Find.aspx, entering the correct information
+# for the GeForce RTX 3050, and observing the network calls that are made when
+# the "Search" button is clicked. The other constants were determined by
+# following what https://github.com/lord-carlos/nvidia-update does, which is a
+# third party tool for checking/installing the newest NVIDIA driver.
 SERIES_ID = 120  # GeForce 30 series.
 PRODUCT_ID = 975  # GeForce RTX 3050.
-OS_ID = 57  # Windows 10 64-bit.
 LANGUAGE_CODE = 1033  # en-US.
-IS_WHQL = 1  # Only look for WHQL-certified drivers.
-IS_DCH = 1  # Only look for DCH drivers, which are the newer Windows standard.
 SORT_ORDER = 0  # Most recent driver first.
 NUMBER_OF_RESULTS = 1
+
+
+@dataclasses.dataclass
+class PlatformSpecificSettings:
+  os_id: int
+  is_whql: int
+  is_dch: int
+  file_extension: str
+  driver_regex: re.Pattern[str]
+
+
+def GetPlatformSpecificSettings() -> PlatformSpecificSettings:
+  _3pp_platform = os.environ['_3PP_PLATFORM']
+  if _3pp_platform == 'windows-amd64':
+    return PlatformSpecificSettings(
+        # Windows 10 64-bit.
+        os_id=57,
+        # Only look for WHQL-certified drivers.
+        is_whql=1,
+        # Only look for DCH drivers, which are the newer Windows standard.
+        is_dch=1,
+        file_extension='.exe',
+        # NVIDIA driver versions are always in the format 123.45 on Windows.
+        driver_regex=re.compile(r'^\d{3}\.\d{2}$'),
+    )
+  elif _3pp_platform == 'linux-amd64':
+    return PlatformSpecificSettings(
+        # Linux 64-bit.
+        os_id=12,
+        # WHQL is only relevant for Windows.
+        is_whql=0,
+        # DCH is only relevant for Windows.
+        is_dch=0,
+        file_extension='.run',
+        # Driver versions on Linux can have more than two digits after the
+        # decimal point. Additionally, the version reported via the endpoint
+        # used in this script differs slightly from the version reported on the
+        # NVIDIA website. For example, 570.124.04 on the website is reported as
+        # 570.1240 via the endpoint.
+        driver_regex=re.compile(r'^\d{3}\.\d{2,}$'),
+    )
+  else:
+    raise RuntimeError(f'Unsupported target platform {_3pp_platform}')
+
 
 # When called with the correct GET parameters, this should return JSON
 # information for the most recent relevant driver. Sample JSON with irrelevant
@@ -42,16 +83,16 @@ NUMBER_OF_RESULTS = 1
 #   "IDS": [
 #     {
 #       "downloadInfo": {
-#         "ID": "204771",
-#         "Version": "531.79",
+#         "ID": "224020",
+#         "Version": "552.22",
 #         "IsBeta": "0",
 #         "IsWHQL": "1",
 #         "IsDC": "1",
 #         "IsActive": "1",
-#         "ReleaseDateTime": "Tue May 02, 2023",
-#         "DetailsURL": "https://www.nvidia.com/Download/driverResults.aspx/204771/en-us",
-#         "DownloadURL": "https://us.download.nvidia.com/Windows/531.79/531.79-desktop-win10-win11-64bit-international-dch-whql.exe",
-#         "DownloadURLFileSize": "895.77 MB",
+#         "ReleaseDateTime": "Tue April 16, 2024",
+#         "DetailsURL": "https://www.nvidia.com/download/driverResults.aspx/224020/en-us/",
+#         "DownloadURL": "https://us.download.nvidia.com/Windows/Quadro_Certified/552.22/552.22-quadro-rtx-desktop-notebook-win10-win11-64bit-international-dch-whql.exe",
+#         "DownloadURLFileSize": "483 MB",
 #         "LanguageName": "English%20(US)",
 #         "OSName": "Windows%2011",
 #         "OsCode": "10.0",
@@ -71,8 +112,8 @@ NUMBER_OF_RESULTS = 1
 #   ],
 #   "Request": [
 #     {
-#       "psid": "112",
-#       "pfid": "895",
+#       "psid": "120",
+#       "pfid": "844",
 #       "osID": "57",
 #       "languageCode": "1033",
 #       "beta": "0",
@@ -87,24 +128,26 @@ DRIVER_CHECK_BASE_URL = (
     'https://gfwsl.geforce.com/'
     'services_toolkit/services/com/nvidia/services/AjaxDriverService.php'
     '?func=DriverManualLookup')
-DRIVER_CHECK_URL = (f'{DRIVER_CHECK_BASE_URL}'
-                    f'&psid={SERIES_ID}'
-                    f'&pfid={PRODUCT_ID}'
-                    f'&osID={OS_ID}'
-                    f'&languageCode={LANGUAGE_CODE}'
-                    f'&isWHQL={IS_WHQL}'
-                    f'&dch={IS_DCH}'
-                    f'&sort1={SORT_ORDER}'
-                    f'&numberOfResults={NUMBER_OF_RESULTS}')
 
-# NVIDIA driver versions are always in the format 123.45
-DRIVER_VERSION_REGEX = re.compile(r'^\d{3}\.\d{2}$')
 
 SUCCESS_KEY = 'Success'
 IDS_KEY = 'IDS'
 DOWNLOAD_INFO_KEY = 'downloadInfo'
 VERSION_KEY = 'Version'
 DOWNLOAD_URL_KEY = 'DownloadURL'
+
+
+def GetDriverCheckUrl() -> str:
+  platform_settings = GetPlatformSpecificSettings()
+  return (f'{DRIVER_CHECK_BASE_URL}'
+          f'&psid={SERIES_ID}'
+          f'&pfid={PRODUCT_ID}'
+          f'&osID={platform_settings.os_id}'
+          f'&languageCode={LANGUAGE_CODE}'
+          f'&isWHQL={platform_settings.is_whql}'
+          f'&dch={platform_settings.is_dch}'
+          f'&sort1={SORT_ORDER}'
+          f'&numberOfResults={NUMBER_OF_RESULTS}')
 
 
 class MalformedJsonError(RuntimeError):
@@ -138,7 +181,7 @@ def _get_most_recent_driver_download_info() -> dict:
     A dict representing the value of they downloadInfo entry for the most recent
     driver.
   """
-  driver_json = _get_json_from_url(DRIVER_CHECK_URL)
+  driver_json = _get_json_from_url(GetDriverCheckUrl())
   if SUCCESS_KEY not in driver_json or int(driver_json[SUCCESS_KEY]) != 1:
     raise RuntimeError('Did not detect successful driver query. Raw JSON: %s' %
                        json.dumps(driver_json, indent=2))
@@ -158,7 +201,8 @@ def cmd_get_latest_version() -> None:
   if VERSION_KEY not in download_info:
     raise MalformedJsonError(VERSION_KEY, download_info)
   version = download_info[VERSION_KEY]
-  if not DRIVER_VERSION_REGEX.match(version):
+  platform_settings = GetPlatformSpecificSettings()
+  if not platform_settings.driver_regex.match(version):
     raise RuntimeError('Driver version %s did not match expected format' %
                        version)
   print(version)
@@ -168,6 +212,7 @@ def cmd_get_url() -> None:
   requested_driver_version = os.environ.get('_3PP_VERSION')
   if not requested_driver_version:
     raise RuntimeError('get_url command requires _3PP_VERSION to be set')
+  platform_settings = GetPlatformSpecificSettings()
   download_info = _get_most_recent_driver_download_info()
   actual_version = download_info.get(VERSION_KEY)
   if requested_driver_version != actual_version:
@@ -179,7 +224,7 @@ def cmd_get_url() -> None:
     raise MalformedJsonError(DOWNLOAD_URL_KEY, download_info)
   download_manifest = {
       'url': [download_url],
-      'ext': '.exe',
+      'ext': platform_settings.file_extension,
   }
   print(json.dumps(download_manifest))
 
