@@ -206,6 +206,9 @@ var legacyUrlRe = regexp.MustCompile(`^gs://(?:chromeos|firmware)-image-archive/
 // with a trailing slash needs the version number extracted so we can append the single target tar file.
 var versionedDirRe = regexp.MustCompile(`^(gs://.*)/((?:R\d+-)?(\d+\.\d+\.\d+)[-\d]*)/$`)
 
+// A file in the BCS repo.
+var bcsUrlRe = regexp.MustCompile(`^(gs://chromeos-binaries/HOME/bcs.*/)[^/]*\.(\d+\.\d+\.\d+).tbz2$`)
+
 // The legacy builder (i.e. firmware-brya-14505.B) creates files using the coreboot name
 // gs://firmware-image-archive/firmware-brya-14505.B/14505.846.0/omnigul.14505.846.0.tar.bz2
 // gs://firmware-image-archive/firmware-brya-14505.B/14505.846.0/omnigul.EC.14505.846.0.tar.bz2
@@ -253,6 +256,19 @@ func GetAPCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 			GSURL:     fmt.Sprintf("gs://firmware-image-archive/%[1]s/%[2]s/%[3]s.%[2]s.tbz2", m[1], m[2], capitalCorebootName),
 			Filenames: []string{fmt.Sprintf("image-%v.bin", fws.CorebootName), "image.bin"},
 		})
+	}
+
+	// For BCS paths, firmware-filter may not have passed the correct filename.
+	// Switch to the coreboot name.
+	m = bcsUrlRe.FindStringSubmatch(gsPath)
+	if m != nil {
+		capitalCorebootName := TitleCase(fws.CorebootName)
+		candidates = append(candidates, ImageCandidate{
+			GSURL:     fmt.Sprintf("%[1]s%[2]s.%[3]s.tbz2", m[1], capitalCorebootName, m[2]),
+			Filenames: []string{fmt.Sprintf("image-%v.bin", fws.CorebootName)},
+		})
+		// No fallback here
+		return candidates, nil
 	}
 
 	// Then fallback to the giant tarball.
@@ -329,6 +345,19 @@ func GetECCandidateURLs(ctx context.Context, gsPath string, fws *FirmwareService
 			GSURL:     fmt.Sprintf("gs://firmware-image-archive/%[1]s/%[2]s/%[3]s_EC.%[2]s.tbz2", m[1], m[2], capitalECName),
 			Filenames: []string{"ec.bin"},
 		})
+	}
+
+	// For BCS paths, firmware-filter may not have passed the correct filename.
+	// Switch to the coreboot name.
+	m = bcsUrlRe.FindStringSubmatch(gsPath)
+	if m != nil {
+		capitalECName := TitleCase(ecName)
+		candidates = append(candidates, ImageCandidate{
+			GSURL:     fmt.Sprintf("%[1]s%[2]s_EC.%[3]s.tbz2", m[1], capitalECName, m[2]),
+			Filenames: []string{"ec.bin"},
+		})
+		// No fallback here
+		return candidates, nil
 	}
 
 	// Then fallback to the giant tarball.
