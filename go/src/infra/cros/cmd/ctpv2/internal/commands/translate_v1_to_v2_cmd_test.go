@@ -45,7 +45,7 @@ func TestBuildSuiteRequest(t *testing.T) {
 			},
 		}
 
-		suiteReq, err := buildSuiteRequest(testJobMsg, buildState)
+		suiteReq, err := buildSuiteRequest(makeCtx(), testJobMsg, buildState)
 		assert.NoErr(t, err)
 
 		assert.Loosely(t, suiteReq.GetTestSuite().GetName(), should.Equal("test_suite"))
