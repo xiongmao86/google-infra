@@ -54,7 +54,7 @@ func (s *KernelProvisionResetGBBFlagsState) resetGBBFlags(ctx context.Context, l
 }
 
 func (s *KernelProvisionResetGBBFlagsState) Next() commonutils.ServiceState {
-	return nil
+	return NewKernelProvisionCleanUpState(s.service)
 }
 
 func (s *KernelProvisionResetGBBFlagsState) Name() string {

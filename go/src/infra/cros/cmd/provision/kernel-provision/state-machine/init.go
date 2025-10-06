@@ -10,6 +10,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
@@ -31,10 +32,23 @@ func NewKernelProvisionInitState(service *service.KernelProvisionService) common
 }
 
 func (s *KernelProvisionInitState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
+	if err := s.createTempDir(); err != nil {
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("failed to create temp dir: %w", err)
+	}
 	if err := s.storeOriginalGBBFlags(ctx, log); err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
 	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
+}
+
+// createTempDir creates the shared temporary directory for the entire run.
+func (s *KernelProvisionInitState) createTempDir() error {
+	tempDir, err := os.MkdirTemp("", "kernel-provision-*")
+	if err != nil {
+		return err
+	}
+	s.service.TempDir = tempDir
+	return nil
 }
 
 // storeOriginalGBBFlags gets the DUT's GBB flags, and stores them in the KernelProvisionService.
