@@ -88,7 +88,7 @@ func (c *compareDevicesCommand) innerRun(ctx context.Context, a subcommands.Appl
 
 	ufsDevicesMap := make(map[string]*chromeosdevicedb.DeviceDAO)
 	for _, d := range ufsDevices {
-		dbDevice := chromeosdevicedb.FromUfsDevice(d, "")
+		dbDevice := chromeosdevicedb.FromUfsDevice(d, "", "")
 		ufsDevicesMap[dbDevice.Id] = dbDevice
 	}
 
