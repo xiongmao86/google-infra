@@ -27,6 +27,7 @@ var PingAutorepairCommand = &subcommands.Command{
 		c := &pingAutorepairCommand{}
 		c.Init()
 		c.Flags.BoolVar(&c.deepRepair, "deep", false, "Perform a deep repair.")
+		c.Flags.BoolVar(&c.latest, "latest", false, "Use the latest shivas.")
 		return c
 	},
 }
@@ -34,6 +35,7 @@ var PingAutorepairCommand = &subcommands.Command{
 type pingAutorepairCommand struct {
 	site.Subcommand
 	deepRepair bool
+	latest     bool
 }
 
 func (c *pingAutorepairCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -64,6 +66,9 @@ func (c *pingAutorepairCommand) innerRun(ctx context.Context, a subcommands.Appl
 
 	if c.deepRepair {
 		req.Flags = append(req.Flags, fleetconsolerpc.ScheduleAutorepairRequest_DEEP_REPAIR)
+	}
+	if c.latest {
+		req.Flags = append(req.Flags, fleetconsolerpc.ScheduleAutorepairRequest_LATEST)
 	}
 
 	resp, err := client.ScheduleAutorepair(ctx, req)
