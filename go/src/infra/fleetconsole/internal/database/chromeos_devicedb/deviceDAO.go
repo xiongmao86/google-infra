@@ -163,9 +163,11 @@ func (device *DeviceDAO) AsDBArguments() []any {
 	}
 }
 
-func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
+func FromUfsDevice(device *ufsmodel.DeviceLabels, state string, namespace string) *DeviceDAO {
 	hardwareReqs := &DeviceSpecDAO{
-		Labels: map[string]*devicesdb.LabelValuesDAO{},
+		Labels: map[string]*devicesdb.LabelValuesDAO{
+			"ufs_namespace": {Values: []string{namespace}},
+		},
 	}
 	d := &DeviceDAO{
 		Id:      IdFromUfsName(device.GetName()),
