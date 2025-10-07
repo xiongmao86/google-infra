@@ -16,6 +16,7 @@ import (
 
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/grpc/prpc"
 
 	"go.chromium.org/infra/cmd/shivas/cmdhelp"
@@ -51,14 +52,22 @@ var AddDevboardLSECmd = &subcommands.Command{
 
 		// Devboard/MachineLSE common fields
 		c.Flags.StringVar(&c.name, "name", "", "unique name for the devboard.")
+		// Machine fields
+		// crbug.com/1188488 showed us that it might be wise to add model/board during deployment if required.
+		c.Flags.StringVar(&c.model, "model", "", "model of the DUT undergoing deployment. If not given, HaRT data is used. Fails if model is not known for the DUT")
+		c.Flags.StringVar(&c.board, "board", "", "board of the DUT undergoing deployment. If not given, HaRT data is used. Fails if board is not known for the DUT")
 		c.Flags.StringVar(&c.asset, "asset", "", "asset name for the machine.")
-		c.Flags.StringVar(&c.servo, "servo", "", "servo hostname and port as hostname:port. (port is assigned by UFS if missing)")
-		c.Flags.StringVar(&c.servoSerial, "servo-serial", "", "serial number for the servo. Can skip for Servo V3.")
-		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+", UFS assigns REGULAR if unassigned.")
-		c.Flags.StringVar(&c.servoDockerContainerName, "servod-docker", "", "servod docker container name. Required if serovd is running on docker")
-		c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma separated pools assigned to the devboard. 'DUT_POOL_QUOTA' is used if nothing is specified")
+		c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma separated pools to replace any existing ones assigned to the devboard.")
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
 		c.Flags.StringVar(&c.description, "desc", "", "description for the machine.")
+		c.Flags.StringVar(&c.logicalZone, "logicalzone", "", "Logical zone. "+cmdhelp.LogicalZoneHelpText)
+		c.Flags.StringVar(&c.deploymentTicket, "ticket", "", "the deployment ticket for this machine.")
+		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name(s) of tag(s). Can be specified multiple times.")
+		c.Flags.StringVar(&c.hive, "hive", "", "Hive that the DUT belongs to. Example: satlab-abc123. If not provided, it will be inferred from the hostname.")
+
+		// Devboard fields
+		c.Flags.StringVar(&c.gscSerial, "gsc-serial", "", "serial number for the GSC.")
+		c.Flags.StringVar(&c.debuggerSerial, "debugger-serial", "", "serial number for the debugger.")
 		return c
 	},
 }
@@ -74,20 +83,27 @@ type addDevboard struct {
 	rack string
 
 	// Devboard/MachineLSE common fields
-	name                     string
-	asset                    string
-	servo                    string
-	servoSerial              string
-	servoSetupType           string
-	servoDockerContainerName string
-	pools                    []string
-	state                    string
-	description              string
+	board            string
+	model            string
+	deploymentTicket string
+	tags             []string
+
+	name           string
+	asset          string
+	gscSerial      string
+	debuggerSerial string
+	pools          []string
+	state          string
+	description    string
+	logicalZone    string
+	hive           string
 }
 
 // devboardDeployUFSParams contains all the data that are needed for deployment of a single devboard.
 type devboardDeployUFSParams struct {
 	Devboard *ufspb.MachineLSE // MachineLSE of the devboard to be updated
+	Asset    *ufspb.Asset      // Asset underlying the Devboard being updated
+	Paths    []string          // Update paths for the Asset being updated
 }
 
 func (c *addDevboard) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -143,25 +159,29 @@ func (c addDevboard) validateArgs() error {
 	if c.asset == "" {
 		return cmdlib.NewQuietUsageError(c.Flags, "Need asset name to create a devboard")
 	}
-	if c.servo != "" {
-		// If the servo is not servo V3. Then servo serial is needed
-		host, _, err := parseServoHostnamePort(c.servo)
-		if err != nil {
-			return err
-		}
-		if !ufsUtil.ServoV3HostnameRegex.MatchString(host) && c.servoSerial == "" {
-			return cmdlib.NewQuietUsageError(c.Flags, "Cannot skip servo serial. Not a servo V3 device.")
-		}
-	} else if c.servoSerial != "" || c.servoSetupType != "" || c.servoDockerContainerName != "" {
-		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nProvided extra servo details when servo hostname is not provided.")
+	if err := validateDevboard(c.board, c.model, c.debuggerSerial, c.gscSerial); err != nil {
+		return cmdlib.NewQuietUsageError(c.Flags, "%v", err.Error())
 	}
-	if c.servoSetupType != "" {
-		if _, ok := chromeosLab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)]; !ok {
-			return cmdlib.NewQuietUsageError(c.Flags, "Invalid servo setup %s", c.servoSetupType)
-		}
-	}
+
 	if c.zone != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zone)) {
 		return cmdlib.NewQuietUsageError(c.Flags, "Invalid zone %s", c.zone)
+	}
+
+	if c.logicalZone != "" && !ufsUtil.IsLogicalZone(c.logicalZone) {
+		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid logical zone name, please check help info for '-logicalzone'.", c.logicalZone)
+	}
+	return nil
+}
+
+func validateDevboard(board string, model string, debugger string, gsc string) error {
+	if debugger == "" {
+		return fmt.Errorf("-debugger-serial must be specified")
+	}
+	if gsc == "" {
+		return fmt.Errorf("-gsc-serial must be specified")
+	}
+	if _, err := ufsUtil.ToChromeosLabDevboardType(board); err != nil {
+		return err
 	}
 	return nil
 }
@@ -176,6 +196,10 @@ func (c *addDevboard) parseArgs() ([]*devboardDeployUFSParams, error) {
 }
 
 func (c *addDevboard) addDevboardToUFS(ctx context.Context, ic ufsAPI.FleetClient, param *devboardDeployUFSParams) error {
+	// Attempt to update the changes to asset first.
+	if err := c.updateAssetToUFS(ctx, ic, param.Asset, param.Paths); err != nil {
+		return err
+	}
 	if !ufsUtil.ValidateTags(param.Devboard.Tags) {
 		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
@@ -208,53 +232,49 @@ func (c *addDevboard) initializeLSEAndAsset() (*devboardDeployUFSParams, error) 
 			},
 		},
 	}
-	var name, servoHost, servoSerial string
+	var name, board, model, debugger, gsc string
 	var pools, machines []string
-	var servoPort int32
-	var servoSetup chromeosLab.ServoSetupType
-	resourceState := ufsUtil.ToUFSState(c.state)
-	{
-		// comm and line parameters
-		name = c.name
-		var err error
-		if c.servo != "" {
-			servoHost, servoPort, err = parseServoHostnamePort(c.servo)
-			if err != nil {
-				return nil, err
-			}
-			servoSerial = c.servoSerial
-			servoSetup = chromeosLab.ServoSetupType(chromeosLab.ServoSetupType_value[appendServoSetupPrefix(c.servoSetupType)])
-		}
-		machines = []string{c.asset}
-		pools = c.pools
+
+	// command line parameters
+	name = c.name
+	machines = []string{c.asset}
+	pools = c.pools
+	model = c.model
+	board = c.board
+	debugger = c.debuggerSerial
+	gsc = c.gscSerial
+
+	if model == "" {
+		model = board
 	}
+
 	lse.Name = name
 	// Hostname must be set to validate the proto even though
 	// devboards don't have hostnames.
 	lse.Hostname = name
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Debugger = debugger
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Gsc = gsc
+	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().DevboardType, _ = ufsUtil.ToChromeosLabDevboardType(board)
+
 	lse.Machines = machines
 
 	// Use the input params if available for all the options.
 	lse.Description = c.description
-	lse.ResourceState = resourceState
+	lse.DeploymentTicket = c.deploymentTicket
+	lse.Tags = c.tags
+	lse.ResourceState = ufsUtil.ToUFSState(c.state)
+	lse.LogicalZone = ufsUtil.ToLogicalZone(c.logicalZone)
 
-	servo := &chromeosLab.Servo{}
-	lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Servo = servo
-	if servoHost != "" {
-		// if servo-host is not provided then do not set any servo field.
-		servo.ServoHostname = servoHost
-		servo.ServoPort = servoPort
-		servo.ServoSerial = servoSerial
-		servo.ServoSetup = servoSetup
-		servo.DockerContainerName = c.servoDockerContainerName
-	}
 	if len(pools) > 0 && pools[0] != "" {
 		lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = pools
-	} else {
-		lse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = defaultPools
 	}
+
+	// Get the updated asset and update paths
+	asset, paths := utils.GenerateAssetUpdate(machines[0], model, board, c.zone, c.rack)
 	return &devboardDeployUFSParams{
 		Devboard: lse,
+		Asset:    asset,
+		Paths:    paths,
 	}, nil
 }
 

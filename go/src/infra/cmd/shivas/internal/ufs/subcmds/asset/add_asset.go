@@ -33,7 +33,7 @@ import (
 // AddAssetCmd add an asset to database
 var AddAssetCmd = &subcommands.Command{
 	UsageLine: "asset [options...]",
-	ShortDesc: "Add an asset(Chromebook, Servo, Labstation)",
+	ShortDesc: "Add an asset(Chromebook, Servo, Labstation, Devboard)",
 	LongDesc:  cmdhelp.AddAssetLongDesc,
 	CommandRun: func() subcommands.CommandRun {
 		c := &addAsset{}
@@ -205,6 +205,11 @@ func (c *addAsset) validateArgs() error {
 		}
 		if err := validateChromium(c.name, c.zone); err != nil {
 			return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
+		}
+		if c.assetType == "devboard" {
+			if _, err := ufsUtil.ToChromeosLabDevboardType(c.board); err != nil {
+				return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
+			}
 		}
 	}
 	if c.scan {
