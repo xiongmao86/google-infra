@@ -81,7 +81,7 @@ func (c *compareDevicesCommand) innerRun(ctx context.Context, a subcommands.Appl
 	if err != nil {
 		return err
 	}
-	ufsDevices, err := ufsclient.GetAllUfsDevices(ctx, ufsClient)
+	ufsDevices, err := ufsclient.GetAllUfsDevicesByNamespace(ctx, ufsClient, "os")
 	if err != nil {
 		return err
 	}
@@ -243,8 +243,8 @@ func compareDevice(swarmingDevice, ufsDevice *chromeosdevicedb.DeviceDAO) string
 			}
 
 			var swarmingValue string
-			if swarmingDevice.DeviceSpec.Labels[label] != nil {
-				values := swarmingDevice.DeviceSpec.Labels[label].Values
+			if labelValues, ok := swarmingDevice.DeviceSpec.Labels[label]; ok {
+				values := labelValues.Values
 				slices.Sort(values)
 
 				swarmingValue = strings.Join(values, ", ")
@@ -253,8 +253,8 @@ func compareDevice(swarmingDevice, ufsDevice *chromeosdevicedb.DeviceDAO) string
 			}
 
 			ufsValue := "UNDEFINED"
-			if ufsDevice.DeviceSpec.Labels[label] != nil {
-				values := ufsDevice.DeviceSpec.Labels[label].Values
+			if labelValues, ok := ufsDevice.DeviceSpec.Labels[label]; ok {
+				values := labelValues.Values
 				slices.Sort(values)
 
 				ufsValue = strings.Join(values, ", ")

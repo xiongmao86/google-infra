@@ -151,6 +151,12 @@ func (device *DeviceDAO) AsDBArguments() []any {
 		host = ""
 	}
 
+	labelsJSON, err := json.Marshal(device.DeviceSpec.Labels)
+	if err != nil {
+		logging.Errorf(context.TODO(), "failed to marshal labels to JSON: %v", err)
+		labelsJSON = []byte("{}")
+	}
+
 	return []any{
 		device.Id,
 		device.DutId,
@@ -158,7 +164,7 @@ func (device *DeviceDAO) AsDBArguments() []any {
 		port,
 		device.Type,
 		device.State,
-		device.DeviceSpec.Labels,
+		labelsJSON,
 		device.Realm,
 	}
 }
