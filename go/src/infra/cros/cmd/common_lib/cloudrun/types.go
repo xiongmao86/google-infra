@@ -5,7 +5,10 @@
 // Package cloudrun provides cloud run specific functions.
 package cloudrun
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 const (
 	DefaultCPU = "4"
@@ -71,6 +74,7 @@ func (container *Container) ToArgs() []string {
 		"--args", strings.Join(container.Args, ","),
 		"--port", container.Port,
 		"--use-http2",
+		"--startup-probe", fmt.Sprintf("failureThreshold=3,tcpSocket.port=%s,timeoutSeconds=5,periodSeconds=10", container.Port),
 	}...)
 
 	args = append(args, container.Config.ToArgs()...)

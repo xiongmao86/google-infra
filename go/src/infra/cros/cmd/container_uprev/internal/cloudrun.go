@@ -79,12 +79,11 @@ func DeployFilterToCloudRun(ctx context.Context, digest, tag string, config *Upr
 		Tag:     tag,
 	}
 
-	err = cloudrun.DeployToCloudRun(ctx, target, container)
-	if err != nil {
-		return
-	}
+	defer func() {
+		RemoveStaleCloudRunRevisions(ctx, tag, target, config, staleRevisionExpiration)
+	}()
 
-	err = RemoveStaleCloudRunRevisions(ctx, tag, target, config, staleRevisionExpiration)
+	err = cloudrun.DeployToCloudRun(ctx, target, container)
 	return
 }
 
