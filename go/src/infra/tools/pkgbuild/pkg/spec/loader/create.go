@@ -194,6 +194,10 @@ func (p *createParser) ParseBuilder() error {
 		return nil
 	}
 
+	if build.GetNoDockerEnv() {
+		p.Enviroments.Set("_3PP_NO_DOCKER_ENV", "1")
+	}
+
 	installArgs := build.GetInstall()
 	if len(installArgs) == 0 {
 		installArgs = []string{"install.sh"}

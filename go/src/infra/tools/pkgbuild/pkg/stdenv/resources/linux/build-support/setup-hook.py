@@ -6,8 +6,8 @@
 # pylint: disable=global-at-module-level
 # pylint: disable=undefined-variable
 
-def setup(exe) -> None:
-  """Build hooks for linux."""
+def setup_docker(exe) -> None:
+  """Build docker hooks for linux."""
   import os
   import subprocess
 
@@ -80,4 +80,5 @@ def setup(exe) -> None:
   # Save the directory before we change to source root
   exe.env['buildTemp'] = os.getcwd()
 
-setup(exe)
+if not exe.env.get('_3PP_NO_DOCKER_ENV'):
+  setup_docker(exe)
