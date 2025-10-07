@@ -163,9 +163,9 @@ func (device *DeviceDAO) AsDBArguments() []any {
 	}
 }
 
-func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
+func FromUfsDevice(device *ufsmodel.DeviceLabels, state string, namespace string) *DeviceDAO {
 	hardwareReqs := &DeviceSpecDAO{
-		Labels: map[string]*devicesdb.LabelValuesDAO{},
+		Labels: make(map[string]*devicesdb.LabelValuesDAO),
 	}
 	d := &DeviceDAO{
 		Id:      IdFromUfsName(device.GetName()),
@@ -188,6 +188,8 @@ func FromUfsDevice(device *ufsmodel.DeviceLabels, state string) *DeviceDAO {
 			}
 		}
 	}
+
+	hardwareReqs.Labels["ufs_namespace"] = &devicesdb.LabelValuesDAO{Values: []string{namespace}}
 
 	if d.Id == "" {
 		logging.Warningf(context.TODO(), "Missing dutId for device %s", d.Id)
