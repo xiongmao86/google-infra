@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c62a7c7_38306f01",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/mobly_driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-07T03:12:26Z",
+      "side": 1,
+      "message": "Can you please add some unittests to cover this",
+      "range": {
+        "startLine": 127,
+        "startChar": 27,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "c06e30c6b6893d4865bb2c354d3e12411df2c5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
