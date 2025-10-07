@@ -1077,32 +1077,32 @@ func GetDevboardType(b *ufspb.Devboard) string {
 		d := m.ProtoReflect().Descriptor()
 		return string(d.FullName())
 	}
-	return ""
+	return "generic_devboard"
 }
 
-// StrToUFSDevboardType refers a map between a string to a UFS defined map.
-var StrToUFSDevboardType = map[string]string{
-	"andreiboard": "unifiedfleet.api.v1.models.Andreiboard",
-	"icetower":    "unifiedfleet.api.v1.models.Icetower",
-	"dragonclaw":  "unifiedfleet.api.v1.models.Dragonclaw",
-	"dt":          "unifiedfleet.api.v1.models.Dt",
-	"nt":          "unifiedfleet.api.v1.models.Nt",
-	"h1":          "unifiedfleet.api.v1.models.H1",
+// StrToChromeosLabDevboardType refers a map between a string to a UFS defined map.
+var StrToChromeosLabDevboardType = map[string]chromeosLab.Devboard_DevboardType{
+	"dt": chromeosLab.Devboard_DEVBOARD_TYPE_DT,
+	"nt": chromeosLab.Devboard_DEVBOARD_TYPE_NT,
+	"h1": chromeosLab.Devboard_DEVBOARD_TYPE_H1,
 }
 
-// ValidDevboardTypeStr returns a valid str list for attached device type strings.
-func ValidDevboardTypeStr() []string {
-	ks := make([]string, 0, len(StrToUFSDevboardType))
-	for k := range StrToUFSDevboardType {
+// ValidChromeosLabDevboardTypeStr returns a valid str list for attached device type strings.
+func ValidChromeosLabDevboardTypeStr() []string {
+	ks := make([]string, 0, len(StrToChromeosLabDevboardType))
+	for k := range StrToChromeosLabDevboardType {
 		ks = append(ks, k)
 	}
 	return ks
 }
 
-// IsDevboardType checks if a string refers to a valid Devboard type.
-func IsDevboardType(deviceType string) bool {
-	_, ok := StrToUFSDevboardType[deviceType]
-	return ok
+// ToChromeosLabDevboardType converts board input to chromeosLab.Devboard_DevboardType.
+func ToChromeosLabDevboardType(board string) (chromeosLab.Devboard_DevboardType, error) {
+	v, ok := StrToChromeosLabDevboardType[board]
+	if !ok {
+		return chromeosLab.Devboard_DEVBOARD_TYPE_DT, fmt.Errorf("invalid devboard type")
+	}
+	return v, nil
 }
 
 // IsModemType checks if a string refers to a valid ModemType.

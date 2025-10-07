@@ -50,7 +50,8 @@ message Machine {
         // Attached Device. Device data for any USB-attached devices.
         AttachedDevice attached_device = 11;
         // Development board, e.g., Andreiboard
-        Devboard devboard = 13;
+        // Devboard - Deprecated by Devboard device in ChromeOSMachine
+        Devboard devboard = 13 [deprecated = true];
         // Server machine running a host service
         ServerMachine server_machine = 16;
     };
