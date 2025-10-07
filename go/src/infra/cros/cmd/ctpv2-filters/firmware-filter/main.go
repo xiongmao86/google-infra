@@ -572,7 +572,6 @@ WHERE
 			if err != nil {
 				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, dirName, err)
 			}
-			log.Printf("Found version dir gs://%s/%s", bucketName, verAttrs.Prefix)
 			matches := verRe.FindStringSubmatch(verAttrs.Prefix)
 			if matches != nil && matches[2] == version {
 				log.Printf("Found matching version gs://%s/%s", bucketName, verAttrs.Prefix)
@@ -580,6 +579,34 @@ WHERE
 			}
 		}
 
+		// 9) BCS. These are per-model files only, and we don't know which is the correct one.
+		// Pick any file with the correct version, and let cros-fw-provision adjust the filename.
+		bcsBucketName := "chromeos-binaries"
+		bcsVerRe, err := regexp.Compile(`\.([\d\.]+)\.tbz2$`)
+		if err != nil {
+			return "", fmt.Errorf("regexp.Compile: %w", err)
+		}
+
+		bucket = client.Bucket(bcsBucketName)
+		dirName = fmt.Sprintf("HOME/bcs-%[1]s-private/overlay-%[1]s-private/chromeos-base/chromeos-firmware-%[1]s/", board)
+		log.Printf("Listing gs://%s/%s", bcsBucketName, dirName)
+		// Find all the versions in the dir
+		verIter = bucket.Objects(ctx, &storage.Query{Prefix: dirName, Delimiter: "/"})
+		for {
+			verAttrs, err := verIter.Next()
+			if err == iterator.Done {
+				break
+			}
+			if err != nil {
+				return "", fmt.Errorf("%s.Objects(%s): %w", bcsBucketName, dirName, err)
+			}
+			log.Printf("Found BCS file gs://%s/%s", verAttrs.Bucket, verAttrs.Name)
+			matches := bcsVerRe.FindStringSubmatch(verAttrs.Name)
+			if matches != nil && matches[1] == version {
+				log.Printf("Found matching version gs://%s/%s", verAttrs.Bucket, verAttrs.Name)
+				return fmt.Sprintf("gs://%s/%s", verAttrs.Bucket, verAttrs.Name), nil
+			}
+		}
 		// No path found.
 		return "", fmt.Errorf("artifacts for version %s not found for %s", version, board)
 	}
