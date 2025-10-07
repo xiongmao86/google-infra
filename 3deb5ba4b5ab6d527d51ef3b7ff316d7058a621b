@@ -16,6 +16,24 @@
       "message": "Hi Otabek, I\u0027ve combined this CL with the previous since they should be submitted together to build shivas, please take another look for review, thanks!",
       "revId": "3deb5ba4b5ab6d527d51ef3b7ff316d7058a621b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c8a072_10493008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-07T20:15:27Z",
+      "side": 1,
+      "message": "Please split this CL to address the following changes:\n\n1.  Update the proto file: Add new features and mark deprecated elements.\n2.  Remove old tools from Shivas.\n3.  Update existing tools or introduce new tools for Shivas.\n4.  Remove any remaining deprecated parts.\n\n\ni think it will better represent changes and show it for any readers. please let me know if that is complicated so i can help you with that.",
+      "parentUuid": "7d708e9d_93ec58b4",
+      "revId": "3deb5ba4b5ab6d527d51ef3b7ff316d7058a621b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
