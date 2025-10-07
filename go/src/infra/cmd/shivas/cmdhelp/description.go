@@ -2333,57 +2333,12 @@ Gets the devboard LSE and prints the output in user format.
 For now, only used on Satlab.
 `
 
-	// AddDevboardMachineLongDesc long description for AddDevboardMachineCmd
-	AddDevboardMachineLongDesc string = `Add a devboard machine.
-
-Examples:
-shivas add devboard-machine -name {name}
-Adds a devboard machine to UFS.
-
-For now, only used on Satlab.
-`
-
-	// GetDevboardMachineLongDescADHText description for GetDevboardMachine
-	GetDevboardMachineLongDesc string = `Get devboard machine details by filters.
-
-Example:
-
-shivas get devboard-machine {name1} {name2}
-shivas get devboard-machine -rack satlab-example-rack -zone satlab
-
-Gets the devboard machine and prints the output in user format.
-
-For now, only used on Satlab.
-`
-
-	// UpdateDevboardMachineLongDesc description for UpdateDevboardMachineCmd
-	UpdateDevboardMachineText string = `Update a devboard machine by name to UFS.
-
-Examples:
-shivas update devboard-machine -name machine1 -ultradebug XXX_NEW
-Update UltraDebug serial connected to the devboard machine.
-
-shivas update devboard-machine -name machine1 -tags -
-Delete tags of an existing devboard machine entry.
-
-For now, only used on Satlab.
-`
 	// UpdateDevboardLSELongDesc description for UpdateDevboardLSECmd
 	UpdateDevboardLSEText string = `Update a devboard LSE by name to UFS.
 
 Examples:
 shivas update devboard-lse -name lse1 -pools new_pool1,new_pool2
 Update the pools to devboard.
-
-For now, only used on Satlab.
-`
-
-	// DeleteDevboardMachineLongDesc description for DeleteDevboardMachineCmd
-	DeleteDevboardMachineLongDesc string = `Delete a devboard machine.
-
-Example:
-shivas delete devboard-machine {name}
-Deletes the given devboard machine based on machine name.
 
 For now, only used on Satlab.
 `
