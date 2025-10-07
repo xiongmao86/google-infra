@@ -16,6 +16,23 @@
       "message": "Windows failure is a flake.",
       "revId": "daba1c4d9fc07ad7ada2773188e97ca3d35731bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f23779_ef408a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-07T21:34:28Z",
+      "side": 1,
+      "message": "This was also tested locally with https://chromium-review.googlesource.com/c/infra/infra/+/7005487",
+      "revId": "daba1c4d9fc07ad7ada2773188e97ca3d35731bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
