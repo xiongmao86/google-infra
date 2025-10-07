@@ -168,7 +168,7 @@
       "-root",
       "[START_DIR]/packages",
       "-ensure-file",
-      "infra/nodejs/nodejs/${platform} node_version:12.13.0",
+      "infra/3pp/tools/nodejs/${platform} version:3@24.9.0",
       "-max-threads",
       "0",
       "-json-output",
@@ -194,8 +194,8 @@
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
       "@@@STEP_LOG_LINE@json.output@      {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-node_version:12.\",@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/nodejs/nodejs/resolved-platform\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-version:3@24.9.0\",@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/3pp/tools/nodejs/resolved-platform\"@@@",
       "@@@STEP_LOG_LINE@json.output@      }@@@",
       "@@@STEP_LOG_LINE@json.output@    ]@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
@@ -321,26 +321,6 @@
     ]
   },
   {
-    "cmd": [
-      "mv",
-      "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chrome",
-      "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium"
-    ],
-    "luci_context": {
-      "realm": {
-        "name": "infra/gerrit-plugins/git-numberer:try"
-      },
-      "resultdb": {
-        "current_invocation": {
-          "name": "invocations/build:8945511751514863184",
-          "update_token": "token"
-        },
-        "hostname": "rdbhost"
-      }
-    },
-    "name": "rename to chromium"
-  },
-  {
     "cmd": [],
     "name": "set up plugin layout"
   },
@@ -455,7 +435,7 @@
     ],
     "cwd": "[START_DIR]/gerrit/plugins/git-numberer",
     "env": {
-      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium",
+      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chrome",
       "PATH": "[CLEANUP]/bazel_tmp_1:[START_DIR]/packages/bin:[CLEANUP]/chrome_tmp_1/zip/chrome-linux:<PATH>"
     },
     "luci_context": {
@@ -480,7 +460,7 @@
     ],
     "cwd": "[START_DIR]/gerrit/plugins/git-numberer",
     "env": {
-      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium",
+      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chrome",
       "PATH": "[CLEANUP]/bazel_tmp_1:[START_DIR]/packages/bin:[CLEANUP]/chrome_tmp_1/zip/chrome-linux:<PATH>"
     },
     "luci_context": {
@@ -502,12 +482,11 @@
       "bazel",
       "test",
       "--test_output=all",
-      "web:karma_test",
-      "--test_arg=ChromiumHeadless"
+      "web:web_test_runner"
     ],
     "cwd": "[START_DIR]/gerrit/plugins/git-numberer",
     "env": {
-      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chromium",
+      "CHROMIUM_BIN": "[CLEANUP]/chrome_tmp_1/zip/chrome-linux/chrome",
       "PATH": "[CLEANUP]/bazel_tmp_1:[START_DIR]/packages/bin:[CLEANUP]/chrome_tmp_1/zip/chrome-linux:<PATH>"
     },
     "luci_context": {
@@ -522,7 +501,7 @@
         "hostname": "rdbhost"
       }
     },
-    "name": "run karma tests"
+    "name": "run web tests"
   },
   {
     "name": "$result"
