@@ -106,7 +106,7 @@ message Labstation {
   string hive = 5;
 }
 
-// Next Tag: 5
+// Next Tag: 6
 message Devboard {
   Servo servo = 1 [deprecated = true];
   repeated string pools = 2;
@@ -114,4 +114,11 @@ message Devboard {
   string debugger = 3;
   // GSC serial of the chip in the shield board.
   string gsc = 4;
+  // Devboard Type.
+  enum DevboardType {
+    DEVBOARD_TYPE_H1 = 0;
+    DEVBOARD_TYPE_DT = 1;
+    DEVBOARD_TYPE_NT = 2;
+  }
+  DevboardType devboard_type = 5;
 }

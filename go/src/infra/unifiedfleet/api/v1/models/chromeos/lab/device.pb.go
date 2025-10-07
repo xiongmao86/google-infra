@@ -150,6 +150,56 @@ func (DeviceUnderTest_OSRestriction) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDescGZIP(), []int{1, 1}
 }
 
+// Devboard Type.
+type Devboard_DevboardType int32
+
+const (
+	Devboard_DEVBOARD_TYPE_H1 Devboard_DevboardType = 0
+	Devboard_DEVBOARD_TYPE_DT Devboard_DevboardType = 1
+	Devboard_DEVBOARD_TYPE_NT Devboard_DevboardType = 2
+)
+
+// Enum value maps for Devboard_DevboardType.
+var (
+	Devboard_DevboardType_name = map[int32]string{
+		0: "DEVBOARD_TYPE_H1",
+		1: "DEVBOARD_TYPE_DT",
+		2: "DEVBOARD_TYPE_NT",
+	}
+	Devboard_DevboardType_value = map[string]int32{
+		"DEVBOARD_TYPE_H1": 0,
+		"DEVBOARD_TYPE_DT": 1,
+		"DEVBOARD_TYPE_NT": 2,
+	}
+)
+
+func (x Devboard_DevboardType) Enum() *Devboard_DevboardType {
+	p := new(Devboard_DevboardType)
+	*p = x
+	return p
+}
+
+func (x Devboard_DevboardType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Devboard_DevboardType) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_enumTypes[2].Descriptor()
+}
+
+func (Devboard_DevboardType) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_enumTypes[2]
+}
+
+func (x Devboard_DevboardType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Devboard_DevboardType.Descriptor instead.
+func (Devboard_DevboardType) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDescGZIP(), []int{3, 0}
+}
+
 // Next Tag: 7
 type ChromeOSDevice struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -503,7 +553,7 @@ func (x *Labstation) GetHive() string {
 	return ""
 }
 
-// Next Tag: 5
+// Next Tag: 6
 type Devboard struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto.
@@ -512,7 +562,8 @@ type Devboard struct {
 	// USB serial number of debugger (for ex. hyperdebug) attached to the shield.
 	Debugger string `protobuf:"bytes,3,opt,name=debugger,proto3" json:"debugger,omitempty"`
 	// GSC serial of the chip in the shield board.
-	Gsc           string `protobuf:"bytes,4,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	Gsc           string                `protobuf:"bytes,4,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	DevboardType  Devboard_DevboardType `protobuf:"varint,5,opt,name=devboard_type,json=devboardType,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.Devboard_DevboardType" json:"devboard_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -576,6 +627,13 @@ func (x *Devboard) GetGsc() string {
 	return ""
 }
 
+func (x *Devboard) GetDevboardType() Devboard_DevboardType {
+	if x != nil {
+		return x.DevboardType
+	}
+	return Devboard_DEVBOARD_TYPE_H1
+}
+
 var File_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto protoreflect.FileDescriptor
 
 const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDesc = "" +
@@ -631,12 +689,17 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_
 	"\x06servos\x18\x02 \x03(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoR\x06servos\x12@\n" +
 	"\x03rpm\x18\x03 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.OSRPMR\x03rpm\x12\x14\n" +
 	"\x05pools\x18\x04 \x03(\tR\x05pools\x12\x12\n" +
-	"\x04hive\x18\x05 \x01(\tR\x04hive\"\x98\x01\n" +
+	"\x04hive\x18\x05 \x01(\tR\x04hive\"\xcf\x02\n" +
 	"\bDevboard\x12H\n" +
 	"\x05servo\x18\x01 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoB\x02\x18\x01R\x05servo\x12\x14\n" +
 	"\x05pools\x18\x02 \x03(\tR\x05pools\x12\x1a\n" +
 	"\bdebugger\x18\x03 \x01(\tR\bdebugger\x12\x10\n" +
-	"\x03gsc\x18\x04 \x01(\tR\x03gscBEZCgo.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab;ufspbb\x06proto3"
+	"\x03gsc\x18\x04 \x01(\tR\x03gsc\x12c\n" +
+	"\rdevboard_type\x18\x05 \x01(\x0e2>.unifiedfleet.api.v1.models.chromeos.lab.Devboard.DevboardTypeR\fdevboardType\"P\n" +
+	"\fDevboardType\x12\x14\n" +
+	"\x10DEVBOARD_TYPE_H1\x10\x00\x12\x14\n" +
+	"\x10DEVBOARD_TYPE_DT\x10\x01\x12\x14\n" +
+	"\x10DEVBOARD_TYPE_NT\x10\x02BEZCgo.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab;ufspbb\x06proto3"
 
 var (
 	file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDescOnce sync.Once
@@ -650,49 +713,51 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_p
 	return file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDescData
 }
 
-var file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_goTypes = []any{
 	(DeviceUnderTest_DUTPool)(0),       // 0: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.DUTPool
 	(DeviceUnderTest_OSRestriction)(0), // 1: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.OSRestriction
-	(*ChromeOSDevice)(nil),             // 2: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice
-	(*DeviceUnderTest)(nil),            // 3: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
-	(*Labstation)(nil),                 // 4: unifiedfleet.api.v1.models.chromeos.lab.Labstation
-	(*Devboard)(nil),                   // 5: unifiedfleet.api.v1.models.chromeos.lab.Devboard
-	nil,                                // 6: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.RoVpdMapEntry
-	(*ChromeOSDeviceID)(nil),           // 7: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDeviceID
-	(*manufacturing.ConfigID)(nil),     // 8: unifiedfleet.api.v1.models.chromeos.manufacturing.ConfigID
-	(*device.ConfigId)(nil),            // 9: unifiedfleet.api.v1.models.chromeos.device.ConfigId
-	(*Peripherals)(nil),                // 10: unifiedfleet.api.v1.models.chromeos.lab.Peripherals
-	(*License)(nil),                    // 11: unifiedfleet.api.v1.models.chromeos.lab.License
-	(*ModemInfo)(nil),                  // 12: unifiedfleet.api.v1.models.chromeos.lab.ModemInfo
-	(*SIMInfo)(nil),                    // 13: unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
-	(*api.Cbi)(nil),                    // 14: chromiumos.test.lab.api.Cbi
-	(*Servo)(nil),                      // 15: unifiedfleet.api.v1.models.chromeos.lab.Servo
-	(*OSRPM)(nil),                      // 16: unifiedfleet.api.v1.models.chromeos.lab.OSRPM
+	(Devboard_DevboardType)(0),         // 2: unifiedfleet.api.v1.models.chromeos.lab.Devboard.DevboardType
+	(*ChromeOSDevice)(nil),             // 3: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice
+	(*DeviceUnderTest)(nil),            // 4: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
+	(*Labstation)(nil),                 // 5: unifiedfleet.api.v1.models.chromeos.lab.Labstation
+	(*Devboard)(nil),                   // 6: unifiedfleet.api.v1.models.chromeos.lab.Devboard
+	nil,                                // 7: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.RoVpdMapEntry
+	(*ChromeOSDeviceID)(nil),           // 8: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDeviceID
+	(*manufacturing.ConfigID)(nil),     // 9: unifiedfleet.api.v1.models.chromeos.manufacturing.ConfigID
+	(*device.ConfigId)(nil),            // 10: unifiedfleet.api.v1.models.chromeos.device.ConfigId
+	(*Peripherals)(nil),                // 11: unifiedfleet.api.v1.models.chromeos.lab.Peripherals
+	(*License)(nil),                    // 12: unifiedfleet.api.v1.models.chromeos.lab.License
+	(*ModemInfo)(nil),                  // 13: unifiedfleet.api.v1.models.chromeos.lab.ModemInfo
+	(*SIMInfo)(nil),                    // 14: unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
+	(*api.Cbi)(nil),                    // 15: chromiumos.test.lab.api.Cbi
+	(*Servo)(nil),                      // 16: unifiedfleet.api.v1.models.chromeos.lab.Servo
+	(*OSRPM)(nil),                      // 17: unifiedfleet.api.v1.models.chromeos.lab.OSRPM
 }
 var file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_depIdxs = []int32{
-	7,  // 0: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.id:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDeviceID
-	8,  // 1: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.manufacturing_id:type_name -> unifiedfleet.api.v1.models.chromeos.manufacturing.ConfigID
-	9,  // 2: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.device_config_id:type_name -> unifiedfleet.api.v1.models.chromeos.device.ConfigId
-	3,  // 3: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.dut:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
-	4,  // 4: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.labstation:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Labstation
-	10, // 5: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.peripherals:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Peripherals
+	8,  // 0: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.id:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDeviceID
+	9,  // 1: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.manufacturing_id:type_name -> unifiedfleet.api.v1.models.chromeos.manufacturing.ConfigID
+	10, // 2: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.device_config_id:type_name -> unifiedfleet.api.v1.models.chromeos.device.ConfigId
+	4,  // 3: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.dut:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest
+	5,  // 4: unifiedfleet.api.v1.models.chromeos.lab.ChromeOSDevice.labstation:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Labstation
+	11, // 5: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.peripherals:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Peripherals
 	0,  // 6: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.critical_pools:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.DUTPool
-	11, // 7: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.licenses:type_name -> unifiedfleet.api.v1.models.chromeos.lab.License
-	12, // 8: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.modeminfo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ModemInfo
-	13, // 9: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.siminfo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
-	6,  // 10: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.ro_vpd_map:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.RoVpdMapEntry
-	14, // 11: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.cbi:type_name -> chromiumos.test.lab.api.Cbi
+	12, // 7: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.licenses:type_name -> unifiedfleet.api.v1.models.chromeos.lab.License
+	13, // 8: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.modeminfo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.ModemInfo
+	14, // 9: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.siminfo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.SIMInfo
+	7,  // 10: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.ro_vpd_map:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.RoVpdMapEntry
+	15, // 11: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.cbi:type_name -> chromiumos.test.lab.api.Cbi
 	1,  // 12: unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.os_restriction:type_name -> unifiedfleet.api.v1.models.chromeos.lab.DeviceUnderTest.OSRestriction
-	15, // 13: unifiedfleet.api.v1.models.chromeos.lab.Labstation.servos:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Servo
-	16, // 14: unifiedfleet.api.v1.models.chromeos.lab.Labstation.rpm:type_name -> unifiedfleet.api.v1.models.chromeos.lab.OSRPM
-	15, // 15: unifiedfleet.api.v1.models.chromeos.lab.Devboard.servo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Servo
-	16, // [16:16] is the sub-list for method output_type
-	16, // [16:16] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	16, // 13: unifiedfleet.api.v1.models.chromeos.lab.Labstation.servos:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Servo
+	17, // 14: unifiedfleet.api.v1.models.chromeos.lab.Labstation.rpm:type_name -> unifiedfleet.api.v1.models.chromeos.lab.OSRPM
+	16, // 15: unifiedfleet.api.v1.models.chromeos.lab.Devboard.servo:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Servo
+	2,  // 16: unifiedfleet.api.v1.models.chromeos.lab.Devboard.devboard_type:type_name -> unifiedfleet.api.v1.models.chromeos.lab.Devboard.DevboardType
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_init() }
@@ -716,7 +781,7 @@ func file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_p
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDesc), len(file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
