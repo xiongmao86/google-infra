@@ -973,7 +973,7 @@ func TestDontSkipInstall(t *testing.T) {
 	}
 }
 
-func TestInstallPostInstallFailureCausesReversal(t *testing.T) {
+func TestInstallPostInstallLateFailureDoesNotCauseReversal(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
 
@@ -1033,12 +1033,27 @@ func TestInstallPostInstallFailureCausesReversal(t *testing.T) {
 		getRunCmdCommand(sam, postInstTemp).Return("", nil),
 		getRunCmdCommand(sam, umountTemp).Return("", nil),
 		getRunCmdCommand(sam, deleteTemp).Return("", fmt.Errorf("postinstall error")),
-		getRunCmdCommand(sam, cleanPostInstallRevert).Return("", nil),
-		getRunCmdCommand(sam, postInstRevert).Return("", nil),
+		getRunCmdCommand(sam, crosSystem).Return("", nil),
+		getRunCmdCommand(sam, absMkTemp).Return(wsTmp, nil),
+		getRunCmdCommand(sam, create512MibZero).Return("", nil),
+		getRunCmdCommand(sam, mkfsExt4).Return("", nil),
+		getRunCmdCommand(sam, mkMnt).Return("", nil),
+		getRunCmdCommand(sam, mountFsToMnt).Return("", nil),
+		getRunCmdCommand(sam, markFsFastWipe).Return("", nil),
+		getRunCmdCommand(sam, umountMnt).Return("", nil),
+		getRunCmdCommand(sam, freezeStateful).Return("", nil),
+		getRunCmdCommand(sam, freezeMetadata).Return("", nil),
+		getRunCmdCommand(sam, hackStateful).Return("", nil),
+		getRunCmdCommand(sam, cgptPwDataLabel).Return("POWERWASH-DATA", nil),
+		getRunCmdCommand(sam, wipePwdata).Return("", nil),
+		getRunCmdCommand(sam, bootIDCheck).Return("rand-foo", nil),
+		getRunCmdCommand(sam, sysrqTrigger).Return("", nil),
+		getForceReconnectWithBackoffCommand(sam).Return(nil),
+		getRunCmdCommand(sam, bootIDCheck).Return("rand-bar", nil),
 	)
 
-	if _, _, err := st.Execute(ctx, log); err.Error() != "failed to post install, failed to remove temporary directory, postinstall error" {
-		t.Fatalf("expected specific error, instead got: %v", err)
+	if _, _, err := st.Execute(ctx, log); err != nil {
+		t.Fatalf("expected no error, instead got: %v", err)
 	}
 }
 
