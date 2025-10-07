@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
+	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
@@ -101,7 +102,7 @@ func (c *getDevboardLSE) innerRun(a subcommands.Application, args []string, env 
 	if err != nil {
 		return err
 	}
-	return utils.PrintEntities(ctx, ic, res, utils.PrintMachineLSEsJSON, printDevboardLSEFull, printDevboardLSENormal,
+	return utils.PrintEntities(ctx, ic, res, utils.PrintMachineLSEsJSON, printDevboardFull, printDevboardNormal,
 		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
 }
 
@@ -119,20 +120,41 @@ func (c *getDevboardLSE) formatFilters() []string {
 	return filters
 }
 
-func printDevboardLSEFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Message, tsv bool) error {
-	return printDevboardLSENormal(msgs, tsv, false)
-}
-
-func printDevboardLSENormal(entities []proto.Message, tsv, keysOnly bool) error {
-	if len(entities) == 0 {
-		return nil
+func printDevboardFull(ctx context.Context, ic ufsAPI.FleetClient, msgs []proto.Message, tsv bool) error {
+	lseTomachineMap := make(map[string]*ufspb.Machine, 0)
+	lses := make([]*ufspb.MachineLSE, len(msgs))
+	idTomachineMap := make(map[string]*ufspb.Machine, 0)
+	ids := make([]string, 0)
+	for i, r := range msgs {
+		lses[i] = r.(*ufspb.MachineLSE)
+		lses[i].Name = ufsUtil.RemovePrefix(lses[i].Name)
+		if len(lses[i].GetMachines()) == 0 {
+			fmt.Println("Invalid name ", lses[i].Name)
+			continue
+		}
+		ids = append(ids, ufsUtil.AddPrefix(ufsUtil.MachineCollection, lses[i].GetMachines()[0]))
 	}
-	if tsv {
-		utils.PrintTSVMachineLSEs(entities, keysOnly)
-		return nil
+	res, err := ic.BatchGetMachines(ctx, &ufsAPI.BatchGetMachinesRequest{
+		Names: ids,
+	})
+	if err != nil {
+		fmt.Println("Failed to get machines. Printing only partial information.", err)
+		return printDevboardNormal(msgs, false, false)
 	}
-	utils.PrintTableTitle(utils.DevboardLSETitle, tsv, keysOnly)
-	utils.PrintMachineLSEs(entities, keysOnly)
+	for _, machine := range res.GetMachines() {
+		idTomachineMap[ufsUtil.RemovePrefix(machine.GetName())] = machine
+	}
+	for i := range lses {
+		if len(lses[i].GetMachines()) == 0 {
+			continue
+		}
+		machine, ok := idTomachineMap[lses[i].GetMachines()[0]]
+		if !ok {
+			continue
+		}
+		lseTomachineMap[lses[i].Name] = machine
+	}
+	utils.PrintDevboards(lses, lseTomachineMap)
 	return nil
 }
 
@@ -155,6 +177,12 @@ func listDevboardLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32
 		}
 	}
 	return protos, res.GetNextPageToken(), nil
+}
+
+func printDevboardNormal(msgs []proto.Message, tsv, keysOnly bool) error {
+	utils.PrintTitle(utils.DevboardLSETitle)
+	utils.PrintMachineLSEs(msgs, keysOnly)
+	return nil
 }
 
 func (c *getDevboardLSE) validateArgs() error {
