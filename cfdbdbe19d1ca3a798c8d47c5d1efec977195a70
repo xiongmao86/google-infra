@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99392666_74a91842",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-07T20:45:45Z",
+      "side": 1,
+      "message": "Interestingly, this is no longer correct.\n\n`pstree`-ing a running job, I can see that it is in fact using docker in the current configuration. (Assuming of course that the job is dockery)",
+      "revId": "cfdbdbe19d1ca3a798c8d47c5d1efec977195a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
