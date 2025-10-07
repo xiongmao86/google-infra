@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a9f693_85f1819d",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-07T07:26:52Z",
+      "side": 1,
+      "message": "I feel like the script isn\u0027t designed to work with packages with complex dependencies.\n\nmy recommendation would be, the scripts take a list of packages, then copy their specs into a temporary directory and then use that directory as the spec-pool. I can\u0027t think a reason we need to debug in that temporary spec-pool as it\u0027s a strict subset of the original pool and shouldn\u0027t be modified during build.\n\nLet the caller to specify the storage-dir which would be more interesting from debugging perspective.",
+      "parentUuid": "55a0807a_08612a11",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb28a8c_eda4eabd",
