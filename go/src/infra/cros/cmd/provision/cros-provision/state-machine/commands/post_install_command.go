@@ -52,14 +52,16 @@ func (c *PostInstallCommand) Execute(log *log.Logger) error {
 	log.Printf("PostInstallCommand postinst Completed")
 
 	if _, err := c.cs.Connection.RunCmd(c.ctx, "umount", []string{tmpMnt}); err != nil {
-		return fmt.Errorf("failed to umount temporary directory, %w", err)
+		log.Printf("failed to umount temporary directory, %s", err)
+	} else {
+		log.Printf("PostInstallCommand umount Completed")
 	}
-	log.Printf("PostInstallCommand umount Completed")
 
 	if _, err := c.cs.Connection.RunCmd(c.ctx, "rmdir", []string{tmpMnt}); err != nil {
-		return fmt.Errorf("failed to remove temporary directory, %w", err)
+		log.Printf("failed to remove temporary directory, %s", err)
+	} else {
+		log.Printf("PostInstallCommand rmdir Completed")
 	}
-	log.Printf("PostInstallCommand rmdir Completed")
 	log.Printf("PostInstallCommand Success")
 	return nil
 }
