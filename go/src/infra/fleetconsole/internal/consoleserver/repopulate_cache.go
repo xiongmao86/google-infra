@@ -8,6 +8,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"maps"
 	"slices"
 	"sync"
 
@@ -123,13 +124,19 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w", dmErr, ufsErr)
 	}
 
-	devices := make([]*chromeosdevicedb.DeviceDAO, len(devicesUfs))
-	for i, d := range devicesUfs {
+	devices := make(map[string]*chromeosdevicedb.DeviceDAO, len(devicesUfs))
+	for _, d := range devicesUfs {
 		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
-		devices[i] = chromeosdevicedb.FromUfsDevice(d, state)
+
+		current := chromeosdevicedb.FromUfsDevice(d, state)
+		if _, ok := devices[current.Id]; ok {
+			logging.Warningf(ctx, "Duplicate device detected while getting the data from the UFS, Id: %s\n", current.Id)
+		}
+
+		devices[current.Id] = current
 	}
 
-	return devices, nil
+	return slices.Collect(maps.Values(devices)), nil
 }
 
 func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) {
@@ -161,7 +168,7 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosd
 			fmt.Sprintf(q, queryutils.ValuesString(len(args), parametersPerDevice)),
 			args...)
 		if err != nil {
-			logging.Warningf(ctx, "Failed to write device %v\n", err)
+			logging.Errorf(ctx, "Failed to write device %v\n", err)
 			continue
 		}
 		rowsAffected, err := result.RowsAffected()
