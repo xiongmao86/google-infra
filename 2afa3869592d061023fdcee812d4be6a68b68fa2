@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548558a8_80d58346",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/repopulate_cache_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-10-07T23:19:20Z",
+      "side": 1,
+      "message": "I wanted to make sure we had a test to handle our new duplicate device name case.",
+      "revId": "2afa3869592d061023fdcee812d4be6a68b68fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
