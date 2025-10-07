@@ -1,6 +1,7 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
 package servod
 
 import (
@@ -28,7 +29,7 @@ import (
 
 // StartServodCmd is the command that will start a servod container
 var StartServodCmd = &subcommands.Command{
-	UsageLine: "start -host <hostname> [options ...]",
+	UsageLine: "start -host <hostname> [options ...] / start -board <board> -model <model> -serial <serial> [options ...]",
 	ShortDesc: "starts servod container",
 	LongDesc:  "Starts servod container",
 	CommandRun: func() subcommands.CommandRun {
@@ -72,12 +73,17 @@ type startServodRun struct {
 	servoSetup          string
 	useRecMode          bool
 	dockerTag           string
+
+	ufsServoSetup ufspb.ServoSetupType
 }
 
 // Run is what is called when a user inputs the startServodRun command
 func (c *startServodRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err)
+		if _, err := fmt.Fprintf(a.GetErr(), "%s: %s\n", a.GetName(), err); err != nil {
+			fmt.Printf("can't print error, got an error %s", err.Error())
+			return 1
+		}
 		return 1
 	}
 	return 0
@@ -97,106 +103,122 @@ func (c *startServodRun) innerRun(a subcommands.Application, args []string, env 
 		}
 	}
 
-	if err := c.validate(dhbSatlabID, args); err != nil {
+	if err := c.validate(args); err != nil {
 		return err
 	}
 
-	ef := c.envFlags
-	ufs, err := ufs.NewUFSClient(ctx, ef.GetUFSService(), &c.authFlags)
-	if err != nil {
-		cmdlib.PrintError(a, errors.Reason("Error connecting to UFS: %s", err).Err())
+	if err := c.setup(ctx, dhbSatlabID, createClient); err != nil {
+		cmdlib.PrintError(a, fmt.Errorf("setup failed, got an error %s", err.Error()))
 		return err
 	}
 
 	d, err := docker.NewClient(ctx)
 	if err != nil {
-		cmdlib.PrintError(a, errors.Reason("Error creating docker client: %s", err).Err())
+		cmdlib.PrintError(a, errors.Fmt("Error creating docker client: %s", err))
 		return err
 	}
 
-	return c.runOrchestratedCommand(ctx, d, ufs)
+	return c.runOrchestratedCommand(ctx, d)
+}
+
+func createClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufs.UFSClient, error) {
+	return ufs.NewUFSClient(ctx, ufsService, authFlags)
+}
+
+// setup if a user provides the hostname, we will try to fetch the required information from UFS.
+// 1. if a user provides the `servoSetup` without the hostname, we will try to convert it.
+// 2. Prepend the hostname if needed.
+func (c *startServodRun) setup(ctx context.Context, dhbSatlabID string, clientFactory func(context.Context, string, *authcli.Flags) (ufs.UFSClient, error)) error {
+	if c.host != "" {
+		c.host = site.GetFullyQualifiedHostname(c.commonFlags.SatlabID, dhbSatlabID, site.Satlab, c.host)
+
+		ef := c.envFlags
+		client, err := clientFactory(ctx, ef.GetUFSService(), &c.authFlags)
+		if err != nil {
+			return err
+		}
+
+		if err := c.setUpServoFromUFS(ctx, client); err != nil {
+			return err
+		}
+	} else {
+		var err error
+		if c.ufsServoSetup, err = getServoSetupEnum(c.servoSetup); err != nil {
+			return err
+		}
+
+		if c.servodContainerName == "" {
+			c.servodContainerName = fmt.Sprintf("%s_%s_%s-docker_servod", c.board, c.model, c.servoSerial)
+		}
+
+	}
+
+	return nil
+}
+
+func (c *startServodRun) setUpServoFromUFS(ctx context.Context, client ufs.UFSClient) error {
+	ufsMetadata, err := fetchMetadataFromUFS(ctx, client, c.host)
+
+	if c.commonFlags.Verbose {
+		fmt.Printf("Fetched metadata from UFS, recieved %+v", ufsMetadata)
+	}
+
+	if err != nil {
+		return errors.Fmt("Failed to fetch metadata from UFS. If all of -board, -model, -servo-serial, -servo-hostname are provided UFS fetch will be skipped: %v", err)
+	}
+
+	// If partial data is provided (ex. subset of needed args) then we fetch all from UFS but only override variables not given
+	c.board = ufsMetadata.board
+	c.model = ufsMetadata.model
+	c.servoSerial = ufsMetadata.servoSerial
+	if c.servodContainerName == "" {
+		c.servodContainerName = ufsMetadata.servodContainerName
+	}
+	c.subrailConfig = ufsMetadata.subrailConfig
+	// checking against the command itself rather than options because we always have a value in opts
+	// and we only want to replace with UFS if the user passes nothing
+	if c.servoSetup == "" {
+		c.ufsServoSetup = ufsMetadata.servoSetup
+	}
+
+	return nil
 }
 
 // runOrchestratedCommand contains the actual logic behind this command. It does two things
-//  1. if the user does not provide all arguments needed to start the docker container, fetches from UFS
-//  2. execute the docker command with the information either provided by the user or from UFS
-func (c *startServodRun) runOrchestratedCommand(ctx context.Context, d DockerClient, ufs ufs.UFSClient) error {
-	servoSetupEnum, err := getServoSetupEnum(c.servoSetup)
-	if err != nil {
-		return err
-	}
-
+func (c *startServodRun) runOrchestratedCommand(ctx context.Context, d DockerClient) error {
 	opts := ServodContainerOptions{
 		containerName: c.servodContainerName,
 		board:         c.board,
 		model:         c.model,
 		servoSerial:   c.servoSerial,
 		withServod:    !c.noServodProcess, // notice negation here
-		servoSetup:    servoSetupEnum,
+		servoSetup:    c.ufsServoSetup,
 		useRecMode:    c.useRecMode,
 		dockerTag:     c.dockerTag,
 	}
 
-	// If user provides all needed data, we can skip the UFS fetch entirely which has utility for a DUT not deployed in UFS or when UFS is unreachable
 	if err := opts.Validate(); err != nil {
-		ufsMetadata, err := fetchMetadataFromUFS(ctx, ufs, c.host, &c.authFlags)
-
-		if c.commonFlags.Verbose {
-			fmt.Printf("Fetched metadata from UFS, recieved %+v", ufsMetadata)
-		}
-
-		if err != nil {
-			return errors.Reason("Failed to fetch metadata from UFS. If all of -board, -model, -servo-serial, -servo-hostname are provided UFS fetch will be skipped: %v", err).Err()
-		}
-
-		// If partial data is provided (ex. subset of needed args) then we fetch all from UFS but only override variables not given
-		if opts.board == "" {
-			opts.board = ufsMetadata.board
-		}
-		if opts.model == "" {
-			opts.model = ufsMetadata.model
-		}
-		if opts.servoSerial == "" {
-			opts.servoSerial = ufsMetadata.servoSerial
-		}
-		if opts.containerName == "" {
-			opts.containerName = ufsMetadata.servodContainerName
-		}
-		if opts.subrailConfig == "" {
-			opts.subrailConfig = ufsMetadata.subrailConfig
-		}
-		// checking against the command itself rather than options because we always have a value in opts
-		// and we only want to replace with UFS if the user passes nothing
-		if c.servoSetup == "" {
-			opts.servoSetup = ufsMetadata.servoSetup
-		}
-
-		// If any field still is "", means that both user input and UFS fetch did not provide the appropriate field
-		if err := opts.Validate(); err != nil {
-			return errors.Reason("Fetch from UFS had empty fields, indicating data we need is not in UFS. Please specific args like -board, -model, manually").Err()
-		}
+		return err
 	}
 
 	dockerArgs := buildServodContainerArgs(opts)
 	if c.commonFlags.Verbose {
 		fmt.Printf("Attempting to launch container with command:\n\t%s\n", docker.StartCommandString(opts.containerName, dockerArgs))
 	}
-	_, err = startServodContainer(ctx, d, opts.containerName, dockerArgs)
-
-	if err != nil {
-		return errors.Reason("Error launching docker container: %s", err).Err()
+	if _, err := startServodContainer(ctx, d, opts.containerName, dockerArgs); err != nil {
+		return errors.Fmt("Error launching docker container: %s", err)
 	}
 
 	return nil
 }
 
 // fetchMetadataFromUFS pulls information about the asset and DUT of a given host
-func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host string, authFlags *authcli.Flags) (ufsMetadata, error) {
+func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host string) (ufsMetadata, error) {
 	dut, err := ufsClient.GetMachineLSE(ctx, &ufsApi.GetMachineLSERequest{
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, host),
 	})
 	if err != nil {
-		return ufsMetadata{}, errors.Reason("Error fetching DUT %s from UFS: %s", host, err).Err()
+		return ufsMetadata{}, errors.Fmt("Error fetching DUT %s from UFS: %s", host, err)
 	}
 
 	servo := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
@@ -206,7 +228,7 @@ func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host str
 	servoSetup := servo.GetServoSetup()
 
 	if len(dut.GetMachines()) == 0 {
-		return ufsMetadata{}, errors.Reason("Fetched DUT %s has no machineId", host).Err()
+		return ufsMetadata{}, errors.Fmt("Fetched DUT %s has no machineId", host)
 	}
 	machineId := dut.GetMachines()[0]
 
@@ -214,7 +236,7 @@ func fetchMetadataFromUFS(ctx context.Context, ufsClient ufs.UFSClient, host str
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, machineId),
 	})
 	if err != nil {
-		return ufsMetadata{}, errors.Reason("Error fetching machine %s from UFS: %s", host, err).Err()
+		return ufsMetadata{}, errors.Fmt("Error fetching machine %s from UFS: %s", host, err)
 	}
 
 	model := machine.GetChromeosMachine().GetModel()
@@ -235,18 +257,16 @@ type ufsMetadata struct {
 
 // validate validates input arguments
 // We primarily care that a) host is not empty and b) host is in the right format (satlab-<dhb_id>-<host>)
-func (c *startServodRun) validate(dhbSatlabID string, positionalArgs []string) error {
+func (c *startServodRun) validate(positionalArgs []string) error {
 	// ensures we did not recieve positional args
 	if len(positionalArgs) > 0 {
-		return errors.Reason("Got unexpected positional args, for usage see: satlab servo help start").Err()
+		return errors.New("Got unexpected positional args, for usage see: satlab servo help start")
 	}
 
 	// Ensures the host or required field is provided.
 	if c.host == "" && (c.board == "" || c.servoSerial == "" || c.servodContainerName == "") {
-		return errors.Reason("-host <hostname> is required").Err()
+		return errors.New("-host <hostname> is required")
 	}
-
-	c.host = site.GetFullyQualifiedHostname(c.commonFlags.SatlabID, dhbSatlabID, site.Satlab, c.host)
 
 	return nil
 }
@@ -259,24 +279,12 @@ func getServoSetupEnum(servoSetupString string) (ufspb.ServoSetupType, error) {
 		return ufspb.ServoSetupType_SERVO_SETUP_REGULAR, nil
 	}
 
-	formatted_enum := fmt.Sprintf("SERVO_SETUP_%s", strings.ToUpper(servoSetupString))
+	formattedEnum := fmt.Sprintf("SERVO_SETUP_%s", strings.ToUpper(servoSetupString))
 
-	enum_val, ok := ufspb.ServoSetupType_value[formatted_enum]
+	enumVal, ok := ufspb.ServoSetupType_value[formattedEnum]
 	if !ok {
-		return ufspb.ServoSetupType_SERVO_SETUP_INVALID, errors.Reason("Invalid servo setup value: %s. It should be any value in ServoSetup enum servo.pb without the SERVO_SETUP_ prefix", servoSetupString).Err()
+		return ufspb.ServoSetupType_SERVO_SETUP_INVALID, errors.Fmt("Invalid servo setup value: %s. It should be any value in ServoSetup enum servo.pb without the SERVO_SETUP_ prefix", servoSetupString)
 	}
 
-	return ufspb.ServoSetupType(enum_val), nil
-}
-
-// hasEmptyString checks a list of strings for ""
-// for readability
-func hasEmptyString(args ...string) bool {
-	for _, s := range args {
-		if s == "" {
-			return true
-		}
-	}
-
-	return false
+	return ufspb.ServoSetupType(enumVal), nil
 }
