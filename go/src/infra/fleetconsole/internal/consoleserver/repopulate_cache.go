@@ -15,15 +15,12 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/server/sqldb"
-	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
-	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/metrics"
-	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 	ufsmodel "go.chromium.org/infra/unifiedfleet/api/v1/models"
@@ -39,7 +36,6 @@ var (
 	deletedDevicesN       int64 = 0
 	deviceManagerDevicesN int64 = 0
 	ufsDevicesN           int64 = 0
-	swarmingBotsN         int64 = 0
 )
 
 // RepopulateCache repopulates the AlloyDB cache.
@@ -55,12 +51,8 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 	if err != nil {
 		return nil, err
 	}
-	swarmingClient, err := frontend.swarmingClient(ctx, true)
-	if err != nil {
-		return nil, err
-	}
 
-	devices, err := getAllDevices(ctx, deviceManagerClient, ufsClient, swarmingClient)
+	devices, err := getAllDevices(ctx, deviceManagerClient, ufsClient)
 	if err != nil {
 		return nil, err
 	}
@@ -95,13 +87,9 @@ func publishMetrics(ctx context.Context, project string) {
 	m = distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
 	m.Add(float64(ufsDevicesN))
 	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "ufs_devices_processed")
-
-	m = distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
-	m.Add(float64(swarmingBotsN))
-	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "swarming_bots_processed")
 }
 
-func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client, swarmingClient swarmingclient.Client) ([]*chromeosdevicedb.DeviceDAO, error) {
+func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client) ([]*chromeosdevicedb.DeviceDAO, error) {
 	var wg sync.WaitGroup
 
 	wg.Add(1)
@@ -129,68 +117,17 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 		ufsDevicesN = int64(len(devicesUfs))
 		wg.Done()
 	}()
-
-	wg.Add(1)
-	var bots []*swarmingv2.BotInfo
-	var swarmingErr error
-	go func() {
-		bots, swarmingErr = swarmingclient.GetAllBots(ctx, swarmingClient, nil)
-		swarmingBotsN = int64(len(bots))
-		wg.Done()
-	}()
 	wg.Wait()
 
-	if dmErr != nil || ufsErr != nil || swarmingErr != nil {
-		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w, swarmingErr = %w", dmErr, ufsErr, swarmingErr)
-	}
-
-	// Even thought we might eventually decouple swarming bots from DUTs,
-	// it should be possible for a single DUT to be associated with multiple bots.
-	swarmingInfo := make(map[string]map[string][]string)
-	for _, bot := range bots {
-		var dutName string
-		for _, dimension := range bot.Dimensions {
-			if dimension.Key == "dut_name" {
-				dutName = dimension.Value[0]
-				break
-			}
-		}
-		if dutName == "" {
-			continue
-		}
-		if _, ok := swarmingInfo[dutName]; !ok {
-			swarmingInfo[dutName] = make(map[string][]string)
-		}
-		for _, dimension := range bot.Dimensions {
-			swarmingInfo[dutName][dimension.Key] = append(swarmingInfo[dutName][dimension.Key], dimension.Value...)
-		}
-		swarmingInfo[dutName]["bot_id"] = append(swarmingInfo[dutName]["bot_id"], bot.BotId)
-	}
-
-	logging.Infof(ctx, "Collected swarming info for %d bots", len(swarmingInfo))
-	if len(swarmingInfo) > 0 {
-		for k, v := range swarmingInfo {
-			logging.Infof(ctx, "Swarming info for %s: %v", k, v)
-			break
-		}
+	if dmErr != nil || ufsErr != nil {
+		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w", dmErr, ufsErr)
 	}
 
 	devices := make([]*chromeosdevicedb.DeviceDAO, len(devicesUfs))
-	mergedCount := 0
 	for i, d := range devicesUfs {
 		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
 		devices[i] = chromeosdevicedb.FromUfsDevice(d, state)
-		if swarmingData, ok := swarmingInfo[devices[i].Id]; ok {
-			mergedCount++
-			for key, values := range swarmingData {
-				if devices[i].DeviceSpec.Labels == nil {
-					devices[i].DeviceSpec.Labels = make(map[string]*devicesdb.LabelValuesDAO)
-				}
-				devices[i].DeviceSpec.Labels[key] = &devicesdb.LabelValuesDAO{Values: values}
-			}
-		}
 	}
-	logging.Infof(ctx, "Merged swarming info for %d devices", mergedCount)
 
 	return devices, nil
 }
