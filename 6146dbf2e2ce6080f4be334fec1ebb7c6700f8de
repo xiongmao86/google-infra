@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca1c138_b6036ba3",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_ip9850.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-07T16:49:39Z",
+      "side": 1,
+      "message": "This is not a security concern because this is all internal lab traffic.\nb/361620310",
+      "parentUuid": "e0e5dfb2_2fe395ff",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6584ec31_83b1f6dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-05T05:21:41Z",
       "side": 1,
       "message": "Is the password stored in plain text?",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 47
+      },
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6806f4ef_359894f4",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_ip9850.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-07T16:49:39Z",
+      "side": 1,
+      "message": "Yes? No?\n\nThe password is stored as a secret as part of the Kubernetes configs. When the drone image starts up, it gets the secret as a text file and any environment variables. Within the image, any process can access the file as plain text.\n\nThis is irrelevant for HTL, but cloudbots do not have access to this information just yet. We need to add the password to some secrets configs through Pantheon, and we\u0027re missing some networking rules that would allow for cloudbot-to-DUT HTTP requests.\n\n@bniche@google.com can comment more.",
+      "parentUuid": "6584ec31_83b1f6dc",
       "range": {
         "startLine": 218,
         "startChar": 1,
