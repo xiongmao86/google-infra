@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8896fe3f_11e6165e",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-07T20:44:10Z",
+      "side": 1,
+      "message": "anecdotally, the current `~/3pp-package-pool` thing does reduce rebuild time dramatically.",
+      "parentUuid": "135d455a_d231330b",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb28a8c_eda4eabd",
