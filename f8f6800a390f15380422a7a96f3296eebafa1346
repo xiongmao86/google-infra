@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07b23cb_1139783a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-10-07T19:33:05Z",
+      "side": 1,
+      "message": "Could you please shorten the description like \"Allow satlab servod start/stop without satlab login\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 97
+      },
+      "revId": "f8f6800a390f15380422a7a96f3296eebafa1346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
