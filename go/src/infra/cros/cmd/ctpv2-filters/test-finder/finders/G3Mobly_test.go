@@ -70,6 +70,7 @@ func TestTranslateG3SrcToMetadata(t *testing.T) {
 		ExtraInfo: ExtraInfo{
 			ExecutableName: "fake_executable",
 			ModuleName:     "fake_module",
+			TrendyTeamID:   "1234567890",
 		},
 	}
 	src, err := json.Marshal([]TestInfo{testInfo})
@@ -97,5 +98,8 @@ func TestTranslateG3SrcToMetadata(t *testing.T) {
 	}
 	if extraInfo["executable_name"] != "fake_executable" {
 		t.Errorf("expected executable_name 'fake_executable', got '%s'", extraInfo["executable_name"])
+	}
+	if extraInfo["trendy_team_id"] != "1234567890" {
+		t.Errorf("expected trendy_team_id '1234567890', got '%s'", extraInfo["trendy_team_id"])
 	}
 }
