@@ -152,6 +152,32 @@ func TestWhereClause(t *testing.T) {
 				assert.Loosely(t, q.whereClause, should.Equal("WHERE ((dut_state = $1) AND ((dut_state = $2) OR (dut_state = $3)))"))
 			})
 
+			t.Run("empty filter", func(t *ftt.Test) {
+				t.Run("simple column", func(t *ftt.Test) {
+					q, err := NewQueryBuilder(table).WithWhereClause("NOT dut_state", nil)
+					assert.NoErr(t, err)
+					assert.Loosely(t, q.parameters.values, should.HaveLength(0))
+					assert.Loosely(t, q.whereClause, should.Equal("WHERE (dut_state = '' OR dut_state IS NULL)"))
+				})
+				t.Run("jsonb column", func(t *ftt.Test) {
+					q, err := NewQueryBuilder(table).WithWhereClause("NOT labels.cr50", nil)
+					assert.NoErr(t, err)
+					assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
+						{Name: "labels", Value: []string{"labels", "cr50", "values"}},
+					}))
+					assert.Loosely(t, q.whereClause, should.Equal("WHERE ((labels #> $1) IS NULL OR (labels #> $1) IN ('[]'::jsonb, 'null'::jsonb))"))
+				})
+				t.Run("combined with actual value filters", func(t *ftt.Test) {
+					q, err := NewQueryBuilder(table).WithWhereClause("(NOT dut_state OR dut_state = (DEVICE_STATE_LEASED OR DEVICE_STATE_AVAILABLE))", nil)
+					assert.NoErr(t, err)
+					assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
+						{Name: "dut_state", Value: "DEVICE_STATE_LEASED"},
+						{Name: "dut_state", Value: "DEVICE_STATE_AVAILABLE"},
+					}))
+					assert.Loosely(t, q.whereClause, should.Equal("WHERE ((dut_state = '' OR dut_state IS NULL) OR ((dut_state = $1) OR (dut_state = $2)))"))
+				})
+			})
+
 			t.Run("has operator works in BigQuery", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).SetSqlLangType(BigQueryLangType).WithWhereClause("dut_name:chromeos", nil)
 				assert.NoErr(t, err)

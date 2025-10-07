@@ -250,7 +250,7 @@ func (q *QueryBuilder) addInFilter(column string, values []string, allowNull boo
 // bind binds a new query parameter with the given value, and returns
 // the name of the parameter.
 // The returned string is an injection-safe SQL expression.
-func (q *QueryBuilder) bind(columnName string, value string) string {
+func (q *QueryBuilder) bind(columnName string, value any) string {
 	var name string
 	if q.sqlLangType == BigQueryLangType {
 		name = "?"
