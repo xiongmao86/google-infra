@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf75238_f22149b3",
+        "filename": "go/src/infra/cros/cmd/common_lib/cloudrun/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-10-07T15:33:50Z",
+      "side": 1,
+      "message": "this seems like a long time.. is this recommended? if not, may be start with 5?",
+      "range": {
+        "startLine": 77,
+        "startChar": 88,
+        "endLine": 77,
+        "endChar": 104
+      },
+      "revId": "d7278ad04a244621ba1526633cbf863fe5e36527",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
