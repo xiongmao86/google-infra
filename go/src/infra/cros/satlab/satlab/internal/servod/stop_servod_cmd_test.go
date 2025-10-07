@@ -8,8 +8,6 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
-
-	"go.chromium.org/infra/cros/satlab/common/services/ufs"
 )
 
 // TestStopServodCmd tests that given a command + docker/ufs client behavior we get expected end conditions
@@ -20,7 +18,6 @@ func TestStopServodCmd(t *testing.T) {
 	type test struct {
 		name                   string
 		docker                 FakeDockerClient
-		ufs                    ufs.UFSClient
 		cmd                    stopServodRun
 		expectContainerRunning []string
 		expectCmdError         bool // whether we expect the commands' execution to result in error
@@ -28,23 +25,19 @@ func TestStopServodCmd(t *testing.T) {
 
 	tests := []test{
 		{"TestNoRunningContainer",
-			NewFakeDockerClient(false, false), &FakeUFSClient{}, stopServodRun{host: "office"}, []string{}, false},
-		{"TestNoRunningContainerUFSErr",
-			NewFakeDockerClient(false, false), &FakeUFSClient{badData: true}, stopServodRun{host: "office"}, []string{}, true},
+			NewFakeDockerClient(false, false), stopServodRun{host: "office"}, []string{}, false},
 		{"TestRunningContainerStops",
-			NewFakeDockerClient(false, false, "ufsDockerContainerName"), &FakeUFSClient{}, stopServodRun{host: "office"}, []string{}, false},
-		{"TestRunningContainerUFSErr",
-			NewFakeDockerClient(false, false, "ufsDockerContainerName"), &FakeUFSClient{badData: true}, stopServodRun{host: "office"}, []string{"ufsDockerContainerName"}, true},
+			NewFakeDockerClient(false, false, "ufsDockerContainerName"), stopServodRun{host: "office"}, []string{"ufsDockerContainerName"}, false},
 		{"TestRunningContainerStopsManualName",
-			NewFakeDockerClient(false, false, "manualContainerName"), &FakeUFSClient{}, stopServodRun{host: "office", servodContainerName: "manualContainerName"}, []string{}, false},
-		{"TestRunningConatinerDifferentName",
-			NewFakeDockerClient(false, false, "manualContainerName"), &FakeUFSClient{}, stopServodRun{host: "office"}, []string{"manualContainerName"}, false},
+			NewFakeDockerClient(false, false, "manualContainerName"), stopServodRun{host: "office", servodContainerName: "manualContainerName"}, []string{}, false},
+		{"TestRunningContainerDifferentName",
+			NewFakeDockerClient(false, false, "manualContainerName"), stopServodRun{host: "office"}, []string{"manualContainerName"}, false},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			err := tc.cmd.runCmdWithClients(context.Background(), &tc.docker, tc.ufs)
+			err := tc.cmd.runCmdWithClients(context.Background(), &tc.docker)
 
 			if err != nil != tc.expectCmdError {
 				t.Errorf("Expected error: %t, got error: %t, input: %+v", tc.expectCmdError, err != nil, tc)
