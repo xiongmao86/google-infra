@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "243412f4_9597be20",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-10-07T09:39:58Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "37f98213_ba98f347",
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "219da6ae_c9fb74b0",
@@ -278,6 +296,24 @@
       "writtenOn": "2025-10-07T08:05:02Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "87fde83b_8206a031",
+      "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c8bf39_73fa7aa4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-10-07T09:39:58Z",
+      "side": 1,
+      "message": "Marked as resolved.",
       "parentUuid": "87fde83b_8206a031",
       "revId": "f9950870e396027050fe532c1ec63b3d365515b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
