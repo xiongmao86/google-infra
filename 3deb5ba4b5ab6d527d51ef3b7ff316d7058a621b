@@ -34,6 +34,24 @@
       "parentUuid": "7d708e9d_93ec58b4",
       "revId": "3deb5ba4b5ab6d527d51ef3b7ff316d7058a621b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e2906a_6a9fae4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-10-07T21:47:42Z",
+      "side": 1,
+      "message": "Done, see new relation chain.  I\u0027ll remove deprecated proto fields after update changes land.",
+      "parentUuid": "c1c8a072_10493008",
+      "revId": "3deb5ba4b5ab6d527d51ef3b7ff316d7058a621b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
