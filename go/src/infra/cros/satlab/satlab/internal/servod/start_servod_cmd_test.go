@@ -1,6 +1,7 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
 package servod
 
 import (
@@ -10,8 +11,10 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/grpc"
 
+	"go.chromium.org/luci/auth/client/authcli"
+
 	"go.chromium.org/infra/cros/recovery/docker"
-	"go.chromium.org/infra/cros/satlab/common/site"
+	"go.chromium.org/infra/cros/satlab/common/services/ufs"
 	ufsModels "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsCros "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsApi "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
@@ -74,15 +77,136 @@ func (c *FakeUFSClient) UpdateMachineLSE(ctx context.Context, req *ufsApi.Update
 	return nil, nil
 }
 
-// TestStartServodCmd tests the innerRun function of our command with fake UFS and docker clients, comparing the args we use to actually launch docker w/what is expected
-// It tests input entirely, partially, and not at all user given
-func TestStartServodCmd(t *testing.T) {
+func Test_Setup(t *testing.T) {
+	t.Parallel()
+
+	type test struct {
+		name          string
+		inputCommand  *startServodRun
+		outputCommand *startServodRun
+		ufsErr        bool
+		err           bool
+	}
+
+	tests := []test{
+		// if a user input host, and doesn't input necessary
+		{
+			name: "Test_OnlyHost",
+			inputCommand: &startServodRun{
+				host: "host",
+			},
+			outputCommand: &startServodRun{
+				host:                "satlab-id-host",
+				board:               "ufsBoard",
+				model:               "ufsModel",
+				servoSerial:         "ufsSerial",
+				servodContainerName: "ufsDockerContainerName",
+				ufsServoSetup:       ufsCros.ServoSetupType_SERVO_SETUP_REGULAR,
+				subrailConfig:       "",
+			},
+		},
+		{
+			name: "Test_FetchUFSError",
+			inputCommand: &startServodRun{
+				host: "host",
+			},
+			outputCommand: &startServodRun{
+				host: "satlab-id-host",
+			},
+			ufsErr: true,
+			err:    true,
+		},
+		{
+			name: "Test_OnlyRequiredParameters",
+			inputCommand: &startServodRun{
+				board:       "board",
+				model:       "model",
+				servoSerial: "serial",
+			},
+			outputCommand: &startServodRun{
+				board:               "board",
+				model:               "model",
+				servoSerial:         "serial",
+				ufsServoSetup:       ufsCros.ServoSetupType_SERVO_SETUP_REGULAR,
+				subrailConfig:       "",
+				servodContainerName: "board_model_serial-docker_servod",
+			},
+		},
+		{
+			name: "Test_OnlyRequiredParametersAndV4",
+			inputCommand: &startServodRun{
+				board:       "board",
+				model:       "model",
+				servoSerial: "serial",
+				servoSetup:  "dual_v4",
+			},
+			outputCommand: &startServodRun{
+				board:               "board",
+				model:               "model",
+				servoSerial:         "serial",
+				ufsServoSetup:       ufsCros.ServoSetupType_SERVO_SETUP_DUAL_V4,
+				subrailConfig:       "",
+				servodContainerName: "board_model_serial-docker_servod",
+			},
+		},
+		{
+			name: "Test_OnlyHostWithSpecificContainerName",
+			inputCommand: &startServodRun{
+				host:                "host",
+				servodContainerName: "customContainerName",
+			},
+			outputCommand: &startServodRun{
+				host:                "satlab-id-host",
+				board:               "ufsBoard",
+				model:               "ufsModel",
+				servoSerial:         "ufsSerial",
+				servodContainerName: "customContainerName",
+				ufsServoSetup:       ufsCros.ServoSetupType_SERVO_SETUP_REGULAR,
+				subrailConfig:       "",
+			},
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			err := tc.inputCommand.setup(context.Background(), "id", func(ctx context.Context, s string, flags *authcli.Flags) (ufs.UFSClient, error) {
+				return &FakeUFSClient{badData: tc.ufsErr}, nil
+			})
+
+			if err != nil != tc.err {
+				t.Errorf("Expected error: %t, got error: %t, input: %+v", tc.err, err != nil, tc)
+			}
+
+			customComparer := cmp.Comparer(func(a, b startServodRun) bool {
+				return a.host == b.host &&
+					a.board == b.board &&
+					a.model == b.model &&
+					a.servoSerial == b.servoSerial &&
+					a.ufsServoSetup == b.ufsServoSetup &&
+					a.subrailConfig == b.subrailConfig &&
+					a.servodContainerName == b.servodContainerName &&
+					a.noServodProcess == b.noServodProcess &&
+					a.useRecMode == b.useRecMode &&
+					a.dockerTag == b.dockerTag
+			})
+
+			if diff := cmp.Diff(tc.outputCommand, tc.inputCommand, customComparer); diff != "" {
+				t.Errorf("%s is difference %s", tc.name, diff)
+			}
+		})
+	}
+}
+
+// Test_StartServodContainer tests start a servod container.
+func Test_StartServodContainer(t *testing.T) {
 	t.Parallel()
 
 	type test struct {
 		inputCommand          *startServodRun
 		expectedContainerName string
 		expectedContainerArgs docker.ContainerArgs
+		err                   bool
 	}
 
 	tests := []test{
@@ -90,59 +214,35 @@ func TestStartServodCmd(t *testing.T) {
 			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false},
 			"docker_servod",
 			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
+			false,
 		},
 		{
-			&startServodRun{host: "eli", board: "board"},
-			"ufsDockerContainerName",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "ufsModel", "ufsSerial", true, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
-		},
-		{
-			&startServodRun{host: "eli"},
-			"ufsDockerContainerName",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "ufsBoard", "ufsModel", "ufsSerial", true, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
-		},
-		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: true},
-			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", false, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
-		},
-		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: true},
-			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", false, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
-		},
-		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, servoSetup: "regular"},
+			&startServodRun{board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false},
 			"docker_servod",
 			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, ""}),
+			false,
 		},
 		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, servoSetup: "dual_v4"},
-			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_DUAL_V4, "", false, ""}),
+			&startServodRun{board: "", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false},
+			"",
+			docker.ContainerArgs{},
+			true,
 		},
 		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, servoSetup: "dual_v4", useRecMode: true},
+			&startServodRun{board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, dockerTag: "beta"},
 			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_DUAL_V4, "", true, ""}),
-		},
-		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, servoSetup: "dual_v4", dockerTag: "beta"},
-			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_DUAL_V4, "", false, "beta"}),
-		},
-		{
-			&startServodRun{host: "eli", board: "board", model: "model", servoSerial: "serial", servodContainerName: "docker_servod", noServodProcess: false, servoSetup: "dual_v4", useRecMode: true, dockerTag: "beta"},
-			"docker_servod",
-			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_DUAL_V4, "", true, "beta"}),
+			*buildServodContainerArgs(ServodContainerOptions{"docker_servod", "board", "model", "serial", true, ufsCros.ServoSetupType_SERVO_SETUP_REGULAR, "", false, "beta"}),
+			false,
 		},
 	}
 
 	for _, tc := range tests {
 		fakeDockerClient := NewFakeDockerClient(false, false)
 
-		err := tc.inputCommand.runOrchestratedCommand(context.Background(), &fakeDockerClient, &FakeUFSClient{})
-		if err != nil {
+		err := tc.inputCommand.runOrchestratedCommand(context.Background(), &fakeDockerClient)
+		if tc.err && err == nil {
+			t.Errorf("Expected an error")
+		} else if !tc.err && err != nil {
 			t.Errorf("Unexpected err: %v", err)
 		}
 
@@ -152,27 +252,8 @@ func TestStartServodCmd(t *testing.T) {
 	}
 }
 
-// TestStartServodCmdFailedFetch tests behavior when we get data from UFS but it is not complete
-func TestStartServodCmdFailedFetch(t *testing.T) {
-	t.Parallel()
-
-	fakeDockerClient := NewFakeDockerClient(false, false)
-	fakeUFSClient := FakeUFSClient{badData: true}
-
-	err := (&startServodRun{host: "eli"}).runOrchestratedCommand(context.Background(), &fakeDockerClient, &fakeUFSClient)
-
-	if err == nil {
-		t.Errorf("Expected command to error")
-	}
-}
-
-// fakeHostBoxGetter is a function of type `HostBoxIdentifierGetter` injected to make sure we use it correctly
-func fakeHostBoxGetter() (string, error) {
-	return "1234", nil
-}
-
 // TestValidate tests behavior of validate under different user inputs
-func TestValidate(t *testing.T) {
+func Test_Validate(t *testing.T) {
 	t.Parallel()
 
 	type test struct {
@@ -184,14 +265,14 @@ func TestValidate(t *testing.T) {
 
 	tests := []test{
 		{&startServodRun{host: ""}, []string{}, nil, true},
-		{&startServodRun{host: "eli"}, []string{}, &startServodRun{host: "satlab-1234-eli"}, false},
-		{&startServodRun{host: "eli", commonFlags: site.CommonFlags{SatlabID: "5678"}}, []string{}, &startServodRun{host: "satlab-5678-eli"}, false},
 		{&startServodRun{host: "satlab-1234-eli"}, []string{}, &startServodRun{host: "satlab-1234-eli"}, false},
 		{&startServodRun{host: "satlab-1234-eli"}, []string{"bad"}, nil, true},
+		{&startServodRun{board: "board", model: "model", servoSerial: "serial"}, []string{}, &startServodRun{board: "board", model: "model", servoSerial: "serial"}, false},
+		{&startServodRun{board: "board", servoSerial: "serial"}, []string{}, &startServodRun{board: "board", servoSerial: "serial"}, false},
 	}
 
 	for _, tc := range tests {
-		err := tc.inputCommand.validate("1234", tc.inputArgs)
+		err := tc.inputCommand.validate(tc.inputArgs)
 		if tc.expectedErr != (err != nil) {
 			t.Errorf("Expected tc to error: %t, but was the opposite for input %+v", tc.expectedErr, tc)
 		}

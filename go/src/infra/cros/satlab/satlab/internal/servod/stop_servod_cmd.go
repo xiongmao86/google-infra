@@ -1,6 +1,7 @@
 // Copyright 2023 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
+
 package servod
 
 import (
@@ -68,52 +69,68 @@ func (c *stopServodRun) innerRun(a subcommands.Application, args []string, env s
 			return err
 		}
 	}
-	if err := c.validate(dhbSatlabID, args); err != nil {
+	if err := c.validate(args); err != nil {
 		return err
 	}
 
-	ufs, err := ufs.NewUFSClient(ctx, c.envFlags.GetUFSService(), &c.authFlags)
-	if err != nil {
+	if err := c.setup(ctx, dhbSatlabID, createClient); err != nil {
 		return err
 	}
+
 	d, err := docker.NewClient(ctx)
 	if err != nil {
 		return err
 	}
 
-	return c.runCmdWithClients(ctx, d, ufs)
+	return c.runCmdWithClients(ctx, d)
 }
 
-// runCmdWithClients uses given docker, ufs clients to execute business logic
-func (c *stopServodRun) runCmdWithClients(ctx context.Context, d DockerClient, ufsClient ufs.UFSClient) error {
-	// if user specifies container name, trust them, otherwise go to UFS to check expected container name
-	containerName := c.servodContainerName
-	if containerName == "" {
-		ufsMetadata, err := fetchMetadataFromUFS(ctx, ufsClient, c.host, &c.authFlags)
+// setup if a user provides the hostname without the `container name`, we will try to fetch the `container name` from UFS.
+func (c *stopServodRun) setup(ctx context.Context, dhbSatlabID string, clientFactory func(context.Context, string, *authcli.Flags) (ufs.UFSClient, error)) error {
+	if c.host != "" {
+		c.host = site.GetFullyQualifiedHostname(c.commonFlags.SatlabID, dhbSatlabID, site.Satlab, c.host)
+
+		ef := c.envFlags
+		client, err := clientFactory(ctx, ef.GetUFSService(), &c.authFlags)
 		if err != nil {
 			return err
 		}
-		containerName = ufsMetadata.servodContainerName
+
+		// if user specifies container name, trust them, otherwise go to UFS to check the expected container name
+		if c.servodContainerName == "" {
+			ufsMetadata, err := fetchMetadataFromUFS(ctx, client, c.host)
+			if err != nil {
+				return err
+			}
+			c.servodContainerName = ufsMetadata.servodContainerName
+		}
+
+		if c.servodContainerName == "" {
+			return fmt.Errorf("can't get the container name by the hostname %s from UFS or user input", c.host)
+		}
 	}
 
-	err := d.Remove(ctx, containerName, true)
+	return nil
+}
+
+// runCmdWithClients tried to stop the docker container by the given name.
+func (c *stopServodRun) runCmdWithClients(ctx context.Context, d DockerClient) error {
+	err := d.Remove(ctx, c.servodContainerName, true)
 	return err
 }
 
 // validate validates input arguments
 // We primarily care that a) host is not empty and b) host is in the right format (satlab-<dhb_id>-<host>)
-func (c *stopServodRun) validate(dhbSatlabID string, positionalArgs []string) error {
+func (c *stopServodRun) validate(positionalArgs []string) error {
 	// ensures we did not receive positional args
 	if len(positionalArgs) > 0 {
-		return errors.Reason("Got unexpected positional args, for usage see: satlab servo help stop").Err()
+		return errors.New("Got unexpected positional args, for usage see: satlab servo help stop")
 	}
 
 	// Ensures the host or required field is provided.
 	if c.host == "" && c.servodContainerName == "" {
-		return errors.Reason("-host <hostname> is required").Err()
+		return errors.New("-host <hostname> is required")
 	}
-
-	c.host = site.GetFullyQualifiedHostname(c.commonFlags.SatlabID, dhbSatlabID, site.Satlab, c.host)
 
 	return nil
 }

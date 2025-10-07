@@ -38,7 +38,7 @@ type ServodContainerOptions struct {
 
 func (opts *ServodContainerOptions) Validate() error {
 	if opts.containerName == "" || opts.board == "" || opts.model == "" || opts.servoSerial == "" {
-		return errors.Reason("invalid container options, at least one non-nullable string is nil: %+v", opts).Err()
+		return errors.Fmt("invalid container options, at least one non-nullable string is nil: %+v", opts)
 	}
 
 	return nil
@@ -51,7 +51,7 @@ func startServodContainer(ctx context.Context, d DockerClient, servoContainerNam
 	if up, err := d.IsUp(ctx, servoContainerName); err != nil {
 		return nil, err
 	} else if up {
-		return nil, errors.Reason("Docker container with name %s is already running", servoContainerName).Err()
+		return nil, errors.Fmt("Docker container with name %s is already running", servoContainerName)
 	}
 
 	res, err := d.Start(ctx, servoContainerName, dockerArgs, time.Minute)
