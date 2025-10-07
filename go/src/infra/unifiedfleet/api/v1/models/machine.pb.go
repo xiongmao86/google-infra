@@ -437,6 +437,7 @@ func (x *Machine) GetAttachedDevice() *AttachedDevice {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/models/machine.proto.
 func (x *Machine) GetDevboard() *Devboard {
 	if x != nil {
 		if x, ok := x.Device.(*Machine_Devboard); ok {
@@ -519,6 +520,9 @@ type Machine_AttachedDevice struct {
 
 type Machine_Devboard struct {
 	// Development board, e.g., Andreiboard
+	// Devboard - Deprecated by Devboard device in ChromeOSMachine
+	//
+	// Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/models/machine.proto.
 	Devboard *Devboard `protobuf:"bytes,13,opt,name=devboard,proto3,oneof"`
 }
 
@@ -1742,15 +1746,15 @@ var File_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto protoref
 
 const file_go_chromium_org_infra_unifiedfleet_api_v1_models_machine_proto_rawDesc = "" +
 	"\n" +
-	">go.chromium.org/infra/unifiedfleet/api/v1/models/machine.proto\x12\x1aunifiedfleet.api.v1.models\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/api/field_behavior.proto\x1aMgo.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/storage.proto\x1a@go.chromium.org/infra/unifiedfleet/api/v1/models/chassis_x.proto\x1a?go.chromium.org/infra/unifiedfleet/api/v1/models/location.proto\x1aBgo.chromium.org/infra/unifiedfleet/api/v1/models/peripherals.proto\x1a>go.chromium.org/infra/unifiedfleet/api/v1/models/network.proto\x1a<go.chromium.org/infra/unifiedfleet/api/v1/models/state.proto\x1a@go.chromium.org/infra/unifiedfleet/api/v1/models/ownership.proto\"\xc7\a\n" +
+	">go.chromium.org/infra/unifiedfleet/api/v1/models/machine.proto\x12\x1aunifiedfleet.api.v1.models\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/api/field_behavior.proto\x1aMgo.chromium.org/chromiumos/config/proto/chromiumos/test/lab/api/storage.proto\x1a@go.chromium.org/infra/unifiedfleet/api/v1/models/chassis_x.proto\x1a?go.chromium.org/infra/unifiedfleet/api/v1/models/location.proto\x1aBgo.chromium.org/infra/unifiedfleet/api/v1/models/peripherals.proto\x1a>go.chromium.org/infra/unifiedfleet/api/v1/models/network.proto\x1a<go.chromium.org/infra/unifiedfleet/api/v1/models/state.proto\x1a@go.chromium.org/infra/unifiedfleet/api/v1/models/ownership.proto\"\xcb\a\n" +
 	"\aMachine\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12#\n" +
 	"\rserial_number\x18\x02 \x01(\tR\fserialNumber\x12@\n" +
 	"\blocation\x18\x03 \x01(\v2$.unifiedfleet.api.v1.models.LocationR\blocation\x12h\n" +
 	"\x16chrome_browser_machine\x18\x04 \x01(\v20.unifiedfleet.api.v1.models.ChromeBrowserMachineH\x00R\x14chromeBrowserMachine\x12]\n" +
 	"\x10chromeos_machine\x18\x05 \x01(\v2+.unifiedfleet.api.v1.models.ChromeOSMachineB\x03\xe0A\x03H\x00R\x0fchromeosMachine\x12U\n" +
-	"\x0fattached_device\x18\v \x01(\v2*.unifiedfleet.api.v1.models.AttachedDeviceH\x00R\x0eattachedDevice\x12B\n" +
-	"\bdevboard\x18\r \x01(\v2$.unifiedfleet.api.v1.models.DevboardH\x00R\bdevboard\x12R\n" +
+	"\x0fattached_device\x18\v \x01(\v2*.unifiedfleet.api.v1.models.AttachedDeviceH\x00R\x0eattachedDevice\x12F\n" +
+	"\bdevboard\x18\r \x01(\v2$.unifiedfleet.api.v1.models.DevboardB\x02\x18\x01H\x00R\bdevboard\x12R\n" +
 	"\x0eserver_machine\x18\x10 \x01(\v2).unifiedfleet.api.v1.models.ServerMachineH\x00R\rserverMachine\x12@\n" +
 	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
 	"updateTime\x12\x14\n" +

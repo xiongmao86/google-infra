@@ -205,6 +205,8 @@ func printMachineNormal(entities []proto.Message, tsv, keysOnly bool) error {
 		utils.PrintTableTitle(utils.AttachedDeviceMachineTitle, tsv, keysOnly)
 	} else if machine.GetServerMachine() != nil {
 		utils.PrintTableTitle(utils.ServerMachineTitle, tsv, keysOnly)
+	} else if machine.GetDevboard() != nil {
+		utils.PrintTableTitle(utils.DevboardMachineTitle, tsv, keysOnly)
 	}
 	utils.PrintMachines(entities, keysOnly)
 	return nil
