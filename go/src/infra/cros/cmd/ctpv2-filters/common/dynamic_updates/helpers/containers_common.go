@@ -36,7 +36,7 @@ func NewServoNexusContainer(deviceId *common.DeviceIdentifier) *builders.Contain
 		servoTaskId.Id, common.ServoNexus, "",
 		"/tmp/servod", fmt.Sprintf("%s server -server_port 0", common.CrosServod),
 	)
-	servoContainerBuilder.Network = "adbnet"
+	servoContainerBuilder.Network = "adb-network"
 
 	tlsVars := []string{"DOCKER_CERT_PATH", "DOCKER_HOST", "DOCKER_TLS_VERIFY"}
 	servoContainerBuilder.Envs = tlsVars
