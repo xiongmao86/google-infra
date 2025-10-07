@@ -106,7 +106,7 @@ func generateDynamicUpdateLookupTables(ctx context.Context, req *api.InternalTes
 	for _, target := range suiteMetadata.GetSchedulingUnits() {
 		err := updateDynamicLookupTableForSchedUnit(ctx, target, specs, log, matcher)
 		if err != nil {
-			return fmt.Errorf("metadata sched units failed update dynamic to %s: %w", target, err)
+			return fmt.Errorf("metadata sched units failed update dynamic: %w", err)
 		}
 	}
 
@@ -114,7 +114,7 @@ func generateDynamicUpdateLookupTables(ctx context.Context, req *api.InternalTes
 		for _, target := range schedOptions.GetSchedulingUnits() {
 			err := updateDynamicLookupTableForSchedUnit(ctx, target, specs, log, matcher)
 			if err != nil {
-				return fmt.Errorf("options sched units failed update dynamic to %s: %w", target, err)
+				return fmt.Errorf("options sched units failed update dynamic: %w", err)
 			}
 		}
 	}
@@ -130,7 +130,7 @@ func generateDynamicUpdateLookupTables(ctx context.Context, req *api.InternalTes
 			lookup := hwDef.DynamicUpdateLookupTable
 			err := addFwProvisionValuesToLookup(ctx, lookup, hwDef, dynamicHelper, specs, log, matcher)
 			if err != nil {
-				return fmt.Errorf("failed adding values to %s: %w", lookup, err)
+				return fmt.Errorf("failed adding values: %w", err)
 			}
 		}
 	}
@@ -148,7 +148,7 @@ func updateDynamicLookupTableForSchedUnit(ctx context.Context, schedUnit *api.Sc
 	primarySwarming := schedUnit.PrimaryTarget.GetSwarmingDef()
 	err := addFwProvisionValuesToLookup(ctx, lookup, primarySwarming, dynamicHelper, specs, log, matcher)
 	if err != nil {
-		return fmt.Errorf("primary failed adding values to %s: %w", lookup, err)
+		return fmt.Errorf("primary failed adding values: %w", err)
 	}
 
 	// Do companions
@@ -156,7 +156,7 @@ func updateDynamicLookupTableForSchedUnit(ctx context.Context, schedUnit *api.Sc
 		swarmingDef := companion.GetSwarmingDef()
 		err = addFwProvisionValuesToLookup(ctx, lookup, swarmingDef, dynamicHelper, specs, log, matcher)
 		if err != nil {
-			return fmt.Errorf("companion failed adding values to %s: %w", lookup, err)
+			return fmt.Errorf("companion failed adding values: %w", err)
 		}
 	}
 	return nil
