@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "135d455a_d231330b",
+        "filename": "3pp/run_naively.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-07T18:01:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the package specs need to be copied to a temporary directory.\n\nAs it stands now, `run_naively.sh` as invoked by `test_slow.sh` is pretty good at detecting issues in the `install.sh` script and doesn\u0027t introduce unnecessary changes or dump stray files that makes commits dirty (at least none that I can see).\n\nI think hard-coding a storage directory is a good idea here because it removes a choice from the user, which ultimately makes `test_slow.sh` easier to use.\n\nI am curious whether hard-coding the directory makes it easier to share work between runs. I\u0027m not actually sure. It has worked well for me locally.\n\nIf you\u0027re open to it, I think the thing that we have now is good enough to check in and opt packages into by adding `test_slow.sh` ... and further changes can be added to `run_naively.sh` as the need for them becomes evident from adding checkers for existing projects.",
+      "parentUuid": "36a9f693_85f1819d",
+      "revId": "e9d0263b6979723949949363da448d1c7742a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb28a8c_eda4eabd",
