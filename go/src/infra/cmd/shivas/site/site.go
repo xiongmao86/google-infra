@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"go.chromium.org/luci/auth"
@@ -239,7 +240,7 @@ func (f EnvFlags) Namespace(validNSList []string, defaultNS string) (string, err
 	// This is a separate check from `IsClientNamespace` to ensure that
 	// we catch if `validNSList` contains strings UFS does not expect.
 	// If validNSList is empty, we ignore it
-	if validNSList != nil && !Contains(validNSList, ns) {
+	if validNSList != nil && !slices.Contains(validNSList, ns) {
 		return ns, errors.New(fmt.Sprintf("namespace %s is invalid. Users can also set os env SHIVAS_NAMESPACE. Valid namespaces for this command: [%s]", ns, strings.Join(validNSList, ", ")))
 	}
 	// This catches a namespace which the local command thinks is valid, but
@@ -257,16 +258,6 @@ var (
 	// AllNamespaces contain all namespaces UFS considers valid.
 	AllNamespaces = ufsUtil.ValidClientNamespaceStr()
 )
-
-// Contains determines if `arr` has the element `str` as one of it's elements
-func Contains(arr []string, str string) bool {
-	for _, s := range arr {
-		if s == str {
-			return true
-		}
-	}
-	return false
-}
 
 // DefaultAuthScopes is the default scopes for shivas login
 var DefaultAuthScopes = []string{auth.OAuthScopeEmail, "https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/cloud-platform"}
