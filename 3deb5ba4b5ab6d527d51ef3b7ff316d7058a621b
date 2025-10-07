@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d708e9d_93ec58b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1266306
+      },
+      "writtenOn": "2025-10-07T19:08:35Z",
+      "side": 1,
+      "message": "Hi Otabek, I\u0027ve combined this CL with the previous since they should be submitted together to build shivas, please take another look for review, thanks!",
+      "revId": "3deb5ba4b5ab6d527d51ef3b7ff316d7058a621b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
