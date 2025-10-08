@@ -34,6 +34,24 @@
       "parentUuid": "50d4838d_209db9c1",
       "revId": "dde73961c768a627c52d35999294f567362f8dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745b2cd9_33476804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-08T20:07:17Z",
+      "side": 1,
+      "message": ":/ That sucks. The CL is still worth adding, but I see how it\u0027s not a complete solution yet.\n\nI can imagine some lighterweight ways to add this feature. For example: let `Next()` run even in the case of error (see `provision/common-utils/helpers.go` -\u003e `ExecuteStateMachine()`). Maybe we could also change the interface of `Next()` to take in the error from `Execute()` as a parameter, so that we can skip straight to cleanup upon failure. Alternatively, we could add another method to the state-machine interface, like `NextIfError()`. The downsides of this approach: we\u0027d have to add that logic to every single kernel-provision state, and I think we\u0027d also need to update all the other provisioning services to conform to the updated interface. \n\nWe\u0027d definitely need the PDEIO Fleet Software team\u0027s approval for this approach, and idk if the juice is worth the squeeze. But it\u0027s an option.\n\nOther than that: we could just file an FR to the PDEIO Fleet Software team asking them to please add support for cleanup in case of failure.",
+      "parentUuid": "b1c2aad3_6b4eb834",
+      "revId": "dde73961c768a627c52d35999294f567362f8dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
