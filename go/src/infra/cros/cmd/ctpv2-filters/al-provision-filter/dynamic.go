@@ -116,6 +116,32 @@ func modifyProvisionRequest(req *api.InternalTestplan, updater *ALProvisionReque
 		log.Printf("Error while adding modification to provision request, %s", err)
 	}
 
+	// Add execution metadata to install request
+	if err := generator.AddModification(
+		&api.DynamicDep{
+			Key:   "installRequest.executionMetadata",
+			Value: "req.params.testSuites.0.executionMetadata",
+		},
+		map[string]string{
+			"provision.dynamicDeps": "",
+		},
+	); err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
+	// Add execution metadata to startup request
+	if err := generator.AddModification(
+		&api.DynamicDep{
+			Key:   "startupRequest.executionMetadata",
+			Value: "req.params.testSuites.0.executionMetadata",
+		},
+		map[string]string{
+			"provision.dynamicDeps": "",
+		},
+	); err != nil {
+		log.Printf("Error while adding modification to provision request, %s", err)
+	}
+
 	// Update partnermetadata to the install request
 	if err := generator.AddModification(
 		&api.PartnerMetadata{},
