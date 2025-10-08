@@ -3,8 +3,11 @@
 # found in the LICENSE file.
 
 import collections
+import functools
+import json
 import logging
 import six
+from typing import List
 import re
 
 from google.appengine.api import users
@@ -21,6 +24,13 @@ from waterfall import waterfall_config
 
 # The regex to extract the luci project name from the url path.
 _LUCI_PROJECT_REGEX = re.compile(r'^/coverage/p/([^/]+)')
+
+_ANY_TEST_SUITE = 'any'
+_FUZZ_ENGINES_BY_PLATFORM = {
+    'fuzz': 'libfuzzer',
+    'centipede': 'centipede',
+    'fuzzilli': 'fuzzilli',
+}
 
 
 def _GetPostsubmitDefaultReportConfig(luci_project):
@@ -87,7 +97,7 @@ def _GetSameOrMostRecentReportForEachPlatform(luci_project, host, project, ref,
 
 
 def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
-                        current_platform):
+                        current_platform, current_test_suite_type):
   """Populate values needed to render a form to let the user switch platforms.
 
   This will produce parameters needed for the form to post to the same page so
@@ -122,7 +132,38 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       option['revision'] = revision
     result['options'].append(option)
   result['options'].sort(key=lambda x: x['ui_name'])
+
+  test_suite_types = [{
+      'ui_name': 'All Tests (Unit+WPT+UI+Browser...literally everything)',
+      'value': _ANY_TEST_SUITE,
+  }]
+  if fuzz_engine := _FUZZ_ENGINES_BY_PLATFORM.get(current_platform):
+    # The "Unit Tests Only" doesn't apply to fuzz coverage.
+    for target in _FetchFuzzTargets(fuzz_engine, revision[:7]):
+      test_suite_types.append({'ui_name': target, 'value': target})
+  else:
+    test_suite_types.append({'ui_name': 'Unit Tests Only', 'value': 'unit'})
+  result['test_suite_types'] = [{
+      **option, 'selected': option['value'] == current_test_suite_type
+  } for option in test_suite_types]
+
   return result
+
+
+@functools.lru_cache(maxsize=128)
+def _FetchFuzzTargets(fuzz_engine: str, revision: str) -> List[str]:
+  # Keep in sync with
+  # https://source.chromium.org/chromium/_/chromium/chromium/tools/build/+/5eba5ba753015022c2e40f8d8d366dabd76bdb79:recipes/recipes/chromium/fuzz.py;l=327-332;drc=acfeab4ce91daf50f93649a7a4dcf4315cc7e0c7;bpv=0;bpt=0
+  gs_path = '/'.join([
+      'code-coverage-data',
+      'fuzz-targets',
+      fuzz_engine,
+      revision,
+      f'{fuzz_engine}.json',
+  ])
+  if contents := utils.GetFileContentFromGs(f'/{gs_path}'):
+    return sorted(json.loads(contents))
+  return []
 
 
 def _GetBanner(project):
@@ -322,7 +363,7 @@ class ServeCodeCoverageData(BaseHandler):
                 modifier_id,
             'platform_select':
                 _MakePlatformSelect(luci_project, host, project, ref, revision,
-                                    None, platform),
+                                    None, platform, test_suite_type),
             'banner':
                 _GetBanner(project),
             'show_invisible_report':
@@ -361,7 +402,8 @@ class ServeCodeCoverageData(BaseHandler):
     list_reports = self.request.values.get('list_reports',
                                            'False').lower() == 'true'
     path = self.request.values.get('path')
-    test_suite_type = self.request.values.get('test_suite_type', 'any')
+    test_suite_type = self.request.values.get('test_suite_type',
+                                              _ANY_TEST_SUITE)
     raw_json = self.request.values.get('raw', 'False').lower() == 'true'
     try:
       modifier_id = int(self.request.values.get('modifier_id', '0'))
@@ -389,7 +431,7 @@ class ServeCodeCoverageData(BaseHandler):
                                      400)
     bucket = platform_info_map[platform]['bucket']
     builder = platform_info_map[platform]['builder']
-    if test_suite_type != 'any':
+    if test_suite_type != _ANY_TEST_SUITE:
       builder += '_' + test_suite_type
     warning = platform_info_map[platform].get('warning')
 
@@ -605,7 +647,7 @@ class ServeCodeCoverageData(BaseHandler):
                 path_parts,
             'platform_select':
                 _MakePlatformSelect(luci_project, host, project, ref, revision,
-                                    path, platform),
+                                    path, platform, test_suite_type),
             'banner':
                 _GetBanner(project),
             'warning':

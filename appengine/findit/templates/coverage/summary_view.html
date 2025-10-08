@@ -143,14 +143,11 @@
           {% endfor %}
           </select>
           Type:
+          <!-- TODO(crbug.com/416037384): Make the <select> searchable, since there can be hundreds of fuzz targets. -->
           <select id = "test_suite_type_select" name = "test_suite_type" onchange="switchPlatform()">
-            {% if test_suite_type == "any"%}
-              <option value = "any" selected="selected">All Tests(Unit+WPT+UI+Browser...literally everything)</option>
-              <option value = "unit" >Unit Tests only</option>
-            {% else %}
-              <option value = "any">All Tests</option>
-              <option value = "unit" selected="selected">Unit Tests only</option>
-            {% endif %}
+          {% for option in platform_select.test_suite_types %}
+            <option value="{{option.value}}" {% if option.selected %} selected {% endif %}>{{option.ui_name}}</option>
+          {% endfor %}
           </select>
           Split:
           <select id="view_select" name="path" onchange="switchPlatform()">
