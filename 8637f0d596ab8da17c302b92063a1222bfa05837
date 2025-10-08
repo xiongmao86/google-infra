@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53506f6d_61b2391e",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-08T22:57:09Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: Linter: staticcheck\n\nS1002: should omit comparison to bool constant, can be simp...\n\nLinter: staticcheck\n\nS1002: should omit comparison to bool constant, can be simplified to !a.testDolos",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "8637f0d596ab8da17c302b92063a1222bfa05837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011b0bb9_93f36309",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-08T22:57:09Z",
+      "side": 1,
+      "message": "Remove the unused code for FindDolosUART.",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 4
+      },
+      "revId": "8637f0d596ab8da17c302b92063a1222bfa05837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
