@@ -40,6 +40,10 @@ func updateDevboardLSEcommandRun() subcommands.CommandRun {
 	c.Flags.StringVar(&c.name, "name", "", "The name of the devboard machine to update.")
 	c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma separated pools append to the devboard."+cmdhelp.ClearFieldHelpText)
 	c.Flags.Var(utils.CSVString(&c.removePools), "removePools", "comma separated pools to remove.")
+
+	// Devboard fields
+	c.Flags.StringVar(&c.gscSerial, "gsc-serial", "", "serial number for the GSC.")
+	c.Flags.StringVar(&c.debuggerSerial, "debugger-serial", "", "serial number for the debugger.")
 	return c
 }
 
@@ -52,6 +56,9 @@ type updateDevboardLSE struct {
 	name        string
 	pools       []string
 	removePools []string
+
+	gscSerial      string
+	debuggerSerial string
 }
 
 func (c *updateDevboardLSE) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -95,15 +102,13 @@ func (c *updateDevboardLSE) innerRun(a subcommands.Application, args []string, e
 	if err := utils.IsDevboard(lse); err != nil {
 		return err
 	}
-	c.parseArgs(lse)
+	fieldMaskMapping := c.parseArgs(lse)
 
 	res, err := ic.UpdateMachineLSE(ctx, &ufsAPI.UpdateMachineLSERequest{
 		MachineLSE: lse,
-		UpdateMask: utils.GetUpdateMask(&c.Flags, map[string]string{
-			"pools":       ufsUtil.DevboardPoolsPath,
-			"removePools": ufsUtil.DevboardPoolsRemovePath,
-		}),
+		UpdateMask: utils.GetUpdateMask(&c.Flags, fieldMaskMapping),
 	})
+
 	if err != nil {
 		return err
 	}
@@ -114,19 +119,35 @@ func (c *updateDevboardLSE) innerRun(a subcommands.Application, args []string, e
 	return nil
 }
 
-func (c *updateDevboardLSE) parseArgs(lse *ufspb.MachineLSE) {
+// parseArgs populates lse with fields specified on the cmline and returns a map of field names to update masks.
+func (c *updateDevboardLSE) parseArgs(lse *ufspb.MachineLSE) map[string]string {
 	devboard := &chromeosLab.Devboard{}
-	if ufsUtil.ContainsAnyStrings(c.pools, utils.ClearFieldValue) {
-		devboard.Pools = nil
-	} else {
-		devboard.Pools = c.pools
+	mapping := make(map[string]string)
+
+	if c.pools != nil {
+		mapping["pools"] = ufsUtil.DevboardPoolsPath
+		if ufsUtil.ContainsAnyStrings(c.pools, utils.ClearFieldValue) {
+			devboard.Pools = nil
+		} else {
+			devboard.Pools = c.pools
+		}
 	}
 	if c.removePools != nil {
+		mapping["removePools"] = ufsUtil.DevboardPoolsRemovePath
 		devboard.Pools = c.removePools
+	}
+	if c.gscSerial != "" {
+		mapping["gsc-serial"] = ufsUtil.DevboardGscPath
+		devboard.Gsc = c.gscSerial
+	}
+	if c.debuggerSerial != "" {
+		mapping["debugger-serial"] = ufsUtil.DevboardDebuggerPath
+		devboard.Debugger = c.debuggerSerial
 	}
 	lse.GetChromeosMachineLse().GetDeviceLse().Device = &ufspb.ChromeOSDeviceLSE_Devboard{
 		Devboard: devboard,
 	}
+	return mapping
 }
 
 func (c *updateDevboardLSE) validateArgs() error {
