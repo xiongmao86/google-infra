@@ -86,6 +86,24 @@
       "parentUuid": "c92ca348_e715eac0",
       "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2d3b59_2532b27f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-08T03:04:22Z",
+      "side": 1,
+      "message": "sorry just saw the chat and after that proposal is to create \n- StartLabstationContainer\n- StopLabstationContainer\n\nAlso both StopServod and StopLabstationContainer should stop containers with or without Servod on it. so the logic the same.",
+      "parentUuid": "a0af2421_d71c1941",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
