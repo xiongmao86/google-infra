@@ -35,6 +35,7 @@ func Application(ctxFuncs ...func(context.Context) context.Context) *cli.Applica
 			commands.PingBigQueryCommand,
 			commands.PingDeviceManagerCommand,
 			commands.PingUFSCommand,
+			commands.PingSwarmingCommand,
 			commands.ListDevicesCommand,
 			commands.GetDeviceCommand,
 			commands.E2ECommand,
