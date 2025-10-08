@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest adding a review from the recovery directory\u0027s [OWNERS](http://cs/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/recovery/OWNERS) file for Code-Owners review.",
       "revId": "1cf8e145871bd9625c4e715dfabde7d7da6935e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd1827d_3ed081ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-10-08T03:30:56Z",
+      "side": 1,
+      "message": "Sure, let me add Otabek as the reviewer.",
+      "parentUuid": "e1faca6d_39507bd5",
+      "revId": "1cf8e145871bd9625c4e715dfabde7d7da6935e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
