@@ -32,10 +32,12 @@ import (
 	"go.chromium.org/infra/fleetconsole/cmd/fleetconsoleserver/flags"
 	"go.chromium.org/infra/fleetconsole/internal/consoleserver"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
+	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 )
 
 func Options() *server.Options {
@@ -63,6 +65,7 @@ var ACLMap rpcacl.Map = map[string]string{
 	"/fleetconsole.FleetConsole/PingBigQuery":      "googlers",
 	"/fleetconsole.FleetConsole/PingDeviceManager": "googlers",
 	"/fleetconsole.FleetConsole/PingUfs":           "googlers",
+	"/fleetconsole.FleetConsole/PingSwarming":      "googlers",
 
 	"/fleetconsole.FleetConsole/CountDevices":        "googlers",
 	"/fleetconsole.FleetConsole/ExportDevicesToCSV":  "googlers",
@@ -100,6 +103,7 @@ func ServerMain(srv *server.Server) error {
 	consoleserver.InstallServices(consoleFrontend, srv)
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
 	consoleserver.SetUFSClient(consoleFrontend, GetUfsClient)
+	consoleserver.SetSwarmingClient(consoleFrontend, GetSwarmingClient)
 
 	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
 	if err != nil {
@@ -278,6 +282,26 @@ func GetInventoryNamespace(ctx context.Context) (string, error) {
 func GetCIPDVersion(ctx context.Context) (buildbucket.CIPDVersion, error) {
 	logging.Infof(ctx, "parsing CIPD version from flag: %s", *flags.CIPDVersion)
 	return buildbucket.CIPDVersion(*flags.CIPDVersion), nil
+}
+
+func GetSwarmingClient(ctx context.Context, isProd bool) (swarmingclient.Client, error) {
+	swarmingAddr := swarmingclient.SwarmingDevURL
+	if isProd {
+		swarmingAddr = swarmingclient.SwarmingProdURL
+	}
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get RPC transport for swarming client").Err()
+	}
+	prpcClient := &prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: swarmingAddr,
+		Options: &prpc.Options{
+			Insecure:  false,
+			UserAgent: "fleet-console",
+		},
+	}
+	return swarminggrpcpb.NewBotsClient(prpcClient), nil
 }
 
 func handleErrors(ctx context.Context, fullMethod string, handler func(ctx context.Context) error) error {

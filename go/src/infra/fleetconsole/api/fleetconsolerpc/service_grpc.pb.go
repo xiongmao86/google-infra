@@ -27,6 +27,7 @@ const (
 	FleetConsole_PingBigQuery_FullMethodName                               = "/fleetconsole.FleetConsole/PingBigQuery"
 	FleetConsole_PingDeviceManager_FullMethodName                          = "/fleetconsole.FleetConsole/PingDeviceManager"
 	FleetConsole_PingUfs_FullMethodName                                    = "/fleetconsole.FleetConsole/PingUfs"
+	FleetConsole_PingSwarming_FullMethodName                               = "/fleetconsole.FleetConsole/PingSwarming"
 	FleetConsole_ListDevices_FullMethodName                                = "/fleetconsole.FleetConsole/ListDevices"
 	FleetConsole_GetDeviceDimensions_FullMethodName                        = "/fleetconsole.FleetConsole/GetDeviceDimensions"
 	FleetConsole_CountDevices_FullMethodName                               = "/fleetconsole.FleetConsole/CountDevices"
@@ -62,6 +63,9 @@ type FleetConsoleClient interface {
 	// PingUfs attempts to contact UFS through Fleet Console. Useful for
 	// debugging.
 	PingUfs(ctx context.Context, in *PingUfsRequest, opts ...grpc.CallOption) (*PingUfsResponse, error)
+	// PingSwarming attempts to contact the swarming service through Fleet
+	// Console. Useful for debugging.
+	PingSwarming(ctx context.Context, in *PingSwarmingRequest, opts ...grpc.CallOption) (*PingSwarmingResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...grpc.CallOption) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
@@ -140,6 +144,16 @@ func (c *fleetConsoleClient) PingUfs(ctx context.Context, in *PingUfsRequest, op
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PingUfsResponse)
 	err := c.cc.Invoke(ctx, FleetConsole_PingUfs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *fleetConsoleClient) PingSwarming(ctx context.Context, in *PingSwarmingRequest, opts ...grpc.CallOption) (*PingSwarmingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PingSwarmingResponse)
+	err := c.cc.Invoke(ctx, FleetConsole_PingSwarming_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -332,6 +346,9 @@ type FleetConsoleServer interface {
 	// PingUfs attempts to contact UFS through Fleet Console. Useful for
 	// debugging.
 	PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error)
+	// PingSwarming attempts to contact the swarming service through Fleet
+	// Console. Useful for debugging.
+	PingSwarming(context.Context, *PingSwarmingRequest) (*PingSwarmingResponse, error)
 	// ListDevices managed by Device Manager.
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
 	// GetDeviceDimensions provides overview of devices dimensions and their
@@ -387,6 +404,9 @@ func (UnimplementedFleetConsoleServer) PingDeviceManager(context.Context, *PingD
 }
 func (UnimplementedFleetConsoleServer) PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PingUfs not implemented")
+}
+func (UnimplementedFleetConsoleServer) PingSwarming(context.Context, *PingSwarmingRequest) (*PingSwarmingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PingSwarming not implemented")
 }
 func (UnimplementedFleetConsoleServer) ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListDevices not implemented")
@@ -528,6 +548,24 @@ func _FleetConsole_PingUfs_Handler(srv interface{}, ctx context.Context, dec fun
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(FleetConsoleServer).PingUfs(ctx, req.(*PingUfsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FleetConsole_PingSwarming_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingSwarmingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FleetConsoleServer).PingSwarming(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FleetConsole_PingSwarming_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FleetConsoleServer).PingSwarming(ctx, req.(*PingSwarmingRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -860,6 +898,10 @@ var FleetConsole_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PingUfs",
 			Handler:    _FleetConsole_PingUfs_Handler,
+		},
+		{
+			MethodName: "PingSwarming",
+			Handler:    _FleetConsole_PingSwarming_Handler,
 		},
 		{
 			MethodName: "ListDevices",
