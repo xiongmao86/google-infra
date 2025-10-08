@@ -352,3 +352,30 @@ To resolve this, run the following command to set up your credentials:
 ```sh
 luci-auth login -scopes "https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/userinfo.email"
 ```
+
+## Authentication
+
+To ensure that the Fleet Console server uses the correct service accounts
+(`service@fleet-console-dev.iam.gserviceaccount.com` and
+`service@fleet-console-prod.iam.gserviceaccount.com`), it is important to use
+`auth.AsSelf` when creating authenticated clients. This will ensure that the
+server uses its own service account credentials to make authenticated calls to
+other services.
+
+Here is an example of how to create an authenticated HTTP client using
+`auth.AsSelf`:
+
+```go
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+	}
+	prpcClient := &prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: host,
+		Options: &prpc.Options{
+			Insecure:  false,
+			UserAgent: "fleet-console",
+		},
+	}
+```
