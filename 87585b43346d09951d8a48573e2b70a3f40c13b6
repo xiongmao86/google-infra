@@ -104,6 +104,24 @@
       "parentUuid": "a0af2421_d71c1941",
       "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e006f5fc_2f91b95f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-08T16:11:28Z",
+      "side": 1,
+      "message": "Please put proto discussion in this CL instead.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/config/+/7017499\n\nThanks",
+      "parentUuid": "3f2d3b59_2532b27f",
+      "revId": "87585b43346d09951d8a48573e2b70a3f40c13b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
