@@ -38,12 +38,23 @@ func NewSetupUSBState(params *CrossOverParameters) commonutils.ServiceState {
 
 func (s SetupUSBState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
 	log.Println("Executing " + s.Name())
-	provisionOSImagePath := s.getProvisionOSImagePath(ctx, log)
-	// TODO: Instead of passing cache server url, we should pass gs path and cros-servod should build cache url from it.
-	provisionImgCacheServerPath := fmt.Sprintf("http://%s:%v/download/%s", s.params.Dut.GetCacheServer().GetAddress().GetAddress(), s.params.Dut.GetCacheServer().GetAddress().GetPort(), provisionOSImagePath[5:])
-	// TODO: Move these two calls to servod into cros-servod as a composite API SetupUSBKey.
-	// TODO: Deprecate primitive callServod and Exec API.
-	if err := callServodRetry(ctx, log, "download_image_to_usb_dev", provisionImgCacheServerPath, s.params); err != nil {
+	provisionOSImagePaths := s.getProvisionOSImagePaths(ctx, log)
+	var err error
+	success := false
+	for _, provisionOSImagePath := range provisionOSImagePaths {
+		log.Printf("Attempting to download provision OS image from %s", provisionOSImagePath)
+		// TODO: Instead of passing cache server url, we should pass gs path and cros-servod should build cache url from it.
+		provisionImgCacheServerPath := fmt.Sprintf("http://%s:%v/download/%s", s.params.Dut.GetCacheServer().GetAddress().GetAddress(), s.params.Dut.GetCacheServer().GetAddress().GetPort(), provisionOSImagePath[5:])
+		// TODO: Move these two calls to servod into cros-servod as a composite API SetupUSBKey.
+		// TODO: Deprecate primitive callServod and Exec API.
+		if err = callServodRetry(ctx, log, "download_image_to_usb_dev", provisionImgCacheServerPath, s.params); err == nil {
+			success = true
+			log.Printf("Successfully downloaded provision OS image from %s", provisionOSImagePath)
+			break
+		}
+		log.Printf("Failed to download image from %s: %v", provisionOSImagePath, err)
+	}
+	if !success {
 		return commonutils.WrapStringInAny("INFRA: unable to download image to usb"), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
 	}
 	if err := callServodRetry(ctx, log, "image_usbkey_mux", "dut_sees_usbkey", s.params); err != nil {
@@ -54,16 +65,18 @@ func (s SetupUSBState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
-func (s SetupUSBState) getProvisionOSImagePath(ctx context.Context, log *log.Logger) string {
+func (s SetupUSBState) getProvisionOSImagePaths(ctx context.Context, log *log.Logger) []string {
 	board := s.params.Dut.GetChromeos().GetDutModel().GetBuildTarget()
-	// TODO: chromeos-throw-away-bucket/kimjae is a private GCS bucket, we need a new home to
-	// store provision images.
-	imageFileName := fmt.Sprintf("%s-provision-v9.0.0.bin", board)
-	provisionOSImagePath := fmt.Sprintf("gs://chromeos-throw-away-bucket/provision-images/%s", imageFileName)
-	if partnerGCSBucket := s.params.PartnerMetadata.GetPartnerGcsBucket(); partnerGCSBucket != "" {
-		provisionOSImagePath = fmt.Sprintf("gs://%s/provision_images/%s", partnerGCSBucket, imageFileName)
+	// TODO: chromeos-throw-away-bucket/provision-images is a private GCS bucket.
+	bucket := "chromeos-throw-away-bucket"
+	if partnerBucket := s.params.PartnerMetadata.GetPartnerGcsBucket(); partnerBucket != "" {
+		bucket = partnerBucket
 	}
-	return provisionOSImagePath
+	return []string{
+		// Return images in precedence order, since there will be products/boards that don't have support or builds yet.
+		fmt.Sprintf("gs://%s/provision-images/%s-provision-v10.0.0.bin", bucket, board),
+		fmt.Sprintf("gs://%s/provision-images/%s-provision-v9.0.0.bin", bucket, board),
+	}
 }
 
 func (s SetupUSBState) Next() commonutils.ServiceState {
