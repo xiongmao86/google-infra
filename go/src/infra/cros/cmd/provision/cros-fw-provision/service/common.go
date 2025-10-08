@@ -408,7 +408,7 @@ func (e *ImageNotFoundError) Is(target error) bool {
 func PickAndExtractMainImage(ctx context.Context, dut api.DutServiceClient, imageMetadata ImageArchiveMetadata, gsPath string, fws *FirmwareService) (string, error) {
 	// Short circuit if we already downloaded the image
 	destPath := fmt.Sprintf("%s/bios.bin", imageMetadata.ArchiveDir)
-	_, _, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-f", Escape(destPath)}, nil)
+	_, _, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-s", Escape(destPath)}, nil)
 	if err == nil {
 		log.Printf("File already downloaded: %s", destPath)
 		return destPath, nil
@@ -455,7 +455,7 @@ func PickAndExtractMainImage(ctx context.Context, dut api.DutServiceClient, imag
 func PickAndExtractECImage(ctx context.Context, dut api.DutServiceClient, imageMetadata ImageArchiveMetadata, gsPath string, fws *FirmwareService) (string, error) {
 	// Short circuit if we already downloaded the image
 	destPath := fmt.Sprintf("%s/ec.bin", imageMetadata.ArchiveDir)
-	_, _, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-f", Escape(destPath)}, nil)
+	_, _, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-s", Escape(destPath)}, nil)
 	if err == nil {
 		log.Printf("File already downloaded: %s", destPath)
 		return destPath, nil
