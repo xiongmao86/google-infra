@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de339624_9ccaf1bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-10-08T19:33:17Z",
+      "side": 1,
+      "message": "Adding Aziz/Chris as reviewers since it looks like Julio is OOO until mid next week.",
+      "revId": "f899efdcbf185cc4c82ace4682ce40c2613f92ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
