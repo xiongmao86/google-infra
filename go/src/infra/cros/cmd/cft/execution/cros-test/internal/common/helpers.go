@@ -146,6 +146,30 @@ func BuildIDFomSuites(suites []*api.TestSuite) (string, error) {
 	return "", fmt.Errorf("no build_id present in suite metadata")
 }
 
+// Fetches the build target from TestSuite request.
+func BuildTargetFromSuites(suites []*api.TestSuite) (string, error) {
+	for _, suite := range suites {
+		for _, arg := range suite.GetExecutionMetadata().GetArgs() {
+			if arg.GetFlag() == "build_target" {
+				return arg.GetValue(), nil
+			}
+		}
+	}
+	return "", fmt.Errorf("no build_target present in suite metadata")
+}
+
+// Fetches the build branch from TestSuite request.
+func ExtraBuildTargetFromSuites(suites []*api.TestSuite) (string, error) {
+	for _, suite := range suites {
+		for _, arg := range suite.GetExecutionMetadata().GetArgs() {
+			if arg.GetFlag() == "extra_target" {
+				return arg.GetValue(), nil
+			}
+		}
+	}
+	return "", fmt.Errorf("no extra_target present in suite metadata")
+}
+
 // TranslateMoblyResults translate a mobly test result yaml output
 // to test results.
 func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, moduleName string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {

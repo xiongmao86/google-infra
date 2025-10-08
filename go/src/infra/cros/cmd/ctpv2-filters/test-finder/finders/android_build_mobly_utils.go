@@ -47,7 +47,7 @@ func GetAndroidBuildMoblySourceData(ctx context.Context, log *log.Logger, gcsBas
 	}
 
 	// Can just deserialize .json directly.
-	metadata := []*api.TestCaseMetadata{}
+	var metadata []*api.TestCaseMetadata
 	for _, bytes := range data {
 		req := &api.TestCaseMetadataList{}
 		if err := protojson.Unmarshal(bytes, req); err != nil {
@@ -96,12 +96,13 @@ func PathOrLatest(ctx context.Context, gcsBasePath string, object string, client
 	return string(data[0]), false, nil
 }
 
-// GetUniqueMoblyZipArtifacts fetches all artifacts listed in the TestCaseInfo.ExtraInfo.
+// GetUniqueMoblyZipArtifactsWithRequiredFolders fetches all artifacts listed in the TestCaseInfo.ExtraInfo.
 //
 // AOSP Mobly tests can contain additional data required by the executable so
 // we need to download the entire .zip file rather than a single exec.
-func GetUniqueMoblyZipArtifacts(mdList []*api.TestCaseMetadata) ([]string, error) {
-	artifacts := make(map[string]bool)
+func GetUniqueMoblyZipArtifactsWithRequiredFolders(mdList []*api.TestCaseMetadata) (map[string]map[string]struct{}, error) {
+	artifacts := make(map[string]map[string]struct{})
+
 	for _, md := range mdList {
 		if md.TestCaseInfo == nil || len(md.TestCaseInfo.ExtraInfo) == 0 {
 			continue
@@ -118,49 +119,29 @@ func GetUniqueMoblyZipArtifacts(mdList []*api.TestCaseMetadata) ([]string, error
 			continue
 		}
 
-		artifacts[artifact] = true
+		if _, ok := artifacts[artifactName]; !ok {
+			artifacts[artifactName] = make(map[string]struct{})
+		}
+		configFile, ok := md.TestCaseInfo.ExtraInfo["config_file"]
+		if !ok {
+			continue
+		}
+		entryPoint, err := getEntryPointFromConfigFile(configFile)
+		if err != nil {
+			return nil, fmt.Errorf("failed to get entry point from config file %q: %w", configFile, err)
+		}
+		artifacts[artifactName][entryPoint] = struct{}{}
 	}
-
-	uniqueZipFiles := make([]string, 0, len(artifacts))
-	for parfile := range artifacts {
-		uniqueZipFiles = append(uniqueZipFiles, parfile)
-	}
-	return uniqueZipFiles, nil
+	return artifacts, nil
 }
 
 // FetchAndInstallZipArtifacts fetches test artifacts from the GS Bucket and installs them locally.
-func FetchAndInstallZipArtifacts(ctx context.Context, logger *log.Logger, gcsBasePath, dir string, artifacts []string) error {
-	client, err := storage.NewClient(ctx)
+func FetchAndInstallZipArtifacts(ctx context.Context, logger *log.Logger, buildId, buildTarget string, artifacts map[string]map[string]struct{}) error {
+	artifactDownloader, err := androidapi.NewArtifactsDownloader(ctx)
 	if err != nil {
-		return fmt.Errorf("storage.NewClient: %w", err)
+		return fmt.Errorf("failed to create artifacts downloader: %w", err)
 	}
-	defer client.Close()
+	defer artifactDownloader.Close()
 
-	tempDir, err := ioutil.TempDir(os.TempDir(), "artifacts")
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer os.RemoveAll(tempDir)
-
-	bucketName, pf, err := finder.ExtractBucketAndPrefixFromPath(gcsBasePath)
-	if err != nil {
-		return err
-	}
-
-	bucket := client.Bucket(bucketName)
-	if err := common.PullFilesFromGcsDirLocal(ctx, logger, bucket, filepath.Join(pf, dir), tempDir, artifacts); err != nil {
-		return err
-	}
-
-	for _, artifact := range artifacts {
-		path := filepath.Join(tempDir, artifact)
-		files, err := common.UnzipFile(path, moblyInstallDir)
-		if err != nil {
-			return err
-		}
-		for _, file := range files {
-			logger.Printf("From %q unpacked %q", artifact, file)
-		}
-	}
-	return nil
+	return artifactDownloader.DownloadArtifacts(buildId, buildTarget, "", artifacts, moblyInstallDir)
 }
