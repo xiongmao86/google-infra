@@ -7,11 +7,11 @@ package swarmingclient
 
 import (
 	"context"
-	"net/http"
 
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	"go.chromium.org/luci/server/auth"
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 	swarminggrpcpb "go.chromium.org/luci/swarming/proto/api_v2/grpcpb"
 )
@@ -27,13 +27,17 @@ const (
 type Client = swarminggrpcpb.BotsClient
 
 // NewClient returns a new swarming client.
-func NewClient(ctx context.Context, host string) (Client, error) {
-	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+func NewClient(ctx context.Context, host string, authFlags *authcli.Flags) (Client, error) {
+	authOpts, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+		return nil, err
+	}
+	httpClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
+	if err != nil {
+		return nil, err
 	}
 	prpcClient := &prpc.Client{
-		C:    &http.Client{Transport: t},
+		C:    httpClient,
 		Host: host,
 		Options: &prpc.Options{
 			Insecure:  false,
