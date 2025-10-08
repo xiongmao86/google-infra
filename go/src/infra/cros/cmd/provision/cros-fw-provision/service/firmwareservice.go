@@ -22,6 +22,7 @@ import (
 
 	conf "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
+	"go.chromium.org/chromiumos/config/go/test/api/bols"
 	"go.chromium.org/chromiumos/config/go/test/api/lsnexus"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
@@ -212,16 +213,68 @@ func (fws *FirmwareService) GetBoard() string {
 // WaitForReconnect attempts to ssh to the DUT until it connects, up to 6.6m
 func (fws *FirmwareService) WaitForReconnect(ctx context.Context) error {
 	// Attempts to run `true` on the DUT over SSH until |reconnectRetries| attempts.
-	const reconnectRetries = 20
+	const reconnectRetries = 10
 	const reconnectAttemptWait = 10 * time.Second
 	const reconnectFailPause = 10 * time.Second
 	var connectErr error
-	for range reconnectRetries {
+
+	if fws.LSNexusClient != nil {
+		_, err := fws.LSNexusClient.StartServod(ctx, &lsnexus.StartServodRequest{
+			ReuseExisting: true,
+		})
+		if err != nil {
+			log.Printf("Failed to start servod: %v", err)
+		}
+	}
+
+	for retry := range reconnectRetries {
 		reconnectCtx, reconnCancel := context.WithTimeout(ctx, reconnectAttemptWait)
 		defer reconnCancel()
 		_, connectErr = fws.connection.RunCmd(reconnectCtx, "true", nil)
 		if connectErr == nil {
 			return nil
+		}
+		if fws.LSNexusClient != nil {
+			if retry == 3 {
+				log.Printf("Reset ethernet")
+				_, err := fws.LSNexusClient.CallServod(ctx, &lsnexus.CallServodRequest{
+					Method:  lsnexus.CallServodRequest_SET,
+					Control: "dut_eth_pwr_en",
+					Args:    []*bols.ServodValue{{Value: &bols.ServodValue_StringValue{StringValue: "off"}}},
+				})
+				if err != nil {
+					log.Printf("Failed to disable ethernet: %v", err)
+				}
+				_, err = fws.LSNexusClient.CallServod(ctx, &lsnexus.CallServodRequest{
+					Method:  lsnexus.CallServodRequest_SET,
+					Control: "dut_eth_pwr_en",
+					Args:    []*bols.ServodValue{{Value: &bols.ServodValue_StringValue{StringValue: "on"}}},
+				})
+				if err != nil {
+					log.Printf("Failed to enable ethernet: %v", err)
+				}
+			}
+			if retry == 7 {
+				log.Printf("Reset servo USB-C port")
+				_, err := fws.LSNexusClient.CallServod(ctx, &lsnexus.CallServodRequest{
+					Method:  lsnexus.CallServodRequest_SET,
+					Control: "servo_uart_cmd",
+					Args:    []*bols.ServodValue{{Value: &bols.ServodValue_StringValue{StringValue: "cc off"}}},
+				})
+				if err != nil {
+					log.Printf("Failed to disconnect USB-C port: %v", err)
+				}
+				_, err = fws.LSNexusClient.CallServod(ctx, &lsnexus.CallServodRequest{
+					Method:  lsnexus.CallServodRequest_SET,
+					Control: "servo_pd_role",
+					Args:    []*bols.ServodValue{{Value: &bols.ServodValue_StringValue{StringValue: "src"}}},
+				})
+				if err != nil {
+					log.Printf("Failed to set PD role to src: %v", err)
+				}
+			}
+		} else {
+			log.Printf("LSNexus missing, skipping ethernet reset")
 		}
 		time.Sleep(reconnectFailPause)
 	}
