@@ -54,15 +54,15 @@ func (s *UpdateAVBMetadataState) Execute(ctx context.Context, log *log.Logger) (
 
 // updateVBMeta writes a new vbmeta.img onto the DUT.
 func (s *UpdateAVBMetadataState) updateVBMeta(ctx context.Context, log *log.Logger) error {
-	kernelSubkeyFile, err := writeKernelSubkeyFile()
+	kernelSubkeyFile, err := s.writeKernelSubkeyFile()
 	if err != nil {
 		return fmt.Errorf("writing kernel subkey file: %w", err)
 	}
 	defer os.Remove(kernelSubkeyFile.Name())
 
 	latestVBMetaImagePath := s.service.VBMetaImgPath
-	tmpVBMetaImagesDir, err := os.MkdirTemp("", "tmp-vbmeta-images-*")
-	if err != nil {
+	tmpVBMetaImagesDir := filepath.Join(s.service.TempDir, "tmp-vbmeta-images")
+	if err := os.Mkdir(tmpVBMetaImagesDir, 0755); err != nil {
 		return err
 	}
 
@@ -121,8 +121,8 @@ func (s *UpdateAVBMetadataState) Retry() bool {
 // direct to embed the entire resource dir so that we can access the original
 // resource's path. However, embed.FS doesn't give a way to access the embedded
 // files' paths. It's just a filesystem-like way to access embedded contents.)
-func writeKernelSubkeyFile() (*os.File, error) {
-	f, err := os.CreateTemp("", "kernel_subkey-*.pem")
+func (s *UpdateAVBMetadataState) writeKernelSubkeyFile() (*os.File, error) {
+	f, err := os.CreateTemp(s.service.TempDir, "kernel_subkey-*.pem")
 	if err != nil {
 		return nil, fmt.Errorf("creating tempfile for kernel subkey: %w", err)
 	}
