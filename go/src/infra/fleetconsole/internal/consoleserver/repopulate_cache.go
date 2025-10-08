@@ -31,6 +31,8 @@ import (
 const maxQueryParametersCount = 65535
 const parametersPerDevice = 8
 
+var ufsNamespaces = []string{"os", "os-partner"}
+
 // Metrics
 var (
 	upsertedDevicesN      int64 = 0
@@ -90,53 +92,84 @@ func publishMetrics(ctx context.Context, project string) {
 	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "ufs_devices_processed")
 }
 
+func getDeviceManagerStates(ctx context.Context, client *devicemanagerclient.Client) (map[string]api.DeviceState, error) {
+	states := make(map[string]api.DeviceState)
+	devices, err := devicemanagerclient.GetAllDmDevices(ctx, client)
+	if err != nil {
+		return nil, err
+	}
+	deviceManagerDevicesN = int64(len(devices))
+	for _, d := range devices {
+		states[d.Id] = d.State
+	}
+	return states, nil
+}
+
+// processUfsDevices iterates over UFS devices and merges the data from UFS
+// with Device Manager data
+func processUfsDevices(ctx context.Context, devicesUfs []*ufsmodel.DeviceLabels, states map[string]api.DeviceState, devices map[string]*chromeosdevicedb.DeviceDAO) {
+	for _, d := range devicesUfs {
+		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
+		current := chromeosdevicedb.FromUfsDevice(d, state)
+		if old, ok := devices[current.Id]; ok {
+			logging.Warningf(ctx, "Duplicate device detected while getting the data from the UFS, Id: %s\n", current.Id)
+			for k, v := range current.DeviceSpec.Labels {
+				old.DeviceSpec.Labels[k] = v
+			}
+		} else {
+			devices[current.Id] = current
+		}
+	}
+}
+
+func getUfsDevices(ctx context.Context, ufsClient ufsclient.Client, states map[string]api.DeviceState) ([]*chromeosdevicedb.DeviceDAO, error) {
+	var ufsErr error
+	devices := make(map[string]*chromeosdevicedb.DeviceDAO)
+
+	for _, namespace := range ufsNamespaces {
+		devicesUfs, err := ufsclient.GetAllUfsDevicesByNamespace(ctx, ufsClient, namespace)
+		if err != nil {
+			// Log and store the first error encountered.
+			if ufsErr == nil {
+				ufsErr = fmt.Errorf("failed on namespace %s: %w", namespace, err)
+			}
+		}
+		logging.Infof(ctx, "Found %d devices in namespace %s", len(devicesUfs), namespace)
+		processUfsDevices(ctx, devicesUfs, states, devices)
+	}
+
+	if ufsErr != nil {
+		return nil, ufsErr
+	}
+
+	allDevices := slices.Collect(maps.Values(devices))
+	ufsDevicesN = int64(len(allDevices))
+	return allDevices, nil
+}
+
 func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client) ([]*chromeosdevicedb.DeviceDAO, error) {
 	var wg sync.WaitGroup
 
-	wg.Add(1)
-	states := make(map[string]api.DeviceState)
+	var states map[string]api.DeviceState
 	var dmErr error
-	go func() {
-		devices, errInner := devicemanagerclient.GetAllDmDevices(ctx, deviceManagerClient)
-		if errInner != nil {
-			dmErr = errInner
-			return
-		}
-		deviceManagerDevicesN = int64(len(devices))
-
-		for _, d := range devices {
-			states[d.Id] = d.State
-		}
-		wg.Done()
-	}()
-
 	wg.Add(1)
-	var devicesUfs []*ufsmodel.DeviceLabels
-	var ufsErr error
 	go func() {
-		devicesUfs, ufsErr = ufsclient.GetAllUfsDevices(ctx, ufsClient)
-		ufsDevicesN = int64(len(devicesUfs))
+		states, dmErr = getDeviceManagerStates(ctx, deviceManagerClient)
 		wg.Done()
 	}()
+
 	wg.Wait()
 
-	if dmErr != nil || ufsErr != nil {
-		return nil, fmt.Errorf("Got an error while fetching data, dmErr = %w, ufsErr = %w", dmErr, ufsErr)
+	if dmErr != nil {
+		return nil, fmt.Errorf("failed to get device data: dmErr=%w", dmErr)
 	}
 
-	devices := make(map[string]*chromeosdevicedb.DeviceDAO, len(devicesUfs))
-	for _, d := range devicesUfs {
-		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
-
-		current := chromeosdevicedb.FromUfsDevice(d, state)
-		if _, ok := devices[current.Id]; ok {
-			logging.Warningf(ctx, "Duplicate device detected while getting the data from the UFS, Id: %s\n", current.Id)
-		}
-
-		devices[current.Id] = current
+	allDevices, err := getUfsDevices(ctx, ufsClient, states)
+	if err != nil {
+		return nil, err
 	}
 
-	return slices.Collect(maps.Values(devices)), nil
+	return allDevices, nil
 }
 
 func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) {
@@ -161,21 +194,23 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosd
 			realm=EXCLUDED.realm
 		`
 
-	for devicesChunk := range slices.Chunk(devices, maxQueryParametersCount/parametersPerDevice) {
+	for i, devicesChunk := range slices.Collect(slices.Chunk(devices, maxQueryParametersCount/parametersPerDevice)) {
+		logging.Infof(ctx, "Processing chunk %d with %d devices", i, len(devicesChunk))
 		args := utils.FlatMap(devicesChunk, func(d *chromeosdevicedb.DeviceDAO) []any { return d.AsDBArguments() })
 
 		result, err := dbConnection.ExecContext(ctx,
 			fmt.Sprintf(q, queryutils.ValuesString(len(args), parametersPerDevice)),
 			args...)
 		if err != nil {
-			logging.Errorf(ctx, "Failed to write device %v\n", err)
+			logging.Errorf(ctx, "Failed to write device chunk %d: %v", i, err)
 			continue
 		}
 		rowsAffected, err := result.RowsAffected()
 		if err != nil {
-			logging.Warningf(ctx, "Failed to write device %v\n", err)
+			logging.Warningf(ctx, "Failed to get rows affected for chunk %d: %v", i, err)
 			continue
 		}
+		logging.Infof(ctx, "Chunk %d affected %d rows", i, rowsAffected)
 		upsertedDevicesN += rowsAffected
 	}
 }
