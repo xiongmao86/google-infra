@@ -12,6 +12,17 @@ queue:
   retry_parameters:
     task_retry_limit: 5
 
+# Processing full repository coverage data is handled by a separate queue to
+# avoid starving processing for CQ builds, which are latency-sensitive.
+- name: code-coverage-process-data-ci
+  rate: 20/s
+  # CI fuzz coverage builds might emit hundreds of directories to process, so
+  # use enough concurrency to ensure the queue will eventually drain.
+  max_concurrent_requests: 20
+  target: code-coverage-backend
+  retry_parameters:
+    task_retry_limit: 5
+
 - name: code-coverage-fetch-source-file
   rate: 5/s
   max_concurrent_requests: 5

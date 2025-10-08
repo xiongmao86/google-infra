@@ -36,6 +36,8 @@ handler_mappings = [
      fetch_source_file.FetchSourceFile().Handle, ['POST']),
     ('/coverage/task/process-data/build/<build_id>', 'ProcessCodeCoverageData',
      process_coverage.ProcessCodeCoverageData().Handle, ['GET', 'POST']),
+    ('/coverage/task/process-data/ci-build', 'ProcessFullRepositoryData',
+     process_coverage.ProcessFullRepositoryData().Handle, ['POST']),
     ('/coverage/cron/files-absolute-coverage',
      'ExportFilesAbsoluteCoverageMetricsCron',
      export_absolute_coverage.ExportFilesAbsoluteCoverageMetricsCron().Handle,
