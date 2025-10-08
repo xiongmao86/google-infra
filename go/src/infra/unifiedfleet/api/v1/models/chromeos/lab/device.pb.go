@@ -553,7 +553,7 @@ func (x *Labstation) GetHive() string {
 	return ""
 }
 
-// Next Tag: 6
+// Next Tag: 7
 type Devboard struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Deprecated: Marked as deprecated in go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto.
@@ -562,8 +562,11 @@ type Devboard struct {
 	// USB serial number of debugger (for ex. hyperdebug) attached to the shield.
 	Debugger string `protobuf:"bytes,3,opt,name=debugger,proto3" json:"debugger,omitempty"`
 	// GSC serial of the chip in the shield board.
-	Gsc           string                `protobuf:"bytes,4,opt,name=gsc,proto3" json:"gsc,omitempty"`
-	DevboardType  Devboard_DevboardType `protobuf:"varint,5,opt,name=devboard_type,json=devboardType,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.Devboard_DevboardType" json:"devboard_type,omitempty"`
+	Gsc          string                `protobuf:"bytes,4,opt,name=gsc,proto3" json:"gsc,omitempty"`
+	DevboardType Devboard_DevboardType `protobuf:"varint,5,opt,name=devboard_type,json=devboardType,proto3,enum=unifiedfleet.api.v1.models.chromeos.lab.Devboard_DevboardType" json:"devboard_type,omitempty"`
+	// Provide DUT/drone affinity
+	// Example: satlab-abc123
+	Hive          string `protobuf:"bytes,6,opt,name=hive,proto3" json:"hive,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -634,6 +637,13 @@ func (x *Devboard) GetDevboardType() Devboard_DevboardType {
 	return Devboard_DEVBOARD_TYPE_H1
 }
 
+func (x *Devboard) GetHive() string {
+	if x != nil {
+		return x.Hive
+	}
+	return ""
+}
+
 var File_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto protoreflect.FileDescriptor
 
 const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_proto_rawDesc = "" +
@@ -689,13 +699,14 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_chromeos_lab_device_
 	"\x06servos\x18\x02 \x03(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoR\x06servos\x12@\n" +
 	"\x03rpm\x18\x03 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.OSRPMR\x03rpm\x12\x14\n" +
 	"\x05pools\x18\x04 \x03(\tR\x05pools\x12\x12\n" +
-	"\x04hive\x18\x05 \x01(\tR\x04hive\"\xcf\x02\n" +
+	"\x04hive\x18\x05 \x01(\tR\x04hive\"\xe3\x02\n" +
 	"\bDevboard\x12H\n" +
 	"\x05servo\x18\x01 \x01(\v2..unifiedfleet.api.v1.models.chromeos.lab.ServoB\x02\x18\x01R\x05servo\x12\x14\n" +
 	"\x05pools\x18\x02 \x03(\tR\x05pools\x12\x1a\n" +
 	"\bdebugger\x18\x03 \x01(\tR\bdebugger\x12\x10\n" +
 	"\x03gsc\x18\x04 \x01(\tR\x03gsc\x12c\n" +
-	"\rdevboard_type\x18\x05 \x01(\x0e2>.unifiedfleet.api.v1.models.chromeos.lab.Devboard.DevboardTypeR\fdevboardType\"P\n" +
+	"\rdevboard_type\x18\x05 \x01(\x0e2>.unifiedfleet.api.v1.models.chromeos.lab.Devboard.DevboardTypeR\fdevboardType\x12\x12\n" +
+	"\x04hive\x18\x06 \x01(\tR\x04hive\"P\n" +
 	"\fDevboardType\x12\x14\n" +
 	"\x10DEVBOARD_TYPE_H1\x10\x00\x12\x14\n" +
 	"\x10DEVBOARD_TYPE_DT\x10\x01\x12\x14\n" +
