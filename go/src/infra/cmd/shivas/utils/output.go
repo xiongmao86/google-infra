@@ -62,6 +62,7 @@ var (
 	OSMachineTitle             = []string{"Machine Name", "Zone", "Rack", "Barcode", "Hardware ID", "Model", "DeviceType", "MacAddress", "SKU", "Phase", "Build Target", "State", "Realm", "UpdateTime"}
 	AttachedDeviceMachineTitle = []string{"Machine Name", "Serial Number", "Zone", "Rack", "Manufacturer", "DeviceType", "Model", "Build Target", "Revision", "State", "Realm", "UpdateTime"}
 	ServerMachineTitle         = []string{"Machine Name", "Zone", "Rack", "Model", "CpuType", "DriveModel", "State", "Realm", "UpdateTime"}
+	DevboardMachineTitle       = []string{"Machine Name", "Serial Number", "Zone", "Rack", "State", "Realm", "UpdateTime"}
 	MachinelseprototypeTitle   = []string{"Machine Prototype Name", "Occupied Capacity", "PeripheralTypes", "VirtualTypes", "Tags", "UpdateTime"}
 	RacklseprototypeTitle      = []string{"Rack Prototype Name", "PeripheralTypes", "Tags", "UpdateTime"}
 	ChromePlatformTitle        = []string{"Platform Name", "Manufacturer", "Description", "UpdateTime"}
@@ -70,7 +71,7 @@ var (
 	VMTitle                    = []string{"VM Name", "OS Version", "OS Image", "MAC Address", "Zone", "Host", "Vlan", "IP", "State", "DeploymentTicket", "Description", "UpdateTime", "CpuCores", "Memory", "Storage"}
 	RackTitle                  = []string{"Rack Name", "Bbnum", "Zone", "Capacity", "State", "Realm", "UpdateTime"}
 	AttachedDeviceLSETitle     = []string{"Host", "OS Version", "OS Image", "Zone", "Rack", "Machine(s)", "State", "Schedulable", "Associated Hostname", "Associated Host Port", "Description", "UpdateTime"}
-	DevboardLSETitle           = []string{"Machine Name", "Serial Number", "Zone", "Rack", "Manufacturer", "DeviceType", "Model", "Build Target", "State", "Realm", "UpdateTime"} // XXXXXXXXXx
+	DevboardLSETitle           = []string{"Name", "Debugger Serial", "GSC Serial", "Zone", "Rack", "Machine", "State", "Realm", "UpdateTime"}
 	BrowserMachineLSETitle     = []string{"Host", "OS Version", "OS Image", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "Vlan", "IP", "State", "VM capacity", "DeploymentTicket", "Description", "UpdateTime"}
 	AndroidHostLSETitle        = []string{"Host", "OS Version", "OS Image", "Zone", "Rack", "Machine(s)", "Switch", "Switch Port", "Nic", "Vlan", "IP", "State", "DeploymentTicket", "Description", "UpdateTime"}
 	MachineLSEFullTitle        = []string{"Host", "OS Version", "OS Image", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "VM capacity", "Description", "UpdateTime"}
@@ -1045,6 +1046,16 @@ func machineOutputStrs(pm proto.Message) []string {
 			m.GetRealm(),
 			ts,
 		}
+	} else if m.GetDevboard() != nil {
+		return []string{
+			ufsUtil.RemovePrefix(m.GetName()),
+			m.GetSerialNumber(),
+			ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
+			m.GetLocation().GetRack(),
+			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			m.GetRealm(),
+			ts,
+		}
 	}
 	return []string{
 		ufsUtil.RemovePrefix(m.GetName()),
@@ -1573,8 +1584,8 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		} else {
 			fmt.Fprintf(tw, "Servo: None\n")
 		}
-		subrailConfig := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().SubrailConfig
-		if subrailConfig != "" {
+
+		if subrailConfig := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSubrailConfig(); subrailConfig != "" {
 			fmt.Fprintf(tw, "Subrail Config: %+q\n", subrailConfig)
 		} else {
 			fmt.Fprintf(tw, "Subrail Config: None\n")
@@ -1655,6 +1666,34 @@ func PrintDutsShort(res []proto.Message, keysOnly bool) {
 		} else {
 			fmt.Fprintf(tw, "RPM: None\n")
 		}
+	}
+}
+
+// PrintDevboards prints the most commonly used devboard information in a
+// human-readable format along with Machine information.
+func PrintDevboards(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machine) {
+	defer tw.Flush()
+	for _, dut := range duts {
+		if dut.GetChromeosMachineLse().GetDeviceLse().GetDevboard() == nil {
+			continue
+		}
+		m, ok := machineMap[dut.GetName()]
+		if !ok {
+			continue
+		}
+		var ts string
+		if t, err := ptypes.Timestamp(dut.GetUpdateTime()); err == nil {
+			ts = t.Local().Format(timeFormat)
+		}
+		fmt.Fprintf(tw, "\nName:\t%s\n", dut.GetName())
+		fmt.Fprintf(tw, "Inventory Id:\t%s\n", dut.GetMachines()[0])
+		fmt.Fprintf(tw, "Serial number:\t%s\n", m.GetSerialNumber())
+		fmt.Fprintf(tw, "Board type:\t%s\n", dut.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetDevboardType().String())
+		fmt.Fprintf(tw, "Build Target:\t%s\n", m.GetChromeosMachine().GetBuildTarget())
+		fmt.Fprintf(tw, "Debugger Serial:\t%s\n", dut.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetDebugger())
+		fmt.Fprintf(tw, "GSC Serial:\t%s\n", dut.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetGsc())
+		fmt.Fprintf(tw, "State:\t%s\n", ufsUtil.RemoveStatePrefix(m.GetResourceState().String()))
+		fmt.Fprintf(tw, "Last Updated: \t%s\n", ts)
 	}
 }
 
@@ -1775,7 +1814,20 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 			m.GetDescription(),
 			ts,
 		}
+	} else if m.GetChromeosMachineLse().GetDeviceLse().GetDevboard() != nil {
+		return []string{
+			ufsUtil.RemovePrefix(m.GetName()),
+			m.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetDebugger(),
+			m.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetGsc(),
+			ufsUtil.RemoveZonePrefix(m.GetZone()),
+			m.GetRack(),
+			machine,
+			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			m.GetRealm(),
+			ts,
+		}
 	}
+
 	return nil
 }
 

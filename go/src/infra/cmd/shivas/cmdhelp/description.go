@@ -1719,8 +1719,8 @@ Operation will be faster as only name/id will be retrieved from the service.`
 	// SimTypeHelpText help text for attached device battery status filters
 	SimTypeHelpText string = fmt.Sprintf("\nValid type filters [%s]", strings.Join(ufsUtil.ValidAttachedDeviceSimTypeStr(), ", "))
 
-	// DevboardTypeHelpText help text for devboard type filters
-	DevboardTypeHelpText string = fmt.Sprintf("\nValid type filters [%s]", strings.Join(ufsUtil.ValidDevboardTypeStr(), ", "))
+	// ChromeosLabDevboardTypeHelpText help text for devboard type filters
+	ChromeosLabDevboardTypeHelpText string = fmt.Sprintf("\nValid type filters [%s]", strings.Join(ufsUtil.ValidChromeosLabDevboardTypeStr(), ", "))
 
 	// ResourceTypeFilterHelpText help text for resource type filters for list command
 	ResourceTypeFilterHelpText string = fmt.Sprintf("\nValid type filters: [%s]\n", strings.Join(ufsUtil.ValidResourceTypeStr(), ", "))
@@ -2314,7 +2314,7 @@ shivas delete peripheral-alt -dut {DUT name}
 	AddDevboardLSELongDesc string = `Add a devboard LSE.
 
 Examples:
-shivas add devboard-lse -name {name} -asset {asset tag} -servo {servo host}:{servo port} -servo-serial {servo serial} -pools {dut pool}
+shivas add devboard-lse -name {name} -board {board} -asset {asset tag} -debugger-serial {debugger serial} -gsc-serial {gsc serial} -pools {dut pool}
 Adds a devboard LSE to UFS.
 
 For now, only used on Satlab.
