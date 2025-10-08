@@ -14,6 +14,7 @@ from google.appengine.ext import ndb
 from google.protobuf import json_format
 from google.protobuf.field_mask_pb2 import FieldMask
 
+from go.chromium.org.luci.buildbucket.proto import build_pb2
 from go.chromium.org.luci.buildbucket.proto import builds_service_pb2
 from go.chromium.org.luci.buildbucket.proto import common_pb2
 
@@ -50,6 +51,7 @@ _BUILDBUCKET_V2_SEARCH_BUILDS_ENDPOINT = (
 
 # https://github.com/grpc/grpc-go/blob/master/codes/codes.go
 GRPC_OK = '0'
+
 
 def _AddDependencyToManifest(path, url, revision,
                              manifest):  # pragma: no cover.
@@ -202,7 +204,6 @@ def _RetrieveChromeManifest(repo_url, revision,
   return manifest
 
 
-
 def _GetValidatedData(gs_path):  # pragma: no cover.
   """Returns the json data from the given GS path after validation.
 
@@ -349,11 +350,21 @@ def _FetchCoverageBuildsStatus(host, change, patchset):
   return None
 
 
-class ProcessCodeCoverageData(BaseHandler):
+class ProcessFullRepositoryData(BaseHandler):
   PERMISSION_LEVEL = Permission.ADMIN_OR_APP_SELF
 
-  def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
-                                 builder, build_id, mimic_builder_name):
+  def HandlePost(self, **kwargs):
+    payload = self.request.get_json(force=True)
+    build = build_pb2.Build()
+    json_format.ParseDict(payload['build'], build, ignore_unknown_fields=False)
+    build_id, builder = build.id, build.builder
+    commit = build.input.gitiles_commit
+    full_gs_metadata_dir = payload['full_gs_metadata_dir']
+    mimic_builder_name = payload['mimic_builder_name']
+
+    all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
+    data = _GetValidatedData(all_json_gs_path)
+
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
@@ -548,6 +559,10 @@ class ProcessCodeCoverageData(BaseHandler):
         target='code-coverage-backend',
         queue_name='code-coverage-fetch-source-file',
         params=params)
+
+
+class ProcessCodeCoverageData(BaseHandler):
+  PERMISSION_LEVEL = Permission.ADMIN_OR_APP_SELF
 
   def _ProcessCLPatchData(self,
                           mimic_builder,
@@ -1032,14 +1047,24 @@ class ProcessCodeCoverageData(BaseHandler):
           'gitiles commit information is expected to be available either in '
           'input properties or output properties')
 
+      # The properties aren't needed anymore. Clear them so that the serialized
+      # build fits in the queue.
+      build.input.properties.Clear()
+      build.output.properties.Clear()
       for gs_metadata_dir, mimic_builder_name in zip(gs_metadata_dirs,
                                                      mimic_builder_names):
         full_gs_metadata_dir = '/%s/%s' % (gs_bucket, gs_metadata_dir)
-        all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
-        data = _GetValidatedData(all_json_gs_path)
-        self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
-                                        full_gs_metadata_dir, build.builder,
-                                        build_id, mimic_builder_name)
+        payload = {
+            'build': json_format.MessageToDict(build),
+            'full_gs_metadata_dir': full_gs_metadata_dir,
+            'mimic_builder_name': mimic_builder_name,
+        }
+        taskqueue.add(
+            name=f'coveragedata-{build_id}-ci-{mimic_builder_name}',
+            queue_name='code-coverage-process-data-ci',
+            url='/coverage/task/process-data/ci-build',
+            payload=json.dumps(payload, separators=(',', ':')).encode(),
+            headers={'Content-Type': 'application/json'})
 
   def _IsGitilesCommitAvailable(self, gitiles_commit):
     """Returns True if gitiles_commit is available in the property."""

@@ -201,7 +201,13 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
   app_module = Flask(__name__)
   app_module.add_url_rule(
       '/coverage/task/process-data/build/<build_id>',
+      endpoint='ProcessCodeCoverageData',
       view_func=process_coverage.ProcessCodeCoverageData().Handle,
+      methods=['POST'])
+  app_module.add_url_rule(
+      '/coverage/task/process-data/ci-build',
+      endpoint='ProcessFullRepositoryData',
+      view_func=process_coverage.ProcessFullRepositoryData().Handle,
       methods=['POST'])
 
   def setUp(self):
@@ -3148,41 +3154,96 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
         queue_names='postreview-request-queue')
     self.assertEqual(0, len(tasks))
 
-  @mock.patch.object(process_coverage.ProcessCodeCoverageData,
+  @mock.patch.object(process_coverage, 'GetV2Build')
+  @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
+  def testProcessFullRepoData_dispatchTasks(self,
+                                            mocked_is_request_from_appself,
+                                            mocked_get_build):
+    # Mock buildbucket v2 API.
+    build = build_pb2.Build()
+    build.status = common_pb2.Status.SUCCESS
+    build.builder.project = 'chrome'
+    build.builder.bucket = 'coverage'
+    build.builder.builder = 'linux-code-coverage'
+    build.output.properties.update({
+        'coverage_gs_bucket':
+            'code-coverage-data',
+        'coverage_metadata_gs_paths': [
+            'postsubmit/chromium.googlesource.com/chromium/src/'
+            'aaaaa/coverage/linux-code-coverage/123456789/metadata',
+            'postsubmit/chromium.googlesource.com/chromium/src/'
+            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata',
+        ],
+        'mimic_builder_names': [
+            'linux-code-coverage',
+            'linux-code-coverage_unit',
+        ],
+    })
+    commit = build.input.gitiles_commit
+    commit.host = 'chromium.googlesource.com'
+    commit.project = 'chromium/src'
+    commit.ref = 'refs/heads/main'
+    commit.id = 'aaaaa'
+    mocked_get_build.return_value = build
+
+    request_url = '/coverage/task/process-data/build/123456789'
+    response = self.test_app.post(request_url)
+    self.assertEqual(200, response.status_int)
+    mocked_is_request_from_appself.assert_called()
+
+    tasks = self.taskqueue_stub.get_filtered_tasks(
+        queue_names='code-coverage-process-data-ci')
+    self.assertEqual(2, len(tasks))
+
+    payload = json.loads(tasks[0].payload)
+    self.assertEqual(
+        '/code-coverage-data/postsubmit/chromium.googlesource.com/chromium/src/'
+        'aaaaa/coverage/linux-code-coverage/123456789/metadata',
+        payload['full_gs_metadata_dir'])
+    self.assertEqual('linux-code-coverage', payload['mimic_builder_name'])
+    self.assertEqual(
+        {
+            'project': 'chrome',
+            'bucket': 'coverage',
+            'builder': 'linux-code-coverage',
+        }, payload['build']['builder'])
+    self.assertEqual(
+        {
+            'host': 'chromium.googlesource.com',
+            'project': 'chromium/src',
+            'ref': 'refs/heads/main',
+            'id': 'aaaaa',
+        }, payload['build']['input']['gitilesCommit'])
+
+    payload = json.loads(tasks[1].payload)
+    self.assertEqual(
+        '/code-coverage-data/postsubmit/chromium.googlesource.com/chromium/src/'
+        'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata',
+        payload['full_gs_metadata_dir'])
+    self.assertEqual('linux-code-coverage_unit', payload['mimic_builder_name'])
+    self.assertEqual(
+        {
+            'project': 'chrome',
+            'bucket': 'coverage',
+            'builder': 'linux-code-coverage',
+        }, payload['build']['builder'])
+    self.assertEqual(
+        {
+            'host': 'chromium.googlesource.com',
+            'project': 'chromium/src',
+            'ref': 'refs/heads/main',
+            'id': 'aaaaa',
+        }, payload['build']['input']['gitilesCommit'])
+
+  @mock.patch.object(process_coverage.ProcessFullRepositoryData,
                      '_FetchAndSaveFileIfNecessary')
   @mock.patch.object(process_coverage, '_RetrieveChromeManifest')
   @mock.patch.object(process_coverage.CachedGitilesRepository, 'GetChangeLog')
   @mock.patch.object(process_coverage, '_GetValidatedData')
-  @mock.patch.object(process_coverage, 'GetV2Build')
   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
   def testProcessFullRepoData(self, mocked_is_request_from_appself,
-                              mocked_get_build, mocked_get_validated_data,
-                              mocked_get_change_log, mocked_retrieve_manifest,
-                              mocked_fetch_file, *_):
-    # Mock buildbucket v2 API.
-    build = mock.Mock()
-    build.status = common_pb2.Status.SUCCESS
-    build.builder.project = 'chrome'
-    build.builder.bucket = 'coverage'
-    build.builder.builder = 'linux-code-coverage'
-    build.output.properties.items.return_value = [
-        ('coverage_gs_bucket', 'code-coverage-data'),
-        ('coverage_metadata_gs_paths', [
-            'postsubmit/chromium.googlesource.com/chromium/src/'
-            'aaaaa/coverage/linux-code-coverage/123456789/metadata',
-            'postsubmit/chromium.googlesource.com/chromium/src/'
-            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata'
-        ]),
-        ('mimic_builder_names',
-         ['linux-code-coverage', 'linux-code-coverage_unit'])
-    ]
-    build.input.gitiles_commit = mock.Mock(
-        host='chromium.googlesource.com',
-        project='chromium/src',
-        ref='refs/heads/main',
-        id='aaaaa')
-    mocked_get_build.return_value = build
-
+                              mocked_get_validated_data, mocked_get_change_log,
+                              mocked_retrieve_manifest, mocked_fetch_file, *_):
     # Mock Gitiles API to get change log.
     change_log = mock.Mock()
     change_log.committer.time = datetime(2018, 1, 1)
@@ -3247,171 +3308,132 @@ class ProcessCodeCoverageDataTest(WaterfallTestCase):
         file_shard_coverage_data
     ]
 
-    request_url = '/coverage/task/process-data/build/123456789'
-    response = self.test_app.post(request_url)
+    request_url = '/coverage/task/process-data/ci-build?format=json'
+    body = json.dumps({
+        'build': {
+            'builder': {
+                'project': 'chrome',
+                'bucket': 'coverage',
+                'builder': 'linux-code-coverage',
+            },
+            'input': {
+                'gitilesCommit': {
+                    'host': 'chromium.googlesource.com',
+                    'project': 'chromium/src',
+                    'ref': 'refs/heads/main',
+                    'id': 'aaaaa',
+                },
+            },
+            'id': '123456789',
+        },
+        'mimic_builder_name': 'linux-code-coverage_unit',
+        'full_gs_metadata_dir':
+            '/code-coverage-data/postsubmit/chromium.googlesource.com/chromium/src/'
+            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata',
+    })
+    response = self.test_app.post(request_url, params=body)
     self.assertEqual(200, response.status_int)
     mocked_is_request_from_appself.assert_called()
 
     fetched_reports = PostsubmitReport.query().fetch()
-    self.assertEqual(2, len(fetched_reports))
-    self.assertEqual(_CreateSamplePostsubmitReport(), fetched_reports[0])
+    self.assertEqual(1, len(fetched_reports))
     self.assertEqual(
         _CreateSamplePostsubmitReport(builder='linux-code-coverage_unit'),
-        fetched_reports[1])
+        fetched_reports[0])
     mocked_fetch_file.assert_called_with(
         _CreateSamplePostsubmitReport(builder='linux-code-coverage_unit'),
         '//dir/test.cc', 'bbbbb')
 
     fetched_file_coverage_data = FileCoverageData.query().fetch()
-    self.assertEqual(2, len(fetched_file_coverage_data))
-    self.assertEqual(_CreateSampleFileCoverageData(),
-                     fetched_file_coverage_data[0])
+    self.assertEqual(1, len(fetched_file_coverage_data))
     self.assertEqual(
         _CreateSampleFileCoverageData(builder='linux-code-coverage_unit'),
-        fetched_file_coverage_data[1])
+        fetched_file_coverage_data[0])
 
     fetched_summary_coverage_data = SummaryCoverageData.query().fetch()
     self.assertListEqual([
-        _CreateSampleRootComponentCoverageData(),
         _CreateSampleRootComponentCoverageData(
             builder='linux-code-coverage_unit'),
-        _CreateSampleComponentCoverageData(),
         _CreateSampleComponentCoverageData(builder='linux-code-coverage_unit'),
-        _CreateSampleDirectoryCoverageData(),
         _CreateSampleDirectoryCoverageData(builder='linux-code-coverage_unit')
     ], fetched_summary_coverage_data)
 
-  @mock.patch.object(process_coverage.ProcessCodeCoverageData,
-                     '_FetchAndSaveFileIfNecessary')
-  @mock.patch.object(process_coverage, '_RetrieveChromeManifest')
-  @mock.patch.object(process_coverage.CachedGitilesRepository, 'GetChangeLog')
-  @mock.patch.object(process_coverage, '_GetValidatedData')
   @mock.patch.object(process_coverage, 'GetV2Build')
   @mock.patch.object(BaseHandler, 'IsRequestFromAppSelf', return_value=True)
-  def testProcessFullRepoData_outputGitilesCommit(
-      self, mocked_is_request_from_appself, mocked_get_build,
-      mocked_get_validated_data, mocked_get_change_log,
-      mocked_retrieve_manifest, mocked_fetch_file, *_):
+  def testProcessFullRepoData_dispatchTasksFromOutputGitilesCommit(
+      self, mocked_is_request_from_appself, mocked_get_build):
     # Mock buildbucket v2 API.
-    build = mock.Mock()
+    build = build_pb2.Build()
     build.status = common_pb2.Status.SUCCESS
     build.builder.project = 'chrome'
     build.builder.bucket = 'coverage'
     build.builder.builder = 'linux-code-coverage'
-    build.output.properties.items.return_value = [
-        ('coverage_gs_bucket', 'code-coverage-data'),
-        ('coverage_metadata_gs_paths', [
+    build.output.properties.update({
+        'coverage_gs_bucket':
+            'code-coverage-data',
+        'coverage_metadata_gs_paths': [
             'postsubmit/chromium.googlesource.com/chromium/src/'
             'aaaaa/coverage/linux-code-coverage/123456789/metadata',
             'postsubmit/chromium.googlesource.com/chromium/src/'
-            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata'
-        ]),
-        ('mimic_builder_names',
-         ['linux-code-coverage', 'linux-code-coverage_unit'])
-    ]
-    build.input.gitiles_commit = mock.Mock(
-        host=None, project=None, ref=None, id=None)
-    build.output.gitiles_commit = mock.Mock(
-        host='chromium.googlesource.com',
-        project='chromium/src',
-        ref='refs/heads/main',
-        id='aaaaa')
+            'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata',
+        ],
+        'mimic_builder_names': [
+            'linux-code-coverage',
+            'linux-code-coverage_unit',
+        ],
+    })
+    commit = build.output.gitiles_commit
+    commit.host = 'chromium.googlesource.com'
+    commit.project = 'chromium/src'
+    commit.ref = 'refs/heads/main'
+    commit.id = 'aaaaa'
     mocked_get_build.return_value = build
-
-    # Mock Gitiles API to get change log.
-    change_log = mock.Mock()
-    change_log.committer.time = datetime(2018, 1, 1)
-    mocked_get_change_log.return_value = change_log
-
-    # Mock retrieve manifest.
-    manifest = _CreateSampleManifest()
-    mocked_retrieve_manifest.return_value = manifest
-
-    # Mock get validated data from cloud storage for both all.json and file
-    # shard json.
-    all_coverage_data = {
-        'dirs': [{
-            'path': '//dir/',
-            'dirs': [],
-            'files': [{
-                'path': '//dir/test.cc',
-                'name': 'test.cc',
-                'summaries': _CreateSampleCoverageSummaryMetric()
-            }],
-            'summaries': _CreateSampleCoverageSummaryMetric()
-        }],
-        'file_shards': ['file_coverage/files1.json.gz'],
-        'summaries':
-            _CreateSampleCoverageSummaryMetric(),
-        'components': [{
-            'path': 'Component>Test',
-            'dirs': [{
-                'path': '//dir/',
-                'name': 'dir/',
-                'summaries': _CreateSampleCoverageSummaryMetric()
-            }],
-            'summaries': _CreateSampleCoverageSummaryMetric()
-        }],
-    }
-
-    file_shard_coverage_data = {
-        'files': [{
-            'path':
-                '//dir/test.cc',
-            'revision':
-                'bbbbb',
-            'lines': [{
-                'count': 100,
-                'last': 2,
-                'first': 1
-            }],
-            'timestamp':
-                '140000',
-            'uncovered_blocks': [{
-                'line': 1,
-                'ranges': [{
-                    'first': 1,
-                    'last': 2
-                }]
-            }]
-        }]
-    }
-
-    mocked_get_validated_data.side_effect = [
-        all_coverage_data, file_shard_coverage_data, all_coverage_data,
-        file_shard_coverage_data
-    ]
 
     request_url = '/coverage/task/process-data/build/123456789'
     response = self.test_app.post(request_url)
     self.assertEqual(200, response.status_int)
     mocked_is_request_from_appself.assert_called()
 
-    fetched_reports = PostsubmitReport.query().fetch()
-    self.assertEqual(2, len(fetched_reports))
-    self.assertEqual(_CreateSamplePostsubmitReport(), fetched_reports[0])
-    self.assertEqual(
-        _CreateSamplePostsubmitReport(builder='linux-code-coverage_unit'),
-        fetched_reports[1])
-    mocked_fetch_file.assert_called_with(
-        _CreateSamplePostsubmitReport(builder='linux-code-coverage_unit'),
-        '//dir/test.cc', 'bbbbb')
+    tasks = self.taskqueue_stub.get_filtered_tasks(
+        queue_names='code-coverage-process-data-ci')
+    self.assertEqual(2, len(tasks))
 
-    fetched_file_coverage_data = FileCoverageData.query().fetch()
-    self.assertEqual(2, len(fetched_file_coverage_data))
-    self.assertEqual(_CreateSampleFileCoverageData(),
-                     fetched_file_coverage_data[0])
+    payload = json.loads(tasks[0].payload)
     self.assertEqual(
-        _CreateSampleFileCoverageData(builder='linux-code-coverage_unit'),
-        fetched_file_coverage_data[1])
+        '/code-coverage-data/postsubmit/chromium.googlesource.com/chromium/src/'
+        'aaaaa/coverage/linux-code-coverage/123456789/metadata',
+        payload['full_gs_metadata_dir'])
+    self.assertEqual('linux-code-coverage', payload['mimic_builder_name'])
+    self.assertEqual(
+        {
+            'project': 'chrome',
+            'bucket': 'coverage',
+            'builder': 'linux-code-coverage',
+        }, payload['build']['builder'])
+    self.assertEqual(
+        {
+            'host': 'chromium.googlesource.com',
+            'project': 'chromium/src',
+            'ref': 'refs/heads/main',
+            'id': 'aaaaa',
+        }, payload['build']['input']['gitilesCommit'])
 
-    fetched_summary_coverage_data = SummaryCoverageData.query().fetch()
-    self.assertListEqual([
-        _CreateSampleRootComponentCoverageData(),
-        _CreateSampleRootComponentCoverageData(
-            builder='linux-code-coverage_unit'),
-        _CreateSampleComponentCoverageData(),
-        _CreateSampleComponentCoverageData(builder='linux-code-coverage_unit'),
-        _CreateSampleDirectoryCoverageData(),
-        _CreateSampleDirectoryCoverageData(builder='linux-code-coverage_unit')
-    ], fetched_summary_coverage_data)
+    payload = json.loads(tasks[1].payload)
+    self.assertEqual(
+        '/code-coverage-data/postsubmit/chromium.googlesource.com/chromium/src/'
+        'aaaaa/coverage/linux-code-coverage_unit/123456789/metadata',
+        payload['full_gs_metadata_dir'])
+    self.assertEqual('linux-code-coverage_unit', payload['mimic_builder_name'])
+    self.assertEqual(
+        {
+            'project': 'chrome',
+            'bucket': 'coverage',
+            'builder': 'linux-code-coverage',
+        }, payload['build']['builder'])
+    self.assertEqual(
+        {
+            'host': 'chromium.googlesource.com',
+            'project': 'chromium/src',
+            'ref': 'refs/heads/main',
+            'id': 'aaaaa',
+        }, payload['build']['input']['gitilesCommit'])
