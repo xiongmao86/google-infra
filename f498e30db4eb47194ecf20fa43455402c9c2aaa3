@@ -22,6 +22,30 @@
       },
       "revId": "f498e30db4eb47194ecf20fa43455402c9c2aaa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdba96d3_72d71ac0",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-08T06:25:16Z",
+      "side": 1,
+      "message": "This is a deprecated feature because it complicates the build environment and should be removed when we can specify different docker environment for different packages. I added it back just to unblock promptfoo as a temporary solution.",
+      "parentUuid": "396c60cc_c4d0e7da",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "f498e30db4eb47194ecf20fa43455402c9c2aaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
