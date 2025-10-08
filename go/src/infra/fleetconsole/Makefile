@@ -35,13 +35,19 @@ test:
 	go vet ./...
 	go test ./...
 
+.PHONY: lint
+lint:
+	golangci-lint run --fix ./...
+
 .PHONY: tools
 tools:
 	go install github.com/cosmtrek/air@v1.51.0
 
+.PHONY: dev
+dev: dev-local-db
+
 .PHONY: dev-local-db
-dev-local-db:
-	make run-hot-local-db
+dev-local-db: run-hot-local-db
 
 .PHONY: run-hot-local-db
 run-hot-local-db:
