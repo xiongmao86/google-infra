@@ -12,19 +12,29 @@ import (
 	swarmingv2 "go.chromium.org/luci/swarming/proto/api_v2"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/internal/swarmingclient"
 )
 
 // PingSwarming pings the swarming service.
-func (frontend *FleetConsoleFrontend) PingSwarming(ctx context.Context, req *fleetconsolerpc.PingSwarmingRequest) (_ *fleetconsolerpc.PingSwarmingResponse, err error) {
-	swarmingClient, err := frontend.swarmingClient(ctx, frontend.IsProdEnvironment())
-	if err != nil {
-		return nil, errors.Fmt("ping swarming: %w", err)
+func (frontend *FleetConsoleFrontend) PingSwarming(ctx context.Context, req *fleetconsolerpc.PingSwarmingRequest) (*fleetconsolerpc.PingSwarmingResponse, error) {
+	hosts := []string{
+		swarmingclient.ChromeOSSwarmingURL,
+		swarmingclient.ChromiumSwarmURL,
+		swarmingclient.ChromeSwarmingURL,
 	}
 
-	resp, err2 := swarmingClient.ListBots(ctx, &swarmingv2.BotsRequest{Limit: 10})
-	if err2 != nil {
-		return nil, errors.Fmt("ping swarming: %w", err2)
+	for _, host := range hosts {
+		swarmingClient, err := frontend.swarmingClient(ctx, host)
+		if err != nil {
+			return nil, errors.WrapIf(err, "ping swarming %s", host)
+		}
+
+		resp, err2 := swarmingClient.ListBots(ctx, &swarmingv2.BotsRequest{Limit: 10})
+		if err2 != nil {
+			return nil, errors.WrapIf(err2, "ping swarming %s", host)
+		}
+		logging.Infof(ctx, "found %d bots on %s", len(resp.Items), host)
 	}
-	logging.Infof(ctx, "found %d bots", len(resp.Items))
+
 	return &fleetconsolerpc.PingSwarmingResponse{}, nil
 }

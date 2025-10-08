@@ -34,7 +34,7 @@ type FleetConsoleFrontend struct {
 
 	deviceManagerClient func(context.Context, bool) (*devicemanagerclient.Client, error)
 	ufsClient           func(context.Context, bool) (ufsclient.Client, error)
-	swarmingClient      func(context.Context, bool) (swarmingclient.Client, error)
+	swarmingClient      func(context.Context, string) (swarmingclient.Client, error)
 }
 
 func (frontend *FleetConsoleFrontend) IsProdEnvironment() bool {
@@ -57,7 +57,7 @@ func SetUFSClient(consoleFrontend *FleetConsoleFrontend, ufsClient func(context.
 }
 
 // SetSwarmingClient sets the swarming client.
-func SetSwarmingClient(consoleFrontend *FleetConsoleFrontend, swarmingClient func(context.Context, bool) (swarmingclient.Client, error)) {
+func SetSwarmingClient(consoleFrontend *FleetConsoleFrontend, swarmingClient func(context.Context, string) (swarmingclient.Client, error)) {
 	consoleFrontend.swarmingClient = swarmingClient
 }
 
