@@ -65,6 +65,10 @@ func TestGenerateConfigs(t *testing.T) {
 					Flag:  "starfish.carrier",
 					Value: "VERIZON",
 				},
+				{
+					Flag:  "driverArg:test-params",
+					Value: "foo8:bar8,foo9:bar9",
+				},
 			},
 			devices: []*labapi.Dut{
 				{

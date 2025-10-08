@@ -543,7 +543,7 @@ func parseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
 
 	for _, arg := range metadata {
 		switch arg.Flag {
-		case "test-params":
+		case "test-params", "driverArg:test-params":
 			logger.Println("test-params")
 			configParams.TestParams = parseArg(logger, arg, configParams.TestParams)
 		case "android-params":
