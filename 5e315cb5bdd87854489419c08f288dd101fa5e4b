@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dfd124_c86d81e8",
+        "filename": "go/src/infra/cros/lib/duttopology/mobly_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-10-08T09:57:08Z",
+      "side": 1,
+      "message": "There is a default parser for flags, maybe it could be used instead of updating first switch case?\n\nmaybe just change here to validate HasSuffix(\"extra-test-params\") since prefix driverArg: added during v1 to v2 translation. \n\nAnd with only that change I think you would be able to pass params.\n\nAnd also pls add test for some flags that would hit \"default\" case.",
+      "revId": "5e315cb5bdd87854489419c08f288dd101fa5e4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
