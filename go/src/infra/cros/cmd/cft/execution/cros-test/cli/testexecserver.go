@@ -123,18 +123,26 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 		}
 	}
 
-	artifacts, err := finders.GetUniqueMoblyZipArtifacts(matchedMdList)
+	artifacts, err := finders.GetUniqueMoblyZipArtifactsWithRequiredFolders(matchedMdList)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get unique artifacts: %w", err)
 	}
 
 	if len(artifacts) > 0 {
-		androidDir, err := androidBuildArtifactPath(ctx, logger, req, androidBasePath)
+		buildId, err := common.BuildIDFomSuites(req.GetTestSuites())
 		if err != nil {
-			return nil, fmt.Errorf("failed to fetch Android Build Mobly directory %w", err)
+			logger.Printf("Failed to get build ID, defaulting to latest: %v", err)
+			buildId = ""
 		}
 
-		if err := finders.FetchAndInstallZipArtifacts(ctx, logger, androidBasePath, androidDir, artifacts); err != nil {
+		// extra_target contains test artifacts (eg: general-tests.zip, android-dts.zip)
+		buildTarget, err := common.ExtraBuildTargetFromSuites(req.GetTestSuites())
+		if err != nil {
+			logger.Printf("Failed to get build target, defaulting to latest: %v", err)
+			buildTarget = ""
+		}
+
+		if err := finders.FetchAndInstallZipArtifacts(ctx, logger, buildId, buildTarget, artifacts); err != nil {
 			return nil, fmt.Errorf("failed to fetch and install Android Mobly artifacts %w", err)
 		}
 	}
