@@ -27,6 +27,8 @@ package main
 
 import (
 	"archive/tar"
+	"archive/zip"
+	"bytes"
 	"compress/bzip2"
 	"compress/gzip"
 	"context"
@@ -469,7 +471,18 @@ func handleExtract(ctx context.Context, c *http.Client, w http.ResponseWriter, r
 	}
 	defer res.Body.Close()
 
-	tarReader, status, err := extractTarAndWriteHeader(ctx, res.Body, queryFile, w)
+	if strings.HasSuffix(objectName.path, ".zip") {
+		return handleZipExtract(ctx, res.Body, queryFile, w, reqID, wantBody)
+	}
+	return handleTarExtract(ctx, res.Body, queryFile, w, reqID, wantBody)
+}
+
+// handleTarExtract handles the extraction of a file from a tar archive.
+// It takes an io.Reader containing the tar data, the name of the file to extract,
+// an http.ResponseWriter, a request ID, and a boolean indicating whether to write
+// the file content to the response body.
+func handleTarExtract(ctx context.Context, r io.Reader, queryFile string, w http.ResponseWriter, reqID string, wantBody bool) metricData {
+	tarReader, status, err := extractTarAndWriteHeader(ctx, r, queryFile, w)
 	if err != nil {
 		log.Print(fmt.Sprintf("%s extractTarAndWriteHeader failed: %s", reqID, err))
 		return metricData{status: status}
@@ -478,6 +491,50 @@ func handleExtract(ctx context.Context, c *http.Client, w http.ResponseWriter, r
 	md := metricData{status: http.StatusOK}
 	if wantBody {
 		md.size, err = io.Copy(w, tarReader)
+		if err != nil {
+			log.Printf("%s copy to body failed at byte %v: %s", reqID, md.size, err)
+			md.status = http.StatusInternalServerError
+		}
+	}
+	return md
+}
+
+// handleZipExtract handles the extraction of a file from a zip archive.
+// It takes an io.Reader containing the zip data, the name of the file to extract,
+// an http.ResponseWriter, a request ID, and a boolean indicating whether to write
+// the file content to the response body.
+func handleZipExtract(ctx context.Context, r io.Reader, queryFile string, w http.ResponseWriter, reqID string, wantBody bool) metricData {
+	body, err := io.ReadAll(r)
+	if err != nil {
+		errStr := fmt.Sprintf("%s failed to read zip response body: %s", reqID, err)
+		http.Error(w, errStr, http.StatusInternalServerError)
+		log.Print(errStr)
+		return metricData{status: http.StatusInternalServerError}
+	}
+	zipReader, err := zip.NewReader(bytes.NewReader(body), int64(len(body)))
+	if err != nil {
+		errStr := fmt.Sprintf("%s failed to create zip reader: %s", reqID, err)
+		http.Error(w, errStr, http.StatusBadRequest)
+		log.Print(errStr)
+		return metricData{status: http.StatusBadRequest}
+	}
+
+	file, status, err := extractZipAndWriteHeader(ctx, zipReader, queryFile, w)
+	if err != nil {
+		log.Print(fmt.Sprintf("%s extractZipAndWriteHeader failed: %s", reqID, err))
+		return metricData{status: status}
+	}
+
+	md := metricData{status: http.StatusOK}
+	if wantBody {
+		rc, err := file.Open()
+		if err != nil {
+			log.Printf("%s failed to open file from zip: %s", reqID, err)
+			md.status = http.StatusInternalServerError
+			return md
+		}
+		defer rc.Close()
+		md.size, err = io.Copy(w, rc)
 		if err != nil {
 			log.Printf("%s copy to body failed at byte %v: %s", reqID, md.size, err)
 			md.status = http.StatusInternalServerError
@@ -556,6 +613,30 @@ func extractTarAndWriteHeader(ctx context.Context, r io.Reader, fileName string,
 			return tarReader, http.StatusOK, nil
 		}
 	}
+}
+
+// extractZipAndWriteHeader extracts file from zip reader.
+// It writes file stat to the header and returns
+// the zip file for GET handling.
+func extractZipAndWriteHeader(ctx context.Context, r *zip.Reader, fileName string, w http.ResponseWriter) (*zip.File, int, error) {
+	for _, file := range r.File {
+		select {
+		// If the context is cancelled, stop trying to read the zip.
+		case <-ctx.Done():
+			return nil, http.StatusInternalServerError, fmt.Errorf("context cancelled while reading zip: %w", ctx.Err())
+		default:
+		}
+
+		if file.Name == fileName {
+			w.Header().Set("Content-Length", strconv.FormatUint(file.UncompressedSize64, 10))
+			w.Header().Set("Content-Type", "application/octet-stream")
+			w.WriteHeader(http.StatusOK)
+			return file, http.StatusOK, nil
+		}
+	}
+	err := fmt.Errorf("zipReader: %q not found in the zip file", fileName)
+	http.Error(w, err.Error(), http.StatusNotFound)
+	return nil, http.StatusNotFound, err
 }
 
 // decompressHandler handles the /decompress/bucket/path/to/file requests.

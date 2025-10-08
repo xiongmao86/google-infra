@@ -6,6 +6,7 @@ package main
 
 import (
 	"archive/tar"
+	"archive/zip"
 	"bytes"
 	"compress/gzip"
 	"context"
@@ -194,6 +195,30 @@ func TestExtracHandler(t *testing.T) {
 
 	}
 
+	zipName := "bucket/extract.zip"
+	var zipBuf bytes.Buffer
+	zipWriter := zip.NewWriter(&zipBuf)
+	for name, content := range tarFiles["bucket/extract.tar"] {
+		f, err := zipWriter.Create(name)
+		if err != nil {
+			t.Fatalf("failed to create zip file: %s", err)
+		}
+		_, err = f.Write([]byte(content))
+		if err != nil {
+			t.Fatalf("failed to write to zip file: %s", err)
+		}
+	}
+	if err := zipWriter.Close(); err != nil {
+		t.Fatalf("failed to close zip writer: %s", err)
+	}
+	fakeObjects[zipName] = &fakeGSObject{
+		attrs: &storage.ObjectAttrs{
+			Size:        int64(zipBuf.Len()),
+			ContentType: "zip",
+		},
+		content: zipBuf.String(),
+	}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("/extract/", gsa.extractHandler)
 	mux.HandleFunc("/download/", gsa.downloadHandler)
@@ -279,6 +304,12 @@ func TestExtracHandler(t *testing.T) {
 			wantStatusCode:    200,
 			wantContentLength: int64(len(tarFiles["bucket2/extract.tar"]["f3.txt"])),
 			wantBody:          tarFiles["bucket2/extract.tar"]["f3.txt"],
+		},
+		{
+			url:               "/extract/bucket/extract.zip?file=f1.txt",
+			wantStatusCode:    200,
+			wantContentLength: int64(len(tarFiles["bucket/extract.tar"]["f1.txt"])),
+			wantBody:          tarFiles["bucket/extract.tar"]["f1.txt"],
 		},
 	}
 
