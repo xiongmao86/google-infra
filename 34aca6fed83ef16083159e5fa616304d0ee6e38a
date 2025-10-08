@@ -16,6 +16,24 @@
       "message": "¯\\\\\\_(ツ)\\_/¯",
       "revId": "34aca6fed83ef16083159e5fa616304d0ee6e38a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0452f21d_f318d0a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-08T00:12:00Z",
+      "side": 1,
+      "message": "Typing a shruggie in Gerrit requires three backslashes (in addition to the one literal backslash)",
+      "parentUuid": "73ef324f_0a51cc99",
+      "revId": "34aca6fed83ef16083159e5fa616304d0ee6e38a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
