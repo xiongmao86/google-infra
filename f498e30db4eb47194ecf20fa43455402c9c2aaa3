@@ -70,6 +70,30 @@
       },
       "revId": "f498e30db4eb47194ecf20fa43455402c9c2aaa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfad042_b5f2989c",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-10-08T06:35:42Z",
+      "side": 1,
+      "message": "\u003e This is a deprecated feature because it complicates the build environment and should be removed when we can specify different docker environment for different packages. I added it back just to unblock promptfoo as a temporary solution.\n\nCan you leave a comment that this a temporary feature to unblock promptfoo?\n\n\u003e For side effects, this is acceptable because Windows and Mac don\u0027t have docker anyway. 3pp is designed to be minimizing side effects on host.\n\nAck",
+      "parentUuid": "dd530fc0_6abae280",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "f498e30db4eb47194ecf20fa43455402c9c2aaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
