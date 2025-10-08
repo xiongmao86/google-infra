@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29123a16_f044814d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-08T16:09:45Z",
+      "side": 1,
+      "message": "I don\u0027t think I am the right person to review this CL. Azizur, can you help on this one. Also, I would suggest to review the executable mode bit on all the source file.",
+      "revId": "9c55d23fd00f38940ee22286b13cffd10c76a625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
