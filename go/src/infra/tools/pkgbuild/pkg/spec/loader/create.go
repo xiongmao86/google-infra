@@ -194,6 +194,11 @@ func (p *createParser) ParseBuilder() error {
 		return nil
 	}
 
+	// No docker env is deprecated. Enable for temporarily unblock b/445459853.
+	if build.GetNoDockerEnv() {
+		p.Enviroments.Set("_3PP_NO_DOCKER_ENV", "1")
+	}
+
 	installArgs := build.GetInstall()
 	if len(installArgs) == 0 {
 		installArgs = []string{"install.sh"}
