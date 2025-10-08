@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396c60cc_c4d0e7da",
+        "filename": "go/src/infra/tools/pkgbuild/pkg/spec/loader/create.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-10-08T05:36:19Z",
+      "side": 1,
+      "message": "Hi, I don\u0027t know the context of this tool. But, it sounds like we wanted Docker to avoid side affects. Would it be fine to not use Docker?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 2
+      },
+      "revId": "f498e30db4eb47194ecf20fa43455402c9c2aaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
