@@ -573,7 +573,7 @@ func parseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
 		default:
 			logger.Println("default")
 			// Any additional test params dynamically passed in.
-			if strings.HasPrefix(arg.Flag, "extra-test-params") {
+			if strings.Contains(arg.Flag, "extra-test-params") {
 				logger.Println("test-params")
 				configParams.TestParams = parseArg(logger, arg, configParams.TestParams)
 			}

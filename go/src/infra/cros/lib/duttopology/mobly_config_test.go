@@ -65,6 +65,11 @@ func TestGenerateConfigs(t *testing.T) {
 					Flag:  "starfish.carrier",
 					Value: "VERIZON",
 				},
+				{
+					// Test with driverArg: prefix that gets added when passed from ABTD
+					Flag:  "driverArg:extra-test-params",
+					Value: "foo8:bar8,foo9:bar9",
+				},
 			},
 			devices: []*labapi.Dut{
 				{
