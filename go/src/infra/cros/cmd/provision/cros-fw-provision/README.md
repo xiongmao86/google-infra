@@ -139,8 +139,9 @@ one in `build/packages/cros-fw-provision.yaml`.
 
 ```
 CACHE_SERVER=192.168.100.1
-AP_BRANCH="firmware-{brya,glados,oak,reef,${BOARD?}}*-branch" # Or AP_BRANCH="firmware-trulo*-branch"
-FW_IMAGE=$(gsutil ls -l gs://chromeos-image-archive/${AP_BRANCH}/*/${BOARD?}/firmware_from_source.tar.bz2 | grep -v TOTAL | sort -k2 | tail -1 | awk '{print $3}')
+BRANCH_BOARD="${BOARD?}" # Or BRANCH_BOARD="trulo"
+FW_IMAGE=$(gsutil ls -l gs://chromeos-image-archive/firmware-{brya,glados,oak,reef,${BRANCH_BOARD?}}*-branch/*/${BOARD?}/firmware_from_source.tar.bz2 | grep -v TOTAL | sort -k2 | tail -1 | awk '{print $3}')
+echo FW_IMAGE=${FW_IMAGE}
 EC_BRANCH=$(gsutil ls -d gs://firmware-image-archive/firmware*-R* | tail -1)
 EC_IMAGE=$(gsutil ls -l ${EC_BRANCH}*/${BOARD}/firmware_from_source.tar.bz2 | grep -v TOTAL | sort -k2 | tail -1 | awk '{print $3}')
 cat >startup.json <<STARTUP
