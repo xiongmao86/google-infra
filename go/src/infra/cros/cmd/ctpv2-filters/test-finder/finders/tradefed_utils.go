@@ -44,7 +44,12 @@ func TranslateTFSrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 		}
 
 		for _, testInfo := range testInfoListLocal.Modules {
-			metaData = append(metaData, createTestCaseFromTFTestInfo(testInfo, testInfoListLocal.Suite, testInfoListLocal.Branch, testInfoListLocal.Targets, testInfoListLocal.BuildID, testInfoListLocal.TargetBuild, testInfoListLocal.Version))
+			metaData = append(metaData, createTestCaseFromTFTestInfo(testInfo, testInfoListLocal.Suite, testInfoListLocal.Branch, testInfoListLocal.Targets, testInfoListLocal.BuildID, testInfoListLocal.TargetBuild, testInfoListLocal.Version, true))
+
+			// If the suite name is provided, we also add a version of the test case without the "tradefed.suite" prefix.
+			if len(testInfoListLocal.Suite) > 0 {
+				metaData = append(metaData, createTestCaseFromTFTestInfo(testInfo, testInfoListLocal.Suite, testInfoListLocal.Branch, testInfoListLocal.Targets, testInfoListLocal.BuildID, testInfoListLocal.TargetBuild, testInfoListLocal.Version, true))
+			}
 		}
 	}
 
@@ -52,13 +57,17 @@ func TranslateTFSrcToMetadata(src [][]byte) (metaData []*api.TestCaseMetadata) {
 
 }
 
-func createTestCaseFromTFTestInfo(testInfo Module, suiteName string, branch string, targets []string, buildID string, targetBuilds []TargetBuild, version string) *api.TestCaseMetadata {
+func createTestCaseFromTFTestInfo(testInfo Module, suiteName string, branch string, targets []string, buildID string, targetBuilds []TargetBuild, version string, addPrefix bool) *api.TestCaseMetadata {
+	testIdName := testInfo.Name
+	if addPrefix {
+		testIdName = fmt.Sprintf("tradefed.%s", formatName(testInfo.Name, suiteName))
+	}
 	return &api.TestCaseMetadata{
 		TestCase: &api.TestCase{
 			Name: formatName(testInfo.Name, suiteName),
 			Tags: formatTFTags(suiteName, branch, buildID, testInfo.Parameters, targetBuilds, testInfo.Abis, version, targets),
 			Id: &api.TestCase_Id{
-				Value: fmt.Sprintf("tradefed.%s", formatName(testInfo.Name, suiteName)),
+				Value: testIdName,
 			},
 		},
 		TestCaseInfo: &api.TestCaseInfo{
