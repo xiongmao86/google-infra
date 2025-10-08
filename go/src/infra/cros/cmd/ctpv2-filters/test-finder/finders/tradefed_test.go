@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/go-cmp/cmp/cmpopts"
 	"google.golang.org/protobuf/testing/protocmp"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -63,6 +64,7 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 		buildID         string
 		targetBuilds    []TargetBuild
 		version         string
+		addPrefix       bool
 		expected        *api.TestCaseMetadata
 		expectedFailure bool
 	}{
@@ -80,6 +82,7 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 			buildID:      "build123",
 			targetBuilds: []TargetBuild{},
 			version:      "1.0",
+			addPrefix:    true,
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite1.testModule1",
@@ -125,6 +128,7 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 			buildID:      "",
 			targetBuilds: []TargetBuild{},
 			version:      "1.0",
+			addPrefix:    true,
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite2.testModule2",
@@ -173,7 +177,8 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 					Abi:     "abiY",
 				},
 			},
-			version: "1.5",
+			version:   "1.5",
+			addPrefix: true,
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite3.testModule3",
@@ -217,6 +222,7 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 			buildID:      "build789",
 			targetBuilds: []TargetBuild{},
 			version:      "1.0",
+			addPrefix:    true,
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite4.testModule4",
@@ -258,6 +264,7 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 			buildID:      "build987",
 			targetBuilds: []TargetBuild{},
 			version:      "1.5",
+			addPrefix:    true,
 			expected: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Name: "suite5.testModule5",
@@ -286,11 +293,57 @@ func TestCreateTestCaseFromTFTestInfo(t *testing.T) {
 				},
 			},
 		},
+		{
+			name: "no prefix",
+			testInfo: Module{
+				Name:         "testModule1",
+				Parameters:   []string{"param1", "param2"},
+				Abis:         []string{"abi1", "abi2"},
+				BugComponent: []int32{1234, 5678},
+			},
+			suiteName:    "suite1",
+			branch:       "main",
+			targets:      []string{"target1", "target2"},
+			buildID:      "build123",
+			targetBuilds: []TargetBuild{},
+			version:      "1.0",
+			addPrefix:    false,
+			expected: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Name: "suite1.testModule1",
+					Tags: []*api.TestCase_Tag{
+						{Value: "param:param1"},
+						{Value: "param:param2"},
+						{Value: "suite:suite1"},
+						{Value: "branch:main"},
+						{Value: "build_id:build123"},
+						{Value: "target:target1"},
+						{Value: "target:target2"},
+						{Value: "build_id:abi1"},
+						{Value: "build_id:abi2"},
+					},
+					Id: &api.TestCase_Id{
+						Value: "testModule1",
+					},
+				},
+				TestCaseInfo: &api.TestCaseInfo{
+					Owners:       []*api.Contact{},
+					BugComponent: &api.BugComponent{Value: "1234"},
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Tradefed_{
+							Tradefed: &api.TestHarness_Tradefed{},
+						},
+					},
+				},
+			},
+		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			actual := createTestCaseFromTFTestInfo(tc.testInfo, tc.suiteName, tc.branch, tc.targets, tc.buildID, tc.targetBuilds, tc.version)
+			actual := createTestCaseFromTFTestInfo(tc.testInfo, tc.suiteName, tc.branch, tc.targets, tc.buildID, tc.targetBuilds, tc.version, tc.addPrefix)
 			if diff := cmp.Diff(tc.expected, actual, protocmp.Transform()); diff != "" {
 				t.Errorf("createTestCaseFromTFTestInfo mismatch (-want +got):\n%s", diff)
 			}
@@ -369,6 +422,72 @@ func TestBugComponent(t *testing.T) {
 			actual := bugComponent(tc.input)
 			if diff := cmp.Diff(tc.expected, actual, protocmp.Transform()); diff != "" {
 				t.Errorf("bugComponent mismatch (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+func TestTranslateTFSrcToMetadata(t *testing.T) {
+	testCases := []struct {
+		name              string
+		src               [][]byte
+		expected          []*api.TestCaseMetadata
+		expectDoubleEntry bool
+	}{
+		{
+			name: "valid suite name",
+			src: [][]byte{
+				[]byte(`{
+					"suite": "suite1",
+					"modules": [
+						{
+							"name": "module1"
+						}
+					]
+				}`),
+			},
+			expectDoubleEntry: true,
+		},
+		{
+			name: "empty suite name",
+			src: [][]byte{
+				[]byte(`{
+					"suite": "",
+					"modules": [
+						{
+							"name": "module1"
+						}
+					]
+				}`),
+			},
+			expected: []*api.TestCaseMetadata{
+				createTestCaseFromTFTestInfo(
+					Module{Name: "module1"}, "", "", nil, "", nil, "", true,
+				),
+			},
+		},
+		{
+			name: "no modules",
+			src: [][]byte{
+				[]byte(`{
+					"modules": []
+				}`),
+			},
+			expected: []*api.TestCaseMetadata{},
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			actual := TranslateTFSrcToMetadata(tc.src)
+			if tc.expectDoubleEntry {
+				if len(actual) != 2 {
+					t.Errorf("expected 2 test cases, but got %d", len(actual))
+				}
+			} else {
+				if diff := cmp.Diff(tc.expected, actual, protocmp.Transform(), cmpopts.EquateEmpty()); diff != "" {
+					t.Errorf("TranslateTFSrcToMetadata mismatch (-want +got):\n%s", diff)
+				}
 			}
 		})
 	}
