@@ -22,6 +22,30 @@
       },
       "revId": "1ef9828ceef7d8c582885dce54e6b8514c711422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb059b0f_42b5cb3f",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/reset_gbb_flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-08T19:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b727426c_0d4e35e5",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "1ef9828ceef7d8c582885dce54e6b8514c711422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
