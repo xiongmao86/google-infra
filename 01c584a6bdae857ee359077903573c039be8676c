@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6434a844_0c2dd7b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536918
+      },
+      "writtenOn": "2025-10-08T18:13:09Z",
+      "side": 1,
+      "message": "Tested by manually dispatching a [`BuildsV2PubSub` message][0] to the ingestor for [this fuzz coverage build][1].\n\nStaging results: [request log], [task queue]. As you can see, the queue is being drained, resulting in a steady stream of successful `/coverage/task/process-data/ci-build` requests. The latency of each request depends on how much coverage data each GS directory has.\n\nI initially set `max_concurrent_requests\u003d1` for the queue, but I don\u0027t think that will be fast enough. I raised to 20 at ~10am today, which is reflected in the increased throughput.\n\n[0]: https://source.chromium.org/chromium/_/chromium/infra/luci/recipes-py/+/d0c1eac8c3953c26af1b01aa9ab8fe988cb92bc3:recipe_proto/go.chromium.org/luci/buildbucket/proto/notification.proto;l\u003d53;bpv\u003d1;bpt\u003d0;drc\u003dc46357ccf94acdb30d239314c183f6972013a8ab\n[1]: https://ci.chromium.org/ui/p/chromium/builders/ci/linux-centipede-fuzz-coverage/212/overview\n[request log]: https://pantheon.corp.google.com/logs/query;query\u003dresource.type%3D%22gae_app%22%0Aresource.labels.version_id%3D%2276868-c4509c5-jonathanjlee-coverage%22%0AprotoPayload.resource%3D%22%2F_ah%2Fpush-handlers%2Findex-isolated-builds%22%20OR%20protoPayload.resource:%22%2Fcoverage%2Ftask%2Fprocess-data%2F%22;cursorTimestamp\u003d2025-10-08T17:44:27.935739Z;startTime\u003d2025-10-08T09:52:30.000Z;endTime\u003d2025-10-08T17:47:30.000Z?serviceId\u003ddefault\u0026inv\u003d1\u0026invt\u003dAb4oTA\u0026project\u003dfindit-for-me-staging\u0026pli\u003d1\n[task queue]: https://pantheon.corp.google.com/cloudtasks/queue/us-central1/code-coverage-process-data-ci/tasks?inv\u003d1\u0026invt\u003dAb4oTA\u0026project\u003dfindit-for-me-staging",
+      "revId": "01c584a6bdae857ee359077903573c039be8676c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
