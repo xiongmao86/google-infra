@@ -903,32 +903,37 @@ func filterToRelevantTests(ctx context.Context, testSet map[string]bool, durs ma
 	return testsWeCareAbout
 }
 
-// shard will divide the list into a list of lists where each item in the list length not to exceed maxInShard while balance the test count.
-// eg: [1,2,3,4], maxInShard=2 --> [[1,2], [3,4]]
-// eg: [1,2,3,4,5], maxInShard=4 -> [[1,2,3], [4,5]] not [[1,2,3,4], [5]]
+// shard will divide the list into a list of lists using a round-robin distribution
+// to ensure a good mix of test types/durations in each shard.
+// eg: [1,2,3,4], maxInShard=2 --> [[1,3], [2,4]]
+// eg: [1,2,3,4,5], maxInShard=4 -> [[1,3,5], [2,4]]
 func shard(alltests []string, maxInShard int) (shards [][]string) {
+	// Group test modules by harness to respect isolation rules.
 	harnessBuckets := bucketByHarness(alltests)
-
-	for _, tests := range harnessBuckets {
-
-		// Ceiling division without float.
-		numShards := (len(tests)-1)/maxInShard + 1
-
-		baseSize := len(tests) / numShards
-		remainder := len(tests) % numShards
-
-		start := 0
-		for range numShards {
-			shardSize := baseSize
-			// Put 1 more item on earlier shards.
-			if remainder > 0 {
-				shardSize++
-				remainder--
-			}
-			end := start + shardSize
-			shards = append(shards, tests[start:end])
-			start = end
+	// Iterate over each harness bucket and perform the round-robin split.
+	for _, testModules := range harnessBuckets {
+		if len(testModules) == 0 {
+			continue
 		}
+
+		// Calculate the number of shards needed for this bucket.
+		// We ensure the maximum size of any shard doesn't exceed maxInShard.
+		// For a list of N test modules, the number of shards will be S = ceil(N / maxInShard).
+		// This is done with ceiling division: (N + M - 1) / M, or in integer arithmetic:
+		numShards := (len(testModules) + maxInShard - 1) / maxInShard
+
+		// Initialize the slice of slices for this bucket's shards.
+		bucketShards := make([][]string, numShards)
+
+		// Distribute test modules into the calculated number of shards using Round-Robin.
+		// This assigns testModules[i] to shard bucketShards[i % numShards].
+		for i, test := range testModules {
+			shardIndex := i % numShards
+			bucketShards[shardIndex] = append(bucketShards[shardIndex], test)
+		}
+
+		// Append the newly created shards from this bucket to the final list of shards.
+		shards = append(shards, bucketShards...)
 	}
 
 	return shards
