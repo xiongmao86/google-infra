@@ -96,21 +96,63 @@ func (q *QueryBuilder) factorQuery(factor *aip160.Factor, argInfo *compositeArgI
 //
 // The returned string is an injection-safe SQL expression.
 func (q *QueryBuilder) termQuery(term *aip160.Term, argInfo *compositeArgInfo, comparableOverride *ComparableOverride) (string, error) {
+	if term.Negated {
+		if argInfo != nil {
+			return "", fmt.Errorf("only simple NOT expressions are supported")
+		}
+		return q.handleNegatedTerm(term.Simple)
+	}
+
 	simpleQuery, err := q.simpleQuery(term.Simple, argInfo, comparableOverride)
 	if err != nil {
 		return "", err
 	}
-	if term.Negated {
-		return fmt.Sprintf("(NOT %s)", simpleQuery), nil
-	}
 	return simpleQuery, nil
+}
+
+// handleNegatedTerm is limited to expressions like
+// `NOT column` or `NOT column.key` for jsonb columns.
+// And it is treated as filter by an empty value.
+func (q *QueryBuilder) handleNegatedTerm(simple *aip160.Simple) (string, error) {
+	if simple.Composite != nil {
+		return "", fmt.Errorf("only simple NOT expressions are supported")
+	}
+
+	if simple.Restriction == nil {
+		return "", fmt.Errorf("invalid 'simple' clause in query filter")
+	}
+	if simple.Restriction.Comparator != "" || simple.Restriction.Arg != nil {
+		return "", fmt.Errorf("only simple NOT expressions are supported")
+	}
+
+	column, err := q.getColumnFromRestriction(simple.Restriction.Comparable.Member.Value)
+	if err != nil {
+		return "", err
+	}
+
+	switch column.Type {
+	case ColumnTypeJSONB:
+		if len(simple.Restriction.Comparable.Member.Fields) == 0 {
+			return "", fmt.Errorf("missing field for json column %s", column.ExternalName)
+		}
+
+		fullPath := column.jsonFullPath(simple.Restriction.Comparable.Member.Fields...)
+		fieldToCheck := fmt.Sprintf("(%s #> %s)", column.name, q.bind(column.name, fullPath))
+		return fmt.Sprintf("(%s IS NULL OR %s IN ('[]'::jsonb, 'null'::jsonb))", fieldToCheck, fieldToCheck), nil
+	case ColumnTypeArray:
+		return fmt.Sprintf("(%s IS NULL OR cardinality(%s) = 0)", column.name, column.name), nil
+	case ColumnTypeInt64:
+		return fmt.Sprintf("(%s IS NULL)", column.name), nil
+	default:
+		return fmt.Sprintf("(%s = '' OR %s IS NULL)", column.name, column.name), nil
+	}
 }
 
 // simpleQuery returns the SQL expression equivalent to the given simple
 // filter.
 // The returned string is an injection-safe SQL expression.
 func (q *QueryBuilder) simpleQuery(simple *aip160.Simple, argInfo *compositeArgInfo, comparableOverride *ComparableOverride) (string, error) {
-	// This is the case when there was an composite `arg`
+	// This is the case when there was a composite `arg`
 	if argInfo != nil {
 		if simple.Composite != nil {
 			return "", fmt.Errorf("`composite` clause is not supported in composite `arg`")
