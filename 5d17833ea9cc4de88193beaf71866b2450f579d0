@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c3aeb2_f3813273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-08T23:06:30Z",
+      "side": 1,
+      "message": "In general test parameter should not be in DutTopology. DutTopology should be describing test bed configuration. i.e (peripherals, labstation, and maybe wifi secrets) It should be the same regardless test parameter.",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
