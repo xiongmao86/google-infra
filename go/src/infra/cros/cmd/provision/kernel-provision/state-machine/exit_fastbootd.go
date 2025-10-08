@@ -38,7 +38,7 @@ func (s *ExitFastbootdState) Execute(ctx context.Context, log *log.Logger) (*any
 }
 
 func (s *ExitFastbootdState) Next() commonutils.ServiceState {
-	return NewKernelProvisionCleanUpState(s.service)
+	return NewResetGBBFlagsState(s.service)
 }
 
 func (s *ExitFastbootdState) Name() string {

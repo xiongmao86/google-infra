@@ -20,17 +20,17 @@ import (
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
 
-// KernelProvisionCleanUpState represents the clean up tasks needed to be done
+// ResetGBBFlagsState represents the clean up tasks needed to be done
 // upon completion of a kernel provision.
-type KernelProvisionCleanUpState struct {
+type ResetGBBFlagsState struct {
 	service *service.KernelProvisionService
 }
 
-func NewKernelProvisionCleanUpState(service *service.KernelProvisionService) commonutils.ServiceState {
-	return &KernelProvisionCleanUpState{service: service}
+func NewResetGBBFlagsState(service *service.KernelProvisionService) commonutils.ServiceState {
+	return &ResetGBBFlagsState{service: service}
 }
 
-func (s *KernelProvisionCleanUpState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
+func (s *ResetGBBFlagsState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
 	if err := s.resetGBBFlags(ctx, log); err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
 	}
@@ -38,7 +38,7 @@ func (s *KernelProvisionCleanUpState) Execute(ctx context.Context, log *log.Logg
 }
 
 // resetGBBFlags sets the DUT's GBB flags back to their original value.
-func (s *KernelProvisionCleanUpState) resetGBBFlags(ctx context.Context, log *log.Logger) error {
+func (s *ResetGBBFlagsState) resetGBBFlags(ctx context.Context, log *log.Logger) error {
 	if s.service.OriginalGBBFlags == "" {
 		return fmt.Errorf("original gbb flags not found during kernel-provision cleanup")
 	}
@@ -53,14 +53,14 @@ func (s *KernelProvisionCleanUpState) resetGBBFlags(ctx context.Context, log *lo
 	return nil
 }
 
-func (s *KernelProvisionCleanUpState) Next() commonutils.ServiceState {
+func (s *ResetGBBFlagsState) Next() commonutils.ServiceState {
 	return nil
 }
 
-func (s *KernelProvisionCleanUpState) Name() string {
-	return "Kernel-Provision Clean Up"
+func (s *ResetGBBFlagsState) Name() string {
+	return "Kernel-Provision Reset GBB Flags"
 }
 
-func (s *KernelProvisionCleanUpState) Retry() bool {
+func (s *ResetGBBFlagsState) Retry() bool {
 	return false
 }

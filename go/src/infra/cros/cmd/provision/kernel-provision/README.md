@@ -20,6 +20,16 @@ prebuilts to install. For an example of the `install.json` file format, see the
 The protobuf definition for the installation configuration can be found at
 `../../../../../go.chromium.org/chromiumos/config/proto/chromiumos/test/api/provision.proto`.
 
+## Building
+
+To build the `foil-provision` tool, which is the entrypoint for kernel
+provisioning, run the following command from the Go module root (e.g.,
+`go/src/infra`):
+
+```bash
+go build go.chromium.org/infra/cros/cmd/cft/provision/foil-provision
+```
+
 ## High-Level Workflow
 
 The tool executes a sequence of states to perform the provisioning:
