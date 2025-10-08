@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aba8d0a_02f336cd",
+        "filename": "go/src/infra/cros/cmd/common_lib/unzipper/unzipper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-10-08T00:29:59Z",
+      "side": 1,
+      "message": "missing Copyright",
+      "revId": "91d1c2e2ffb05608dbde540965b0b8f235b1807a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519d2f37_3178d872",
+        "filename": "go/src/infra/cros/cmd/common_lib/unzipper/unzipper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-10-08T00:29:59Z",
+      "side": 1,
+      "message": "Copyright 2025",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "91d1c2e2ffb05608dbde540965b0b8f235b1807a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1823458_e3b6856c",
+        "filename": "go/src/infra/cros/cmd/common_lib/unzipper/unzipper_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-10-08T00:29:59Z",
+      "side": 1,
+      "message": "empty here, and I think these two address will never equal?",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "91d1c2e2ffb05608dbde540965b0b8f235b1807a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
