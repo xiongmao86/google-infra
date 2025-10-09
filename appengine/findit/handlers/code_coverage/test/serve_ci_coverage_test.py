@@ -4,6 +4,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import json
 import mock
 from flask import Flask
 
@@ -194,6 +195,12 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
                         'coverage_tool': 'clang',
                         'ui_name': 'Linux (C/C++)',
                     },
+                    'fuzz': {
+                        'bucket': 'coverage',
+                        'builder': 'linux-fuzz-coverage',
+                        'coverage_tool': 'clang',
+                        'ui_name': 'libfuzzer',
+                    },
                 },
             },
             'default_postsubmit_report_config': {
@@ -272,6 +279,34 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
         '&path=%s&platform=%s') % (host, project, ref, revision, path, platform)
     response = self.test_app.get(request_url)
     self.assertEqual(200, response.status_int)
+
+  @mock.patch.object(utils, 'GetFileContentFromGs')
+  def testServeFullRepoDirectoryView_FuzzTarget(self, mock_get_file_from_gs):
+    self.mock_current_user(user_email='test@google.com', is_admin=False)
+    mock_get_file_from_gs.return_value = json.dumps(
+        ['first_fuzzer', 'second_fuzzer'])
+
+    report = _CreateSamplePostsubmitReport(
+        builder='linux-fuzz-coverage_second_fuzzer')
+    report.put()
+
+    dir_coverage_data = _CreateSampleDirectoryCoverageData(
+        builder='linux-fuzz-coverage_second_fuzzer')
+    dir_coverage_data.put()
+
+    request_url = '/coverage/p/chromium/dir?' + '&'.join([
+        'host=chromium.googlesource.com',
+        'project=chromium/src',
+        'ref=refs/heads/main',
+        'revision=aaaaa',
+        'path=//dir/',
+        'platform=fuzz',
+        'test_suite_type=second_fuzzer',
+    ])
+    response = self.test_app.get(request_url)
+    self.assertEqual(200, response.status_int)
+    mock_get_file_from_gs.assert_called_once_with(
+        '/code-coverage-data/fuzz-targets/libfuzzer/aaaaa/libfuzzer.json')
 
   def testServeFullRepoDirectoryView_WithModifierAndRevision(self):
     self.mock_current_user(user_email='test@google.com', is_admin=False)
