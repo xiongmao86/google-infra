@@ -56,7 +56,7 @@ func TestRun(t *testing.T) {
 	}
 }
 
-var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{}, api.TestSuite_TestCaseTagCriteria{}, api.CTPFilter{}, api.ContainerInfo{}, buildapi.ContainerImageInfo{})
+var ignoreOpts = cmpopts.IgnoreUnexported(auth.Options{}, buildbucketpb.BuilderID{}, test_platform.Request_TestPlan{}, test_platform.Request_Suite{}, test_platform.Request_Test{}, test_platform.Request_Test_Autotest{}, api.TestSuite_TestCaseTagCriteria{}, api.AutotestExecutionMetadata{}, api.AutotestExecutionMetadata_Arg{}, api.CTPFilter{}, api.ContainerInfo{}, buildapi.ContainerImageInfo{}, buildapi.GcrRepository{})
 
 // TestCreateCTPBuilder tests the CTPBuilder struct contains the correct fields
 // given an input command.
@@ -67,6 +67,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 	type test struct {
 		inputCommand     *Run
 		expectedBBClient *builder.CTPBuilder
+		envNamespace     string
 	}
 	ctx := context.Background()
 	opt := site.GetAuthOption(ctx)
@@ -97,6 +98,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 			},
+			"os",
 		},
 		{
 			&Run{ // test run (local satlab)
@@ -125,6 +127,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 
 				TimeoutMins: 360,
 			},
+			"os",
 		},
 		{
 			&Run{ // test run (remote satlab)
@@ -153,6 +156,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				CTPBuildTags:        map[string]string{"satlab-id": "satlab-0wgatfqi21118003", "test-type": "test"},
 				TimeoutMins:         360,
 			},
+			"os",
 		},
 		{
 			&Run{ // suite run with dims
@@ -180,6 +184,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         360,
 			},
+			"os",
 		},
 		{
 			&Run{ // suite run with timeout mins
@@ -208,6 +213,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				TimeoutMins:         1234,
 			},
+			"os",
 		},
 		{
 			&Run{ // testplan run with dims
@@ -242,6 +248,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"test-plan-id": "testplan", "test-type": "testplan"},
 				TimeoutMins:         360,
 			},
+			"os",
 		},
 		{
 			&Run{ // testplan run with dims
@@ -277,6 +284,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"test-plan-id": "testplan", "test-type": "testplan"},
 				TimeoutMins:         360,
 			},
+			"os",
 		},
 		{
 			&Run{ // suite run with skipProvisioning
@@ -305,6 +313,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				SkipProvisioning:    true,
 			},
+			"os",
 		},
 		{
 			&Run{ // suite run without skipProvisioning
@@ -332,6 +341,76 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
 				SkipProvisioning:    false,
 			},
+			"os",
+		},
+		{
+			&Run{ // Desktop test plan
+				Board:      "zork",
+				Build:      "1234567890",
+				Desktop:    true,
+				CFT:        true,
+				Testplan:   "alpe/platform",
+				TargetType: "trunk_staging-userdebug",
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &opt,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "testplatform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:  map[string]string{},
+				Image:       "android-build/build_explorer/artifacts_list/1234567890/zork-trunk_staging-userdebug/attempts/latest/artifacts/android-desktop_image.bin.gz",
+				ImageBucket: "chromeos-image-archive",
+				TestPlan: &test_platform.Request_TestPlan{
+					Suite: []*test_platform.Request_Suite{
+						{
+							Name: "AL.v2/al-eng/alpe/platform",
+						},
+					},
+					TagCriteria: &api.TestSuite_TestCaseTagCriteria{
+						Tags:             []string{0: "suite:dts"},
+						TestNameExcludes: []string{"*-header"},
+					},
+					TestArgs: &api.AutotestExecutionMetadata{
+						Args: []*api.AutotestExecutionMetadata_Arg{
+							{Flag: "plan", Value: "alpe/platform"}, {Flag: "is_al_run", Value: "true"}, {Flag: "is_partner_run", Value: "true"},
+						}},
+					MaxInShard: 10000,
+				},
+				TimeoutMins:         360,
+				CTPBuildTags:        map[string]string{"label-suite": "AL.v2/al-eng/alpe/platform", "test-plan-id": "alpe/platform", "test-type": "suite"},
+				TestRunnerBuildTags: map[string]string{"label-suite": "AL.v2/al-eng/alpe/platform", "test-plan-id": "alpe/platform", "test-type": "suite"},
+				SkipProvisioning:    false,
+				CFT:                 true,
+				TRV2:                true,
+				DynamicTRV2:         true,
+				UserDefinedFilters: []*api.CTPFilter{
+					{ContainerInfo: &api.ContainerInfo{
+						Container: &buildapi.ContainerImageInfo{
+							Repository: &buildapi.GcrRepository{
+								Hostname: "us-docker.pkg.dev",
+								Project:  "cros-registry/partner-test-services",
+							},
+							Name:   "cros-test-finder",
+							Digest: "sha256:",
+							Tags:   []string{"prod_test-finder"},
+						},
+						BinaryName: "test-finder",
+					}},
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "al-provision-filter"}}},
+					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "ants-publish-filter"}}},
+					{ContainerInfo: &api.ContainerInfo{
+						Container: &buildapi.ContainerImageInfo{Name: "foil-filter"},
+						BinaryArgs: []string{
+							"-test-path",
+							"us-docker.pkg.dev/cros-registry/partner-test-services/foil-test-aosp:prod_foil-test-aosp",
+						},
+					}},
+				},
+			},
+			"os-partner",
 		},
 		{
 			&Run{ // desktop suite run
@@ -378,6 +457,7 @@ func TestCreateCTPBuilder(t *testing.T) {
 					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "foil-filter"}}},
 				},
 			},
+			"os",
 		},
 		{
 			&Run{ // desktop tests run
@@ -423,11 +503,13 @@ func TestCreateCTPBuilder(t *testing.T) {
 					{ContainerInfo: &api.ContainerInfo{Container: &buildapi.ContainerImageInfo{Name: "foil-filter"}}},
 				},
 			},
+			"os",
 		},
 	}
 
 	for _, tc := range tests {
 		ctx := context.Background()
+		t.Setenv(site.UFSNamespaceEnv, tc.envNamespace)
 		bbClient, err := tc.inputCommand.createCTPBuilders(ctx)
 
 		if err != nil {
