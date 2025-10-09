@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240efaa9_aa8c8222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-09T00:38:48Z",
+      "side": 1,
+      "message": "I just addressed one comment. I will address other comment tomorrow. Thanks.",
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1817bd6_44c941aa",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-10-09T00:20:55Z",
       "side": 1,
       "message": "I think if servod is running, we should stop it to ensure the empty host is ready for use.",
+      "range": {
+        "startLine": 473,
+        "startChar": 1,
+        "endLine": 476,
+        "endChar": 2
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01423727_9902a628",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-09T00:38:48Z",
+      "side": 1,
+      "message": "That\u0027s why I think StartEmptyContainer is bad name. There is no container running in bols_labstation. It should be noop. I can remove the check. What do you think?",
+      "parentUuid": "c1817bd6_44c941aa",
       "range": {
         "startLine": 473,
         "startChar": 1,
