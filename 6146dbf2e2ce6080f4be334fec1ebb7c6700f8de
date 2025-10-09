@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08125c67_1cc72ba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-09T00:03:24Z",
+      "side": 1,
+      "message": "You might be able to test it with mallet which can save a lot of TAT",
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e5dfb2_2fe395ff",
@@ -60,6 +77,29 @@
         "startChar": 1,
         "endLine": 41,
         "endChar": 75
+      },
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c97ca8d_41cc013e",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_ip9850.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-09T00:03:24Z",
+      "side": 1,
+      "message": "No user and password needed?",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 70
       },
       "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
