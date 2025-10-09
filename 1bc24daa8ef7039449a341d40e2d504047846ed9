@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cce2137_4ed342ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-10-09T18:57:37Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the mac failures are unrelated (firebase and nodejs aren\u0027t being changed in this cl) so I\u0027m currently assuming they\u0027re just flaky or failing on ToT. It also looks like I needed to run this twice since I\u0027m adding make here. If there\u0027s another expected way to get make available I\u0027m also happy to change this or if it\u0027s preferable for make to be in an upstream CL please let me know",
+      "revId": "1bc24daa8ef7039449a341d40e2d504047846ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
