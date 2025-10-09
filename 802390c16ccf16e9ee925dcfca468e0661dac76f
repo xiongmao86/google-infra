@@ -39,6 +39,30 @@
       },
       "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae211aac_98fed4a5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T18:59:18Z",
+      "side": 1,
+      "message": "not sure if product details will be part of DUT info. but yes let sync here first. will wait for TSE input.",
+      "parentUuid": "d0fa56a0_09db91fe",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
