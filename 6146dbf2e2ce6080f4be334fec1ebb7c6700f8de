@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47b880_7079efdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-09T01:23:53Z",
+      "side": 1,
+      "message": "Unfortunately, I cannot test RPM actions with mallet because I\u0027m sending HTTPS requests from my cloudtop to the RPMs in the lab, and that is blocked.",
+      "parentUuid": "08125c67_1cc72ba5",
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e5dfb2_2fe395ff",
@@ -95,6 +113,30 @@
       "writtenOn": "2025-10-09T00:03:24Z",
       "side": 1,
       "message": "No user and password needed?",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 70
+      },
+      "revId": "6146dbf2e2ce6080f4be334fec1ebb7c6700f8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d6c0b_5ba822c1",
+        "filename": "go/src/infra/cros/recovery/internal/rpm/rpm_ip9850.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-09T01:23:53Z",
+      "side": 1,
+      "message": "I moved all that logic to a separate function, and the resulting string gets passed in here.\n\n```\nauthURLParams, err :\u003d getIP9850RPMAuthURLParams()\n// ...\nserverURL :\u003d fmt.Sprintf(url, authURLParams)\n```",
+      "parentUuid": "7c97ca8d_41cc013e",
       "range": {
         "startLine": 81,
         "startChar": 27,
