@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/log"
+	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
 // TODO(b/439858344): Store this in recovery_versions_main.star.
@@ -22,6 +23,19 @@ var biosVersionMap = map[string]string{
 	"nuc13": "1.07",
 	"nuc11": "TNTGLV57.0077.2024.0508.1835",
 	"nuc14": "RVMTLV57.0049.2025.0429.1756",
+}
+
+// flexAMTManagerIsWorkingExec returns nil if the AMT manager is WORKING.
+func flexAMTManagerIsWorkingExec(ctx context.Context, info *execs.ExecInfo) error {
+	// Verify AMT is supported.
+	if info.GetChromeos().GetAmtManager() == nil {
+		return errors.Reason("set amt_manager state: amt_manager is not supported").Err()
+	}
+	currentState := info.GetChromeos().GetAmtManager().GetState()
+	if currentState != tlw.AMTManager_WORKING {
+		return errors.Reason("flex check AMT manager state: got: %s, expected: WORKING", currentState).Err()
+	}
+	return nil
 }
 
 // flexSetAMTPowerStateExec sets the specified power state.
@@ -72,4 +86,5 @@ func init() {
 	execs.Register("cros_flex_amt_known", flexAMTKnownExec)
 	execs.Register("cros_flex_set_amt_power_state", flexSetAMTPowerStateExec)
 	execs.Register("cros_flex_check_bios_version", flexCheckBIOSVersionExec)
+	execs.Register("cros_flex_amt_manager_is_working", flexAMTManagerIsWorkingExec)
 }
