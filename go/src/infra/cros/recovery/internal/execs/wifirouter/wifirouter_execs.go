@@ -28,7 +28,7 @@ func setStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	if !ok {
 		return errors.Reason("action argument %q (%s) does not match a known state", stateArgKey, stateName).Err()
 	}
-	wifiRouterHost, err := activeHost(info)
+	wifiRouterHost, err := ActiveHost(info)
 	if err != nil {
 		return err
 	}
@@ -70,7 +70,7 @@ func updateWifiRouterFeaturesExec(ctx context.Context, info *execs.ExecInfo) err
 }
 
 func identifyDeviceTypeExec(ctx context.Context, info *execs.ExecInfo) error {
-	host, err := activeHost(info)
+	host, err := ActiveHost(info)
 	if err != nil {
 		return errors.Annotate(err, "failed to get active wifi router host").Err()
 	}
@@ -87,7 +87,7 @@ func identifyDeviceTypeExec(ctx context.Context, info *execs.ExecInfo) error {
 }
 
 func deviceTypeInListExec(ctx context.Context, info *execs.ExecInfo) error {
-	host, err := activeHost(info)
+	host, err := ActiveHost(info)
 	if err != nil {
 		return errors.Annotate(err, "failed to get active wifi router host").Err()
 	}
