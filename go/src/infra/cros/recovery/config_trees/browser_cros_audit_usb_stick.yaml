@@ -6333,11 +6333,6 @@ plans:
                   exec_name: has_stable_version_cros_image
                   docs:
                     - Verify that recovery version has OS image path.
-                  dependencies:
-                    - name: Has a stable-version service (RUN_ONCE)
-                      exec_name: has_stable_version_service_path
-                      docs:
-                        - Verify if we have access to the service provided access to the stable version
                 - name: Device is accessible (ALWAYS_RUN) (time:'15s')
                   exec_name: cros_access
                   docs:

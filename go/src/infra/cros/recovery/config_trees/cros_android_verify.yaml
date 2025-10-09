@@ -377,10 +377,6 @@ plans:
                 - invert_result:true
               docs:
                 - Check that DUT is a Chromebook by checking for non-Chromebook boards
-            - name: Has a stable-version service (RUN_ONCE)
-              exec_name: has_stable_version_service_path
-              docs:
-                - Verify if we have access to the service provided access to the stable version
             - name: Device not in MP Signed AP FW pool (RUN_ONCE)
               exec_name: dut_not_in_pool
               exec_args:
@@ -403,28 +399,14 @@ plans:
                     - invert_result:true
                   docs:
                     - Check that DUT is a Chromebook by checking for non-Chromebook boards
-                - name: Has a stable-version service (RUN_ONCE)
-                  exec_name: has_stable_version_service_path
-                  docs:
-                    - Verify if we have access to the service provided access to the stable version
             - name: Recovery version has OS image path
               exec_name: has_stable_version_cros_image
               docs:
                 - Verify that recovery version has OS image path.
-              dependencies:
-                - name: Has a stable-version service (RUN_ONCE)
-                  exec_name: has_stable_version_service_path
-                  docs:
-                    - Verify if we have access to the service provided access to the stable version
             - name: Is recovery-version has firmware image path
               exec_name: has_stable_version_fw_image
               docs:
                 - Verify that recovery version has firmware image path.
-              dependencies:
-                - name: Has a stable-version service (RUN_ONCE)
-                  exec_name: has_stable_version_service_path
-                  docs:
-                    - Verify if we have access to the service provided access to the stable version
             - name: Pools required to manage FW on the device (RUN_ONCE)
               exec_name: dut_not_in_pool
               exec_args:

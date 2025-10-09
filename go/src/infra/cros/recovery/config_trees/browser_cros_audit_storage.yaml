@@ -117,15 +117,6 @@ plans:
                   exec_name: has_stable_version_cros_image
                   docs:
                     - Verify that recovery version has OS image path.
-                  dependencies:
-                    - name: Has a stable-version service (RUN_ONCE)
-                      exec_name: has_stable_version_service_path
-                      docs:
-                        - Verify if we have access to the service provided access to the stable version
-                - name: Has a stable-version service (RUN_ONCE)
-                  exec_name: has_stable_version_service_path
-                  docs:
-                    - Verify if we have access to the service provided access to the stable version
               dependencies:
                 - name: Device is accessible (ALWAYS_RUN) (time:'15s')
                   exec_name: cros_access
@@ -206,11 +197,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -322,10 +308,10 @@ plans:
                           conditions:
                             - name: Setup has servo info (RUN_ONCE)
                               exec_name: dut_servo_host_present
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
+                            - name: Recovery version has OS image path
+                              exec_name: has_stable_version_cros_image
                               docs:
-                                - Verify if we have access to the service provided access to the stable version
+                                - Verify that recovery version has OS image path.
                             - name: Stable version image is missing from servo usbkey
                               exec_name: sample_fail
                               docs:
@@ -455,11 +441,6 @@ plans:
                           exec_name: has_stable_version_fw_image
                           docs:
                             - Verify that recovery version has firmware image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -506,11 +487,6 @@ plans:
                               exec_name: has_stable_version_fw_image
                               docs:
                                 - Verify that recovery version has firmware image path.
-                              dependencies:
-                                - name: Has a stable-version service (RUN_ONCE)
-                                  exec_name: has_stable_version_service_path
-                                  docs:
-                                    - Verify if we have access to the service provided access to the stable version
                         - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
                           exec_name: sample_sleep
                           exec_args:
@@ -566,11 +542,6 @@ plans:
                               exec_name: has_stable_version_fw_image
                               docs:
                                 - Verify that recovery version has firmware image path.
-                              dependencies:
-                                - name: Has a stable-version service (RUN_ONCE)
-                                  exec_name: has_stable_version_service_path
-                                  docs:
-                                    - Verify if we have access to the service provided access to the stable version
                         - name: Wait to be pingable (long boot) (ALWAYS_RUN) (time:'5m5s')
                           exec_name: cros_ping
                           docs:
@@ -883,11 +854,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -992,10 +958,10 @@ plans:
                           conditions:
                             - name: Setup has servo info (RUN_ONCE)
                               exec_name: dut_servo_host_present
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
+                            - name: Recovery version has OS image path
+                              exec_name: has_stable_version_cros_image
                               docs:
-                                - Verify if we have access to the service provided access to the stable version
+                                - Verify that recovery version has OS image path.
                             - name: Stable version image is missing from servo usbkey
                               exec_name: sample_fail
                               docs:
@@ -1255,10 +1221,10 @@ plans:
                           conditions:
                             - name: Setup has servo info (RUN_ONCE)
                               exec_name: dut_servo_host_present
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
+                            - name: Recovery version has OS image path
+                              exec_name: has_stable_version_cros_image
                               docs:
-                                - Verify if we have access to the service provided access to the stable version
+                                - Verify that recovery version has OS image path.
                             - name: Stable version image is missing from servo usbkey
                               exec_name: sample_fail
                               docs:
@@ -1469,11 +1435,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -1665,11 +1626,6 @@ plans:
                       exec_name: has_stable_version_cros_image
                       docs:
                         - Verify that recovery version has OS image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                     - name: Device is accessible (ALWAYS_RUN) (time:'15s')
                       exec_name: cros_access
                       docs:
@@ -1874,11 +1830,6 @@ plans:
                       exec_name: has_stable_version_cros_image
                       docs:
                         - Verify that recovery version has OS image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                   dependencies:
                     - name: Set GBB flags to enable dev mode and boot from usb by servo (Allow to fail) (ALWAYS_RUN) (time:'5m0s')
                       exec_name: cros_set_gbb_by_servo
@@ -1934,11 +1885,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -2107,11 +2053,6 @@ plans:
                       exec_name: has_stable_version_cros_image
                       docs:
                         - Verify that recovery version has OS image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                   dependencies:
                     - name: Download stable image to USB-key (Allow to fail) (ALWAYS_RUN)
                       exec_name: sample_pass
@@ -2188,11 +2129,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -2361,20 +2297,10 @@ plans:
                       exec_name: has_stable_version_cros_image
                       docs:
                         - Verify that recovery version has OS image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                     - name: Is recovery-version has firmware image path
                       exec_name: has_stable_version_fw_image
                       docs:
                         - Verify that recovery version has firmware image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                   dependencies:
                     - name: Flash EC (FW) by servo (allowed failed) (Allow to fail) (time:'1h50m0s')
                       exec_name: cros_update_fw_with_fw_image_by_servo
@@ -2407,11 +2333,6 @@ plans:
                           exec_name: has_stable_version_fw_image
                           docs:
                             - Verify that recovery version has firmware image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                     - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
                       exec_name: sample_sleep
                       exec_args:
@@ -2467,11 +2388,6 @@ plans:
                           exec_name: has_stable_version_fw_image
                           docs:
                             - Verify that recovery version has firmware image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                     - name: Sleep 120 seconds (Allow to fail) (ALWAYS_RUN) (time:'2m5s')
                       exec_name: sample_sleep
                       exec_args:
@@ -2508,11 +2424,6 @@ plans:
                           exec_name: has_stable_version_cros_image
                           docs:
                             - Verify that recovery version has OS image path.
-                          dependencies:
-                            - name: Has a stable-version service (RUN_ONCE)
-                              exec_name: has_stable_version_service_path
-                              docs:
-                                - Verify if we have access to the service provided access to the stable version
                         - name: Is servod running (ALWAYS_RUN)
                           exec_name: sample_pass
                           docs:
@@ -2668,11 +2579,6 @@ plans:
                       exec_name: has_stable_version_cros_image
                       docs:
                         - Verify that recovery version has OS image path.
-                      dependencies:
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
-                          docs:
-                            - Verify if we have access to the service provided access to the stable version
                     - name: Is servod running (ALWAYS_RUN)
                       exec_name: sample_pass
                       docs:
@@ -2777,10 +2683,10 @@ plans:
                       conditions:
                         - name: Setup has servo info (RUN_ONCE)
                           exec_name: dut_servo_host_present
-                        - name: Has a stable-version service (RUN_ONCE)
-                          exec_name: has_stable_version_service_path
+                        - name: Recovery version has OS image path
+                          exec_name: has_stable_version_cros_image
                           docs:
-                            - Verify if we have access to the service provided access to the stable version
+                            - Verify that recovery version has OS image path.
                         - name: Stable version image is missing from servo usbkey
                           exec_name: sample_fail
                           docs:

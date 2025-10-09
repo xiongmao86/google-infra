@@ -2101,8 +2101,6 @@ plans:
                     - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is accessible ('cros_access') (ALWAYS_RUN) (time:'15s')
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:

@@ -432,7 +432,6 @@ func androidActions(actions map[string]*Action) {
 			},
 			Conditions: []string{
 				"Run only on ChromeOS hardware",
-				"Has a stable-version service",
 				"Device not in MP Signed AP FW pool",
 				"Check stable firmware version exists",
 				"Recovery version has OS image path",
