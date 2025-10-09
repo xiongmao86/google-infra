@@ -74,6 +74,30 @@
       },
       "revId": "1cf8e145871bd9625c4e715dfabde7d7da6935e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb6915d_f7c7198b",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/camera_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1557599
+      },
+      "writtenOn": "2025-10-09T08:13:42Z",
+      "side": 1,
+      "message": "Sure, I have removed this error. \n\n`cros_config` for camera exec can fail two ways:\n- fail to count. Which in this CL is changed to exit without error.\n- fail to get the interface type. In this latest patchset([2..3](https://chromium-review.googlesource.com/c/infra/infra/+/6534243/comment/03557a42_39d98a18/)) I removed this error, as its considered non-critical, and turn it into a warning message.",
+      "parentUuid": "03557a42_39d98a18",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 64
+      },
+      "revId": "1cf8e145871bd9625c4e715dfabde7d7da6935e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
