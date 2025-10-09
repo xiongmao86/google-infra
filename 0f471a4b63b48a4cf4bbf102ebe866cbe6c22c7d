@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fcb0c9_e208e3d0",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/devboard/update_devboard_lse.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T02:01:33Z",
+      "side": 1,
+      "message": "That seems like a very unusual option. Perhaps we should focus solely on pools, allowing users to define update lists or clear them? let delete `removePools`",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "0f471a4b63b48a4cf4bbf102ebe866cbe6c22c7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
