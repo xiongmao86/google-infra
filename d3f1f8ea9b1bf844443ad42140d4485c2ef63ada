@@ -16,6 +16,98 @@
       "message": "I have modified this CL to implement StartEmptyContainer instead. Please review. Thanks.",
       "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1817bd6_44c941aa",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T00:20:55Z",
+      "side": 1,
+      "message": "I think if servod is running, we should stop it to ensure the empty host is ready for use.",
+      "range": {
+        "startLine": 473,
+        "startChar": 1,
+        "endLine": 476,
+        "endChar": 2
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252a9a2f_b1cc4362",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T00:20:55Z",
+      "side": 1,
+      "message": "nits: probably inline it\n\n```suggestion\n    if _, err :\u003d s.startEmptyContainer(ctx, req.GetStationId()); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 612,
+        "startChar": 1,
+        "endLine": 613,
+        "endChar": 15
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e2d783_ef8aec4c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T00:20:55Z",
+      "side": 1,
+      "message": "nits: just to simplify reading, lets revert the order\n\n\n```suggestion\n        if err !\u003d nil {\n\t\ts.logger.Printf(\"startEmptyContainer: could not check status of container %q, proceeding assuming it is down: %v\", containerName, err)\n\t} else \tif isUp {\n\t\ts.logger.Printf(\"startEmptyContainer: stopping existing container %q\", containerName)\n\t\tif err :\u003d s.stopContainer(ctx, c, containerName); err !\u003d nil {\n\t\t\treturn nil, s.logAndReturnErrorf(\"startEmptyContainer: failed to stop existing container: %w\", err)\n\t\t}\n\t}\n```",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 789,
+        "endChar": 2
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15922d83_a1b8af2c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T00:20:55Z",
+      "side": 1,
+      "message": "please provide missing data from config.",
+      "range": {
+        "startLine": 792,
+        "startChar": 54,
+        "endLine": 792,
+        "endChar": 60
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
