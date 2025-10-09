@@ -63,6 +63,30 @@
       },
       "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a5167e_e80e4002",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T19:12:35Z",
+      "side": 1,
+      "message": "If it\u0027s not the DUT info, it should be part of the request that\u0027ll eventually be used for repair purposes.\n\nBut...\n\nIt\u0027s a bit odd because these \"devices\" can technically be used for either product or board.",
+      "parentUuid": "ae211aac_98fed4a5",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
