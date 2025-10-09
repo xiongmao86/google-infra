@@ -7,6 +7,7 @@ package consoleserver
 import (
 	"context"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -16,9 +17,11 @@ import (
 // UpdateAndroidDevices receives a LabResource message and process it.
 // Maybe this shouldn't be part of FleetConsoleFrontend
 func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, req *fleetconsolerpc.UpdateAndroidDevicesRequest) (_ *fleetconsolerpc.UpdateAndroidDevicesResponse, err error) {
-	db := sqldb.MustGetDB(ctx)
-	err = updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host, frontend.IsProdEnvironment())
+	db, err := sqldb.GetDB(ctx)
 	if err != nil {
+		return nil, errors.Annotate(err, "update android devices - error getting db").Err()
+	}
+	if err := updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host, frontend.IsProdEnvironment()); err != nil {
 		return nil, err
 	}
 
