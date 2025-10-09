@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2ff26c_34443535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-09T00:06:56Z",
+      "side": 1,
+      "message": "I have modified this CL to implement StartEmptyContainer instead. Please review. Thanks.",
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
