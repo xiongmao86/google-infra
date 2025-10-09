@@ -24,8 +24,9 @@ import (
 )
 
 const (
-	provisionOSImagePath    = "gs://chromeos-throw-away-bucket/provision-images"
-	provisionOSImageVersion = "v8.0.2-a"
+	provisionOSImagePath = "gs://chromeos-throw-away-bucket/provision-images"
+	// TODO(b/443827927): Add v10.0.0 when tested by kimjae@. Also remove v8.0.2-a.
+	provisionOSImageVersions = []string{"v9.0.0", "v8.0.2-a"}
 )
 
 // provisionExec performs provisioning of the device.
@@ -140,32 +141,48 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 	info.AddObservation(metrics.NewStringObservation("usbkey_model", servoHost.GetUsbDrive().GetManufacturer()))
 	info.AddObservation(metrics.NewStringObservation("usbkey_state", servoHost.GetUsbkeyState().String()))
 	argsMap := info.GetActionArgs(ctx)
-	imageVersion := argsMap.AsString(ctx, "image_version", provisionOSImageVersion)
+	imageVersions := provisionOSImageVersions
+	// If image version is specified then we will use only that version.
+	if userImageVersion := argsMap.AsString(ctx, "image_version", ""); userImageVersion != "" {
+		log.Debugf(ctx, "Using user specified provision image version: %s", userImageVersion)
+		imageVersions = []string{userImageVersion}
+	}
 
 	provisionPath := provisionOSImagePath
 	// For partners we must use provisioning OS from their bucket
 	if namespace.IsPartner(ctx) {
 		provisionPath = fmt.Sprintf("%s/provision_images", gsCrOSImageBucket)
 	}
+	var successfulDownloadVersion string
+	for _, imageVersion := range imageVersions {
+		// Example: `gs://chromeos-throw-away-bucket/provision-images/<BOAD>-provision-v<X.X.X-Y>.bin`
+		imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, board, imageVersion)
+		log.Debugf(ctx, "Trying to download provision image to usb-drive: %s", imagePath)
 
-	// Example: `gs://chromeos-throw-away-bucket/provision-images/<BOAD>-provision-v<X.X.X-Y>.bin`
-	imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, board, imageVersion)
-	log.Debugf(ctx, "Used image path: %s", imagePath)
-
-	// Requesting convert GC path to caches service path.
-	// Example: `http://Addr:8082/download/chromeos-image-archive/board-release/R99-XXXXX.XX.0/`
-	downloadPath, err := info.GetAccess().GetCacheUrl(ctx, info.GetDut().Name, imagePath)
-	if err != nil {
-		return errors.Annotate(err, "download image to usb-drive").Err()
+		// Requesting convert GC path to caches service path.
+		// Example: `http://Addr:8082/download/chromeos-image-archive/board-release/R99-XXXXX.XX.0/`
+		downloadPath, err := info.GetAccess().GetCacheUrl(ctx, info.GetDut().Name, imagePath)
+		if err != nil {
+			log.Debugf(ctx, "Failed to download %q, trying another...", imagePath)
+			continue
+		}
+		log.Debugf(ctx, "Successfully downloaded provision image to usb-drive: %q", imagePath)
+		log.Debugf(ctx, "Download image for USB-drive: %s", downloadPath)
+		successfulDownloadVersion = imageVersion
+		break
 	}
-	log.Debugf(ctx, "Download image for USB-drive: %s", downloadPath)
+	if successfulDownloadVersion == "" {
+		return errors.Reason("download provision image to usb-drive: failed to download provision image").Err()
+	}
+	metrics.DefaultActionAddObservations(ctx,
+		metrics.NewStringObservation("light_provision_image_version", successfulDownloadVersion))
 
 	run := info.NewRunner(servoHost.GetName())
 	servod := info.NewServod()
 	fileCheck := true
 	usbDrivePath, _, err := servo.USBDrivePath(ctx, fileCheck, run, servod, info.NewLogger())
 	if err != nil {
-		return errors.Annotate(err, "download image to usb-drive: failed to get usb drive path").Err()
+		return errors.Annotate(err, "download provision image to usb-drive: failed to get usb drive path").Err()
 	}
 	_, err = run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, downloadPath))
 	if err != nil {
@@ -179,7 +196,7 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 		metrics.DefaultActionAddObservations(ctx, metrics.NewStringObservation("servo_usb_replacement_reason", "read-only"))
 		servoHost.UsbkeyState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 	}
-	return errors.WrapIf(err, "download image to usb-drive")
+	return errors.WrapIf(err, "download provision image to usb-drive")
 }
 
 const (
