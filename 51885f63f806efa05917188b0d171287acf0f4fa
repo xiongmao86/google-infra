@@ -106,6 +106,23 @@
       "parentUuid": "2f1759f6_f22eb820",
       "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2ec176_00391e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-09T19:48:03Z",
+      "side": 1,
+      "message": "Can we abandon this CL? We can revisit bumping the go version in 4 months.",
+      "revId": "51885f63f806efa05917188b0d171287acf0f4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
