@@ -21,17 +21,21 @@ import (
 const (
 	planMetadataFlag          = "plan"
 	tfGoogleTestRunner        = "google/cts/google-cts-launcher-for-aosp"
-	tfAospTestRunner          = "tf-aosp-compatibility-config"
 	DTS                       = "dts"
 	defaultCSuitePackagesFile = "/google/data/ro/teams/app-compatibility/test-resources/package-lists/vic-top-100.txt"
 )
 
-func getTestRunner(testType string) string {
+func getTestRunner(testType string, plan string) string {
 	if isAospTradefed() {
-		return fmt.Sprintf("%s-%s", testType, tfAospTestRunner)
-	} else {
-		return tfGoogleTestRunner
+		if plan != "" {
+			return plan
+		}
+		if testType == "dts" {
+			testType = "avs"
+		}
+		return fmt.Sprintf("%s-common", testType)
 	}
+	return tfGoogleTestRunner
 }
 
 func extractCsuitePackageInfo(logger *log.Logger, metadata *api.ExecutionMetadata) []string {
@@ -55,9 +59,10 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 	serials []string, metadata *api.ExecutionMetadata, board string, args map[string][]string, model string,
 	servo *labapi.Servo, lsnexus *labapi.IpEndpoint) []string {
 
-	cmd := []string{getTestRunner(testType)}
-
+	// isTestplanRequested keeps information if testplan was provided in metadata
+	isTestplanRequested := false
 	plan, err := extractMetadataFlag(metadata, planMetadataFlag)
+	cmd := []string{getTestRunner(testType, plan)}
 	if err != nil {
 		// By default, plan is the same as test suite type, i.e. "cts", "dtd", etc (except for STS and CSuite).
 		if testType == "sts" {
@@ -72,6 +77,8 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 		} else {
 			plan = testType
 		}
+	} else {
+		isTestplanRequested = true
 	}
 
 	// Add test type specific arguments.
@@ -225,6 +232,10 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 				logger.Println("Missing test info in execution metadata of test: ", testName)
 			}
 			buildInfoReported = true
+		}
+		if isTestplanRequested {
+			logger.Println("Running provided testplan: ", plan)
+			break
 		}
 		logger.Println("Running provided test: ", testName)
 
