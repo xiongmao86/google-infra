@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b6651b_8a0f2fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T00:47:29Z",
+      "side": 1,
+      "message": "For brya, the TODO only needs to be address for it to start leveraging the signed flashing correctly.\n\n(Of course this depends it these containers rolling out too), but that\u0027s it.\nstephenlin@ + cdelagarza@",
+      "revId": "723a024b918e6598ca82095c49157b3100cbd17f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
