@@ -314,6 +314,11 @@ func crosProvisionActionsFromUSBDriveInRecoveryModeExec(ctx context.Context, inf
 
 		if androidInstall {
 			board := dut.GetBoard()
+			model := dut.GetModel()
+			product := board
+			if modelsWithSpecialTargetName[board+"|"+model] {
+				product = model
+			}
 			branch, err := extractBranch(osImagePath)
 			if err != nil {
 				branch = "trunk_staging-userdebug"
@@ -323,7 +328,7 @@ func crosProvisionActionsFromUSBDriveInRecoveryModeExec(ctx context.Context, inf
 			// 1) Path to ota archive file.
 			//		Like `android-build/builds/13334867/brya-trunk_staging-userdebug/attempts/latest/artifacts/android-desktop_image.bin.gz`
 			// 2) Addr-path to cache service.
-			installCMD = fmt.Sprintf("al-install android-build/builds/%s/%s-%s/attempts/latest/artifacts/android-desktop_image.bin.gz %s", osVersion, board, branch, cachingIPAddr)
+			installCMD = fmt.Sprintf("al-install android-build/builds/%s/%s-%s/attempts/latest/artifacts/android-desktop_image.bin.gz %s", osVersion, product, branch, cachingIPAddr)
 		} else if crosInstall {
 			// The path is modified path which look like `chromeos-image-archive/nami-kernelnext-release/R137-16253.0.0`
 			// where `chromeos-image-archive` is defined by envoroment where it runs.
