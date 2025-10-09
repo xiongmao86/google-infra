@@ -23,7 +23,10 @@ import (
 // This involves creating a temporary directory for the container to
 // modify by writing its Dockerfile and ensuring its CIPD packages.
 func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConfig, cipdLabel, imageTag string) (containerInfoItem *common.ContainerInfoItem, err error) {
-	step, ctx := build.StartStep(ctx, fmt.Sprintf("Uprev %s", config.Name))
+	// Config will have exactly one repository after upstream mapping.
+	repo := config.Repositories[0]
+
+	step, ctx := build.StartStep(ctx, fmt.Sprintf("Uprev %s on project %s", config.Name, repo.Project))
 	defer func() { step.End(err) }()
 
 	dir, err := os.MkdirTemp("", fmt.Sprintf("uprev_%s", config.Name))
@@ -69,8 +72,6 @@ func UprevContainer(ctx context.Context, imageCache *sync.Map, config *UprevConf
 	if containerTag == common.LabelProd || containerTag == common.LabelStaging {
 		containerTag = fmt.Sprintf("%s_%s", containerTag, config.Name)
 	}
-	// Will have exactly one repository after upstream mapping.
-	repo := config.Repositories[0]
 	if containerInfoItem, err = buildAndPush(ctx, imageCache, repo, dir, config.ContainerName, config.Entrypoint, config.Name, containerTag); err != nil {
 		err = errors.Fmt("failed to build and push image: %w", err)
 		return
