@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97ffaa2_82ea798a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T18:36:08Z",
+      "side": 1,
+      "message": "I\u0027ll rubberstamp for the time being.",
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fa56a0_09db91fe",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T18:36:08Z",
+      "side": 1,
+      "message": "This should likely be coming from DUT info, rather than a mapping that\u0027s managed in the source.\n\nBecause this should be used in other CTP locations in the future too.\nWell since things are moving to product based, not always board/model.\n\nMight be good to come to an agreement with @azrahman@google.com + @juahurta@google.com",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
