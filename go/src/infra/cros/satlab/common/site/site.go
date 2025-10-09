@@ -51,6 +51,8 @@ const (
 	// SatlabConfigFilename to be downloaed from GCS.
 	SatlabConfigFilename = "satlab-config.json"
 	BotoConfigFilename   = ".boto"
+	// WifiFilename is the filename for saving the config
+	WifiFilename = "wifi_config.yaml"
 )
 
 const RecoveryVersionDirectory = "/home/satlab/keys/recovery_versions/"
@@ -135,6 +137,8 @@ const (
 	// BotoSecretAccessKey is the boto secret key of the boto config
 	BotoSecretAccessKey = "gs_secret_access_key"
 )
+
+const DefaultTargetType = "trunk_staging-userdebug"
 
 const SatlabSetupInstruction = `
 --------------------------------------------------------------------------------
@@ -532,4 +536,7 @@ func GetCPConAccountID() string {
 	return os.Getenv(CPConAccountIDEnv)
 }
 
-const DefaultTargetType = "trunk_staging-userdebug"
+// WifiInfoPath gets the Wi-Fi info file path
+func WifiInfoPath() string {
+	return filepath.Join(KeyFolder, WifiFilename)
+}
