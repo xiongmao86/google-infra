@@ -130,15 +130,27 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.WrapIf(err, "download image to usb-drive")
 }
 
+var modelsHavingSpecialProvisionImage = map[string]bool{
+	"brya|redrix": true,
+}
+
 func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 	servoHost := info.GetDut().GetChromeos().GetServo()
 	if servoHost == nil {
 		return errors.Reason("download provision image to usb-drive: setup does not have servo").Err()
 	}
 	board := info.GetDut().GetChromeos().GetBoard()
-	if board == "" {
-		return errors.Reason("download provision image to usb-drive: board data is missing").Err()
+	model := info.GetDut().GetChromeos().GetModel()
+	if board == "" || model == "" {
+		return errors.Reason("download provision image to usb-drive: board or model data are missing").Err()
 	}
+	// By default, the image name is `{board}-provision-v{version}.bin`
+	imageTarget := board
+	// Some models have a special provision image name like `{model}-provision-v{version}.bin`.
+	if modelsHavingSpecialProvisionImage[board+"|"+model] {
+		imageTarget = model
+	}
+
 	info.AddObservation(metrics.NewStringObservation("usbkey_model", servoHost.GetUsbDrive().GetManufacturer()))
 	info.AddObservation(metrics.NewStringObservation("usbkey_state", servoHost.GetUsbkeyState().String()))
 	argsMap := info.GetActionArgs(ctx)
@@ -164,7 +176,7 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 	var successfulDownloadVersion string
 	for _, imageVersion := range imageVersions {
 		// Example: `gs://chromeos-throw-away-bucket/provision-images/<BOAD>-provision-v<X.X.X-Y>.bin`
-		imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, board, imageVersion)
+		imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, imageTarget, imageVersion)
 		log.Debugf(ctx, "Trying to download provision image to usb-drive: %s", imagePath)
 
 		// Requesting convert GC path to caches service path.
