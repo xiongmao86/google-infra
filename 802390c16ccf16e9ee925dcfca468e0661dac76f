@@ -87,6 +87,30 @@
       },
       "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f812404_be8fe75d",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-09T23:15:28Z",
+      "side": 1,
+      "message": "i filed b/450657675 to re-sync it when it is ready. i thing for now ew can merge the change, what do you think?",
+      "parentUuid": "e9a5167e_e80e4002",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
