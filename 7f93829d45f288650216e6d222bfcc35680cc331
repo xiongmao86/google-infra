@@ -16,6 +16,24 @@
       "message": "Add some comment indicate why we have this script and how to use it (with other scripts/command) to test package",
       "revId": "7f93829d45f288650216e6d222bfcc35680cc331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "456d9bc1_591c2f95",
+        "filename": "3pp/temp_3pp.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-10-09T19:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbf29d8d_606606f1",
+      "revId": "7f93829d45f288650216e6d222bfcc35680cc331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
