@@ -73,7 +73,8 @@ func TestProcessUfsDevices(t *testing.T) {
 			Address: nil,
 			DeviceSpec: &chromeosdevicedb.DeviceSpecDAO{
 				Labels: map[string]*devicesdb.LabelValuesDAO{
-					"label-1": {Values: []string{"value-1"}},
+					"label-1":       {Values: []string{"value-1"}},
+					"ufs_namespace": {Values: []string{"os"}},
 				},
 			},
 			State: "DEVICE_STATE_AVAILABLE",
@@ -83,7 +84,8 @@ func TestProcessUfsDevices(t *testing.T) {
 			Address: nil,
 			DeviceSpec: &chromeosdevicedb.DeviceSpecDAO{
 				Labels: map[string]*devicesdb.LabelValuesDAO{
-					"label-2": {Values: []string{"value-2"}},
+					"label-2":       {Values: []string{"value-2"}},
+					"ufs_namespace": {Values: []string{"os"}},
 				},
 			},
 			State: "DEVICE_STATE_UNSPECIFIED",
@@ -93,15 +95,31 @@ func TestProcessUfsDevices(t *testing.T) {
 			Address: nil,
 			DeviceSpec: &chromeosdevicedb.DeviceSpecDAO{
 				Labels: map[string]*devicesdb.LabelValuesDAO{
-					"label-3": {Values: []string{"value-3"}},
-					"label-4": {Values: []string{"value-4"}},
+					"label-3":       {Values: []string{"value-3"}},
+					"label-4":       {Values: []string{"value-4"}},
+					"ufs_namespace": {Values: []string{"os"}},
 				},
 			},
 			State: "DEVICE_STATE_AVAILABLE",
 		},
 	}
 
-	processUfsDevices(ctx, devicesUfs, states, devices)
+	processUfsDevices(ctx, devicesUfs, states, devices, "os")
+	processUfsDevices(ctx, []*ufsmodel.DeviceLabels{
+		{
+			Name: "test_device3",
+			Labels: map[string]*ufsmodel.DeviceLabelValues{
+				"label-5": {
+					LabelValues: []string{
+						"value-5",
+					},
+				},
+			},
+		},
+	}, states, devices, "os-partner")
+
+	want["test_device3"].DeviceSpec.Labels["ufs_namespace"] = &devicesdb.LabelValuesDAO{Values: []string{"os", "os-partner"}}
+	want["test_device3"].DeviceSpec.Labels["label-5"] = &devicesdb.LabelValuesDAO{Values: []string{"value-5"}}
 
 	if diff := cmp.Diff(want, devices); diff != "" {
 		t.Errorf("processUfsDevices() mismatch (-want +got):\n%s", diff)

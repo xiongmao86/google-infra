@@ -19,6 +19,7 @@ import (
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	chromeosdevicedb "go.chromium.org/infra/fleetconsole/internal/database/chromeos_devicedb"
+	"go.chromium.org/infra/fleetconsole/internal/database/devicesdb"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/metrics"
@@ -107,7 +108,7 @@ func getDeviceManagerStates(ctx context.Context, client *devicemanagerclient.Cli
 
 // processUfsDevices iterates over UFS devices and merges the data from UFS
 // with Device Manager data
-func processUfsDevices(ctx context.Context, devicesUfs []*ufsmodel.DeviceLabels, states map[string]api.DeviceState, devices map[string]*chromeosdevicedb.DeviceDAO) {
+func processUfsDevices(ctx context.Context, devicesUfs []*ufsmodel.DeviceLabels, states map[string]api.DeviceState, devices map[string]*chromeosdevicedb.DeviceDAO, namespace string) {
 	for _, d := range devicesUfs {
 		state := states[chromeosdevicedb.IdFromUfsName(d.Name)].String()
 		current := chromeosdevicedb.FromUfsDevice(d, state)
@@ -116,7 +117,12 @@ func processUfsDevices(ctx context.Context, devicesUfs []*ufsmodel.DeviceLabels,
 			for k, v := range current.DeviceSpec.Labels {
 				old.DeviceSpec.Labels[k] = v
 			}
+			if _, ok := old.DeviceSpec.Labels["ufs_namespace"]; !ok {
+				old.DeviceSpec.Labels["ufs_namespace"] = &devicesdb.LabelValuesDAO{}
+			}
+			old.DeviceSpec.Labels["ufs_namespace"].Values = append(old.DeviceSpec.Labels["ufs_namespace"].Values, namespace)
 		} else {
+			current.DeviceSpec.Labels["ufs_namespace"] = &devicesdb.LabelValuesDAO{Values: []string{namespace}}
 			devices[current.Id] = current
 		}
 	}
@@ -135,7 +141,7 @@ func getUfsDevices(ctx context.Context, ufsClient ufsclient.Client, states map[s
 			}
 		}
 		logging.Infof(ctx, "Found %d devices in namespace %s", len(devicesUfs), namespace)
-		processUfsDevices(ctx, devicesUfs, states, devices)
+		processUfsDevices(ctx, devicesUfs, states, devices, namespace)
 	}
 
 	if ufsErr != nil {
@@ -196,6 +202,11 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosd
 
 	for i, devicesChunk := range slices.Collect(slices.Chunk(devices, maxQueryParametersCount/parametersPerDevice)) {
 		logging.Infof(ctx, "Processing chunk %d with %d devices", i, len(devicesChunk))
+		for _, d := range devicesChunk {
+			if _, ok := d.DeviceSpec.Labels["ufs_namespace"]; ok {
+				logging.Infof(ctx, "Device %s has ufs_namespace: %v", d.Id, d.DeviceSpec.Labels["ufs_namespace"].Values)
+			}
+		}
 		args := utils.FlatMap(devicesChunk, func(d *chromeosdevicedb.DeviceDAO) []any { return d.AsDBArguments() })
 
 		result, err := dbConnection.ExecContext(ctx,
