@@ -44,7 +44,7 @@ func TestGetCPIRPMLoginBody(t *testing.T) {
 
 		body, err := getCPIRPMLoginBody()
 		assert.NoErr(t, err)
-		assert.Loosely(t, body, should.Resemble(expectedBody))
+		assert.Loosely(t, body, should.Match(expectedBody))
 	})
 
 	// Test case 2: Password file not found
