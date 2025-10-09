@@ -11,6 +11,7 @@ import (
 	"maps"
 	"slices"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
 	androiddevicedb "go.chromium.org/infra/fleetconsole/internal/database/android_devicedb"
@@ -19,6 +20,9 @@ import (
 )
 
 func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_pubsub.MonitoredRecord, isProd bool) (err error) {
+	if labResource == nil {
+		return errors.New("lab resource is nil")
+	}
 	if labResource.HostEntry == nil || labResource.HostEntry.Identifier == nil {
 		logging.Warningf(ctx, "invalid lab resource: host or identifier is nil")
 		return nil
