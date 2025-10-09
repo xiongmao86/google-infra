@@ -115,8 +115,6 @@ plans:
                       dependencies:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-              dependencies:
-                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
           dependencies:
             - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
             - name: Detect CacheService address ('cache_service_address_detection')
@@ -133,8 +131,6 @@ plans:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
               dependencies:
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
             - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
               dependencies:
@@ -154,8 +150,6 @@ plans:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
               dependencies:
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
             - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
             - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -241,11 +235,7 @@ plans:
                     - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                     - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                       dependencies:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -275,8 +265,6 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                       dependencies:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                          dependencies:
-                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                     - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                       dependencies:
@@ -296,12 +284,10 @@ plans:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                       dependencies:
                         - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                          dependencies:
-                            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                       conditions:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
                         - name: Stable version image is missing from servo usbkey ('sample_fail')
                           conditions:
                             - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -350,8 +336,6 @@ plans:
                         - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                     - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                     - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                     - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                       dependencies:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -387,7 +371,7 @@ plans:
                     - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                       conditions:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                        - name: Recovery version has OS image path ('has_stable_version_cros_image')
                         - name: Stable version image is missing from servo usbkey ('sample_fail')
                           conditions:
                             - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -2622,8 +2606,6 @@ plans:
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -2641,8 +2623,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -2662,8 +2642,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Wait to be pingable (long boot) ('cros_ping') (ALWAYS_RUN) (time:'5m5s')
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
         - name: 'Android: Has repair-request for re-image by USB-key (''dut_has_any_repair_requests'')'
@@ -2721,8 +2699,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
               dependencies:
                 - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
                 - name: Detect CacheService address ('cache_service_address_detection')
@@ -2739,8 +2715,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -2760,8 +2734,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -2863,8 +2835,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
               dependencies:
                 - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
                 - name: Detect CacheService address ('cache_service_address_detection')
@@ -2881,8 +2851,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -2902,8 +2870,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -2991,8 +2957,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
               dependencies:
                 - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
                 - name: Detect CacheService address ('cache_service_address_detection')
@@ -3009,8 +2973,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -3030,8 +2992,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -3171,11 +3131,7 @@ plans:
                 - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -3205,8 +3161,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -3226,12 +3180,10 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                   conditions:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
                     - name: Stable version image is missing from servo usbkey ('sample_fail')
                       conditions:
                         - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -3280,8 +3232,6 @@ plans:
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -3317,7 +3267,7 @@ plans:
                 - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                   conditions:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
                     - name: Stable version image is missing from servo usbkey ('sample_fail')
                       conditions:
                         - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -3421,11 +3371,7 @@ plans:
                 - name: Is Android based by ADB or provision-info ('cros_is_previous_android_based_or_os_type') (ALWAYS_RUN)
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -3455,8 +3401,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -3476,12 +3420,10 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                   conditions:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
                     - name: Stable version image is missing from servo usbkey ('sample_fail')
                       conditions:
                         - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -3530,8 +3472,6 @@ plans:
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Is servod running ('sample_pass') (ALWAYS_RUN)
                   dependencies:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
@@ -3567,7 +3507,7 @@ plans:
                 - name: Download stable version OS image to servo usbkey if necessary (allow fail) (Allow to fail) ('sample_pass') (RUN_ONCE)
                   conditions:
                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
+                    - name: Recovery version has OS image path ('has_stable_version_cros_image')
                     - name: Stable version image is missing from servo usbkey ('sample_fail')
                       conditions:
                         - name: Servo usbkey has stable image ('servo_usbkey_has_stable_image')
@@ -3673,8 +3613,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
               dependencies:
                 - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
                 - name: Detect CacheService address ('cache_service_address_detection')
@@ -3691,8 +3629,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -3712,8 +3648,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -3795,8 +3729,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
               dependencies:
                 - name: Mark as Android based (Allow to fail) ('cros_set_as_android_based') (ALWAYS_RUN)
                 - name: Detect CacheService address ('cache_service_address_detection')
@@ -3813,8 +3745,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Disable software write protection via servo (Allow to fail) ('cros_disable_software_write_protection_by_servo') (ALWAYS_RUN) (time:'1m0s')
                   dependencies:
@@ -3834,8 +3764,6 @@ plans:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                   dependencies:
                     - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-                      dependencies:
-                        - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Sleep 120 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'2m5s')
                 - name: Boot on USB-key and install AndroidOS ('cros_provision_actions_from_recovery_mode') (ALWAYS_RUN) (time:'2h46m40s')
                 - name: Wait to be pingable (normal boot) ('cros_ping') (ALWAYS_RUN) (time:'2m30s')
@@ -3942,8 +3870,6 @@ plans:
                     - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is accessible ('cros_access') (ALWAYS_RUN) (time:'15s')
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
@@ -4023,8 +3949,6 @@ plans:
                     - name: Do not run on Mobile Harness box ('env_is_not_mh_box') (RUN_ONCE)
                     - name: Run if not restricted to Android only ('cros_not_match_os_restriction')
                 - name: Recovery version has OS image path ('has_stable_version_cros_image')
-                  dependencies:
-                    - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
                 - name: Device is accessible ('cros_access') (ALWAYS_RUN) (time:'15s')
                 - name: Internal storage is responsive ('cros_is_file_system_writable')
                   dependencies:
@@ -4087,18 +4011,12 @@ plans:
         - name: 'Android: RO Firmware matches the recovery-version (Allow to fail) (''cros_is_on_stable_firmware_version'')'
           conditions:
             - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
-            - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Device not in MP Signed AP FW pool ('dut_not_in_pool') (RUN_ONCE)
             - name: Check stable firmware version exists ('has_stable_version_fw_version')
               conditions:
                 - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
-                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Recovery version has OS image path ('has_stable_version_cros_image')
-              dependencies:
-                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Is recovery-version has firmware image path ('has_stable_version_fw_image')
-              dependencies:
-                - name: Has a stable-version service ('has_stable_version_service_path') (RUN_ONCE)
             - name: Pools required to manage FW on the device ('dut_not_in_pool') (RUN_ONCE)
         - name: Reset provisioned info ('cros_reset_provision_info') (ALWAYS_RUN)
         - name: All repair-requests resolved ('dut_has_no_repair_requests')

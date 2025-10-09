@@ -132,7 +132,6 @@ func deployActions() map[string]*Action {
 				"Is it first deployment task",
 				"Run only on ChromeOS hardware",
 				"Device not in MP Signed AP FW pool",
-				"Has a stable-version service",
 				"Check stable firmware version exists",
 				"Is recovery-version has firmware image path",
 				// Some model depends on hwid to differentiate firmware target, so we need collect this info before firmware update.
@@ -355,9 +354,6 @@ func deployActions() map[string]*Action {
 		"Check stable versions exist": {
 			Docs: []string{
 				"Check the DUT has model specific cros, firmware and faft stable_version configured.",
-			},
-			Conditions: []string{
-				"Has a stable-version service",
 			},
 			Dependencies: []string{
 				"Recovery version has OS image path",

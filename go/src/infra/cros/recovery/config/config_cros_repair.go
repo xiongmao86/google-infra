@@ -2669,7 +2669,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Setup has servo info",
-				"Has a stable-version service",
+				"Recovery version has OS image path",
 				"Stable version image is missing from servo usbkey",
 			},
 			Dependencies: []string{
@@ -2730,7 +2730,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Setup has servo info",
-				"Has a stable-version service",
+				"Recovery version has OS image path",
 				"Stable version image is missing from servo usbkey",
 			},
 			Dependencies: []string{
@@ -3732,30 +3732,12 @@ func crosRepairActions() map[string]*Action {
 			},
 			Conditions: []string{
 				"Run only on ChromeOS hardware",
-				"Has a stable-version service",
 			},
 			ExecName: "has_stable_version_fw_version",
 		},
-		"Check stable faft version exists": {
-			Docs: []string{
-				"Check the DUT has model specific faft stable_version configured.",
-				"Flex device are exampted from this check as they don't run cros firmware",
-				"Satlab DUTs are exampted from this check given some early stage device don't have firmware branch GS bucket setup yet.",
-			},
-			Conditions: []string{
-				"Run only on ChromeOS hardware",
-				"Run only in main lab",
-				"Has a stable-version service",
-			},
-			ExecName: "has_stable_version_fw_image",
-		},
-		// TODO: Resolve duplication with another action when satlab condition resolved.
 		"Is recovery-version has firmware image path": {
 			Docs: []string{
 				"Verify that recovery version has firmware image path.",
-			},
-			Dependencies: []string{
-				"Has a stable-version service",
 			},
 			ExecName:      "has_stable_version_fw_image",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
@@ -3763,9 +3745,6 @@ func crosRepairActions() map[string]*Action {
 		"Recovery version has OS image path": {
 			Docs: []string{
 				"Verify that recovery version has OS image path.",
-			},
-			Dependencies: []string{
-				"Has a stable-version service",
 			},
 			ExecName:      "has_stable_version_cros_image",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
@@ -3775,7 +3754,6 @@ func crosRepairActions() map[string]*Action {
 				"Verify that the DUT doesn't have model specific stable_version record in faft section",
 			},
 			Conditions: []string{
-				"Has a stable-version service",
 				"Is recovery-version has firmware image path",
 			},
 			ExecName:      "sample_fail",
@@ -5245,7 +5223,6 @@ func crosRepairActions() map[string]*Action {
 			Conditions: []string{
 				"Is it first deployment task",
 				"Recovery version has OS image path",
-				"Has a stable-version service",
 			},
 			Dependencies: []string{
 				"Device is accessible",
