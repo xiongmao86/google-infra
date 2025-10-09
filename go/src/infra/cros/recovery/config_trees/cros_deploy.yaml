@@ -9011,7 +9011,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -9029,6 +9029,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -9038,6 +9042,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -9188,25 +9193,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -10950,7 +10936,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -10968,6 +10954,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -10977,6 +10967,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -11127,25 +11118,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -15214,7 +15186,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -15232,6 +15204,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -15241,6 +15217,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -15391,25 +15368,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -16785,7 +16743,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -16803,6 +16761,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -16812,6 +16774,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -16962,25 +16925,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -18407,7 +18351,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -18425,6 +18369,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -18434,6 +18382,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -18584,25 +18533,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -19856,7 +19786,7 @@ plans:
                           dependencies:
                             - name: Setup has servo info (RUN_ONCE)
                               exec_name: dut_servo_host_present
-                - name: Device has Intel AMT
+                - name: Device has healthy Intel AMT
                   exec_name: sample_pass
                   docs:
                     - DUT is a Flex device with the AMT manager peripheral.
@@ -19874,6 +19804,10 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                      exec_name: cros_flex_amt_manager_is_working
+                      docs:
+                        - Check if the AMT manager peripheral is WORKING.
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -19883,6 +19817,7 @@ plans:
                   exec_name: cros_flex_check_bios_version
                   docs:
                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                    - Uses AMT to query to BIOS version.
                 - name: Servo USB-Key needs to be reflashed
                   exec_name: sample_pass
                   docs:
@@ -20033,25 +19968,6 @@ plans:
                     - state:restart
                   docs:
                     - Power-cycle the DUT using Intel AMT.
-                  conditions:
-                    - name: Device has Intel AMT
-                      exec_name: sample_pass
-                      docs:
-                        - DUT is a Flex device with the AMT manager peripheral.
-                      dependencies:
-                        - name: Are AMT details known (ALWAYS_RUN)
-                          exec_name: cros_flex_amt_known
-                          docs:
-                            - Check if the DUT has the AMT manager peripheral.
-                            - Does not verify the health of AMT itself.
-                          conditions:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                   exec_name: sample_sleep
                   exec_args:
@@ -22505,7 +22421,7 @@ plans:
                           dependencies:
                             - name: Setup has servo info (RUN_ONCE)
                               exec_name: dut_servo_host_present
-                - name: Device has Intel AMT
+                - name: Device has healthy Intel AMT
                   exec_name: sample_pass
                   docs:
                     - DUT is a Flex device with the AMT manager peripheral.
@@ -22523,6 +22439,10 @@ plans:
                             - invert_result:false
                           docs:
                             - Check that DUT is a Flex board
+                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                      exec_name: cros_flex_amt_manager_is_working
+                      docs:
+                        - Check if the AMT manager peripheral is WORKING.
               dependencies:
                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                   exec_name: cros_set_as_chrome_based
@@ -22532,6 +22452,7 @@ plans:
                   exec_name: cros_flex_check_bios_version
                   docs:
                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                    - Uses AMT to query to BIOS version.
                 - name: Servo USB-Key needs to be reflashed
                   exec_name: sample_pass
                   docs:
@@ -22682,25 +22603,6 @@ plans:
                     - state:restart
                   docs:
                     - Power-cycle the DUT using Intel AMT.
-                  conditions:
-                    - name: Device has Intel AMT
-                      exec_name: sample_pass
-                      docs:
-                        - DUT is a Flex device with the AMT manager peripheral.
-                      dependencies:
-                        - name: Are AMT details known (ALWAYS_RUN)
-                          exec_name: cros_flex_amt_known
-                          docs:
-                            - Check if the DUT has the AMT manager peripheral.
-                            - Does not verify the health of AMT itself.
-                          conditions:
-                            - name: Is Flex device (RUN_ONCE)
-                              exec_name: dut_check_board
-                              exec_args:
-                                - string_values:aurora,reven
-                                - invert_result:false
-                              docs:
-                                - Check that DUT is a Flex board
                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                   exec_name: sample_sleep
                   exec_args:
@@ -24193,7 +24095,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -24211,6 +24113,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -24220,6 +24126,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -24370,25 +24277,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -25726,7 +25614,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -25744,6 +25632,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -25753,6 +25645,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -25903,25 +25796,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -27259,7 +27133,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -27277,6 +27151,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -27286,6 +27164,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -27436,25 +27315,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -28792,7 +28652,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -28810,6 +28670,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -28819,6 +28683,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -28969,25 +28834,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -30422,7 +30268,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -30440,6 +30286,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -30449,6 +30299,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -30599,25 +30450,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -32008,7 +31840,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -32026,6 +31858,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -32035,6 +31871,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -32185,25 +32022,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -34228,7 +34046,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -34246,6 +34064,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -34255,6 +34077,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -34405,25 +34228,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -38478,7 +38282,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -38496,6 +38300,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -38505,6 +38313,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -38655,25 +38464,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -40679,7 +40469,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -40697,6 +40487,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -40706,6 +40500,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -40856,25 +40651,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -43407,7 +43183,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -43425,6 +43201,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -43434,6 +43214,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -43584,25 +43365,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -44980,7 +44742,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -44998,6 +44760,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -45007,6 +44773,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -45157,25 +44924,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -46885,7 +46633,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -46903,6 +46651,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -46912,6 +46664,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -47062,25 +46815,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:
@@ -49183,7 +48917,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -49201,6 +48935,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -49210,6 +48948,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -49360,25 +49099,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -51869,7 +51589,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -51887,6 +51607,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -51896,6 +51620,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -52046,25 +51771,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -56320,7 +56026,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -56338,6 +56044,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -56347,6 +56057,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -56497,25 +56208,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -59207,7 +58899,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -59225,6 +58917,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -59234,6 +58930,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -59384,25 +59081,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -62705,7 +62383,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -62723,6 +62401,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -62732,6 +62414,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -62882,25 +62565,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -64286,7 +63950,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -64304,6 +63968,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -64313,6 +63981,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -64463,25 +64132,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -65868,7 +65518,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -65886,6 +65536,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -65895,6 +65549,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -66045,25 +65700,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -67479,7 +67115,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -67497,6 +67133,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -67506,6 +67146,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -67656,25 +67297,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -69088,7 +68710,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -69106,6 +68728,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -69115,6 +68741,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -69265,25 +68892,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -70710,7 +70318,7 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info (RUN_ONCE)
                                                   exec_name: dut_servo_host_present
-                                    - name: Device has Intel AMT
+                                    - name: Device has healthy Intel AMT
                                       exec_name: sample_pass
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
@@ -70728,6 +70336,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                          exec_name: cros_flex_amt_manager_is_working
+                                          docs:
+                                            - Check if the AMT manager peripheral is WORKING.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -70737,6 +70349,7 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                        - Uses AMT to query to BIOS version.
                                     - name: Servo USB-Key needs to be reflashed
                                       exec_name: sample_pass
                                       docs:
@@ -70887,25 +70500,6 @@ plans:
                                         - state:restart
                                       docs:
                                         - Power-cycle the DUT using Intel AMT.
-                                      conditions:
-                                        - name: Device has Intel AMT
-                                          exec_name: sample_pass
-                                          docs:
-                                            - DUT is a Flex device with the AMT manager peripheral.
-                                          dependencies:
-                                            - name: Are AMT details known (ALWAYS_RUN)
-                                              exec_name: cros_flex_amt_known
-                                              docs:
-                                                - Check if the DUT has the AMT manager peripheral.
-                                                - Does not verify the health of AMT itself.
-                                              conditions:
-                                                - name: Is Flex device (RUN_ONCE)
-                                                  exec_name: dut_check_board
-                                                  exec_args:
-                                                    - string_values:aurora,reven
-                                                    - invert_result:false
-                                                  docs:
-                                                    - Check that DUT is a Flex board
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -72321,7 +71915,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -72339,6 +71933,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -72348,6 +71946,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -72498,25 +72097,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -73928,7 +73508,7 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info (RUN_ONCE)
                                                   exec_name: dut_servo_host_present
-                                    - name: Device has Intel AMT
+                                    - name: Device has healthy Intel AMT
                                       exec_name: sample_pass
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
@@ -73946,6 +73526,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                          exec_name: cros_flex_amt_manager_is_working
+                                          docs:
+                                            - Check if the AMT manager peripheral is WORKING.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -73955,6 +73539,7 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                        - Uses AMT to query to BIOS version.
                                     - name: Servo USB-Key needs to be reflashed
                                       exec_name: sample_pass
                                       docs:
@@ -74105,25 +73690,6 @@ plans:
                                         - state:restart
                                       docs:
                                         - Power-cycle the DUT using Intel AMT.
-                                      conditions:
-                                        - name: Device has Intel AMT
-                                          exec_name: sample_pass
-                                          docs:
-                                            - DUT is a Flex device with the AMT manager peripheral.
-                                          dependencies:
-                                            - name: Are AMT details known (ALWAYS_RUN)
-                                              exec_name: cros_flex_amt_known
-                                              docs:
-                                                - Check if the DUT has the AMT manager peripheral.
-                                                - Does not verify the health of AMT itself.
-                                              conditions:
-                                                - name: Is Flex device (RUN_ONCE)
-                                                  exec_name: dut_check_board
-                                                  exec_args:
-                                                    - string_values:aurora,reven
-                                                    - invert_result:false
-                                                  docs:
-                                                    - Check that DUT is a Flex board
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -75536,7 +75102,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -75554,6 +75120,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -75563,6 +75133,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -75713,25 +75284,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -77081,7 +76633,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -77099,6 +76651,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -77108,6 +76664,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -77258,25 +76815,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -78675,7 +78213,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -78693,6 +78231,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -78702,6 +78244,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -78852,25 +78395,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -80220,7 +79744,7 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info (RUN_ONCE)
                                                   exec_name: dut_servo_host_present
-                                    - name: Device has Intel AMT
+                                    - name: Device has healthy Intel AMT
                                       exec_name: sample_pass
                                       docs:
                                         - DUT is a Flex device with the AMT manager peripheral.
@@ -80238,6 +79762,10 @@ plans:
                                                 - invert_result:false
                                               docs:
                                                 - Check that DUT is a Flex board
+                                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                          exec_name: cros_flex_amt_manager_is_working
+                                          docs:
+                                            - Check if the AMT manager peripheral is WORKING.
                                   dependencies:
                                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                                       exec_name: cros_set_as_chrome_based
@@ -80247,6 +79775,7 @@ plans:
                                       exec_name: cros_flex_check_bios_version
                                       docs:
                                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                                        - Uses AMT to query to BIOS version.
                                     - name: Servo USB-Key needs to be reflashed
                                       exec_name: sample_pass
                                       docs:
@@ -80397,25 +79926,6 @@ plans:
                                         - state:restart
                                       docs:
                                         - Power-cycle the DUT using Intel AMT.
-                                      conditions:
-                                        - name: Device has Intel AMT
-                                          exec_name: sample_pass
-                                          docs:
-                                            - DUT is a Flex device with the AMT manager peripheral.
-                                          dependencies:
-                                            - name: Are AMT details known (ALWAYS_RUN)
-                                              exec_name: cros_flex_amt_known
-                                              docs:
-                                                - Check if the DUT has the AMT manager peripheral.
-                                                - Does not verify the health of AMT itself.
-                                              conditions:
-                                                - name: Is Flex device (RUN_ONCE)
-                                                  exec_name: dut_check_board
-                                                  exec_args:
-                                                    - string_values:aurora,reven
-                                                    - invert_result:false
-                                                  docs:
-                                                    - Check that DUT is a Flex board
                                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                       exec_name: sample_sleep
                                       exec_args:
@@ -81821,7 +81331,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -81839,6 +81349,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -81848,6 +81362,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -81998,25 +81513,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -83389,7 +82885,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -83407,6 +82903,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -83416,6 +82916,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -83566,25 +83067,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -84927,7 +84409,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -84945,6 +84427,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -84954,6 +84440,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -85104,25 +84591,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -86475,7 +85943,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -86493,6 +85961,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -86502,6 +85974,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -86652,25 +86125,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -88111,7 +87565,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -88129,6 +87583,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -88138,6 +87596,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -88288,25 +87747,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -90673,7 +90113,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -90691,6 +90131,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -90700,6 +90144,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -90850,25 +90295,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -93457,7 +92883,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -93475,6 +92901,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -93484,6 +92914,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -93634,25 +93065,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -95069,7 +94481,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -95087,6 +94499,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -95096,6 +94512,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -95246,25 +94663,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -98554,7 +97952,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -98572,6 +97970,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -98581,6 +97983,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -98731,25 +98134,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -100119,7 +99503,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -100137,6 +99521,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -100146,6 +99534,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -100296,25 +99685,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -103372,7 +102742,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -103390,6 +102760,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -103399,6 +102773,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -103549,25 +102924,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -105113,7 +104469,7 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Device has Intel AMT
+                        - name: Device has healthy Intel AMT
                           exec_name: sample_pass
                           docs:
                             - DUT is a Flex device with the AMT manager peripheral.
@@ -105131,6 +104487,10 @@ plans:
                                     - invert_result:false
                                   docs:
                                     - Check that DUT is a Flex board
+                            - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                              exec_name: cros_flex_amt_manager_is_working
+                              docs:
+                                - Check if the AMT manager peripheral is WORKING.
                       dependencies:
                         - name: Mark as ChromeOS based (ALWAYS_RUN)
                           exec_name: cros_set_as_chrome_based
@@ -105140,6 +104500,7 @@ plans:
                           exec_name: cros_flex_check_bios_version
                           docs:
                             - Make sure that AMT auto-repair has been tested with this BIOS.
+                            - Uses AMT to query to BIOS version.
                         - name: Servo USB-Key needs to be reflashed
                           exec_name: sample_pass
                           docs:
@@ -105290,25 +104651,6 @@ plans:
                             - state:restart
                           docs:
                             - Power-cycle the DUT using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
                         - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
@@ -107064,7 +106406,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -107082,6 +106424,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -107091,6 +106437,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -107241,25 +106588,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -108627,7 +107955,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -108645,6 +107973,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -108654,6 +107986,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -108804,25 +108137,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -110160,7 +109474,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -110178,6 +109492,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -110187,6 +109505,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -110337,25 +109656,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -111693,7 +110993,7 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info (RUN_ONCE)
                                           exec_name: dut_servo_host_present
-                            - name: Device has Intel AMT
+                            - name: Device has healthy Intel AMT
                               exec_name: sample_pass
                               docs:
                                 - DUT is a Flex device with the AMT manager peripheral.
@@ -111711,6 +111011,10 @@ plans:
                                         - invert_result:false
                                       docs:
                                         - Check that DUT is a Flex board
+                                - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                  exec_name: cros_flex_amt_manager_is_working
+                                  docs:
+                                    - Check if the AMT manager peripheral is WORKING.
                           dependencies:
                             - name: Mark as ChromeOS based (ALWAYS_RUN)
                               exec_name: cros_set_as_chrome_based
@@ -111720,6 +111024,7 @@ plans:
                               exec_name: cros_flex_check_bios_version
                               docs:
                                 - Make sure that AMT auto-repair has been tested with this BIOS.
+                                - Uses AMT to query to BIOS version.
                             - name: Servo USB-Key needs to be reflashed
                               exec_name: sample_pass
                               docs:
@@ -111870,25 +111175,6 @@ plans:
                                 - state:restart
                               docs:
                                 - Power-cycle the DUT using Intel AMT.
-                              conditions:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
                             - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                               exec_name: sample_sleep
                               exec_args:
@@ -113226,7 +112512,7 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info (RUN_ONCE)
                                               exec_name: dut_servo_host_present
-                                - name: Device has Intel AMT
+                                - name: Device has healthy Intel AMT
                                   exec_name: sample_pass
                                   docs:
                                     - DUT is a Flex device with the AMT manager peripheral.
@@ -113244,6 +112530,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                                    - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                                      exec_name: cros_flex_amt_manager_is_working
+                                      docs:
+                                        - Check if the AMT manager peripheral is WORKING.
                               dependencies:
                                 - name: Mark as ChromeOS based (ALWAYS_RUN)
                                   exec_name: cros_set_as_chrome_based
@@ -113253,6 +112543,7 @@ plans:
                                   exec_name: cros_flex_check_bios_version
                                   docs:
                                     - Make sure that AMT auto-repair has been tested with this BIOS.
+                                    - Uses AMT to query to BIOS version.
                                 - name: Servo USB-Key needs to be reflashed
                                   exec_name: sample_pass
                                   docs:
@@ -113403,25 +112694,6 @@ plans:
                                     - state:restart
                                   docs:
                                     - Power-cycle the DUT using Intel AMT.
-                                  conditions:
-                                    - name: Device has Intel AMT
-                                      exec_name: sample_pass
-                                      docs:
-                                        - DUT is a Flex device with the AMT manager peripheral.
-                                      dependencies:
-                                        - name: Are AMT details known (ALWAYS_RUN)
-                                          exec_name: cros_flex_amt_known
-                                          docs:
-                                            - Check if the DUT has the AMT manager peripheral.
-                                            - Does not verify the health of AMT itself.
-                                          conditions:
-                                            - name: Is Flex device (RUN_ONCE)
-                                              exec_name: dut_check_board
-                                              exec_args:
-                                                - string_values:aurora,reven
-                                                - invert_result:false
-                                              docs:
-                                                - Check that DUT is a Flex board
                                 - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                                   exec_name: sample_sleep
                                   exec_args:
@@ -117815,7 +117087,7 @@ plans:
                               dependencies:
                                 - name: Setup has servo info (RUN_ONCE)
                                   exec_name: dut_servo_host_present
-                    - name: Device has Intel AMT
+                    - name: Device has healthy Intel AMT
                       exec_name: sample_pass
                       docs:
                         - DUT is a Flex device with the AMT manager peripheral.
@@ -117833,6 +117105,10 @@ plans:
                                 - invert_result:false
                               docs:
                                 - Check that DUT is a Flex board
+                        - name: 'Flex: Is AMT healthy (ALWAYS_RUN) (time:''15s'')'
+                          exec_name: cros_flex_amt_manager_is_working
+                          docs:
+                            - Check if the AMT manager peripheral is WORKING.
                   dependencies:
                     - name: Mark as ChromeOS based (ALWAYS_RUN)
                       exec_name: cros_set_as_chrome_based
@@ -117842,6 +117118,7 @@ plans:
                       exec_name: cros_flex_check_bios_version
                       docs:
                         - Make sure that AMT auto-repair has been tested with this BIOS.
+                        - Uses AMT to query to BIOS version.
                     - name: Servo USB-Key needs to be reflashed
                       exec_name: sample_pass
                       docs:
@@ -117992,25 +117269,6 @@ plans:
                         - state:restart
                       docs:
                         - Power-cycle the DUT using Intel AMT.
-                      conditions:
-                        - name: Device has Intel AMT
-                          exec_name: sample_pass
-                          docs:
-                            - DUT is a Flex device with the AMT manager peripheral.
-                          dependencies:
-                            - name: Are AMT details known (ALWAYS_RUN)
-                              exec_name: cros_flex_amt_known
-                              docs:
-                                - Check if the DUT has the AMT manager peripheral.
-                                - Does not verify the health of AMT itself.
-                              conditions:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
                     - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                       exec_name: sample_sleep
                       exec_args:

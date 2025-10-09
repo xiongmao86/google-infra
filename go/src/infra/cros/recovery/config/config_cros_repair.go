@@ -3310,7 +3310,7 @@ func crosRepairActions() map[string]*Action {
 				"Is Flex device",
 				"Is servod running",
 				"Is servo USB key detected",
-				"Device has Intel AMT",
+				"Device has healthy Intel AMT",
 			},
 			Dependencies: []string{
 				"Mark as ChromeOS based",
@@ -5364,9 +5364,6 @@ func crosRepairActions() map[string]*Action {
 			Docs: []string{
 				"Power-cycle the DUT using Intel AMT.",
 			},
-			Conditions: []string{
-				"Device has Intel AMT",
-			},
 			ExecName: "cros_flex_set_amt_power_state",
 			ExecExtraArgs: []string{
 				"state:restart",
@@ -5386,12 +5383,13 @@ func crosRepairActions() map[string]*Action {
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_ALWAYS_RUN,
 		},
-		"Device has Intel AMT": {
+		"Device has healthy Intel AMT": {
 			Docs: []string{
 				"DUT is a Flex device with the AMT manager peripheral.",
 			},
 			Dependencies: []string{
 				"Are AMT details known",
+				"Flex: Is AMT healthy",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
@@ -5409,10 +5407,22 @@ func crosRepairActions() map[string]*Action {
 		"Flex: Is BIOS version supported": {
 			Docs: []string{
 				"Make sure that AMT auto-repair has been tested with this BIOS.",
+				"Uses AMT to query to BIOS version.",
 			},
 			ExecName:      "cros_flex_check_bios_version",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_ALWAYS_RUN,
+		},
+		"Flex: Is AMT healthy": {
+			Docs: []string{
+				"Check if the AMT manager peripheral is WORKING.",
+			},
+			ExecName:      "cros_flex_amt_manager_is_working",
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			RunControl:    RunControl_ALWAYS_RUN,
+			ExecTimeout: &durationpb.Duration{
+				Seconds: 15,
+			},
 		},
 		"FPMCU is working": {
 			Docs: []string{

@@ -2961,11 +2961,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -3014,12 +3015,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -3529,11 +3524,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -3582,12 +3578,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -4816,11 +4806,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -4869,12 +4860,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -5278,11 +5263,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -5331,12 +5317,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -5759,11 +5739,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -5812,12 +5793,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -6195,11 +6170,12 @@ plans:
                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                - name: Device has Intel AMT ('sample_pass')
+                - name: Device has healthy Intel AMT ('sample_pass')
                   dependencies:
                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -6248,12 +6224,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                  conditions:
-                    - name: Device has Intel AMT ('sample_pass')
-                      dependencies:
-                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                          conditions:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -6991,11 +6961,12 @@ plans:
                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                - name: Device has Intel AMT ('sample_pass')
+                - name: Device has healthy Intel AMT ('sample_pass')
                   dependencies:
                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                       conditions:
                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
               dependencies:
                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -7044,12 +7015,6 @@ plans:
                           dependencies:
                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                  conditions:
-                    - name: Device has Intel AMT ('sample_pass')
-                      dependencies:
-                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                          conditions:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -7483,11 +7448,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -7536,12 +7502,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -7932,11 +7892,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -7985,12 +7946,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -8381,11 +8336,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -8434,12 +8390,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -8830,11 +8780,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -8883,12 +8834,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -9297,11 +9242,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -9350,12 +9296,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -9759,11 +9699,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -9812,12 +9753,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -10407,11 +10342,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -10460,12 +10396,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -11631,11 +11561,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -11684,12 +11615,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -12276,11 +12201,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -12329,12 +12255,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -13078,11 +12998,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -13131,12 +13052,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -13541,11 +13456,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -13594,12 +13510,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -14096,11 +14006,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -14149,12 +14060,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -14770,11 +14675,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -14823,12 +14729,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -15554,11 +15454,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -15607,12 +15508,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -16843,11 +16738,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -16896,12 +16792,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -17678,11 +17568,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -17731,12 +17622,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -18687,11 +18572,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -18740,12 +18626,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -19155,11 +19035,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -19208,12 +19089,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -19623,11 +19498,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -19676,12 +19552,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -20101,11 +19971,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -20154,12 +20025,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -20579,11 +20444,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -20632,12 +20498,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -21060,11 +20920,12 @@ plans:
                                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Device has Intel AMT ('sample_pass')
+                                    - name: Device has healthy Intel AMT ('sample_pass')
                                       dependencies:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -21113,12 +20974,6 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -21539,11 +21394,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -21592,12 +21448,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -22016,11 +21866,12 @@ plans:
                                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Device has Intel AMT ('sample_pass')
+                                    - name: Device has healthy Intel AMT ('sample_pass')
                                       dependencies:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -22069,12 +21920,6 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -22492,11 +22337,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -22545,12 +22391,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -22945,11 +22785,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -22998,12 +22839,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -23416,11 +23251,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -23469,12 +23305,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -23869,11 +23699,12 @@ plans:
                                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                    - name: Device has Intel AMT ('sample_pass')
+                                    - name: Device has healthy Intel AMT ('sample_pass')
                                       dependencies:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                                   dependencies:
                                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -23922,12 +23753,6 @@ plans:
                                               dependencies:
                                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -24343,11 +24168,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -24396,12 +24222,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -24800,11 +24620,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -24853,12 +24674,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -25249,11 +25064,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -25302,12 +25118,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -25702,11 +25512,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -25755,12 +25566,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -26172,11 +25977,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -26225,12 +26031,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -26919,11 +26719,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -26972,12 +26773,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -27729,11 +27524,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -27782,12 +27578,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -28207,11 +27997,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -28260,12 +28051,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -29210,11 +28995,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -29263,12 +29049,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -29669,11 +29449,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -29722,12 +29503,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -30592,11 +30367,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -30645,12 +30421,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -31097,11 +30867,12 @@ plans:
                                 - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                        - name: Device has Intel AMT ('sample_pass')
+                        - name: Device has healthy Intel AMT ('sample_pass')
                           dependencies:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                            - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                       dependencies:
                         - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                         - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -31150,12 +30921,6 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                         - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                          conditions:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -31664,11 +31429,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -31717,12 +31483,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -32121,11 +31881,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -32174,12 +31935,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -32570,11 +32325,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -32623,12 +32379,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -33019,11 +32769,12 @@ plans:
                                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                            - name: Device has Intel AMT ('sample_pass')
+                            - name: Device has healthy Intel AMT ('sample_pass')
                               dependencies:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                           dependencies:
                             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                             - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -33072,12 +32823,6 @@ plans:
                                       dependencies:
                                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                             - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                              conditions:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -33468,11 +33213,12 @@ plans:
                                         - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                                - name: Device has Intel AMT ('sample_pass')
+                                - name: Device has healthy Intel AMT ('sample_pass')
                                   dependencies:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                                    - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                               dependencies:
                                 - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                                 - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -33521,12 +33267,6 @@ plans:
                                           dependencies:
                                             - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                                 - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -34816,11 +34556,12 @@ plans:
                             - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
-                    - name: Device has Intel AMT ('sample_pass')
+                    - name: Device has healthy Intel AMT ('sample_pass')
                       dependencies:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
+                        - name: 'Flex: Is AMT healthy (''cros_flex_amt_manager_is_working'') (ALWAYS_RUN) (time:''15s'')'
                   dependencies:
                     - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
                     - name: 'Flex: Is BIOS version supported (''cros_flex_check_bios_version'') (ALWAYS_RUN)'
@@ -34869,12 +34610,6 @@ plans:
                               dependencies:
                                 - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
                     - name: Power-cycle the DUT using AMT ('cros_flex_set_amt_power_state') (ALWAYS_RUN)
-                      conditions:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
