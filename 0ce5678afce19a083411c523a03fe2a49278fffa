@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2447a1ed_5bd54107",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-09T17:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3b081e_9c4f1ea3",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 12
+      },
+      "revId": "0ce5678afce19a083411c523a03fe2a49278fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c22ed285_d21be1f8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca82ec7_404f6ab6",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-09T17:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22ed285_d21be1f8",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "0ce5678afce19a083411c523a03fe2a49278fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51103a3c_99d57b90",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-10-08T22:57:09Z",
       "side": 1,
       "message": "return error",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "0ce5678afce19a083411c523a03fe2a49278fffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee22e72_3b341921",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-09T17:59:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51103a3c_99d57b90",
       "range": {
         "startLine": 131,
         "startChar": 2,
