@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c90dae_aca404f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T18:43:36Z",
+      "side": 1,
+      "message": "ditto :)",
+      "parentUuid": "8292aa79_88ecaf8a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "c45c06d9fb6567ce12f91335676f534e7e3a5a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42019e7e_12344575",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "do we have this kind of case, i.e. a file named as a zip but actually is not? The current implementation for all archive types fully relies on the extension name. If we really has this case, we will add the file content check.",
       "parentUuid": "42019e7e_12344575",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 48
+      },
+      "revId": "c45c06d9fb6567ce12f91335676f534e7e3a5a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7415c2c_c7c8a932",
+        "filename": "go/src/infra/cros/cmd/caching-backend/downloader/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-09T18:43:36Z",
+      "side": 1,
+      "message": "There was a recent case where .zip files weren\u0027t correctly named with the .zip extension. [*]\n\nIn that case, the request to caching to uncompress these actual .zip files would have failed.\n\nI don\u0027t think it\u0027s an immediate requirement right now as artifacts in the backing stores should be correctly \"named\".\\\nSo, not an immediate action item, just a flyby comment.\n\nIf the caching server actually reads the headers instead of depending on the file name extensions, you can even pick up on the wrong types of the actual file and error in response.\n\nBecause we can see how fragile file extensions in the name actually are even from [*].",
+      "parentUuid": "06c048d2_a5e67f5b",
       "range": {
         "startLine": 474,
         "startChar": 0,
