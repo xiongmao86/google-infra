@@ -124,8 +124,10 @@ message PingUfsRequest {}
 // PingUfsResponse intentionally contains nothing.
 message PingUfsResponse {}
 
-// PingSwarmingRequest intentionally contains nothing.
-message PingSwarmingRequest {}
+// PingSwarmingRequest contains the host to ping.
+message PingSwarmingRequest {
+  string host = 1;
+}
 
 // PingSwarmingResponse intentionally contains nothing.
 message PingSwarmingResponse {}

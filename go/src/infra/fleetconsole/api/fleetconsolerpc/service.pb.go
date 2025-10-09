@@ -628,9 +628,10 @@ func (*PingUfsResponse) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{7}
 }
 
-// PingSwarmingRequest intentionally contains nothing.
+// PingSwarmingRequest contains the host to ping.
 type PingSwarmingRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Host          string                 `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -663,6 +664,13 @@ func (x *PingSwarmingRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use PingSwarmingRequest.ProtoReflect.Descriptor instead.
 func (*PingSwarmingRequest) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *PingSwarmingRequest) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
 }
 
 // PingSwarmingResponse intentionally contains nothing.
@@ -3842,8 +3850,9 @@ const file_go_chromium_org_infra_fleetconsole_api_fleetconsolerpc_service_proto_
 	"\x18PingDeviceManagerRequest\"\x1b\n" +
 	"\x19PingDeviceManagerResponse\"\x10\n" +
 	"\x0ePingUfsRequest\"\x11\n" +
-	"\x0fPingUfsResponse\"\x15\n" +
-	"\x13PingSwarmingRequest\"\x16\n" +
+	"\x0fPingUfsResponse\")\n" +
+	"\x13PingSwarmingRequest\x12\x12\n" +
+	"\x04host\x18\x01 \x01(\tR\x04host\"\x16\n" +
 	"\x14PingSwarmingResponse\"\x80\x02\n" +
 	"\x06Device\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
