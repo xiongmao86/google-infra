@@ -1686,7 +1686,11 @@ func PrintDevboards(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machi
 			ts = t.Local().Format(timeFormat)
 		}
 		fmt.Fprintf(tw, "\nName:\t%s\n", dut.GetName())
-		fmt.Fprintf(tw, "Inventory Id:\t%s\n", dut.GetMachines()[0])
+		if len(dut.GetMachines()) > 0 {
+			fmt.Fprintf(tw, "Inventory Id:\t%s\n", dut.GetMachines()[0])
+		} else {
+			fmt.Fprintf(tw, "Inventory Id:\tNone\n")
+		}
 		fmt.Fprintf(tw, "Serial number:\t%s\n", m.GetSerialNumber())
 		fmt.Fprintf(tw, "Board type:\t%s\n", dut.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetDevboardType().String())
 		fmt.Fprintf(tw, "Build Target:\t%s\n", m.GetChromeosMachine().GetBuildTarget())
