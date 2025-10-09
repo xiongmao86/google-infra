@@ -284,18 +284,14 @@ func GetCIPDVersion(ctx context.Context) (buildbucket.CIPDVersion, error) {
 	return buildbucket.CIPDVersion(*flags.CIPDVersion), nil
 }
 
-func GetSwarmingClient(ctx context.Context, isProd bool) (swarmingclient.Client, error) {
-	swarmingAddr := swarmingclient.SwarmingDevURL
-	if isProd {
-		swarmingAddr = swarmingclient.SwarmingProdURL
-	}
+func GetSwarmingClient(ctx context.Context, host string) (swarmingclient.Client, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get RPC transport for swarming client").Err()
+		return nil, errors.WrapIf(err, "failed to get RPC transport for swarming client")
 	}
 	prpcClient := &prpc.Client{
 		C:    &http.Client{Transport: t},
-		Host: swarmingAddr,
+		Host: host,
 		Options: &prpc.Options{
 			Insecure:  false,
 			UserAgent: "fleet-console",

@@ -17,10 +17,12 @@ import (
 )
 
 const (
-	// SwarmingProdURL is the prod URL for the swarming service.
-	SwarmingProdURL = "chromeos-swarming.appspot.com"
-	// SwarmingDevURL is the dev URL for the swarming service.
-	SwarmingDevURL = "chromium-swarm-dev.appspot.com"
+	// ChromeOSSwarmingURL is the URL for the chromeos swarming service.
+	ChromeOSSwarmingURL = "chromeos-swarming.appspot.com"
+	// ChromiumSwarmURL is the URL for the chromium swarm service.
+	ChromiumSwarmURL = "chromium-swarm.appspot.com"
+	// ChromeSwarmingURL is the URL for the chrome swarming service.
+	ChromeSwarmingURL = "chrome-swarming.appspot.com"
 )
 
 // Client is a client for the swarming service.
@@ -58,7 +60,7 @@ func GetAllBots(ctx context.Context, client Client, dimensions []*swarmingv2.Str
 			Limit:      1000,
 		})
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to list bots").Err()
+			return nil, errors.WrapIf(err, "failed to list bots")
 		}
 		bots = append(bots, resp.Items...)
 		cursor = resp.Cursor
