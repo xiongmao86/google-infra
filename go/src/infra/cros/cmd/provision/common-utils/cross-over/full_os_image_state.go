@@ -175,10 +175,18 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 
 		log.Printf("LaunchTarget: %s\n", launchTarget)
 		if strings.HasSuffix(launchTarget, userImg) {
+			userImgType := "user"
+
+			// TODO: Update the logic check here against metadata passed in to check if signed user image type.
+			if false {
+				userImgType = "signed-user"
+			}
+
 			// User images require the debug vendor boot to be flashed in the
 			// provision script.
 			// Need the "" for 3rd argument to be backwards compatible with partners.
-			installCommand = fmt.Sprintf("%s \"\" swap-vendor-boot", installCommand)
+			// For pre-v10.0.0 images, it will default to "user" image type (previously "swap-vendor-boot").
+			installCommand = fmt.Sprintf("%s \"\" %s", installCommand, userImgType)
 		}
 
 	} else {
