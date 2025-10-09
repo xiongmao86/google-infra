@@ -460,6 +460,24 @@ func (s *service) StopServod(ctx context.Context, req *bols.StopServodRequest) (
 	return &bols.StopServodResponse{}, nil
 }
 
+// StartEmptyContainer starts a servod container without running a servod
+// process. For BOLS services that run servod in a container, this is
+// useful for maintenance or debugging, such as when updating servo
+// firmware. If the BOLS service does not use a container, this RPC will do
+// nothing.
+// When work in the empty container is complete, users should call StopServod
+// to clean up and remove the container.
+func (s *service) StartEmptyContainer(ctx context.Context, req *bols.StartEmptyContainerRequest) (*bols.StartEmptyContainerResponse, error) {
+	s.logger.Println("Receive StartEmptyContainer Request")
+	s.logger.Println("StartEmptyContainer is a no-op for bols_labstation as it does not use containers, but checking servod status for safety.")
+	if getServodStatus(ctx, req.GetStationId().GetServodPort()) == bols.ServodStatus_SERVOD_RUNNING {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("a servod process is already running on port %d; it must be stopped before maintenance tasks", req.GetStationId().GetServodPort()))
+	}
+	s.logger.Println("Served StartEmptyContainer Request Successfully")
+	return &bols.StartEmptyContainerResponse{}, nil
+}
+
 // GetServodStatus gets the current status of servod.
 func (s *service) GetServodStatus(ctx context.Context, req *bols.GetServodStatusRequest) (*bols.GetServodStatusResponse, error) {
 	s.logger.Println("Receive GetServodStatus Request")
