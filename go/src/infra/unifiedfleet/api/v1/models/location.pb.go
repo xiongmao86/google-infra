@@ -106,7 +106,7 @@ func (Lab) EnumDescriptor() ([]byte, []int) {
 }
 
 // Zone refers to the different network zones under chrome org
-// Next tag: 112
+// Next tag: 113
 type Zone int32
 
 const (
@@ -233,6 +233,7 @@ const (
 	Zone_ZONE_SFP_93        Zone = 109 // "sfp_93" // Zone for SfP assets for partner // Testhaus ID:93;
 	Zone_ZONE_ATL97_BROWSER Zone = 110 // "atl97" //  US-ATL-MET1 // Room ?
 	Zone_ZONE_SFP_97        Zone = 111 // "sfp_97" // Zone for SfP assets for partner // Testhaus ID:97;
+	Zone_ZONE_SFP_98        Zone = 112 // "sfp_98" // Zone for SfP assets for partner // Testhaus ID:98;
 )
 
 // Enum value maps for Zone.
@@ -349,6 +350,7 @@ var (
 		109: "ZONE_SFP_93",
 		110: "ZONE_ATL97_BROWSER",
 		111: "ZONE_SFP_97",
+		112: "ZONE_SFP_98",
 	}
 	Zone_value = map[string]int32{
 		"ZONE_UNSPECIFIED":          0,
@@ -462,6 +464,7 @@ var (
 		"ZONE_SFP_93":               109,
 		"ZONE_ATL97_BROWSER":        110,
 		"ZONE_SFP_97":               111,
+		"ZONE_SFP_98":               112,
 	}
 )
 
@@ -704,7 +707,7 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_location_proto_rawDe
 	"\x14LAB_DATACENTER_MTV96\x10\t\x12\x18\n" +
 	"\x14LAB_DATACENTER_MTV97\x10\n" +
 	"\x12\x1a\n" +
-	"\x16LAB_DATACENTER_FUCHSIA\x10\v*\xd8\x0f\n" +
+	"\x16LAB_DATACENTER_FUCHSIA\x10\v*\xe9\x0f\n" +
 	"\x04Zone\x12\x14\n" +
 	"\x10ZONE_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fZONE_ATLANTA\x10\x01\x12\x12\n" +
@@ -825,7 +828,8 @@ const file_go_chromium_org_infra_unifiedfleet_api_v1_models_location_proto_rawDe
 	"\vZONE_SFP_91\x10l\x12\x0f\n" +
 	"\vZONE_SFP_93\x10m\x12\x16\n" +
 	"\x12ZONE_ATL97_BROWSER\x10n\x12\x0f\n" +
-	"\vZONE_SFP_97\x10oB8Z6go.chromium.org/infra/unifiedfleet/api/v1/models;ufspbb\x06proto3"
+	"\vZONE_SFP_97\x10o\x12\x0f\n" +
+	"\vZONE_SFP_98\x10pB8Z6go.chromium.org/infra/unifiedfleet/api/v1/models;ufspbb\x06proto3"
 
 var (
 	file_go_chromium_org_infra_unifiedfleet_api_v1_models_location_proto_rawDescOnce sync.Once
