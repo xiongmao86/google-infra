@@ -509,6 +509,8 @@ message BluetoothPeer {
   }
   // State of the device.
   State state = 2;
+  // RPM of the device
+  RPMOutlet rpm_outlet = 3;
 }
 
 // Wifi holds info about internal wifi of the DUT.
