@@ -229,31 +229,28 @@ func CrOSImagePath(board, osVersion string) string {
 	return fmt.Sprintf("%s-release/%s", board, osVersion)
 }
 
-func desktopStableVersionFromGCS(ctx context.Context, board string) (string, error) {
+func desktopStableVersionFromGCS(ctx context.Context) (map[string]string, error) {
 	bucket := site.GetGCSPartnerBucket()
 	client, err := storage.NewClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	filePath := "desktop-stable-versions.json"
 	reader, err := client.Bucket(bucket).Object(filePath).NewReader(ctx)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	defer reader.Close()
 	data, err := io.ReadAll(reader)
 	if err != nil {
-		return "", err
+		return nil, err
 	}
 	var jsonData stableVersionsJSON
 	if err := json.Unmarshal(data, &jsonData); err != nil {
-		return "", err
-	}
-	if jsonData.Versions[board] == "" {
-		return "", errors.New("no stable version for requested values")
+		return nil, err
 	}
 
-	return jsonData.Versions[board], nil
+	return jsonData.Versions, nil
 }
 
 // FindMostStableBuildByBoardAndModel find the stable recovery version by board and model.
@@ -286,12 +283,19 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 	}
 	osImagePath := CrOSImagePath(board, os)
 	if osType == site.AndroidOSType {
-		desktopOS, err := desktopStableVersionFromGCS(ctx, board)
+		desktopStableVersionsMap, err := desktopStableVersionFromGCS(ctx)
 		if err != nil {
 			return nil, err
 		}
-		os = desktopOS
-		osImagePath = DesktopOSImagePath(board, desktopOS)
+		os = desktopStableVersionsMap[model]
+		osImagePath = DesktopOSImagePath(model, os)
+		if os == "" {
+			if desktopStableVersionsMap[board] == "" {
+				return nil, errors.New("no default stable version for requested values")
+			}
+			os = desktopStableVersionsMap[board]
+			osImagePath = DesktopOSImagePath(board, os)
+		}
 	}
 
 	return &models.RecoveryVersion{
