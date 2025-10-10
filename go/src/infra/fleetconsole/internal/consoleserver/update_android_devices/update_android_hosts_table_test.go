@@ -35,7 +35,7 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 				hostname=EXCLUDED.hostname,
 				host_group=EXCLUDED.host_group,
 				state=EXCLUDED.state
-		`)).WithArgs("host1", "{group1, group2}", "state1").WillReturnResult(sqlmock.NewResult(1, 1))
+		`)).WithArgs("host1", `{"group1", "group2"}`, "state1").WillReturnResult(sqlmock.NewResult(1, 1))
 
 		assert.NoErr(t, err)
 
