@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23c72e0_0143d101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536918
+      },
+      "writtenOn": "2025-10-10T19:06:41Z",
+      "side": 1,
+      "message": "Staging: https://findit-for-me-staging.uc.r.appspot.com/coverage/p/chromium/dir?platform\u003dcentipede\u0026list_reports\u003dtrue\u0026test_suite_type\u003dbdict_fuzzer\u0026modifier_id\u003d0",
+      "revId": "e85c3f3e00a8aa154e06e3dd219c96fd134dfad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
