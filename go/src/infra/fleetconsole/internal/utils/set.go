@@ -8,6 +8,14 @@ type empty struct{}
 
 type Set[T comparable] map[T]empty
 
+func NewSet[T comparable](items ...T) Set[T] {
+	set := make(Set[T], len(items))
+	for _, item := range items {
+		set.Add(item)
+	}
+	return set
+}
+
 func (s Set[T]) Add(item T) {
 	s[item] = empty{}
 }

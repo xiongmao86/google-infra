@@ -21,7 +21,7 @@ func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, 
 	if err != nil {
 		return nil, errors.Annotate(err, "update android devices - error getting db").Err()
 	}
-	if err := updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host, frontend.IsProdEnvironment()); err != nil {
+	if err := updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host); err != nil {
 		return nil, err
 	}
 
