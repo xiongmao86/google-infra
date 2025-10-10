@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea73600c_3a969f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2025-10-10T18:32:25Z",
+      "side": 1,
+      "message": "Test LED job running here: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8701373114966687537/infra. We should see the specified tags get added to the test_runner request",
+      "revId": "aeb97b3895eca0200ef464a85bc40ba3006d5000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
