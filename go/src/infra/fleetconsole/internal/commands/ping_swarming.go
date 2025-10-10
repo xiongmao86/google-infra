@@ -7,6 +7,7 @@ package commands
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -20,9 +21,9 @@ import (
 
 // PingSwarmingCommand pings swarming, via the Console UI server by default.
 var PingSwarmingCommand *subcommands.Command = &subcommands.Command{
-	UsageLine: "ping-swarming [options...]",
+	UsageLine: "ping-swarming [options...] [host...]",
 	ShortDesc: "ping swarming through a fleet console instance",
-	LongDesc:  "Ping swarming through a fleet console instance",
+	LongDesc:  "Ping swarming through a fleet console instance.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &pingSwarmingCommand{}
 		c.Init()
@@ -41,7 +42,7 @@ func (c *pingSwarmingCommand) Run(a subcommands.Application, args []string, env 
 	return c.Done(ctx, err)
 }
 
-func (c *pingSwarmingCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
+func (c *pingSwarmingCommand) innerRun(ctx context.Context, _ subcommands.Application, args []string, _ subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
 		return errors.Fmt("ping: %w", err)
@@ -50,10 +51,39 @@ func (c *pingSwarmingCommand) innerRun(ctx context.Context, a subcommands.Applic
 	if err != nil {
 		return errors.Fmt("ping: %w", err)
 	}
-	resp, err := client.PingSwarming(ctx, &fleetconsolerpc.PingSwarmingRequest{})
-	if err != nil {
-		return errors.Fmt("ping: %w", err)
+
+	hosts := args
+	if len(hosts) == 0 {
+		hosts = []string{""}
 	}
-	showProto(a.GetOut(), resp)
+
+	successes := []string{}
+	failures := make(map[string]error)
+
+	for _, h := range hosts {
+		_, err := client.PingSwarming(ctx, &fleetconsolerpc.PingSwarmingRequest{Host: h})
+		pingHost := h
+		if h == "" {
+			pingHost = "default"
+		}
+
+		if err != nil {
+			failures[pingHost] = err
+		} else {
+			successes = append(successes, pingHost)
+		}
+	}
+
+	fmt.Println("--- Ping Results ---")
+	for _, h := range successes {
+		fmt.Printf("OK:   %s\n", h)
+	}
+	for h, err := range failures {
+		fmt.Printf("FAIL: %s (%s)\n", h, err)
+	}
+
+	if len(failures) > 0 {
+		return errors.New("one or more pings failed")
+	}
 	return nil
 }
