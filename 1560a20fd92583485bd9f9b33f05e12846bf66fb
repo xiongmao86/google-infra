@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0784ea9_606640d4",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T22:00:58Z",
+      "side": 1,
+      "message": "Let\u0027s move it earlier, after \"Verify presence of gsctool.\" If we\u0027re provisioning, we should do it earlier to save time.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 36
+      },
+      "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec65b9b_5588b8d9",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T22:00:58Z",
+      "side": 1,
+      "message": "instead of marking the DUT we should start provision of the DUT with `\"Quick provision OS\"` (you can copy recovery-actions from `\"Read OS version\"`) the alternative is use `\"Place PROVISION repair-requests\"`",
+      "range": {
+        "startLine": 5137,
+        "startChar": 4,
+        "endLine": 5137,
+        "endChar": 36
+      },
+      "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc35d42_cd372a6a",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T22:00:58Z",
+      "side": 1,
+      "message": "Please allow it to fail initially. We need to confirm it\u0027s working across all models. I\u0027m also wondering if the folder is created during provisioning with stable versions. Finally, could you explain why this folder verification is critical for the DUT?",
+      "range": {
+        "startLine": 5138,
+        "startChar": 3,
+        "endLine": 5138,
+        "endChar": 5
+      },
+      "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
