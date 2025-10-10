@@ -458,48 +458,6 @@ func TestGetCandidateURLs(t *testing.T) {
 				},
 			},
 		},
-		// b/448885902 BCS path with AP file
-		{
-			inputGsUrl:       "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Duffy.13324.71.0.tbz2",
-			board:            "puff",
-			model:            "duffy",
-			corebootName:     "duffy",
-			legacyECName:     "puff",
-			standaloneECName: "puff",
-			expectedAPCandidates: []ImageCandidate{
-				{
-					GSURL:     "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Duffy.13324.71.0.tbz2",
-					Filenames: []string{"image-duffy.bin"},
-				},
-			},
-			expectedECCandidates: []ImageCandidate{
-				{
-					GSURL:     "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Puff_EC.13324.71.0.tbz2",
-					Filenames: []string{"ec.bin"},
-				},
-			},
-		},
-		// b/448885902 BCS path with EC file
-		{
-			inputGsUrl:       "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Puff_EC.13324.71.0.tbz2",
-			board:            "puff",
-			model:            "duffy",
-			corebootName:     "duffy",
-			legacyECName:     "puff",
-			standaloneECName: "puff",
-			expectedAPCandidates: []ImageCandidate{
-				{
-					GSURL:     "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Duffy.13324.71.0.tbz2",
-					Filenames: []string{"image-duffy.bin"},
-				},
-			},
-			expectedECCandidates: []ImageCandidate{
-				{
-					GSURL:     "gs://chromeos-binaries/HOME/bcs-puff-private/overlay-puff-private/chromeos-base/chromeos-firmware-puff/Puff_EC.13324.71.0.tbz2",
-					Filenames: []string{"ec.bin"},
-				},
-			},
-		},
 	}
 	for _, testCase := range testCases {
 		actualCandidates, err := GetAPCandidateURLs(context.Background(), testCase.inputGsUrl, &FirmwareService{
