@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "076ca820_2d1ca51d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-10T00:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3aa3bd_e9dcd2b9",
+      "range": {
+        "startLine": 473,
+        "startChar": 1,
+        "endLine": 476,
+        "endChar": 2
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "252a9a2f_b1cc4362",
@@ -119,6 +143,30 @@
       "writtenOn": "2025-10-09T00:20:55Z",
       "side": 1,
       "message": "nits: probably inline it\n\n```suggestion\n    if _, err :\u003d s.startEmptyContainer(ctx, req.GetStationId()); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 612,
+        "startChar": 1,
+        "endLine": 613,
+        "endChar": 15
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edf23da_dccc27ce",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-10T00:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "252a9a2f_b1cc4362",
       "range": {
         "startLine": 612,
         "startChar": 1,
@@ -152,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e3c5bf_c9475704",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-10T00:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e2d783_ef8aec4c",
+      "range": {
+        "startLine": 782,
+        "startChar": 1,
+        "endLine": 789,
+        "endChar": 2
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15922d83_a1b8af2c",
@@ -165,6 +237,30 @@
       "writtenOn": "2025-10-09T00:20:55Z",
       "side": 1,
       "message": "please provide missing data from config.",
+      "range": {
+        "startLine": 792,
+        "startChar": 54,
+        "endLine": 792,
+        "endChar": 60
+      },
+      "revId": "d3f1f8ea9b1bf844443ad42140d4485c2ef63ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c020b8e_9336e52d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-10T00:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15922d83_a1b8af2c",
       "range": {
         "startLine": 792,
         "startChar": 54,
