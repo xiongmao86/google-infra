@@ -171,3 +171,83 @@ func TestALInvocationInformation(t *testing.T) {
 		})
 	}
 }
+
+type harnessSpec struct {
+	isMobly    bool
+	isTradefed bool
+}
+
+// buildPlan creates an InternalTestplan based on harness specifications.
+func buildInternalTestPlan(specs ...*harnessSpec) *api.InternalTestplan {
+	if specs == nil {
+		return &api.InternalTestplan{}
+	}
+	tcs := []*api.CTPTestCase{}
+	for _, spec := range specs {
+		if spec == nil {
+			tcs = append(tcs, &api.CTPTestCase{}) // No Metadata
+			continue
+		}
+
+		th := &api.TestHarness{}
+		if spec.isMobly {
+			th.TestHarnessType = &api.TestHarness_Mobly_{Mobly: &api.TestHarness_Mobly{}}
+		} else if spec.isTradefed {
+			th.TestHarnessType = &api.TestHarness_Tradefed_{Tradefed: &api.TestHarness_Tradefed{}}
+		}
+		// If neither is true, th remains with Harness = nil
+
+		tc := &api.CTPTestCase{
+			Metadata: &api.TestCaseMetadata{
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: th,
+				},
+			},
+		}
+		tcs = append(tcs, tc)
+	}
+	return &api.InternalTestplan{TestCases: tcs}
+}
+
+func TestGetTestHarnessType(t *testing.T) {
+	ctx := context.Background()
+	cmd := &AlStatusUpdateCmd{}
+
+	tests := []struct {
+		name      string
+		inputPlan *api.InternalTestplan
+		want      HarnessType
+	}{
+		{"NilPlan", nil, HarnessNone},
+		{"EmptyPlan", buildInternalTestPlan(), HarnessNone},
+		{"NoMetadata", &api.InternalTestplan{TestCases: []*api.CTPTestCase{{}}}, HarnessNone},
+		{"NoExec", &api.InternalTestplan{TestCases: []*api.CTPTestCase{
+			{Metadata: &api.TestCaseMetadata{}},
+		}}, HarnessNone},
+		{"NoHarnessPtr", &api.InternalTestplan{TestCases: []*api.CTPTestCase{
+			{Metadata: &api.TestCaseMetadata{TestCaseExec: &api.TestCaseExec{}}},
+		}}, HarnessNone},
+		{"HarnessEmpty", buildInternalTestPlan(&harnessSpec{}), HarnessNone},
+		{"SingleMobly", buildInternalTestPlan(&harnessSpec{isMobly: true}), HarnessMobly},
+		{"MultiMobly", buildInternalTestPlan(&harnessSpec{isMobly: true}, &harnessSpec{isMobly: true}), HarnessMobly},
+		{"SingleTradefed", buildInternalTestPlan(&harnessSpec{isTradefed: true}), HarnessTradefed},
+		{"MultiTradefed", buildInternalTestPlan(&harnessSpec{isTradefed: true}, &harnessSpec{isTradefed: true}), HarnessTradefed},
+		{"MoblyThenTradefed", buildInternalTestPlan(&harnessSpec{isMobly: true}, &harnessSpec{isTradefed: true}), HarnessMixed},
+		{"TradefedThenMobly", buildInternalTestPlan(&harnessSpec{isTradefed: true}, &harnessSpec{isMobly: true}), HarnessMixed},
+		{"MixedWithNilMetadataTC", buildInternalTestPlan(&harnessSpec{isMobly: true}, nil, &harnessSpec{isTradefed: true}), HarnessMixed},
+		{"MixedWithEmptyHarness", buildInternalTestPlan(&harnessSpec{isMobly: true}, &harnessSpec{}, &harnessSpec{isTradefed: true}), HarnessMixed},
+		{"MoblyWithNil", buildInternalTestPlan(&harnessSpec{isMobly: true}, nil), HarnessMobly},
+		{"TradefedWithEmpty", buildInternalTestPlan(&harnessSpec{isTradefed: true}, &harnessSpec{}), HarnessTradefed},
+		{"NoneWithMobly", buildInternalTestPlan(&harnessSpec{}, &harnessSpec{isMobly: true}), HarnessMobly},
+		{"NoneWithTradefed", buildInternalTestPlan(&harnessSpec{}, &harnessSpec{isTradefed: true}), HarnessTradefed},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got := cmd.getTestHarnessType(ctx, tc.inputPlan)
+			if got != tc.want {
+				t.Errorf("getTestHarnessType(%s) = %v, want %v", tc.name, got, tc.want)
+			}
+		})
+	}
+}
