@@ -28,7 +28,10 @@ func btpeerRepairPlan() *Plan {
 				Docs: []string{
 					"The device state BROKEN.",
 				},
-				ExecName:      "btpeer_state_broken",
+				ExecName: "btpeer_state_broken",
+				RecoveryActions: []string{
+					"Btpeer RPM power cycle",
+				},
 				RunControl:    RunControl_RUN_ONCE,
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
@@ -36,7 +39,10 @@ func btpeerRepairPlan() *Plan {
 				Docs: []string{
 					"The device state WORKING.",
 				},
-				ExecName:      "btpeer_state_working",
+				ExecName: "btpeer_state_working",
+				RecoveryActions: []string{
+					"Btpeer RPM power cycle",
+				},
 				RunControl:    RunControl_RUN_ONCE,
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
@@ -89,6 +95,43 @@ func btpeerRepairPlan() *Plan {
 				},
 				RunControl: RunControl_ALWAYS_RUN,
 			},
+			"Btpeer RPM power cycle": {
+				Docs: []string{
+					"Power cycle btpeer if rpm exists",
+					"Ensure btpeer is SSHable on after power cycle",
+					"Try to wait device to be sshable after the device being rebooted.",
+				},
+				Conditions: []string{
+					"Has btpeer rpm info",
+				},
+				Dependencies: []string{
+					"Power cycle btpeer by RPM",
+				},
+				ExecName:    "cros_access",
+				ExecTimeout: &durationpb.Duration{Seconds: 150},
+				RunControl:  RunControl_ALWAYS_RUN,
+			},
+			"Has btpeer rpm info": {
+				Docs: []string{
+					"Check if btpeer rpm exists",
+				},
+				ExecName: "device_has_rpm_info",
+				ExecExtraArgs: []string{
+					"device_type:btpeer",
+				},
+				RunControl:    RunControl_RUN_ONCE,
+				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Power cycle btpeer by RPM": {
+				Docs: []string{
+					"Run rpm power cycle on btpeer",
+				},
+				ExecName: "device_rpm_power_cycle",
+				ExecExtraArgs: []string{
+					"device_type:btpeer",
+				},
+			},
+
 			// Chameleond release process actions.
 			"Chameleond version is up to date": {
 				Docs: []string{
