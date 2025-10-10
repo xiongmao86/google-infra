@@ -16,6 +16,69 @@
       "message": "All feedbacks have been addressed. Please review again. Thanks.",
       "revId": "22636a91617083b794a64d1dfdc37f1b7683c8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acc7950_3073863f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T17:54:30Z",
+      "side": 1,
+      "message": "LGTM. I suggest removing `startEmptyContainer` and keeping all the logic within `StartEmptyContainer`. The extraction seems specific to one case and can remain in the same function. This isn\u0027t critical, so I\u0027m leaving it to the author\u0027s discretion.",
+      "revId": "22636a91617083b794a64d1dfdc37f1b7683c8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5259be_d93cbf9a",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T17:54:30Z",
+      "side": 1,
+      "message": "nits: based on logic this restart container as empty. so maybe call it `restartAsEmptyContainer`",
+      "range": {
+        "startLine": 771,
+        "startChar": 18,
+        "endLine": 771,
+        "endChar": 37
+      },
+      "revId": "22636a91617083b794a64d1dfdc37f1b7683c8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91307de9_3817e682",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T17:54:30Z",
+      "side": 1,
+      "message": "nits: I would prefer to keep all arguments separate for better clarity and potential reusability in other scenarios. If this method is only used once, why not keep it within the original function?",
+      "range": {
+        "startLine": 771,
+        "startChar": 59,
+        "endLine": 771,
+        "endChar": 95
+      },
+      "revId": "22636a91617083b794a64d1dfdc37f1b7683c8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
