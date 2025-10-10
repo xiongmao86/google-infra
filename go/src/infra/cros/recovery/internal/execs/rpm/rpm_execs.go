@@ -11,6 +11,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/cros/recovery/internal/execs"
+	"go.chromium.org/infra/cros/recovery/internal/execs/btpeer"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
@@ -188,6 +189,15 @@ func deviceHostnameAndRPMOutlet(info *execs.ExecInfo, deviceType string) (string
 		}
 		// Return serial cable number as it is the only unique identifier for dolos there is no hostname.
 		return dolos.GetSerialCable(), dolos.GetRpmOutlet(), nil
+	case "btpeer":
+		b, err := btpeer.ActiveHost(info.GetActiveResource(), info.GetChromeos())
+		if err != nil {
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: %w", deviceType, err)
+		}
+		if b.GetRpmOutlet() == nil {
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
+		}
+		return b.GetName(), b.GetRpmOutlet(), nil
 	default:
 		return "", nil, errors.Fmt("device hostname and rpmoutlet: %q incorrect device type", deviceType)
 	}

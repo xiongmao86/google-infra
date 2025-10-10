@@ -14,8 +14,8 @@ import (
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
-// activeHost finds active host related to the executed plan.
-func activeHost(resource string, chromeos *tlw.ChromeOS) (*tlw.BluetoothPeer, error) {
+// ActiveHost finds active btpeer host related to the executed plan.
+func ActiveHost(resource string, chromeos *tlw.ChromeOS) (*tlw.BluetoothPeer, error) {
 	for _, btp := range chromeos.GetBluetoothPeers() {
 		if btp.GetName() == resource {
 			return btp, nil
@@ -25,7 +25,7 @@ func activeHost(resource string, chromeos *tlw.ChromeOS) (*tlw.BluetoothPeer, er
 }
 
 func getBtpeerScopeState(ctx context.Context, info *execs.ExecInfo) (*tlw.BluetoothPeerScopeState, error) {
-	btpeer, err := activeHost(info.GetActiveResource(), info.GetChromeos())
+	btpeer, err := ActiveHost(info.GetActiveResource(), info.GetChromeos())
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get active btpeer host").Err()
 	}
