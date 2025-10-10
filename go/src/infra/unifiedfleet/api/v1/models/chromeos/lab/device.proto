@@ -106,7 +106,7 @@ message Labstation {
   string hive = 5;
 }
 
-// Next Tag: 6
+// Next Tag: 7
 message Devboard {
   Servo servo = 1 [deprecated = true];
   repeated string pools = 2;
@@ -121,4 +121,7 @@ message Devboard {
     DEVBOARD_TYPE_NT = 2;
   }
   DevboardType devboard_type = 5;
+  // Provide DUT/drone affinity
+  // Example: satlab-abc123
+  string hive = 6;
 }
