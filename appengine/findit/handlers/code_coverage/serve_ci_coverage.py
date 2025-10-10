@@ -7,7 +7,7 @@ import functools
 import json
 import logging
 import six
-from typing import List
+from typing import List, Optional
 import re
 
 from google.appengine.api import users
@@ -114,6 +114,8 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
   }
   if path:
     result['params']['path'] = path
+
+  revision_for_current_platform = revision
   for platform, report in _GetSameOrMostRecentReportForEachPlatform(
       luci_project, host, project, ref, revision).items():
     option = {
@@ -131,6 +133,8 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       # submission.
       option['revision'] = revision
     result['options'].append(option)
+    if platform == current_platform:
+      revision_for_current_platform = report.gitiles_commit.revision
   result['options'].sort(key=lambda x: x['ui_name'])
 
   test_suite_types = [{
@@ -138,8 +142,8 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
       'value': _ANY_TEST_SUITE,
   }]
   if fuzz_engine := _FUZZ_ENGINES_BY_PLATFORM.get(current_platform):
-    # The "Unit Tests Only" doesn't apply to fuzz coverage.
-    for target in _FetchFuzzTargets(fuzz_engine, revision[:7]):
+    # The "Unit Tests Only" option doesn't apply to fuzz coverage.
+    for target in _FetchFuzzTargets(fuzz_engine, revision_for_current_platform):
       test_suite_types.append({'ui_name': target, 'value': target})
   else:
     test_suite_types.append({'ui_name': 'Unit Tests Only', 'value': 'unit'})
@@ -151,14 +155,16 @@ def _MakePlatformSelect(luci_project, host, project, ref, revision, path,
 
 
 @functools.lru_cache(maxsize=128)
-def _FetchFuzzTargets(fuzz_engine: str, revision: str) -> List[str]:
+def _FetchFuzzTargets(fuzz_engine: str, revision: Optional[str]) -> List[str]:
+  if not revision:
+    return []
   # Keep in sync with
   # https://source.chromium.org/chromium/_/chromium/chromium/tools/build/+/5eba5ba753015022c2e40f8d8d366dabd76bdb79:recipes/recipes/chromium/fuzz.py;l=327-332;drc=acfeab4ce91daf50f93649a7a4dcf4315cc7e0c7;bpv=0;bpt=0
   gs_path = '/'.join([
       'code-coverage-data',
       'fuzz-targets',
       fuzz_engine,
-      revision,
+      revision[:7],
       f'{fuzz_engine}.json',
   ])
   if contents := utils.GetFileContentFromGs(f'/{gs_path}'):

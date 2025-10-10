@@ -212,6 +212,7 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
                 },
             },
         })
+    serve_ci_coverage._FetchFuzzTargets.cache_clear()
 
   def tearDown(self):
     self.UpdateUnitTestConfigSettings('code_coverage_settings', {})
@@ -249,6 +250,33 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
                                                            platform, 123)
     response = self.test_app.get(request_url)
     self.assertEqual(200, response.status_int)
+
+  @mock.patch.object(utils, 'GetFileContentFromGs')
+  def testServeFullRepoProjectView_FuzzTarget_WithoutRevision(
+      self, mock_get_file_from_gs):
+    self.mock_current_user(user_email='test@google.com', is_admin=False)
+    mock_get_file_from_gs.return_value = json.dumps(
+        ['first_fuzzer', 'second_fuzzer'])
+
+    report = _CreateSamplePostsubmitReport(builder='linux-fuzz-coverage')
+    report.put()
+
+    dir_coverage_data = _CreateSampleDirectoryCoverageData(
+        builder='linux-fuzz-coverage')
+    dir_coverage_data.put()
+
+    request_url = '/coverage/p/chromium?' + '&'.join([
+        'host=chromium.googlesource.com',
+        'project=chromium/src',
+        'ref=refs/heads/main',
+        'platform=fuzz',
+        'list_reports=true',
+    ])
+    response = self.test_app.get(request_url)
+    self.assertEqual(200, response.status_int)
+    # The revision `aaaaa` is provided by the postsubmit report.
+    mock_get_file_from_gs.assert_called_once_with(
+        '/code-coverage-data/fuzz-targets/libfuzzer/aaaaa/libfuzzer.json')
 
   def testServeFullRepoProjectViewDefaultReportConfig(self):
     self.mock_current_user(user_email='test@google.com', is_admin=False)
