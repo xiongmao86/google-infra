@@ -16,6 +16,75 @@
       "message": "+1. Might need a code owner. Adding Otabek",
       "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3293e631_31a46091",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T23:24:18Z",
+      "side": 1,
+      "message": "seems `Router` part confuse me, due to this is wifi plan we can skip that part and call it `Power cycle RPM and wait for access`.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406912e3_beac8b87",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T23:24:18Z",
+      "side": 1,
+      "message": "propose name `\"Has RPM info\"` as we cannot check if that is exist just verify that info is present.",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85103f15_2915c1e5",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-10T23:24:18Z",
+      "side": 1,
+      "message": "proposed name `\"Power cycle by RPM\"`",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
