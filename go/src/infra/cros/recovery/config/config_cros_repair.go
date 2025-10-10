@@ -149,6 +149,7 @@ func crosRepairActions() map[string]*Action {
 				"Collect dmesg logs from DUT",
 				"Disable verbose network logging for cellular DUTs",
 				"Verify bootId and compare",
+				"Verify tast folder is present",
 			},
 			ExecName:      "sample_pass",
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_UPLOAD_ON_ERROR},
@@ -5121,6 +5122,29 @@ func crosRepairActions() map[string]*Action {
 				"Install ChromeOS by booting from servo USB-drive",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode, with force to DEV-mode",
+			},
+		},
+		"Verify tast folder is present": {
+			Docs: []string{
+				"Verify tast folder is present.",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:test -f /usr/local/libexec/tast/bundles/local/cros",
+			},
+			RecoveryActions: []string{
+				"Mark DUT with force_provision",
+			},
+		},
+		"Mark DUT with force_provision": {
+			Docs: []string{
+				"Mark DUT with force_provision.",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:touch /mnt/stateful_partition/.force_provision",
 			},
 		},
 		"Reset servo_v4.1 ethernet and wait for ping": {
