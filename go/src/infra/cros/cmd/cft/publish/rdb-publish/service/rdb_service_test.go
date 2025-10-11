@@ -1274,3 +1274,141 @@ func TestIngestFirmwareProvisionResponse(t *testing.T) {
 		assert.Loosely(t, buildMetadata.Firmware, should.BeNil)
 	})
 }
+
+func TestIngestEqCInfo(t *testing.T) {
+	t.Parallel()
+
+	// Helper to create a TestRun for a given test name.
+	newTestRun := func(name string) *artifact.TestRun {
+		return &artifact.TestRun{
+			TestCaseInfo: &artifact.TestCaseInfo{
+				TestCaseResult: &api.TestCaseResult{
+					TestCaseId: &api.TestCase_Id{Value: name},
+				},
+			},
+		}
+	}
+
+	ftt.Run("TestIngestEqCInfo", t, func(t *ftt.Test) {
+		t.Run("Correctly maps EQC hashes for mixed harness types", func(t *ftt.Test) {
+			// ARRANGE
+			tradefedModule := "tradefed.cts.CtsMediaTestCases"
+			tradefedTest1 := "tradefed.cts.CtsMediaTestCases#testA"
+			tradefedTest2 := "tradefed.cts.CtsMediaTestCases#testB"
+			fullTradefedTest := "tradefed.other.Module#class#test"
+			tastTest := "tast.login.Chrome"
+			unrelatedTest := "some.other.UnrelatedTest"
+
+			testResult := &artifact.TestResult{
+				TestInvocation: &artifact.TestInvocation{},
+				TestRuns: []*artifact.TestRun{
+					newTestRun(tradefedTest1),
+					newTestRun(tradefedTest2),
+					newTestRun(fullTradefedTest),
+					newTestRun(tastTest),
+					newTestRun(unrelatedTest),
+				},
+			}
+
+			eqcHashForModule := "hash-for-tradefed-module-123"
+			eqcHashForFullTradefedTest := "hash-for-full-tradefed-test-456"
+			eqcHashForTast := "hash-for-tast-test-789"
+
+			metadata := &metadata.PublishRdbMetadata{
+				PublishKeys: []*api.PublishKey{
+					{
+						Subject: EQCSubjectKey,
+						KeyValues: map[string]string{
+							"eqcHash":  eqcHashForModule,
+							"eqcTests": `["` + tradefedModule + `"]`,
+						},
+					},
+					{
+						Subject: EQCSubjectKey,
+						KeyValues: map[string]string{
+							"eqcHash":  eqcHashForFullTradefedTest,
+							"eqcTests": `["` + fullTradefedTest + `"]`,
+						},
+					},
+					{
+						Subject: EQCSubjectKey,
+						KeyValues: map[string]string{
+							"eqcHash":  eqcHashForTast,
+							"eqcTests": `["` + tastTest + `"]`,
+						},
+					},
+				},
+			}
+			metadataAny, err := anypb.New(metadata)
+			assert.Loosely(t, err, should.BeNil)
+
+			req := &api.PublishRequest{
+				Is_3DRun: true,
+				Metadata: metadataAny,
+			}
+
+			// ACT
+			ingestEqCInfo(testResult, req)
+
+			// ASSERT
+			assert.Loosely(t, testResult.GetTestInvocation().GetIs_3DRun(), should.BeTrue)
+
+			// Create a map for easy lookup during assertion.
+			resultsMap := make(map[string]*artifact.TestRun)
+			for _, run := range testResult.GetTestRuns() {
+				resultsMap[run.GetTestCaseInfo().GetTestCaseResult().GetTestCaseId().GetValue()] = run
+			}
+
+			// 1. Tests belonging to the tradefed module should get the module's hash.
+			assert.Loosely(t, resultsMap[tradefedTest1].GetEqcInfo(), should.NotBeNil)
+			assert.Loosely(t, resultsMap[tradefedTest1].GetEqcInfo().GetEqcHash(), should.Equal(eqcHashForModule))
+			assert.Loosely(t, resultsMap[tradefedTest2].GetEqcInfo(), should.NotBeNil)
+			assert.Loosely(t, resultsMap[tradefedTest2].GetEqcInfo().GetEqcHash(), should.Equal(eqcHashForModule))
+
+			// 2. The full tradefed test name should get its specific hash.
+			assert.Loosely(t, resultsMap[fullTradefedTest].GetEqcInfo(), should.NotBeNil)
+			assert.Loosely(t, resultsMap[fullTradefedTest].GetEqcInfo().GetEqcHash(), should.Equal(eqcHashForFullTradefedTest))
+
+			// 3. The tast test should get its hash.
+			assert.Loosely(t, resultsMap[tastTest].GetEqcInfo(), should.NotBeNil)
+			assert.Loosely(t, resultsMap[tastTest].GetEqcInfo().GetEqcHash(), should.Equal(eqcHashForTast))
+
+			// 4. The unrelated test should not have any EQC info.
+			assert.Loosely(t, resultsMap[unrelatedTest].GetEqcInfo(), should.BeNil)
+		})
+
+		t.Run("Does nothing if not a 3D run", func(t *ftt.Test) {
+			// ARRANGE
+			testResult := &artifact.TestResult{
+				TestInvocation: &artifact.TestInvocation{},
+				TestRuns:       []*artifact.TestRun{newTestRun("some.test")},
+			}
+			metadata := &metadata.PublishRdbMetadata{
+				PublishKeys: []*api.PublishKey{
+					{
+						Subject: EQCSubjectKey,
+						KeyValues: map[string]string{
+							"eqcHash":  "some-hash",
+							"eqcTests": `["some.test"]`,
+						},
+					},
+				},
+			}
+			metadataAny, err := anypb.New(metadata)
+			assert.Loosely(t, err, should.BeNil)
+
+			req := &api.PublishRequest{
+				Is_3DRun: false, // The key difference
+				Metadata: metadataAny,
+			}
+
+			// ACT
+			ingestEqCInfo(testResult, req)
+
+			// ASSERT
+			// TestInvocation should not be modified, and no EqcInfo should be added.
+			assert.Loosely(t, testResult.GetTestInvocation().GetIs_3DRun(), should.BeFalse)
+			assert.Loosely(t, testResult.TestRuns[0].GetEqcInfo(), should.BeNil)
+		})
+	})
+}
