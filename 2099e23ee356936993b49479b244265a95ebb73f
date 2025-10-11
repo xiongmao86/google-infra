@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5665582_15e682d5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/btpeer/btpeer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-10-11T19:16:56Z",
+      "side": 1,
+      "message": "nit: \"host for not found for resource {resource name}\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 55
+      },
+      "revId": "2099e23ee356936993b49479b244265a95ebb73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
