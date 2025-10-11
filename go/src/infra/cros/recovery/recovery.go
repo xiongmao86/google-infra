@@ -488,21 +488,7 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 			}
 		}
 	}
-	defer func() {
-		// Always try to run closing plan as the end of the configuration.
-		plan, ok := c.GetPlans()[config.PlanClosing]
-		if !ok {
-			log.Infof(ctx, "Run plans: plan %q not found in configuration.", config.PlanClosing)
-		} else {
-			// Closing plan always allowed to fail.
-			plan.AllowFail = true
-			if err := runSinglePlan(ctx, config.PlanClosing, plan, execArgs, args.metricSaver); err != nil {
-				log.Debugf(ctx, "Run plans: plan %q for %q finished with error: %s", config.PlanClosing, dut.Name, err)
-			} else {
-				log.Debugf(ctx, "Run plans: plan %q for %q finished successfully", config.PlanClosing, dut.Name)
-			}
-		}
-	}()
+	defer runClosingPlan(ctx, c, execArgs, args.metricSaver, dut.Name)
 	for _, planName := range planNames {
 		if planName == config.PlanClosing {
 			// The closing plan is always run as last one.
@@ -518,6 +504,30 @@ func runDUTPlans(ctx context.Context, dut *tlw.Dut, c *config.Configuration, arg
 	}
 	log.Infof(ctx, "Run DUT %q plans: finished successfully.", dut.Name)
 	return nil
+}
+
+// runClosingPlan runs the closing plan at the end of the configuration.
+// a.k.a. very last plan in the end of the run.
+func runClosingPlan(ctx context.Context, c *config.Configuration, execArgs *execs.RunArgs, metricSaver metrics.MetricSaver, dutName string) {
+	// Always try to run closing plan as the end of the configuration.
+	plan, ok := c.GetPlans()[config.PlanClosing]
+	if !ok {
+		log.Infof(ctx, "Run plans: plan %q not found in configuration.", config.PlanClosing)
+	} else {
+		// Closing plan always allowed to fail.
+		plan.AllowFail = true
+		// All critical actions in the closing plan are also allowed to fail.
+		for _, actionName := range plan.GetCriticalActions() {
+			if action, ok := plan.GetActions()[actionName]; ok {
+				action.AllowFailAfterRecovery = true
+			}
+		}
+		if err := runSinglePlan(ctx, config.PlanClosing, plan, execArgs, metricSaver); err != nil {
+			log.Debugf(ctx, "Run plans: plan %q for %q finished with error: %s", config.PlanClosing, dutName, err)
+		} else {
+			log.Debugf(ctx, "Run plans: plan %q for %q finished successfully", config.PlanClosing, dutName)
+		}
+	}
 }
 
 // runSinglePlan run single plan for all resources associated with plan.

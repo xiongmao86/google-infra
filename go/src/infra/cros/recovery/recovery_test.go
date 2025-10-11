@@ -1099,6 +1099,86 @@ func TestDeepCopyDUT(t *testing.T) {
 	})
 }
 
+func TestRunClosingPlan(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	const dutName = "test_dut"
+	testCases := []struct {
+		name                          string
+		initialAllowFail              bool
+		initialAllowFailAfterRecovery bool
+	}{
+		{
+			name:                          "all false",
+			initialAllowFail:              false,
+			initialAllowFailAfterRecovery: false,
+		},
+		{
+			name:                          "AllowFail true",
+			initialAllowFail:              true,
+			initialAllowFailAfterRecovery: false,
+		},
+		{
+			name:                          "AllowFailAfterRecovery true",
+			initialAllowFail:              false,
+			initialAllowFailAfterRecovery: true,
+		},
+		{
+			name:                          "all true",
+			initialAllowFail:              true,
+			initialAllowFailAfterRecovery: true,
+		},
+	}
+	// Create sample execArgs.
+	execArgs := &execs.RunArgs{
+		DUT: mockDut(),
+	}
+	// Create a sample metricSaver.
+	metricSaver := func(metric *metrics.Action) error {
+		return nil
+	}
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			// Create a sample configuration with a closing plan.
+			c := &config.Configuration{
+				Plans: map[string]*config.Plan{
+					config.PlanClosing: {
+						CriticalActions: []string{"action1", "action2"},
+						Actions: map[string]*config.Action{
+							"action1": {
+								ExecName:               "exec1",
+								AllowFailAfterRecovery: tc.initialAllowFailAfterRecovery,
+							},
+							"action2": {
+								ExecName:               "exec2",
+								AllowFailAfterRecovery: tc.initialAllowFailAfterRecovery,
+							},
+						},
+						AllowFail: tc.initialAllowFail,
+					},
+				},
+			}
+			// Call the function under test.
+			runClosingPlan(ctx, c, execArgs, metricSaver, dutName)
+			// Assert that the AllowFail field is set to true for the closing plan.
+			if !c.Plans[config.PlanClosing].AllowFail {
+				t.Errorf("runClosingPlan() did not set AllowFail to true for the closing plan")
+			}
+			// Assert that AllowFailAfterRecovery is set to true for all critical actions.
+			for _, actionName := range c.Plans[config.PlanClosing].CriticalActions {
+				action, ok := c.Plans[config.PlanClosing].Actions[actionName]
+				if !ok {
+					t.Errorf("runClosingPlan() critical action %q not found in actions map", actionName)
+					continue
+				}
+				if !action.AllowFailAfterRecovery {
+					t.Errorf("runClosingPlan() did not set AllowFailAfterRecovery to true for action %q", actionName)
+				}
+			}
+		})
+	}
+}
+
 func TestUpdateFailureInContext(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
