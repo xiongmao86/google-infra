@@ -438,19 +438,49 @@ func ingestEqCInfo(testResult *artifact.TestResult, req *api.PublishRequest) {
 	}
 
 	testRuns := testResult.GetTestRuns()
+
+	// Pre-computation step: Build a lookup table for Tradefed test modules.
+	// This avoids an expensive nested loop later.
+	tradefedModuleMap := make(map[string][]string)
+	for _, testRun := range testRuns {
+		actualTestName := testRun.GetTestCaseInfo().GetTestCaseResult().GetTestCaseId().GetValue()
+		if strings.HasPrefix(actualTestName, "tradefed.") {
+			// The module name is the part before the first '#', or the whole name if no '#' exists.
+			parts := strings.SplitN(actualTestName, "#", 2)
+			moduleName := parts[0]
+			tradefedModuleMap[moduleName] = append(tradefedModuleMap[moduleName], actualTestName)
+		}
+	}
+
 	eqcHashMap := make(map[string]string)
 	for _, items := range metadata.GetPublishKeys() {
 		if items.GetSubject() == EQCSubjectKey {
 			eqcInfoMap := items.GetKeyValues()
-			tests := make([]string, 0, len(testRuns))
-			err := json.Unmarshal([]byte(eqcInfoMap["eqcTests"]), &tests)
+			var testsOrModules []string
+			err := json.Unmarshal([]byte(eqcInfoMap["eqcTests"]), &testsOrModules)
 			if err != nil {
 				log.Printf("Failed to unmarshal the associated tests from the EqC info: %s", eqcInfoMap)
 				continue
 			}
 
-			for _, test := range tests {
-				eqcHashMap[test] = eqcInfoMap["eqcHash"]
+			for _, name := range testsOrModules {
+				if strings.HasPrefix(name, "tradefed.") {
+					// This name could be a module or a full test name.
+					// Prioritize the module lookup.
+					if fullTestNames, ok := tradefedModuleMap[name]; ok {
+						// It's a module; map all its discovered tests.
+						for _, fullTestName := range fullTestNames {
+							eqcHashMap[fullTestName] = eqcInfoMap["eqcHash"]
+						}
+					} else {
+						// It's not a known module from the test results.
+						// Treat it as a direct test name, as it might be a full test ID.
+						eqcHashMap[name] = eqcInfoMap["eqcHash"]
+					}
+				} else {
+					// For other harnesses like Tast, the name is the specific test name.
+					eqcHashMap[name] = eqcInfoMap["eqcHash"]
+				}
 			}
 		}
 	}
@@ -460,7 +490,7 @@ func ingestEqCInfo(testResult *artifact.TestResult, req *api.PublishRequest) {
 		eqcHash := eqcHashMap[testName]
 		if eqcHash != "" {
 			testRun.EqcInfo = &artifact.EqcInfo{
-				EqcHash: eqcHashMap[testName],
+				EqcHash: eqcHash,
 			}
 			log.Printf("Associated the EqC hash: %s with the test: %s", eqcHash, testName)
 		}
