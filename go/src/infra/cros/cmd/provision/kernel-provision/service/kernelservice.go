@@ -8,14 +8,19 @@ package service
 
 import (
 	"context"
+	"fmt"
+	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
+	"time"
 
 	storage_path "go.chromium.org/chromiumos/config/go"
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 
+	"go.chromium.org/infra/cros/cmd/cft/common/adb"
 	"go.chromium.org/infra/cros/cmd/cft/common/fastboot"
 )
 
@@ -72,6 +77,20 @@ func (s *KernelProvisionService) OtaToolCommand(ctx context.Context, tool string
 // FastbootCommand creates an exec.Cmd for a fastboot command.
 func (s *KernelProvisionService) FastbootCommand(ctx context.Context, args ...string) *exec.Cmd {
 	return fastboot.CommandContext(ctx, s.FastbootPath, args, s.GetDUTAddress())
+}
+
+// GetKernelVersion returns the kernel version currently installed on the DUT.
+func (s *KernelProvisionService) GetKernelVersion(ctx context.Context, log *log.Logger) (string, error) {
+	if err := adb.RetrySetupAdb(log, s.GetDUTAddress(), time.Minute); err != nil {
+		return "", fmt.Errorf("connecting to adb: %s", err)
+	}
+	out, err := adb.AdbShellCmd([]string{"uname", "-v"}, s.GetDUTAddress(), log, 3, 60)
+	if err != nil {
+		log.Println("Error running `uname -v` on DUT:")
+		log.Println(out)
+		return "", fmt.Errorf("running uname -v: %w", err)
+	}
+	return strings.TrimSpace(out), nil
 }
 
 // Cleanup removes the temporary directory and invalidates the path.
