@@ -144,6 +144,7 @@ FW_IMAGE=$(gsutil ls -l gs://chromeos-image-archive/firmware-{brya,glados,oak,re
 echo FW_IMAGE=${FW_IMAGE}
 EC_BRANCH=$(gsutil ls -d gs://firmware-image-archive/firmware*-R* | tail -1)
 EC_IMAGE=$(gsutil ls -l ${EC_BRANCH}*/${BOARD}/firmware_from_source.tar.bz2 | grep -v TOTAL | sort -k2 | tail -1 | awk '{print $3}')
+if [ "${BOARD?}" = "brya" ] ; then EC_IMAGE="${FW_IMAGE?}" ; fi
 cat >startup.json <<STARTUP
 {
         "dut": {
