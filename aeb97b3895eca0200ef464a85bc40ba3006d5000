@@ -16,6 +16,24 @@
       "message": "Test LED job running here: https://ci.chromium.org/ui/p/chromeos/builders/testplatform.shadow/cros_test_platform/b8701373114966687537/infra. We should see the specified tags get added to the test_runner request",
       "revId": "aeb97b3895eca0200ef464a85bc40ba3006d5000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043a56ed_0cc0585a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2025-10-13T17:53:07Z",
+      "side": 1,
+      "message": "The tags did not show up properly I believe because were missing the changes to the result_adapter.",
+      "parentUuid": "ea73600c_3a969f2f",
+      "revId": "aeb97b3895eca0200ef464a85bc40ba3006d5000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
