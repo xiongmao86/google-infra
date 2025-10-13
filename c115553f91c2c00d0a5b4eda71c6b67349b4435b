@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c3ffa9_64172c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-10-13T19:19:22Z",
+      "side": 1,
+      "message": "Thank you Congbin! We\u0027ve been releasing Fleet Console backend and it worked fine, let\u0027s proceed with a cleanup.",
+      "revId": "c115553f91c2c00d0a5b4eda71c6b67349b4435b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
