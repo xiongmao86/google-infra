@@ -214,7 +214,7 @@ func (q *QueryBuilder) addInFilter(column string, values []string, allowNull boo
 	}
 
 	if !q.table.ColumnExists(column) {
-		return fmt.Errorf("column `%s` doesn't exist", column)
+		return fmt.Errorf("column %q doesn't exist", column)
 	}
 
 	var result strings.Builder
