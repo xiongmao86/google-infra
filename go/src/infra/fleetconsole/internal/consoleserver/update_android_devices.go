@@ -19,7 +19,7 @@ import (
 func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, req *fleetconsolerpc.UpdateAndroidDevicesRequest) (_ *fleetconsolerpc.UpdateAndroidDevicesResponse, err error) {
 	db, err := sqldb.GetDB(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "update android devices - error getting db").Err()
+		return nil, errors.WrapIf(err, "update android devices - error getting db")
 	}
 	if err := updateandroiddevices.UpdateAndroidDevices(ctx, db, req.Host, frontend.IsProdEnvironment()); err != nil {
 		return nil, err

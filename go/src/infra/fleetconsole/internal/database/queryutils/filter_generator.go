@@ -98,7 +98,7 @@ func (q *QueryBuilder) factorQuery(factor *aip160.Factor, argInfo *compositeArgI
 func (q *QueryBuilder) termQuery(term *aip160.Term, argInfo *compositeArgInfo, comparableOverride *ComparableOverride) (string, error) {
 	if term.Negated {
 		if argInfo != nil {
-			return "", fmt.Errorf("only simple NOT expressions are supported")
+			return "", errors.New("only simple NOT expressions are supported")
 		}
 		return q.handleNegatedTerm(term.Simple)
 	}
@@ -115,14 +115,14 @@ func (q *QueryBuilder) termQuery(term *aip160.Term, argInfo *compositeArgInfo, c
 // And it is treated as filter by an empty value.
 func (q *QueryBuilder) handleNegatedTerm(simple *aip160.Simple) (string, error) {
 	if simple.Composite != nil {
-		return "", fmt.Errorf("only simple NOT expressions are supported")
+		return "", errors.New("only simple NOT expressions are supported")
 	}
 
 	if simple.Restriction == nil {
-		return "", fmt.Errorf("invalid 'simple' clause in query filter")
+		return "", errors.New("invalid 'simple' clause in query filter")
 	}
 	if simple.Restriction.Comparator != "" || simple.Restriction.Arg != nil {
-		return "", fmt.Errorf("only simple NOT expressions are supported")
+		return "", errors.New("only simple NOT expressions are supported")
 	}
 
 	column, err := q.getColumnFromRestriction(simple.Restriction.Comparable.Member.Value)
@@ -133,7 +133,7 @@ func (q *QueryBuilder) handleNegatedTerm(simple *aip160.Simple) (string, error) 
 	switch column.Type {
 	case ColumnTypeJSONB:
 		if len(simple.Restriction.Comparable.Member.Fields) == 0 {
-			return "", fmt.Errorf("missing field for json column %s", column.ExternalName)
+			return "", fmt.Errorf("missing field for json column %q", column.ExternalName)
 		}
 
 		fullPath := column.jsonFullPath(simple.Restriction.Comparable.Member.Fields...)
@@ -155,7 +155,7 @@ func (q *QueryBuilder) simpleQuery(simple *aip160.Simple, argInfo *compositeArgI
 	// This is the case when there was a composite `arg`
 	if argInfo != nil {
 		if simple.Composite != nil {
-			return "", fmt.Errorf("`composite` clause is not supported in composite `arg`")
+			return "", errors.New("`composite` clause is not supported in composite `arg`")
 		}
 		return q.compositeArgRestrictionQuery(simple.Restriction, argInfo)
 	}
@@ -165,7 +165,7 @@ func (q *QueryBuilder) simpleQuery(simple *aip160.Simple, argInfo *compositeArgI
 	} else if simple.Composite != nil {
 		return q.expressionQuery(simple.Composite, nil, comparableOverride)
 	} else {
-		return "", fmt.Errorf("invalid 'simple' clause in query filter")
+		return "", errors.New("invalid 'simple' clause in query filter")
 	}
 }
 
@@ -215,12 +215,12 @@ func (q *QueryBuilder) handleJSONBFieldRestriction(restriction *aip160.Restricti
 	if restriction.Comparator == "=" {
 		value, err := q.jsonArrayHasArgValue(restriction.Arg, column, restriction.Comparable.Member.Fields)
 		if err != nil {
-			return "", errors.Fmt("argument for field %s: %w", column.ExternalName, err)
+			return "", errors.Fmt("argument for field %q: %w", column.ExternalName, err)
 		}
 		return fmt.Sprintf("(%s -> %s)", column.name, value), nil
 	}
 
-	return "", fmt.Errorf("operator `%s` not implemented for json fields yet", restriction.Comparator)
+	return "", fmt.Errorf("operator %q not implemented for json fields yet", restriction.Comparator)
 }
 
 func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, comparableOverride *ComparableOverride) (string, error) {
@@ -251,7 +251,7 @@ func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, c
 			}
 
 			if column.Type != ColumnTypeArray {
-				return "", fmt.Errorf("has operator ':' is currently not supported for column %s of type %s", columnName, column.Type)
+				return "", fmt.Errorf("has operator ':' is currently not supported for column %q of type %q", columnName, column.Type)
 			}
 
 			argSQL, err = q.argValue(columnName, restriction.Arg)
@@ -267,9 +267,9 @@ func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, c
 			}
 			return fmt.Sprintf("(%s IN UNNEST(%s))", argSQL, columnName), nil //UNNEST is a BigQuery specific function
 		}
-		return "", fmt.Errorf("has operator ':' is currently not supported for %s", q.sqlLangType)
+		return "", fmt.Errorf("has operator ':' is currently not supported for %q", q.sqlLangType)
 	default:
-		return "", fmt.Errorf("comparator operator '%s' not implemented yet for simple comparison", restriction.Comparator)
+		return "", fmt.Errorf("comparator operator %q not implemented yet for simple comparison", restriction.Comparator)
 	}
 }
 
@@ -290,14 +290,14 @@ func (q *QueryBuilder) resolveQueryColumnName(restriction *aip160.Restriction, c
 func (q *QueryBuilder) getColumnFromRestriction(externalName string) (*Column, error) {
 	column, ok := q.table.columnByExternalName[externalName]
 	if !ok {
-		return nil, fmt.Errorf("column `%s` doesn't exist", externalName)
+		return nil, fmt.Errorf("column %q doesn't exist", externalName)
 	}
 	return column, nil
 }
 
 func (q *QueryBuilder) validateRestrictionCore(restriction *aip160.Restriction) error {
 	if restriction.Comparable == nil || restriction.Comparable.Member == nil {
-		return fmt.Errorf("invalid comparable: member is nil")
+		return errors.New("invalid comparable: member is nil")
 	}
 
 	if restriction.Comparator == "" {
@@ -306,7 +306,7 @@ func (q *QueryBuilder) validateRestrictionCore(restriction *aip160.Restriction) 
 			fields := strings.Join(restriction.Comparable.Member.Fields, ".")
 			return fmt.Errorf("fields are not allowed without an operator, try wrapping %s.%s in double quotes: \"%s.%s\"", value, fields, value, fields)
 		}
-		return fmt.Errorf("global properties are not supported without a comparator. Got: %s", restriction.Comparable.Member.Value)
+		return fmt.Errorf("global properties are not supported without a comparator. Got: %q", restriction.Comparable.Member.Value)
 	}
 	return nil
 }
@@ -316,19 +316,19 @@ func (q *QueryBuilder) validateRestrictionCore(restriction *aip160.Restriction) 
 // The returned string is an injection-safe SQL expression.
 func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restriction, argInfo *compositeArgInfo) (string, error) {
 	if restriction.Comparable.Member == nil {
-		return "", fmt.Errorf("invalid comparable")
+		return "", errors.New("invalid comparable")
 	}
 
 	if restriction.Comparator != "" {
-		return "", fmt.Errorf("comparators are not supported in the composite args")
+		return "", errors.New("comparators are not supported in the composite args")
 	}
 
 	if len(restriction.Comparable.Member.Fields) > 0 {
-		return "", fmt.Errorf("fields are not supported in the composite args")
+		return "", errors.New("fields are not supported in the composite args")
 	}
 
 	if restriction.Arg != nil {
-		return "", fmt.Errorf("arg is not supported in the composite args")
+		return "", errors.New("arg is not supported in the composite args")
 	}
 
 	if argInfo.column.Type == ColumnTypeJSONB {
@@ -340,7 +340,7 @@ func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restrict
 			return fmt.Sprintf("(%s -> %s)", argInfo.column.name, value), nil
 		}
 
-		return "", fmt.Errorf("operator `%s` not implemented for json fields yet", restriction.Comparator)
+		return "", fmt.Errorf("operator %q not implemented for json fields yet", restriction.Comparator)
 	}
 
 	if argInfo.comparator == "=" {
@@ -356,7 +356,7 @@ func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restrict
 		}
 		return fmt.Sprintf("(%s <> %s)", argInfo.column.name, arg), nil
 	} else {
-		return "", fmt.Errorf("comparator operator not implemented yet")
+		return "", errors.New("comparator operator not implemented yet")
 	}
 }
 
@@ -365,10 +365,10 @@ func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restrict
 // The returned string is an injection-safe SQL expression.
 func (q *QueryBuilder) argValue(columnName string, arg *aip160.Arg) (string, error) {
 	if arg.Composite != nil {
-		return "", fmt.Errorf("composite expressions in arguments are not implemented yet")
+		return "", errors.New("composite expressions in arguments are not implemented yet")
 	}
 	if arg.Comparable == nil {
-		return "", fmt.Errorf("missing comparable in argument")
+		return "", errors.New("missing comparable in argument")
 	}
 	return q.comparableValue(columnName, arg.Comparable)
 }
@@ -378,10 +378,10 @@ func (q *QueryBuilder) argValue(columnName string, arg *aip160.Arg) (string, err
 // The returned string is an injection-safe SQL expression.
 func (q *QueryBuilder) comparableValue(columnName string, comparable *aip160.Comparable) (string, error) {
 	if comparable.Member == nil {
-		return "", fmt.Errorf("invalid comparable")
+		return "", errors.New("invalid comparable")
 	}
 	if len(comparable.Member.Fields) > 0 {
-		return "", fmt.Errorf("fields not implemented yet")
+		return "", errors.New("fields not implemented yet")
 	}
 
 	return q.bind(columnName, comparable.Member.Value), nil
@@ -390,10 +390,10 @@ func (q *QueryBuilder) comparableValue(columnName string, comparable *aip160.Com
 // Checks whether value exist in the array specified in the json path
 func (q *QueryBuilder) jsonArrayHasArgValue(arg *aip160.Arg, column *Column, fields []string) (string, error) {
 	if arg.Composite != nil {
-		return "", fmt.Errorf("composite expressions are not allowed as RHS to has (:) operator")
+		return "", errors.New("composite expressions are not allowed as RHS to has (:) operator")
 	}
 	if arg.Comparable == nil {
-		return "", fmt.Errorf("missing comparable in the argument")
+		return "", errors.New("missing comparable in the argument")
 	}
 
 	return q.jsonArrayHasComparableValue(arg.Comparable, column, fields)
@@ -401,10 +401,10 @@ func (q *QueryBuilder) jsonArrayHasArgValue(arg *aip160.Arg, column *Column, fie
 
 func (q *QueryBuilder) jsonArrayHasComparableValue(comparable *aip160.Comparable, column *Column, fields []string) (string, error) {
 	if comparable.Member == nil {
-		return "", fmt.Errorf("invalid comparable")
+		return "", errors.New("invalid comparable")
 	}
 	if len(comparable.Member.Fields) > 0 {
-		return "", fmt.Errorf("fields are not allowed on the RHS of has (:) operator")
+		return "", errors.New("fields are not allowed on the RHS of has (:) operator")
 	}
 
 	fullPath := column.jsonFullPath(fields...)

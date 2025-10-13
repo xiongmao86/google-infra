@@ -53,7 +53,7 @@ func TestOrderByClause(t *testing.T) {
 		})
 		t.Run("not existing column", func(t *ftt.Test) {
 			_, err := NewQueryBuilder(table).WithOrderByClause("suspicious_column", "")
-			assert.Loosely(t, err, should.ErrLike("column `suspicious_column` doesn't exist"))
+			assert.Loosely(t, err, should.ErrLike("column \"suspicious_column\" doesn't exist"))
 		})
 		t.Run("repeated field in order by", func(t *ftt.Test) {
 			_, err := NewQueryBuilder(table).WithOrderByClause("dut_state,dut_state", "")

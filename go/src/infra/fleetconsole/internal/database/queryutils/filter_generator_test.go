@@ -99,7 +99,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("not existing column", func(t *ftt.Test) {
 				_, err := NewQueryBuilder(table).WithWhereClause("suspicious_column=suspicious_value", nil)
-				assert.Loosely(t, err, should.ErrLike("column `suspicious_column` doesn't exist"))
+				assert.Loosely(t, err, should.ErrLike("column \"suspicious_column\" doesn't exist"))
 			})
 			t.Run("json array has filter", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("labels.labels-os_type=OS_TYPE_CROS", nil)
