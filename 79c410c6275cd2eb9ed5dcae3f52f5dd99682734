@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b59149a_2ece5181",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-10-13T15:41:48Z",
+      "side": 1,
+      "message": "Thank you for tackling this Jacek. While this is okay for now, we only want to enable this flag for xTS suites only, i.e. \"CTS, GTS, VTS, STS\". All other suites or test plans not xTS should skip this.",
+      "revId": "79c410c6275cd2eb9ed5dcae3f52f5dd99682734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
