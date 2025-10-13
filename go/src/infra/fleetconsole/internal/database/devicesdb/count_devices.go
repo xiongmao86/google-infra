@@ -7,6 +7,7 @@ package devicesdb
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 
 	"go.chromium.org/luci/common/logging"
@@ -17,7 +18,7 @@ import (
 func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []string) (*fleetconsolerpc.CountDevicesResponse, error) {
 	query, err := buildCountDevicesQuery(ctx, filter, realms)
 	if err != nil {
-		logging.Errorf(ctx, "failed to construct the query: %w", err)
+		logging.Errorf(ctx, "failed to construct the query: %v", err)
 		return nil, err
 	}
 
@@ -28,7 +29,7 @@ func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []s
 	defer rows.Close()
 
 	if !rows.Next() {
-		return nil, fmt.Errorf("failed to get the device metrics")
+		return nil, errors.New("failed to get the device metrics")
 	}
 
 	var results DeviceMetricsDAO

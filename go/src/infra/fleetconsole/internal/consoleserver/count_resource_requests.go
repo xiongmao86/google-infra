@@ -39,14 +39,14 @@ func (frontend *FleetConsoleFrontend) CountResourceRequests(ctx context.Context,
 	queryBuilder, err = queryBuilder.WithWhereClause(req.GetFilter(), nil)
 
 	if err != nil {
-		logging.Errorf(ctx, "failed to build where clause: %w", err)
+		logging.Errorf(ctx, "failed to build where clause: %v", err)
 		return nil, err
 	}
 
 	query, reader, err := queryBuilder.ToBigQueryQuery(bqClient)
 
 	if err != nil {
-		logging.Errorf(ctx, "failed to build query: %w", err)
+		logging.Errorf(ctx, "failed to build query: %v", err)
 		return nil, err
 	}
 
@@ -54,14 +54,14 @@ func (frontend *FleetConsoleFrontend) CountResourceRequests(ctx context.Context,
 	defer cancel()
 	it, err := query.Read(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "fetching resource requests from big query failed: %w", err)
+		logging.Errorf(ctx, "fetching resource requests from big query failed: %v", err)
 		return nil, err
 	}
 
 	err = reader.ReadNext(it)
 
 	if err != nil {
-		logging.Errorf(ctx, "fetching resource requests from big query failed: %w", err)
+		logging.Errorf(ctx, "fetching resource requests from big query failed: %v", err)
 		return nil, err
 	}
 

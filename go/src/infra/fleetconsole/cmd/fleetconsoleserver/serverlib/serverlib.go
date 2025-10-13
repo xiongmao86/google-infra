@@ -202,7 +202,7 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 	logging.Infof(ctx, "Initializing device manager client with address: %s:%d", deviceManagerAddr, deviceManagerPort)
 	deviceManagerClient, err := devicemanagerclient.NewClient(ctx, auth.AsCredentialsForwarder, deviceManagerAddr, deviceManagerPort, *flags.UseLocalDeviceManager)
 	if err != nil {
-		logging.Errorf(ctx, "encountered error while initializing device manager: %w", err)
+		logging.Errorf(ctx, "encountered error while initializing device manager: %v", err)
 		return nil, errors.Fmt("configuring device manager client: %w", err)
 	}
 	return deviceManagerClient, nil
