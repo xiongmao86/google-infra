@@ -70,10 +70,10 @@ func (s *PullVBMetaImgState) Execute(ctx context.Context, log *log.Logger) (*any
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("failed to run 'adb root' after 3 attempts: %w", err)
 	}
 
-	// Wait a moment, as rooting sometimes isn't immediate.
-	if out, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s.service.GetDUTAddress()), "wait-for-device"}, log, 3, 30); err != nil {
+	// Running `root` seems to disconnect the device from adb. Make sure the device is still connected.
+	if err = adb.RetrySetupAdb(log, addr, 3*time.Minute); err != nil {
 		fmt.Printf("%s\n", out)
-		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("running adb wait-for-device: %w", err)
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("reconnecting to device after gaining root access: %w", err)
 	}
 
 	// Pull the device image.
