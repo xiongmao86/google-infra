@@ -8,6 +8,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -226,7 +227,7 @@ func FromSwarmingBots(bot *swarmingv2.BotInfo) (*DeviceDAO, error) {
 	}
 
 	if d.Id == "" {
-		return nil, fmt.Errorf("Missing dut_name")
+		return nil, errors.New("Missing dut_name")
 	}
 
 	return d, nil

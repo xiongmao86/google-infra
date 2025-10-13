@@ -11,6 +11,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/infra/fleetconsole/internal/consoleserver"
 	"go.chromium.org/infra/fleetconsole/internal/site"
@@ -46,7 +47,7 @@ func (c *e2eCommand) Run(a subcommands.Application, args []string, env subcomman
 
 func (c *e2eCommand) innerRun(ctx context.Context) error {
 	if c.name == "" {
-		return fmt.Errorf("-name is required")
+		return errors.New("-name is required")
 	}
 	switch c.name {
 	case "ensure-no-nil-values-in-db":

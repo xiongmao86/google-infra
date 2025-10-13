@@ -73,7 +73,7 @@ func (frontend *FleetConsoleFrontend) GetResourceRequestsMultiselectFilterValues
 
 	query, reader, err := queryBuilder.ToBigQueryQuery(bqClient)
 	if err != nil {
-		logging.Errorf(ctx, "failed to build query: %w", err)
+		logging.Errorf(ctx, "failed to build query: %v", err)
 		return nil, err
 	}
 
@@ -82,7 +82,7 @@ func (frontend *FleetConsoleFrontend) GetResourceRequestsMultiselectFilterValues
 	defer cancel()
 	it, err := query.Read(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "fetching resource requests from big query failed: %w", err)
+		logging.Errorf(ctx, "fetching resource requests from big query failed: %v", err)
 		return nil, err
 	}
 

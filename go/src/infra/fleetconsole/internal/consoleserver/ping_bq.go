@@ -28,7 +28,7 @@ func (frontend *FleetConsoleFrontend) PingBigQuery(ctx context.Context, req *fle
 	defer cancel()
 	it, err := q.Read(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "ping big query call failed: %w", err)
+		logging.Errorf(ctx, "ping big query call failed: %v", err)
 		return nil, err
 	}
 	for {

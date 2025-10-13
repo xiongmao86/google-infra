@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/data/aip132"
+	"go.chromium.org/luci/common/errors"
 )
 
 type OrderByOverride = func(*aip132.OrderBy) (string, bool)
@@ -51,7 +52,7 @@ func (q *QueryBuilder) WithOrderByClauseWithOverride(order, uniqueFieldForDeterm
 		}
 
 		if o.FieldPath.String() == "" {
-			return q, fmt.Errorf("column name cannot be an empty string")
+			return q, errors.New("column name cannot be an empty string")
 		}
 
 		var filter string
@@ -67,7 +68,7 @@ func (q *QueryBuilder) WithOrderByClauseWithOverride(order, uniqueFieldForDeterm
 		fields := segments[1:]
 		column, ok := q.table.columnByExternalName[columnName]
 		if !override && !ok {
-			return q, fmt.Errorf("column `%s` doesn't exist", columnName)
+			return q, fmt.Errorf("column %q doesn't exist", columnName)
 		}
 
 		if override {
