@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "920dda0f_cf4deaea",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change.",
+      "parentUuid": "37c6bb1c_05bbbe25",
+      "range": {
+        "startLine": 117,
+        "startChar": 65,
+        "endLine": 117,
+        "endChar": 67
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6303017e_e38f0c22",
         "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-10T08:08:54Z",
       "side": 1,
       "message": "Shouldn\u0027t these conditions be in opposite order?",
+      "range": {
+        "startLine": 162,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d011878_ed21ccf7",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Thank I will change the order.",
+      "parentUuid": "6303017e_e38f0c22",
       "range": {
         "startLine": 162,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35d0ed6b_2636933b",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change.",
+      "parentUuid": "0a4c8b90_58093768",
+      "range": {
+        "startLine": 209,
+        "startChar": 55,
+        "endLine": 209,
+        "endChar": 57
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7d2dbc7_0175b436",
         "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2025-10-10T08:08:54Z",
       "side": 1,
       "message": "Use `%w` to wrap errors.",
+      "range": {
+        "startLine": 221,
+        "startChar": 68,
+        "endLine": 221,
+        "endChar": 70
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799b2307_9fdfaef3",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change.",
+      "parentUuid": "b7d2dbc7_0175b436",
       "range": {
         "startLine": 221,
         "startChar": 68,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7bcb667_9a1eb0b4",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/start_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Okay, I will make a change.",
+      "parentUuid": "067d0533_ab164810",
+      "range": {
+        "startLine": 239,
+        "startChar": 72,
+        "endLine": 239,
+        "endChar": 74
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d64b7c5e_3d8542f2",
         "filename": "go/src/infra/cros/satlab/satlab/internal/servod/stop_servod_cmd.go",
         "patchSetId": 5
@@ -129,6 +249,30 @@
       "writtenOn": "2025-10-10T08:08:54Z",
       "side": 1,
       "message": "I don\u0027t see the reason why we would need that extra variable `containerName` here.",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "cca5451a8cc7cab3b12193d691354f5fbb9b8951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddabeee_e15d6e3c",
+        "filename": "go/src/infra/cros/satlab/satlab/internal/servod/stop_servod_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-10-13T01:18:35Z",
+      "side": 1,
+      "message": "Yes, you are right. I will use the `servoContainerName` instead.",
+      "parentUuid": "d64b7c5e_3d8542f2",
       "range": {
         "startLine": 100,
         "startChar": 2,
