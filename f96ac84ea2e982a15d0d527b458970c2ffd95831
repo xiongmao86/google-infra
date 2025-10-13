@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b65919c_275f039a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "Maybe `GAE_REPO_URL`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011ff275_3d4b3b8a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "I believe this should be upper case.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8c2971_ea9ccffe",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "After the testing phase is over, we should also CC the release managers.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba26b62_0304311a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "We can use `api.path.cleanup_dir` instead, which is guaranteed to be empty at the beginning of the build. This way we won\u0027t need the `shutil.rmtree` call below.",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b039f3_5765987e",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "Actually, since we are promoting staging to canary and then to stable, we should probably look at the staging commit instead if ToT. I know It won\u0027t make a difference in most cases, but it is kinda more correct.\n\nI think we can read it from `contents` similarly to how we do it for `stable`, but just use `staging` instead.\n\nWDYT?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54769eeb_ea26f296",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "I believe `log` returns a [tuple](https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/gitiles/api.py;l\u003d112;drc\u003d642a989069adfd499e516e7ca5a797d4dbf5441e) for commits and cursor?\n\nAnd we should probably handle this cursor to make sure we are processing all the returned pages.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993a66d8_54d0d556",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "This modifies the module-level variable, which is generally bad practice, even though it shouldn\u0027t really matter for the real recipe execution.\n\nI would change it to something like `cc_list \u003d DEFAULT_CC_LIST + authors`.",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97167e5_044904bc",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "Will we also add reviewers to this CL?",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc256d42_e90c79b7",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "Can we use [`git_cl`](http://cs/h/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/git_cl/api.py) API instead of the direct CMD call?",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "221dbab2_0797e167",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T11:47:38Z",
+      "side": 1,
+      "message": "Let\u0027s rename the tests to `snake_case` to be consistent with the naming in the rest of the recipes in this repo.",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
