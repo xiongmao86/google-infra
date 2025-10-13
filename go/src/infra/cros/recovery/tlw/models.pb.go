@@ -3811,7 +3811,9 @@ type BluetoothPeer struct {
 	// Name is the resource name.
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// State of the device.
-	State         BluetoothPeer_State `protobuf:"varint,2,opt,name=state,proto3,enum=chromeos.recovery.BluetoothPeer_State" json:"state,omitempty"`
+	State BluetoothPeer_State `protobuf:"varint,2,opt,name=state,proto3,enum=chromeos.recovery.BluetoothPeer_State" json:"state,omitempty"`
+	// RPM of the device
+	RpmOutlet     *RPMOutlet `protobuf:"bytes,3,opt,name=rpm_outlet,json=rpmOutlet,proto3" json:"rpm_outlet,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3858,6 +3860,13 @@ func (x *BluetoothPeer) GetState() BluetoothPeer_State {
 		return x.State
 	}
 	return BluetoothPeer_STATE_UNSPECIFIED
+}
+
+func (x *BluetoothPeer) GetRpmOutlet() *RPMOutlet {
+	if x != nil {
+		return x.RpmOutlet
+	}
+	return nil
 }
 
 // Wifi holds info about internal wifi of the DUT.
@@ -6346,10 +6355,12 @@ const file_go_chromium_org_infra_cros_recovery_tlw_models_proto_rawDesc = "" +
 	" AUDIOBOX_JACKPLUGGER_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cAUDIOBOX_JACKPLUGGER_WORKING\x10\x01\x12\x1f\n" +
 	"\x1bAUDIOBOX_JACKPLUGGER_BROKEN\x10\x02\x12'\n" +
-	"#AUDIOBOX_JACKPLUGGER_NOT_APPLICABLE\x10\x03\"\x9a\x01\n" +
+	"#AUDIOBOX_JACKPLUGGER_NOT_APPLICABLE\x10\x03\"\xd7\x01\n" +
 	"\rBluetoothPeer\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12<\n" +
-	"\x05state\x18\x02 \x01(\x0e2&.chromeos.recovery.BluetoothPeer.StateR\x05state\"7\n" +
+	"\x05state\x18\x02 \x01(\x0e2&.chromeos.recovery.BluetoothPeer.StateR\x05state\x12;\n" +
+	"\n" +
+	"rpm_outlet\x18\x03 \x01(\v2\x1c.chromeos.recovery.RPMOutletR\trpmOutlet\"7\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aWORKING\x10\x01\x12\n" +
@@ -6848,110 +6859,111 @@ var file_go_chromium_org_infra_cros_recovery_tlw_models_proto_goTypes = []any{
 	(*api.RaspiosCrosBtpeerImageConfig_OSImage)(nil),           // 98: chromiumos.test.lab.api.RaspiosCrosBtpeerImageConfig.OSImage
 }
 var file_go_chromium_org_infra_cros_recovery_tlw_models_proto_depIdxs = []int32{
-	86, // 0: chromeos.recovery.RunRequest.timeout:type_name -> google.protobuf.Duration
-	87, // 1: chromeos.recovery.CallBluetoothPeerRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	87, // 2: chromeos.recovery.CallBluetoothPeerResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	87, // 3: chromeos.recovery.CallTouchHostdRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	86, // 4: chromeos.recovery.CallTouchHostdRequest.timeout:type_name -> google.protobuf.Duration
-	87, // 5: chromeos.recovery.CallTouchHostdResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	5,  // 6: chromeos.recovery.RunRPMActionRequest.action:type_name -> chromeos.recovery.RunRPMActionRequest.Action
-	0,  // 7: chromeos.recovery.RunRPMActionRequest.rpm_type:type_name -> chromeos.recovery.RPMType
-	6,  // 8: chromeos.recovery.RPMOutlet.state:type_name -> chromeos.recovery.RPMOutlet.State
-	0,  // 9: chromeos.recovery.RPMOutlet.type:type_name -> chromeos.recovery.RPMType
-	7,  // 10: chromeos.recovery.WifiRouterHost.state:type_name -> chromeos.recovery.WifiRouterHost.State
-	41, // 11: chromeos.recovery.WifiRouterHost.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
-	88, // 12: chromeos.recovery.WifiRouterHost.features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	89, // 13: chromeos.recovery.WifiRouterHost.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
-	90, // 14: chromeos.recovery.OpenWrtRouterControllerState.device_build_info:type_name -> chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo
-	91, // 15: chromeos.recovery.OpenWrtRouterControllerState.config:type_name -> chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig
-	56, // 16: chromeos.recovery.BluetoothPeerScopeState.btpeer:type_name -> chromeos.recovery.BluetoothPeer
-	77, // 17: chromeos.recovery.BluetoothPeerScopeState.chameleond:type_name -> chromeos.recovery.BluetoothPeerScopeState.Chameleond
-	78, // 18: chromeos.recovery.BluetoothPeerScopeState.raspios_cros_btpeer_image:type_name -> chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage
-	8,  // 19: chromeos.recovery.DUTAudio.loopback_state:type_name -> chromeos.recovery.DUTAudio.LoopbackState
-	49, // 20: chromeos.recovery.InitServodRequest.options:type_name -> chromeos.recovery.ServodOptions
-	51, // 21: chromeos.recovery.ServoTopology.root:type_name -> chromeos.recovery.ServoTopologyItem
-	51, // 22: chromeos.recovery.ServoTopology.children:type_name -> chromeos.recovery.ServoTopologyItem
-	9,  // 23: chromeos.recovery.ServoHost.state:type_name -> chromeos.recovery.ServoHost.State
-	2,  // 24: chromeos.recovery.ServoHost.firmware_channel:type_name -> chromeos.recovery.ServoFwChannel
-	1,  // 25: chromeos.recovery.ServoHost.usbkey_state:type_name -> chromeos.recovery.HardwareState
-	50, // 26: chromeos.recovery.ServoHost.servo_topology:type_name -> chromeos.recovery.ServoTopology
-	92, // 27: chromeos.recovery.ServoHost.usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
-	1,  // 28: chromeos.recovery.Storage.state:type_name -> chromeos.recovery.HardwareState
-	93, // 29: chromeos.recovery.Storage.type:type_name -> chromiumos.test.lab.api.StorageType
-	10, // 30: chromeos.recovery.Chameleon.state:type_name -> chromeos.recovery.Chameleon.State
-	41, // 31: chromeos.recovery.Chameleon.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
-	11, // 32: chromeos.recovery.Chameleon.audioboxjackpluggerstate:type_name -> chromeos.recovery.Chameleon.AudioBoxJackPluggerState
-	12, // 33: chromeos.recovery.BluetoothPeer.state:type_name -> chromeos.recovery.BluetoothPeer.State
-	1,  // 34: chromeos.recovery.Wifi.state:type_name -> chromeos.recovery.HardwareState
-	1,  // 35: chromeos.recovery.Bluetooth.state:type_name -> chromeos.recovery.HardwareState
-	1,  // 36: chromeos.recovery.Cellular.modem_state:type_name -> chromeos.recovery.HardwareState
-	79, // 37: chromeos.recovery.Cellular.modem_info:type_name -> chromeos.recovery.Cellular.ModemInfo
-	81, // 38: chromeos.recovery.Cellular.sim_infos:type_name -> chromeos.recovery.Cellular.SIMInfo
-	16, // 39: chromeos.recovery.Cellular.starfish_state:type_name -> chromeos.recovery.Cellular.StarfishState
-	1,  // 40: chromeos.recovery.Battery.state:type_name -> chromeos.recovery.HardwareState
-	19, // 41: chromeos.recovery.HumanMotionRobot.state:type_name -> chromeos.recovery.HumanMotionRobot.State
-	20, // 42: chromeos.recovery.Dolos.hw_major_revision:type_name -> chromeos.recovery.Dolos.DolosHWMajorRevision
-	21, // 43: chromeos.recovery.Dolos.state:type_name -> chromeos.recovery.Dolos.State
-	41, // 44: chromeos.recovery.Dolos.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
-	22, // 45: chromeos.recovery.AudioLatencyToolkit.state:type_name -> chromeos.recovery.AudioLatencyToolkit.State
-	23, // 46: chromeos.recovery.AMTManager.state:type_name -> chromeos.recovery.AMTManager.State
-	1,  // 47: chromeos.recovery.Camera.state:type_name -> chromeos.recovery.HardwareState
-	24, // 48: chromeos.recovery.ChromeOS.os_restriction:type_name -> chromeos.recovery.ChromeOS.OSRestruction
-	64, // 49: chromeos.recovery.ChromeOS.firmware_info:type_name -> chromeos.recovery.FirmwareInfo
-	25, // 50: chromeos.recovery.ChromeOS.power_supply_type:type_name -> chromeos.recovery.ChromeOS.PowerSupplyType
-	26, // 51: chromeos.recovery.ChromeOS.cr50_phase:type_name -> chromeos.recovery.ChromeOS.Cr50Phase
-	27, // 52: chromeos.recovery.ChromeOS.cr50_key_env:type_name -> chromeos.recovery.ChromeOS.Cr50KeyEnv
-	47, // 53: chromeos.recovery.ChromeOS.audio:type_name -> chromeos.recovery.DUTAudio
-	54, // 54: chromeos.recovery.ChromeOS.storage:type_name -> chromeos.recovery.Storage
-	60, // 55: chromeos.recovery.ChromeOS.battery:type_name -> chromeos.recovery.Battery
-	57, // 56: chromeos.recovery.ChromeOS.wifi:type_name -> chromeos.recovery.Wifi
-	58, // 57: chromeos.recovery.ChromeOS.bluetooth:type_name -> chromeos.recovery.Bluetooth
-	52, // 58: chromeos.recovery.ChromeOS.servo:type_name -> chromeos.recovery.ServoHost
-	55, // 59: chromeos.recovery.ChromeOS.chameleon:type_name -> chromeos.recovery.Chameleon
-	56, // 60: chromeos.recovery.ChromeOS.bluetooth_peers:type_name -> chromeos.recovery.BluetoothPeer
-	42, // 61: chromeos.recovery.ChromeOS.wifi_routers:type_name -> chromeos.recovery.WifiRouterHost
-	28, // 62: chromeos.recovery.ChromeOS.peripheral_wifi_state:type_name -> chromeos.recovery.ChromeOS.PeripheralWifiState
-	88, // 63: chromeos.recovery.ChromeOS.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
-	41, // 64: chromeos.recovery.ChromeOS.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
-	82, // 65: chromeos.recovery.ChromeOS.ro_vpd_map:type_name -> chromeos.recovery.ChromeOS.RoVpdMapEntry
-	94, // 66: chromeos.recovery.ChromeOS.cbi:type_name -> chromiumos.test.lab.api.Cbi
-	59, // 67: chromeos.recovery.ChromeOS.cellular:type_name -> chromeos.recovery.Cellular
-	61, // 68: chromeos.recovery.ChromeOS.human_motion_robot:type_name -> chromeos.recovery.HumanMotionRobot
-	69, // 69: chromeos.recovery.ChromeOS.testbed_capability:type_name -> chromeos.recovery.TestbedCapability
-	63, // 70: chromeos.recovery.ChromeOS.audio_latency_toolkit:type_name -> chromeos.recovery.AudioLatencyToolkit
-	62, // 71: chromeos.recovery.ChromeOS.dolos:type_name -> chromeos.recovery.Dolos
-	66, // 72: chromeos.recovery.ChromeOS.amt_manager:type_name -> chromeos.recovery.AMTManager
-	67, // 73: chromeos.recovery.ChromeOS.camera:type_name -> chromeos.recovery.Camera
-	65, // 74: chromeos.recovery.ChromeOS.fingerprint:type_name -> chromeos.recovery.Fingerprint
-	76, // 75: chromeos.recovery.ChromeOS.pasit:type_name -> chromeos.recovery.Pasit
-	29, // 76: chromeos.recovery.ChromeOS.gsc_chip:type_name -> chromeos.recovery.ChromeOS.GscChip
-	52, // 77: chromeos.recovery.DevBoard.servo:type_name -> chromeos.recovery.ServoHost
-	86, // 78: chromeos.recovery.CopyRequest.timeout:type_name -> google.protobuf.Duration
-	87, // 79: chromeos.recovery.CallServodRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	86, // 80: chromeos.recovery.CallServodRequest.timeout:type_name -> google.protobuf.Duration
-	87, // 81: chromeos.recovery.CallServodResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
-	30, // 82: chromeos.recovery.VersionInfo.os_type:type_name -> chromeos.recovery.VersionInfo.OsType
-	84, // 83: chromeos.recovery.Pasit.devices:type_name -> chromeos.recovery.Pasit.Device
-	83, // 84: chromeos.recovery.Pasit.connections:type_name -> chromeos.recovery.Pasit.Connection
-	31, // 85: chromeos.recovery.Pasit.state:type_name -> chromeos.recovery.Pasit.State
-	95, // 86: chromeos.recovery.BluetoothPeerScopeState.Chameleond.release_config:type_name -> chromiumos.test.lab.api.BluetoothPeerChameleondConfig
-	96, // 87: chromeos.recovery.BluetoothPeerScopeState.Chameleond.expected_bundle_config:type_name -> chromiumos.test.lab.api.BluetoothPeerChameleondConfig.ChameleondBundle
-	97, // 88: chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage.release_config:type_name -> chromiumos.test.lab.api.RaspiosCrosBtpeerImageConfig
-	98, // 89: chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage.expected_image_config:type_name -> chromiumos.test.lab.api.RaspiosCrosBtpeerImageConfig.OSImage
-	13, // 90: chromeos.recovery.Cellular.ModemInfo.type:type_name -> chromeos.recovery.Cellular.ModemType
-	14, // 91: chromeos.recovery.Cellular.SIMProfileInfo.carrier_name:type_name -> chromeos.recovery.Cellular.NetworkProvider
-	17, // 92: chromeos.recovery.Cellular.SIMProfileInfo.state:type_name -> chromeos.recovery.Cellular.SIMProfileInfo.State
-	18, // 93: chromeos.recovery.Cellular.SIMProfileInfo.features:type_name -> chromeos.recovery.Cellular.SIMProfileInfo.Feature
-	15, // 94: chromeos.recovery.Cellular.SIMInfo.type:type_name -> chromeos.recovery.Cellular.SIMType
-	80, // 95: chromeos.recovery.Cellular.SIMInfo.profile_infos:type_name -> chromeos.recovery.Cellular.SIMProfileInfo
-	32, // 96: chromeos.recovery.Pasit.Device.type:type_name -> chromeos.recovery.Pasit.Device.Type
-	85, // 97: chromeos.recovery.Pasit.Device.power_supply:type_name -> chromeos.recovery.Pasit.Device.PowerSupply
-	41, // 98: chromeos.recovery.Pasit.Device.rpm:type_name -> chromeos.recovery.RPMOutlet
-	99, // [99:99] is the sub-list for method output_type
-	99, // [99:99] is the sub-list for method input_type
-	99, // [99:99] is the sub-list for extension type_name
-	99, // [99:99] is the sub-list for extension extendee
-	0,  // [0:99] is the sub-list for field type_name
+	86,  // 0: chromeos.recovery.RunRequest.timeout:type_name -> google.protobuf.Duration
+	87,  // 1: chromeos.recovery.CallBluetoothPeerRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	87,  // 2: chromeos.recovery.CallBluetoothPeerResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	87,  // 3: chromeos.recovery.CallTouchHostdRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	86,  // 4: chromeos.recovery.CallTouchHostdRequest.timeout:type_name -> google.protobuf.Duration
+	87,  // 5: chromeos.recovery.CallTouchHostdResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	5,   // 6: chromeos.recovery.RunRPMActionRequest.action:type_name -> chromeos.recovery.RunRPMActionRequest.Action
+	0,   // 7: chromeos.recovery.RunRPMActionRequest.rpm_type:type_name -> chromeos.recovery.RPMType
+	6,   // 8: chromeos.recovery.RPMOutlet.state:type_name -> chromeos.recovery.RPMOutlet.State
+	0,   // 9: chromeos.recovery.RPMOutlet.type:type_name -> chromeos.recovery.RPMType
+	7,   // 10: chromeos.recovery.WifiRouterHost.state:type_name -> chromeos.recovery.WifiRouterHost.State
+	41,  // 11: chromeos.recovery.WifiRouterHost.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
+	88,  // 12: chromeos.recovery.WifiRouterHost.features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	89,  // 13: chromeos.recovery.WifiRouterHost.device_type:type_name -> chromiumos.test.lab.api.WifiRouterDeviceType
+	90,  // 14: chromeos.recovery.OpenWrtRouterControllerState.device_build_info:type_name -> chromiumos.test.lab.api.CrosOpenWrtImageBuildInfo
+	91,  // 15: chromeos.recovery.OpenWrtRouterControllerState.config:type_name -> chromiumos.test.lab.api.OpenWrtWifiRouterDeviceConfig
+	56,  // 16: chromeos.recovery.BluetoothPeerScopeState.btpeer:type_name -> chromeos.recovery.BluetoothPeer
+	77,  // 17: chromeos.recovery.BluetoothPeerScopeState.chameleond:type_name -> chromeos.recovery.BluetoothPeerScopeState.Chameleond
+	78,  // 18: chromeos.recovery.BluetoothPeerScopeState.raspios_cros_btpeer_image:type_name -> chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage
+	8,   // 19: chromeos.recovery.DUTAudio.loopback_state:type_name -> chromeos.recovery.DUTAudio.LoopbackState
+	49,  // 20: chromeos.recovery.InitServodRequest.options:type_name -> chromeos.recovery.ServodOptions
+	51,  // 21: chromeos.recovery.ServoTopology.root:type_name -> chromeos.recovery.ServoTopologyItem
+	51,  // 22: chromeos.recovery.ServoTopology.children:type_name -> chromeos.recovery.ServoTopologyItem
+	9,   // 23: chromeos.recovery.ServoHost.state:type_name -> chromeos.recovery.ServoHost.State
+	2,   // 24: chromeos.recovery.ServoHost.firmware_channel:type_name -> chromeos.recovery.ServoFwChannel
+	1,   // 25: chromeos.recovery.ServoHost.usbkey_state:type_name -> chromeos.recovery.HardwareState
+	50,  // 26: chromeos.recovery.ServoHost.servo_topology:type_name -> chromeos.recovery.ServoTopology
+	92,  // 27: chromeos.recovery.ServoHost.usb_drive:type_name -> chromiumos.test.lab.api.UsbDrive
+	1,   // 28: chromeos.recovery.Storage.state:type_name -> chromeos.recovery.HardwareState
+	93,  // 29: chromeos.recovery.Storage.type:type_name -> chromiumos.test.lab.api.StorageType
+	10,  // 30: chromeos.recovery.Chameleon.state:type_name -> chromeos.recovery.Chameleon.State
+	41,  // 31: chromeos.recovery.Chameleon.RPMOutlet:type_name -> chromeos.recovery.RPMOutlet
+	11,  // 32: chromeos.recovery.Chameleon.audioboxjackpluggerstate:type_name -> chromeos.recovery.Chameleon.AudioBoxJackPluggerState
+	12,  // 33: chromeos.recovery.BluetoothPeer.state:type_name -> chromeos.recovery.BluetoothPeer.State
+	41,  // 34: chromeos.recovery.BluetoothPeer.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
+	1,   // 35: chromeos.recovery.Wifi.state:type_name -> chromeos.recovery.HardwareState
+	1,   // 36: chromeos.recovery.Bluetooth.state:type_name -> chromeos.recovery.HardwareState
+	1,   // 37: chromeos.recovery.Cellular.modem_state:type_name -> chromeos.recovery.HardwareState
+	79,  // 38: chromeos.recovery.Cellular.modem_info:type_name -> chromeos.recovery.Cellular.ModemInfo
+	81,  // 39: chromeos.recovery.Cellular.sim_infos:type_name -> chromeos.recovery.Cellular.SIMInfo
+	16,  // 40: chromeos.recovery.Cellular.starfish_state:type_name -> chromeos.recovery.Cellular.StarfishState
+	1,   // 41: chromeos.recovery.Battery.state:type_name -> chromeos.recovery.HardwareState
+	19,  // 42: chromeos.recovery.HumanMotionRobot.state:type_name -> chromeos.recovery.HumanMotionRobot.State
+	20,  // 43: chromeos.recovery.Dolos.hw_major_revision:type_name -> chromeos.recovery.Dolos.DolosHWMajorRevision
+	21,  // 44: chromeos.recovery.Dolos.state:type_name -> chromeos.recovery.Dolos.State
+	41,  // 45: chromeos.recovery.Dolos.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
+	22,  // 46: chromeos.recovery.AudioLatencyToolkit.state:type_name -> chromeos.recovery.AudioLatencyToolkit.State
+	23,  // 47: chromeos.recovery.AMTManager.state:type_name -> chromeos.recovery.AMTManager.State
+	1,   // 48: chromeos.recovery.Camera.state:type_name -> chromeos.recovery.HardwareState
+	24,  // 49: chromeos.recovery.ChromeOS.os_restriction:type_name -> chromeos.recovery.ChromeOS.OSRestruction
+	64,  // 50: chromeos.recovery.ChromeOS.firmware_info:type_name -> chromeos.recovery.FirmwareInfo
+	25,  // 51: chromeos.recovery.ChromeOS.power_supply_type:type_name -> chromeos.recovery.ChromeOS.PowerSupplyType
+	26,  // 52: chromeos.recovery.ChromeOS.cr50_phase:type_name -> chromeos.recovery.ChromeOS.Cr50Phase
+	27,  // 53: chromeos.recovery.ChromeOS.cr50_key_env:type_name -> chromeos.recovery.ChromeOS.Cr50KeyEnv
+	47,  // 54: chromeos.recovery.ChromeOS.audio:type_name -> chromeos.recovery.DUTAudio
+	54,  // 55: chromeos.recovery.ChromeOS.storage:type_name -> chromeos.recovery.Storage
+	60,  // 56: chromeos.recovery.ChromeOS.battery:type_name -> chromeos.recovery.Battery
+	57,  // 57: chromeos.recovery.ChromeOS.wifi:type_name -> chromeos.recovery.Wifi
+	58,  // 58: chromeos.recovery.ChromeOS.bluetooth:type_name -> chromeos.recovery.Bluetooth
+	52,  // 59: chromeos.recovery.ChromeOS.servo:type_name -> chromeos.recovery.ServoHost
+	55,  // 60: chromeos.recovery.ChromeOS.chameleon:type_name -> chromeos.recovery.Chameleon
+	56,  // 61: chromeos.recovery.ChromeOS.bluetooth_peers:type_name -> chromeos.recovery.BluetoothPeer
+	42,  // 62: chromeos.recovery.ChromeOS.wifi_routers:type_name -> chromeos.recovery.WifiRouterHost
+	28,  // 63: chromeos.recovery.ChromeOS.peripheral_wifi_state:type_name -> chromeos.recovery.ChromeOS.PeripheralWifiState
+	88,  // 64: chromeos.recovery.ChromeOS.wifi_router_features:type_name -> chromiumos.test.lab.api.WifiRouterFeature
+	41,  // 65: chromeos.recovery.ChromeOS.rpm_outlet:type_name -> chromeos.recovery.RPMOutlet
+	82,  // 66: chromeos.recovery.ChromeOS.ro_vpd_map:type_name -> chromeos.recovery.ChromeOS.RoVpdMapEntry
+	94,  // 67: chromeos.recovery.ChromeOS.cbi:type_name -> chromiumos.test.lab.api.Cbi
+	59,  // 68: chromeos.recovery.ChromeOS.cellular:type_name -> chromeos.recovery.Cellular
+	61,  // 69: chromeos.recovery.ChromeOS.human_motion_robot:type_name -> chromeos.recovery.HumanMotionRobot
+	69,  // 70: chromeos.recovery.ChromeOS.testbed_capability:type_name -> chromeos.recovery.TestbedCapability
+	63,  // 71: chromeos.recovery.ChromeOS.audio_latency_toolkit:type_name -> chromeos.recovery.AudioLatencyToolkit
+	62,  // 72: chromeos.recovery.ChromeOS.dolos:type_name -> chromeos.recovery.Dolos
+	66,  // 73: chromeos.recovery.ChromeOS.amt_manager:type_name -> chromeos.recovery.AMTManager
+	67,  // 74: chromeos.recovery.ChromeOS.camera:type_name -> chromeos.recovery.Camera
+	65,  // 75: chromeos.recovery.ChromeOS.fingerprint:type_name -> chromeos.recovery.Fingerprint
+	76,  // 76: chromeos.recovery.ChromeOS.pasit:type_name -> chromeos.recovery.Pasit
+	29,  // 77: chromeos.recovery.ChromeOS.gsc_chip:type_name -> chromeos.recovery.ChromeOS.GscChip
+	52,  // 78: chromeos.recovery.DevBoard.servo:type_name -> chromeos.recovery.ServoHost
+	86,  // 79: chromeos.recovery.CopyRequest.timeout:type_name -> google.protobuf.Duration
+	87,  // 80: chromeos.recovery.CallServodRequest.args:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	86,  // 81: chromeos.recovery.CallServodRequest.timeout:type_name -> google.protobuf.Duration
+	87,  // 82: chromeos.recovery.CallServodResponse.value:type_name -> chromiumos.config.api.test.xmlrpc.Value
+	30,  // 83: chromeos.recovery.VersionInfo.os_type:type_name -> chromeos.recovery.VersionInfo.OsType
+	84,  // 84: chromeos.recovery.Pasit.devices:type_name -> chromeos.recovery.Pasit.Device
+	83,  // 85: chromeos.recovery.Pasit.connections:type_name -> chromeos.recovery.Pasit.Connection
+	31,  // 86: chromeos.recovery.Pasit.state:type_name -> chromeos.recovery.Pasit.State
+	95,  // 87: chromeos.recovery.BluetoothPeerScopeState.Chameleond.release_config:type_name -> chromiumos.test.lab.api.BluetoothPeerChameleondConfig
+	96,  // 88: chromeos.recovery.BluetoothPeerScopeState.Chameleond.expected_bundle_config:type_name -> chromiumos.test.lab.api.BluetoothPeerChameleondConfig.ChameleondBundle
+	97,  // 89: chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage.release_config:type_name -> chromiumos.test.lab.api.RaspiosCrosBtpeerImageConfig
+	98,  // 90: chromeos.recovery.BluetoothPeerScopeState.RaspiosCrosBtpeerImage.expected_image_config:type_name -> chromiumos.test.lab.api.RaspiosCrosBtpeerImageConfig.OSImage
+	13,  // 91: chromeos.recovery.Cellular.ModemInfo.type:type_name -> chromeos.recovery.Cellular.ModemType
+	14,  // 92: chromeos.recovery.Cellular.SIMProfileInfo.carrier_name:type_name -> chromeos.recovery.Cellular.NetworkProvider
+	17,  // 93: chromeos.recovery.Cellular.SIMProfileInfo.state:type_name -> chromeos.recovery.Cellular.SIMProfileInfo.State
+	18,  // 94: chromeos.recovery.Cellular.SIMProfileInfo.features:type_name -> chromeos.recovery.Cellular.SIMProfileInfo.Feature
+	15,  // 95: chromeos.recovery.Cellular.SIMInfo.type:type_name -> chromeos.recovery.Cellular.SIMType
+	80,  // 96: chromeos.recovery.Cellular.SIMInfo.profile_infos:type_name -> chromeos.recovery.Cellular.SIMProfileInfo
+	32,  // 97: chromeos.recovery.Pasit.Device.type:type_name -> chromeos.recovery.Pasit.Device.Type
+	85,  // 98: chromeos.recovery.Pasit.Device.power_supply:type_name -> chromeos.recovery.Pasit.Device.PowerSupply
+	41,  // 99: chromeos.recovery.Pasit.Device.rpm:type_name -> chromeos.recovery.RPMOutlet
+	100, // [100:100] is the sub-list for method output_type
+	100, // [100:100] is the sub-list for method input_type
+	100, // [100:100] is the sub-list for extension type_name
+	100, // [100:100] is the sub-list for extension extendee
+	0,   // [0:100] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_infra_cros_recovery_tlw_models_proto_init() }
