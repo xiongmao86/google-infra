@@ -8351,6 +8351,27 @@ plans:
           exec_name: btpeer_state_broken
           docs:
             - The device state BROKEN.
+          recoveries:
+            - name: Btpeer RPM power cycle (ALWAYS_RUN) (time:'2m30s')
+              exec_name: cros_access
+              docs:
+                - Power cycle btpeer if rpm exists
+                - Ensure btpeer is SSHable on after power cycle
+                - Try to wait device to be sshable after the device being rebooted.
+              conditions:
+                - name: Has btpeer rpm info (RUN_ONCE)
+                  exec_name: device_has_rpm_info
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Check if btpeer rpm exists
+              dependencies:
+                - name: Power cycle by RPM
+                  exec_name: device_rpm_power_cycle
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Run rpm power cycle on btpeer
         - name: Device is pingable (ALWAYS_RUN) (time:'15s')
           exec_name: cros_ping
           docs:
@@ -8607,6 +8628,27 @@ plans:
           exec_name: btpeer_state_working
           docs:
             - The device state WORKING.
+          recoveries:
+            - name: Btpeer RPM power cycle (ALWAYS_RUN) (time:'2m30s')
+              exec_name: cros_access
+              docs:
+                - Power cycle btpeer if rpm exists
+                - Ensure btpeer is SSHable on after power cycle
+                - Try to wait device to be sshable after the device being rebooted.
+              conditions:
+                - name: Has btpeer rpm info (RUN_ONCE)
+                  exec_name: device_has_rpm_info
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Check if btpeer rpm exists
+              dependencies:
+                - name: Power cycle by RPM
+                  exec_name: device_rpm_power_cycle
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Run rpm power cycle on btpeer
     - name: wifi_router (Allow to fail)
       criticalactions:
         - name: Set WifiRouter state to BROKEN (RUN_ONCE)
