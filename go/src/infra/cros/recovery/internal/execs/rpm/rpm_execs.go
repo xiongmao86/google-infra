@@ -24,7 +24,7 @@ func hasRpmInfoExec(ctx context.Context, info *execs.ExecInfo) error {
 		}
 		r.State = tlw.RPMOutlet_MISSING_CONFIG
 	}
-	return errors.Reason("has rpm info: not present or incorrect").Err()
+	return errors.New("has rpm info: not present or incorrect")
 }
 
 // rpmActionEnabled checks if rpm actions are in place for the rpm type
@@ -32,19 +32,19 @@ func rpmActionEnabled(ctx context.Context, info *execs.ExecInfo) error {
 	if r := info.GetChromeos().GetRpmOutlet(); r != nil {
 		switch r.GetType() {
 		case tlw.RPMType_IP9850:
-			return errors.Reason("rpm action enabled: rpm actions disabled for rpm type").Err()
+			return errors.New("rpm action enabled: rpm actions disabled for rpm type")
 		default:
 			return nil
 		}
 	}
-	return errors.Reason("rpm action enabled: rpm info missing").Err()
+	return errors.New("rpm action enabled: rpm info missing")
 }
 
 // rpmPowerCycleExec performs power cycle the device by RPM.
 // This function use RPM service built-in cycle interface which has an 5 seconds interval between power state change.
 func rpmPowerCycleExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_CYCLE); err != nil {
-		return errors.Annotate(err, "rpm power cycle").Err()
+		return errors.Fmt("rpm power cycle: %w", err)
 	}
 	log.Debugf(ctx, "RPM power cycle finished with success.")
 	return nil
@@ -53,7 +53,7 @@ func rpmPowerCycleExec(ctx context.Context, info *execs.ExecInfo) error {
 // rpmPowerOffExec performs power off the device by RPM.
 func rpmPowerOffExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_OFF); err != nil {
-		return errors.Annotate(err, "rpm power off").Err()
+		return errors.Fmt("rpm power off: %w", err)
 	}
 	log.Debugf(ctx, "RPM power OFF finished with success.")
 	return nil
@@ -62,7 +62,7 @@ func rpmPowerOffExec(ctx context.Context, info *execs.ExecInfo) error {
 // rpmPowerOffExec performs power on the device by RPM.
 func rpmPowerOnExec(ctx context.Context, info *execs.ExecInfo) error {
 	if err := info.RPMAction(ctx, info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), tlw.RunRPMActionRequest_ON); err != nil {
-		return errors.Annotate(err, "rpm power on").Err()
+		return errors.Fmt("rpm power on: %w", err)
 	}
 	log.Debugf(ctx, "RPM power ON finished with success.")
 	return nil
@@ -74,13 +74,13 @@ func hasRpmInfoDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 	deviceType := argsMap.AsString(ctx, "device_type", "")
 	_, r, err := deviceHostnameAndRPMOutlet(info, deviceType)
 	if err != nil {
-		return errors.Annotate(err, "has rpm info: ").Err()
+		return errors.Fmt("has rpm info: %w", err)
 	}
 	if r.GetHostname() != "" && r.GetOutlet() != "" {
 		return nil
 	}
 	r.State = tlw.RPMOutlet_MISSING_CONFIG
-	return errors.Reason("has rpm info: rpm for %s not present or incorrect", deviceType).Err()
+	return errors.Fmt("has rpm info: rpm for %s not present or incorrect", deviceType)
 }
 
 // rpmPowerCycleDeviceExec performs power cycle the device by RPM.
@@ -90,10 +90,10 @@ func rpmPowerCycleDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 	deviceType := argsMap.AsString(ctx, "device_type", "")
 	hostname, r, err := deviceHostnameAndRPMOutlet(info, deviceType)
 	if err != nil {
-		return errors.Annotate(err, "rpm power cycle:").Err()
+		return errors.Fmt("rpm power cycle: %w", err)
 	}
 	if err := info.RPMAction(ctx, hostname, r, tlw.RunRPMActionRequest_CYCLE); err != nil {
-		return errors.Annotate(err, "rpm power cycle ").Err()
+		return errors.Fmt("rpm power cycle: %w", err)
 	}
 	log.Debugf(ctx, "RPM power cycle %s finished with success.", deviceType)
 	return nil
@@ -105,10 +105,10 @@ func rpmPowerOffDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 	deviceType := argsMap.AsString(ctx, "device_type", "")
 	hostname, r, err := deviceHostnameAndRPMOutlet(info, deviceType)
 	if err != nil {
-		return errors.Annotate(err, "rpm power off:").Err()
+		return errors.Fmt("rpm power off: %w", err)
 	}
 	if err := info.RPMAction(ctx, hostname, r, tlw.RunRPMActionRequest_OFF); err != nil {
-		return errors.Annotate(err, "rpm power off:").Err()
+		return errors.Fmt("rpm power off: %w", err)
 	}
 	log.Debugf(ctx, "RPM power OFF %s finished with success.", deviceType)
 	return nil
@@ -120,10 +120,10 @@ func rpmPowerOnDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 	deviceType := argsMap.AsString(ctx, "device_type", "")
 	hostname, r, err := deviceHostnameAndRPMOutlet(info, deviceType)
 	if err != nil {
-		return errors.Annotate(err, "rpm power on:").Err()
+		return errors.Fmt("rpm power on: %w", err)
 	}
 	if err := info.RPMAction(ctx, hostname, r, tlw.RunRPMActionRequest_ON); err != nil {
-		return errors.Annotate(err, "rpm power dut on").Err()
+		return errors.Fmt("rpm power dut on: %w", err)
 	}
 	log.Debugf(ctx, "RPM power ON %s finished with success.", deviceType)
 	return nil
@@ -138,11 +138,11 @@ func rpmSetStateExec(ctx context.Context, info *execs.ExecInfo) error {
 	if s, ok := tlw.RPMOutlet_State_value[newStateString]; ok && tlw.RPMOutlet_State(s) != tlw.RPMOutlet_UNSPECIFIED {
 		newState = tlw.RPMOutlet_State(s)
 	} else {
-		return errors.Reason("set rpm state: not provided or incorrect %q", newStateString).Err()
+		return errors.Fmt("set rpm state: not provided or incorrect %q", newStateString)
 	}
 	hostname, r, err := deviceHostnameAndRPMOutlet(info, deviceType)
 	if err != nil {
-		return errors.Annotate(err, "set rpm state").Err()
+		return errors.Fmt("set rpm state: %w", err)
 	}
 	r.State = newState
 	log.Debugf(ctx, "RPM of %q now have state %q.", hostname, r.State.String())
@@ -156,40 +156,40 @@ func activeChameleon(info *execs.ExecInfo) (*tlw.Chameleon, error) {
 			return c, nil
 		}
 	}
-	return nil, errors.Reason("chameleon: chameleon %q not found", info.GetActiveResource()).Err()
+	return nil, errors.Fmt("chameleon: chameleon %q not found", info.GetActiveResource())
 }
 
 // deviceHostnameAndRPMOutlet gets device hostname and its RPMOutlet given device type.
 func deviceHostnameAndRPMOutlet(info *execs.ExecInfo, deviceType string) (string, *tlw.RPMOutlet, error) {
 	switch deviceType {
 	case "":
-		return "", nil, errors.Reason("device hostname and rpmoutlet: device type not specified").Err()
+		return "", nil, errors.New("device hostname and rpmoutlet: device type not specified")
 	case "dut":
 		if info.GetChromeos().GetRpmOutlet() == nil {
-			return "", nil, errors.Reason("device hostname and rpmoutlet for %q: not specified", deviceType).Err()
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
 		}
 		return info.GetDut().Name, info.GetChromeos().GetRpmOutlet(), nil
 	case "chameleon":
 		c, err := activeChameleon(info)
 		if err != nil {
-			return "", nil, errors.Annotate(err, "device hostname and rpmoutlet for %q:", deviceType).Err()
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: %w", deviceType, err)
 		}
 		if c.GetRPMOutlet() == nil {
-			return "", nil, errors.Reason("device hostname and rpmoutlet for %q: not specified", deviceType).Err()
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
 		}
 		return c.GetName(), c.GetRPMOutlet(), nil
 	case "dolos":
 		dolos := info.GetChromeos().GetDolos()
 		if dolos == nil {
-			return "", nil, errors.Reason("no dolos information found %q:", deviceType).Err()
+			return "", nil, errors.Fmt("no dolos information found %q:", deviceType)
 		}
 		if dolos.GetRpmOutlet() == nil {
-			return "", nil, errors.Reason("device hostname and rpmoutlet for %q: not specified", deviceType).Err()
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
 		}
 		// Return serial cable number as it is the only unique identifier for dolos there is no hostname.
 		return dolos.GetSerialCable(), dolos.GetRpmOutlet(), nil
 	default:
-		return "", nil, errors.Reason("device hostname and rpmoutlet: %q incorrect device type", deviceType).Err()
+		return "", nil, errors.Fmt("device hostname and rpmoutlet: %q incorrect device type", deviceType)
 	}
 }
 
