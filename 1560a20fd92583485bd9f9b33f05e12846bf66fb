@@ -68,6 +68,30 @@
       },
       "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f3d04b_d3e015b1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-10-13T11:09:49Z",
+      "side": 1,
+      "message": "It\u0027s a file, not a folder and it should be baked into stable image. There is currently a new arhitecture of dev_image taking place for some new boards and tauto tests were not updated to keep that change yet. That\u0027s why even if this file is exist in dev_image, it may be not included after provisioning. This change is like a preventive method to cover such situation when some tests may provision a DUT incorrectly. Locating that problem with missing file is hard and it could make tests more stable.",
+      "parentUuid": "bdc35d42_cd372a6a",
+      "range": {
+        "startLine": 5138,
+        "startChar": 3,
+        "endLine": 5138,
+        "endChar": 5
+      },
+      "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
