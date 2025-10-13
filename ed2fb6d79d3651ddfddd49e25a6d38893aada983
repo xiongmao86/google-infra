@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505edf47_94f370f2",
+        "filename": "go/src/infra/cros/cmd/cft/publish/rdb-publish/service/rdb-service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-10-13T13:58:20Z",
+      "side": 1,
+      "message": "FYI, saw that there is a harness field in the TestRun object that you could also use to identify if its Tradefed https://screenshot.googleplex.com/5Wr6Hm4ainpSBnr",
+      "revId": "ed2fb6d79d3651ddfddd49e25a6d38893aada983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
