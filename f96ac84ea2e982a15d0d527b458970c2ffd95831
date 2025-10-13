@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b609b55_f2073439",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0feba9f2_8ee0b0c9",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54769eeb_ea26f296",
@@ -249,6 +273,30 @@
       "writtenOn": "2025-10-13T11:47:38Z",
       "side": 1,
       "message": "I believe `log` returns a [tuple](https://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:recipes/recipe_modules/gitiles/api.py;l\u003d112;drc\u003d642a989069adfd499e516e7ca5a797d4dbf5441e) for commits and cursor?\n\nAnd we should probably handle this cursor to make sure we are processing all the returned pages.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b9d17f_f8baf937",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54769eeb_ea26f296",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -372,6 +420,48 @@
       "side": 1,
       "message": "unfortunately setting message for CL is mandatory (which was done by promotion script) and that would override the existing one.",
       "parentUuid": "bc256d42_e90c79b7",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c6aaaa_658a1b08",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:54:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed621b23_c4d5b767",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7898fa_5ed1d91a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:54:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "49de6ff5_f3f7041a",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 40
+      },
       "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
