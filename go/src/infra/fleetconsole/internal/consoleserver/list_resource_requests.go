@@ -142,7 +142,7 @@ func (frontend *FleetConsoleFrontend) ListResourceRequests(ctx context.Context, 
 
 	offset, err := resourceRequestsPageTokenToOffset(req)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %v", err)
+		logging.Warningf(ctx, "failed to extract page token: %v", err)
 		return nil, err
 	}
 
