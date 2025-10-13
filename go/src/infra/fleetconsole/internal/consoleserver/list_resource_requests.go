@@ -141,13 +141,13 @@ func (frontend *FleetConsoleFrontend) ListResourceRequests(ctx context.Context, 
 
 	offset, err := resourceRequestsPageTokenToOffset(req)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %w", err)
+		logging.Errorf(ctx, "failed to extract page token: %v", err)
 		return nil, err
 	}
 
 	query, err := buildListResourceRequestsQuery(ctx, bqClient, req, offset, frontend.IsProdEnvironment())
 	if err != nil {
-		logging.Errorf(ctx, "failed to build query: %w", err)
+		logging.Errorf(ctx, "failed to build query: %v", err)
 		return nil, err
 	}
 
@@ -155,7 +155,7 @@ func (frontend *FleetConsoleFrontend) ListResourceRequests(ctx context.Context, 
 	defer cancel()
 	it, err := query.Read(ctx)
 	if err != nil {
-		logging.Errorf(ctx, "fetching resource requests from big query failed: %w", err)
+		logging.Errorf(ctx, "fetching resource requests from big query failed: %v", err)
 		return nil, err
 	}
 
@@ -175,7 +175,7 @@ func (frontend *FleetConsoleFrontend) ListResourceRequests(ctx context.Context, 
 	if len(resourceRequests) > int(req.PageSize) {
 		nextPageToken, err = resourceRequestsOffsetToPageToken(offset+int(req.PageSize), req)
 		if err != nil {
-			logging.Errorf(ctx, "failed to encode next page token: %w", err)
+			logging.Errorf(ctx, "failed to encode next page token: %v", err)
 			return nil, err
 		}
 
@@ -227,13 +227,13 @@ func buildListResourceRequestsQuery(ctx context.Context, bqClient *bigquery.Clie
 	comparableOverridePtr := queryutils.ComparableOverride(comparableOverride)
 	queryBuilder, err := queryBuilder.WithWhereClause(req.GetFilter(), &comparableOverridePtr)
 	if err != nil {
-		logging.Errorf(ctx, "failed to build where clause: %w", err)
+		logging.Errorf(ctx, "failed to build where clause: %v", err)
 		return nil, err
 	}
 
 	orderByString, err := mapOrderBy(req.GetOrderBy())
 	if err != nil {
-		logging.Errorf(ctx, "failed to build order by clause: %w", err)
+		logging.Errorf(ctx, "failed to build order by clause: %v", err)
 		return nil, err
 	}
 

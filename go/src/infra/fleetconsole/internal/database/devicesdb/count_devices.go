@@ -17,7 +17,7 @@ import (
 func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []string) (*fleetconsolerpc.CountDevicesResponse, error) {
 	query, err := buildCountDevicesQuery(ctx, filter, realms)
 	if err != nil {
-		logging.Errorf(ctx, "failed to construct the query: %w", err)
+		logging.Errorf(ctx, "failed to construct the query: %v", err)
 		return nil, err
 	}
 
