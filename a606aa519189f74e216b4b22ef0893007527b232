@@ -69,6 +69,30 @@
       },
       "revId": "a606aa519189f74e216b4b22ef0893007527b232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39a0101_a298fd85",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/pull_vbmeta_img.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-13T22:30:31Z",
+      "side": 1,
+      "message": "Likewise, this provisioning code seemed to pass on your home DUT, but it failed consistently for me in the lab. I wonder how this flake occurs.",
+      "parentUuid": "441ac8b4_0269d09b",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 100
+      },
+      "revId": "a606aa519189f74e216b4b22ef0893007527b232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
