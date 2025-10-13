@@ -442,25 +442,48 @@ func ingestEqCInfo(testResult *artifact.TestResult, req *api.PublishRequest) {
 	for _, items := range metadata.GetPublishKeys() {
 		if items.GetSubject() == EQCSubjectKey {
 			eqcInfoMap := items.GetKeyValues()
-			tests := make([]string, 0, len(testRuns))
-			err := json.Unmarshal([]byte(eqcInfoMap["eqcTests"]), &tests)
+			var testsOrModules []string
+			err := json.Unmarshal([]byte(eqcInfoMap["eqcTests"]), &testsOrModules)
 			if err != nil {
 				log.Printf("Failed to unmarshal the associated tests from the EqC info: %s", eqcInfoMap)
 				continue
 			}
 
-			for _, test := range tests {
-				eqcHashMap[test] = eqcInfoMap["eqcHash"]
+			// Build the map directly from eqcTests. Keys can be test names or module names.
+			for _, name := range testsOrModules {
+				eqcHashMap[name] = eqcInfoMap["eqcHash"]
 			}
 		}
 	}
 
 	for _, testRun := range testRuns {
-		testName := testRun.GetTestCaseInfo().GetTestCaseResult().GetTestCaseId().GetValue()
-		eqcHash := eqcHashMap[testName]
-		if eqcHash != "" {
+		testCaseResult := testRun.GetTestCaseInfo().GetTestCaseResult()
+		if testCaseResult == nil {
+			continue
+		}
+		testName := testCaseResult.GetTestCaseId().GetValue()
+
+		// First, try a direct lookup. This handles non-Tradefed tests and full Tradefed test names.
+		eqcHash, ok := eqcHashMap[testName]
+
+		// If the direct lookup fails, check if it's a Tradefed test using the harness info
+		// and then try a fallback using the module prefix.
+		if !ok {
+			harness := testCaseResult.GetTestHarness()
+			// Correctly check if the harness is Tradefed by checking the oneof field.
+			if harness != nil && harness.GetTradefed() != nil {
+				parts := strings.SplitN(testName, "#", 2)
+				if len(parts) > 0 {
+					moduleName := parts[0]
+					// This lookup finds hashes associated with the module name.
+					eqcHash, ok = eqcHashMap[moduleName]
+				}
+			}
+		}
+
+		if ok && eqcHash != "" {
 			testRun.EqcInfo = &artifact.EqcInfo{
-				EqcHash: eqcHashMap[testName],
+				EqcHash: eqcHash,
 			}
 			log.Printf("Associated the EqC hash: %s with the test: %s", eqcHash, testName)
 		}
