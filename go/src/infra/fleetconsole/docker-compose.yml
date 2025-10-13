@@ -16,6 +16,16 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data:rw
 
+  alembic:
+    build:
+      context: .
+      dockerfile: Dockerfile.alembic
+    depends_on:
+      - fleet_console_db
+    command: sh -c "alembic -x env=local upgrade head"
+    environment:
+      - DB_HOST=fleet_console_db
+
   pgadmin:
     container_name: pgadmin
     image: dpage/pgadmin4:9.1

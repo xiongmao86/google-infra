@@ -1,6 +1,7 @@
 # Copyright 2025 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
+import os
 import shutil
 import subprocess
 
@@ -31,9 +32,14 @@ if env is None:
 if env not in ("local", "dev", "prod"):
   raise Error('env must be either "local", "dev" or "prod" not ' + env)
 if env == 'local':
-  config.set_main_option(
-      "sqlalchemy.url",
-      "postgresql://postgres:password@localhost:5432/postgres")
+  database_url = os.environ.get("DATABASE_URL")
+  if database_url:
+    config.set_main_option("sqlalchemy.url", database_url)
+  else:
+    db_host = os.environ.get("DB_HOST", "localhost")
+    config.set_main_option(
+        "sqlalchemy.url",
+        f"postgresql://docker:password@{db_host}:41841/postgres")
 else:
   # Expecting there to be an ssh tunnel to the db.
   # See README.md on how to do that
