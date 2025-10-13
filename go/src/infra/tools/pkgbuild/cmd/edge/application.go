@@ -13,12 +13,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
-	"time"
 
-	"google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/emptypb"
-	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/cipd/client/cipd/platform"
 	"go.chromium.org/luci/cipkg/base/actions"
@@ -31,8 +27,8 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/system/filesystem"
 	"go.chromium.org/luci/luciexe/build"
-	"go.chromium.org/luci/provenance/api/snooperpb/v1"
 	"go.chromium.org/luci/provenance/client"
+	"go.chromium.org/luci/provenance/reporter"
 
 	"go.chromium.org/infra/tools/pkgbuild/pkg/spec/loader"
 )
@@ -174,6 +170,9 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 		err = errors.Annotate(err, "failed to create provenance client").Err()
 		return
 	}
+	reporter := &reporter.Report{
+		RClient: clt,
+	}
 
 	tmp, err := os.MkdirTemp("", "pkgbuild-")
 	if err != nil {
@@ -203,16 +202,11 @@ func (a *Application) UploadCIPDAll(ctx context.Context, pkgs []actions.Package)
 	}
 
 	for _, pkg := range toBeUpload {
-		errs = append(errs, a.uploadCIPD(ctx, clt, tmp, pkg))
+		errs = append(errs, a.uploadCIPD(ctx, reporter, tmp, pkg))
 	}
 	err = errors.Join(errs...)
 
 	return
-}
-
-// provenanceClient interface for snoopy ProvenanceClient.
-type provenanceClient interface {
-	ReportCipd(context.Context, *snooperpb.ReportCipdRequest, ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 func flattenPkgs(pkgs []actions.Package) []actions.Package {
@@ -234,7 +228,7 @@ func flattenPkg(pkg actions.Package) []actions.Package {
 // uploadCIPD uploads the package provided. If reporter function is not nil,
 // it will be called after the cipd file generated in tmp, to report the
 // cipd package to snoopy service.
-func (a *Application) uploadCIPD(ctx context.Context, clt provenanceClient, tmp string, pkg actions.Package) (err error) {
+func (a *Application) uploadCIPD(ctx context.Context, clt *reporter.Report, tmp string, pkg actions.Package) (err error) {
 	cipdPkg := toCIPDPackage(pkg)
 	if cipdPkg == nil {
 		return nil
@@ -284,7 +278,7 @@ func (a *Application) uploadCIPD(ctx context.Context, clt provenanceClient, tmp 
 	if a.BuildID != 0 {
 		tags = append(tags, fmt.Sprintf("build_id:%d", a.BuildID))
 	}
-	name, iid, err := cipdPkg.upload(ctx, tmp, a.CipdService, tags, refs)
+	digest, name, iid, err := cipdPkg.upload(ctx, tmp, a.CipdService, tags, refs)
 	if err != nil {
 		return
 	}
@@ -292,15 +286,13 @@ func (a *Application) uploadCIPD(ctx context.Context, clt provenanceClient, tmp 
 	if clt != nil && iid != "" {
 		// Report package info to server to trigger provenance generation.
 		// Ignore error here.
-		if _, err := clt.ReportCipd(ctx, &snooperpb.ReportCipdRequest{
-			CipdReport: &snooperpb.CipdReport{
-				PackageName: name,
-				Iid:         iid,
-				EventTs:     timestamppb.New(time.Now()),
-			},
-		}); err != nil {
+		ok, err := clt.ReportCipdDigest(ctx, digest, name, iid)
+		if err != nil {
 			// Error during reporting won't block the package build.
 			logging.Warningf(ctx, "report cipd package to snoopy failed: %s: %s", pkg.Action.Metadata.Cipd.Name, err)
+		}
+		if !ok {
+			logging.Errorf(ctx, "snoopy: ReportCipdDigest failed with fatal error: %s", err)
 		}
 	}
 
