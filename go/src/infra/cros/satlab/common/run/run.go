@@ -28,6 +28,7 @@ import (
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 
+	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/infra/cros/satlab/common/satlabcommands"
 	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/infra/cros/satlab/common/utils/executor"
@@ -124,18 +125,16 @@ func (c *Run) TriggerRun(ctx context.Context) (string, error) {
 	return "", nil
 }
 
-func (c *Run) AddTestArg(arg, value string) {
-	autotestArg := api.AutotestExecutionMetadata_Arg{
-		Flag:  arg,
+func (c *Run) AddTesplanTestArg(tp *satlabrpcserver.CftMixTestplan, flag string, value string) {
+	args := tp.GetCft().GetTestArgs().GetArgs()
+	args = append(args, &api.AutotestExecutionMetadata_Arg{
+		Flag:  flag,
 		Value: value,
-	}
-	c.AutotestArgs = append(c.AutotestArgs, &autotestArg)
+	})
+	tp.GetCft().TestArgs = &api.AutotestExecutionMetadata{Args: args}
 }
 
 func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, error) {
-	if c.Desktop {
-		c.adaptDesktopSuiteName()
-	}
 
 	// Create TestPlan for suite or test
 	tp, err := c.createTestPlan()
@@ -145,17 +144,20 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 	var res []*builder.CTPBuilder
 	// Set tags to pass to ctp and test runner builds
 	tags := c.setTags(ctx)
-	if c.Testplan != "" && c.Desktop {
-		c.AddTestArg("plan", c.Testplan)
-		c.AddTestArg(alRunKey, "true")
-		if site.IsPartner() {
-			c.AddTestArg(partnerRunKey, "true")
-		}
-		tp.GetCft().TestArgs = &api.AutotestExecutionMetadata{Args: c.AutotestArgs}
-		tags["label-suite"] = fmt.Sprintf("%s%s/%s", desktopPrefix, desktopTestPlanPrefix, c.Testplan)
-		tags["test-type"] = "suite"
-	}
 
+	if c.Desktop {
+		c.AddTesplanTestArg(tp, common.EnableXTSResultArchiverFlag, "true")
+
+		if c.Testplan != "" {
+			c.AddTesplanTestArg(tp, "plan", c.Testplan)
+			c.AddTesplanTestArg(tp, alRunKey, "true")
+			if site.IsPartner() {
+				c.AddTesplanTestArg(tp, partnerRunKey, "true")
+			}
+			tags["label-suite"] = fmt.Sprintf("%s%s/%s", desktopPrefix, desktopTestPlanPrefix, c.Testplan)
+			tags["test-type"] = "suite"
+		}
+	}
 	dims := c.AddedDims
 	// Will be nil if not provided by user.
 	if dims == nil {
@@ -490,6 +492,7 @@ func (c *Run) setTimeout() int {
 func (c *Run) createTestPlan() (*satlabrpcserver.CftMixTestplan, error) {
 	var tp *test_platform.Request_TestPlan
 	if c.Desktop {
+		c.adaptDesktopSuiteName()
 		if c.isSuiteTag() {
 			// For desktop xTS suites we don't want to call '*-header' tests directly
 			c.TestNameExcludes = append(c.TestNameExcludes, "*-header")
