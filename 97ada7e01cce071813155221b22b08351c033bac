@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182a8c67_76e4ac88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-10-13T22:36:58Z",
+      "side": 1,
+      "message": "There are some network issue (git.savannah.gnu.org) causing 3pp/pkgbuild failure which prevent me from testing it properly. I\u0027m going to blindly land this change first.",
+      "revId": "97ada7e01cce071813155221b22b08351c033bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
