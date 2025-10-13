@@ -60,7 +60,7 @@ func countDevicesAndroid(ctx context.Context, req *fleetconsolerpc.CountDevicesR
 
 	q, err := qBuilder.Build(nil)
 	if err != nil {
-		logging.Errorf(ctx, "failed to construct the query: %w", err)
+		logging.Errorf(ctx, "failed to construct the query: %v", err)
 		return nil, err
 	}
 
@@ -74,7 +74,7 @@ func countDevicesAndroid(ctx context.Context, req *fleetconsolerpc.CountDevicesR
 		&result.MissingDevices,
 	)
 	if err != nil {
-		logging.Errorf(ctx, "failed to execute the query: %w", err)
+		logging.Errorf(ctx, "failed to execute the query: %v", err)
 		return nil, err
 	}
 

@@ -23,7 +23,7 @@ import (
 func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req *fleetconsolerpc.ListRepairMetricsRequest) (_ *fleetconsolerpc.ListRepairMetricsResponse, err error) {
 	offset, err := pageTokenToOffset(req.PageToken, req.Filter, req.OrderBy)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %w", err)
+		logging.Errorf(ctx, "failed to extract page token: %v", err)
 		return nil, err
 	}
 
@@ -41,7 +41,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	if hasMoreData {
 		nextPageToken, err = offsetToPageToken(offset+pageSize, req.Filter, req.OrderBy)
 		if err != nil {
-			logging.Errorf(ctx, "failed to encode next page token: %w", err)
+			logging.Errorf(ctx, "failed to encode next page token: %v", err)
 			return nil, err
 		}
 	}
@@ -67,7 +67,7 @@ func queryDbCountPlatformRepairMetrics(ctx context.Context, db *sql.DB, filters 
 	var totalSize int32
 	err = db.QueryRowContext(ctx, query.Statement, query.Parameters...).Scan(&totalSize)
 	if err != nil {
-		if err == sql.ErrNoRows {
+		if errors.Is(err, sql.ErrNoRows) {
 			return 0, nil
 		}
 		return 0, errors.Fmt("failed to execute count query: %w", err)

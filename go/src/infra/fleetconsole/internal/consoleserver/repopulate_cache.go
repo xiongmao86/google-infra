@@ -66,7 +66,7 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 
 	err = deleteOtherDevices(ctx, sqldb.MustGetDB(ctx), devices)
 	if err != nil {
-		logging.Warningf(ctx, "Error while deleting old devices", err)
+		logging.Warningf(ctx, "Error while deleting old devices: %v", err)
 	}
 
 	publishMetrics(ctx, frontend.cloudProject)

@@ -24,7 +24,7 @@ const maxPageSize int = 1000
 func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *fleetconsolerpc.ListDevicesRequest) (_ *fleetconsolerpc.ListDevicesResponse, err error) {
 	offset, err := pageTokenToOffset(req.PageToken, req.Filter, req.OrderBy)
 	if err != nil {
-		logging.Errorf(ctx, "failed to extract page token: %w", err)
+		logging.Errorf(ctx, "failed to extract page token: %v", err)
 		return nil, err
 	}
 
@@ -73,7 +73,7 @@ func (frontend *FleetConsoleFrontend) ListDevices(ctx context.Context, req *flee
 	if hasMoreData {
 		nextPageToken, err = offsetToPageToken(offset+pageSize, req.Filter, req.OrderBy)
 		if err != nil {
-			logging.Errorf(ctx, "failed to encode next page token: %w", err)
+			logging.Errorf(ctx, "failed to encode next page token: %v", err)
 			return nil, err
 		}
 	}
