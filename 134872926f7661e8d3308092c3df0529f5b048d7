@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67aefe2b_bb53dfb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-10-13T23:07:34Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/chromeos/builders/test_runner.shadow/test_runner/b8701084825668131761/overview\n\nFrom the foil-provision logs:\n\n```\n2025/10/13 22:57:33 init.go:46: \u003cfoil-provision\u003eKernel version before provisioning: #1 SMP PREEMPT Fri Sep 26 07:51:25 UTC 2025\n...\n2025/10/13 22:59:37 validate.go:37: \u003cfoil-provision\u003eNew kernel version after provisioning: #1 SMP PREEMPT Tue Oct  7 19:40:29 UTC 2025\n```\n\n(I wasn\u0027t sure whether `uname -r` or `uname -v` is more useful. I figure we\u0027ll hash that out when we find an actual validation strategy; for now I\u0027m just happy to see that the version changed!)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "134872926f7661e8d3308092c3df0529f5b048d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
