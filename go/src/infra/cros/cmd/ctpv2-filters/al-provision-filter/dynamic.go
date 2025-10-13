@@ -297,8 +297,8 @@ func updateSchedulingUnitForTarget(su *api.SchedulingUnit, req *api.InternalTest
 			log.Printf("Got branch %s from android api for build number: %s\n", branch, buildId)
 		}
 	} else {
-		branch = getBranch(target, log, commonParams)
-		targetType := "-trunk_staging-userdebug"
+		branch = getBranch(req, target, log, commonParams)
+		targetType := getTargetTypeSuffix(req)
 		var latestGreenBuild int
 		var err error
 		if latestGreenBuild, ok = updater.LatestBuildsByBoard[board]; !ok {
@@ -408,7 +408,13 @@ func buildGetReq(board string, branch string, buildID string, targetType string)
 }
 
 // getBranch returns the branch used by a SchedulingUnit.
-func getBranch(target *api.Target, log *log.Logger, commonParams *common.CommonFilterParams) string {
+func getBranch(req *api.InternalTestplan, target *api.Target, log *log.Logger, commonParams *common.CommonFilterParams) string {
+	args := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()
+	for _, arg := range args {
+		if arg.GetFlag() == "al_build_branch" {
+			return arg.GetValue()
+		}
+	}
 	kvs := target.GetSwReq().GetKeyValues()
 	if kvs == nil {
 		log.Printf("KeyValues found nil")
@@ -419,6 +425,19 @@ func getBranch(target *api.Target, log *log.Logger, commonParams *common.CommonF
 		}
 	}
 	return DefaultBranch
+}
+
+// getTargetTypeSuffix returns the target type suffix from the test request's ExecutionMetadata.
+// If no suffix is found, it returns a default value.
+func getTargetTypeSuffix(req *api.InternalTestplan) string {
+	const defaultTargetTypeSuffix = "-trunk_staging-userdebug"
+	args := req.GetSuiteInfo().GetSuiteMetadata().GetExecutionMetadata().GetArgs()
+	for _, arg := range args {
+		if arg.GetFlag() == "al_build_target_suffix" {
+			return arg.GetValue()
+		}
+	}
+	return defaultTargetTypeSuffix
 }
 
 // getTestType returns the test-type argument from the test request's ExecutionMetadata.

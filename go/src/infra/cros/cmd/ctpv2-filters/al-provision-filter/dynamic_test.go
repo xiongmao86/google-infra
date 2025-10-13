@@ -535,3 +535,100 @@ func TestUpdateSchedulingUnitForTarget_ExplicitAndroidBuildPath(t *testing.T) {
 		})
 	}
 }
+
+// --- Tests for getBranch ---
+
+func TestGetBranch(t *testing.T) {
+	// Test case 1: al_build_branch is present
+	reqWithBranch := &api.InternalTestplan{
+		SuiteInfo: &api.SuiteInfo{
+			SuiteMetadata: &api.SuiteMetadata{
+				ExecutionMetadata: &api.ExecutionMetadata{
+					Args: []*api.Arg{
+						{
+							Flag:  "al_build_branch",
+							Value: "custom-branch",
+						},
+					},
+				},
+			},
+		},
+	}
+	target := &api.Target{SwReq: &api.LegacySW{}}
+	if got := getBranch(reqWithBranch, target, log.Default(), nil); got != "custom-branch" {
+		t.Errorf("getBranch() with al_build_branch arg = %v, want %v", got, "custom-branch")
+	}
+
+	// Test case 2: Fallback to PDK branch
+	reqWithoutBranch := &api.InternalTestplan{SuiteInfo: &api.SuiteInfo{SuiteMetadata: &api.SuiteMetadata{ExecutionMetadata: &api.ExecutionMetadata{}}}} // Use a fresh reqWithoutBranch
+	targetWithPDK := &api.Target{
+		SwReq: &api.LegacySW{
+			KeyValues: []*api.KeyValue{
+				{Key: "chromeos_build_gcs_bucket", Value: "some-other-bucket"},
+			},
+		},
+	}
+	if got := getBranch(reqWithoutBranch, targetWithPDK, log.Default(), nil); got != PDKBranch {
+		t.Errorf("getBranch() with PDK key = %v, want %v", got, PDKBranch)
+	}
+
+	// Test case 3: Fallback to default branch
+	targetWithoutPDK := &api.Target{SwReq: &api.LegacySW{}}
+	if got := getBranch(reqWithoutBranch, targetWithoutPDK, log.Default(), nil); got != DefaultBranch {
+		t.Errorf("getBranch() with no special keys = %v, want %v", got, DefaultBranch)
+	}
+}
+
+// --- Tests for getTargetTypeSuffix ---
+
+func TestGetTargetTypeSuffix(t *testing.T) {
+	// Test case 1: al_build_target_suffix is present
+	reqWithSuffix := &api.InternalTestplan{
+		SuiteInfo: &api.SuiteInfo{
+			SuiteMetadata: &api.SuiteMetadata{
+				ExecutionMetadata: &api.ExecutionMetadata{
+					Args: []*api.Arg{
+						{
+							Flag:  "al_build_target_suffix",
+							Value: "-custom-suffix",
+						},
+					},
+				},
+			},
+		},
+	}
+	if got := getTargetTypeSuffix(reqWithSuffix); got != "-custom-suffix" {
+		t.Errorf("getTargetTypeSuffix() with arg = %v, want %v", got, "-custom-suffix")
+	}
+
+	// Test case 2: al_build_target_suffix is not present
+	reqWithoutSuffix := &api.InternalTestplan{
+		SuiteInfo: &api.SuiteInfo{
+			SuiteMetadata: &api.SuiteMetadata{
+				ExecutionMetadata: &api.ExecutionMetadata{
+					Args: []*api.Arg{
+						{
+							Flag:  "some-other-flag",
+							Value: "some-value",
+						},
+					},
+				},
+			},
+		},
+	}
+	if got := getTargetTypeSuffix(reqWithoutSuffix); got != "-trunk_staging-userdebug" {
+		t.Errorf("getTargetTypeSuffix() without arg = %v, want %v", got, "-trunk_staging-userdebug")
+	}
+
+	// Test case 3: No args present
+	reqNoArgs := &api.InternalTestplan{
+		SuiteInfo: &api.SuiteInfo{
+			SuiteMetadata: &api.SuiteMetadata{
+				ExecutionMetadata: &api.ExecutionMetadata{},
+			},
+		},
+	}
+	if got := getTargetTypeSuffix(reqNoArgs); got != "-trunk_staging-userdebug" {
+		t.Errorf("getTargetTypeSuffix() with no args = %v, want %v", got, "-trunk_staging-userdebug")
+	}
+}
