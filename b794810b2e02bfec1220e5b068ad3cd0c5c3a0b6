@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bdcf732_76109655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-10-13T11:01:58Z",
+      "side": 1,
+      "message": "Are we sure we are not supposed to use %w? \nFrom what I can find it\u0027s actually recommended to use %w with errors, this way they will be properly wrapped instead of overriding the original\n\nhttps://docs.google.com/document/d/1Jej81EFtbZWityClJGtT25BkKlMSOFS8MqLJsM18Pew/edit?tab\u003dt.0#heading\u003dh.l86s6qeme9hz\nhttps://pkg.go.dev/fmt#Errorf",
+      "revId": "b794810b2e02bfec1220e5b068ad3cd0c5c3a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
