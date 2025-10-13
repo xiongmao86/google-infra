@@ -46,6 +46,30 @@
       },
       "revId": "123b65d2307a5c2511166b831ecfc846ae960c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966ef1b1_a0db9097",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-13T18:10:34Z",
+      "side": 1,
+      "message": "Can we add the comments in https://chromium.googlesource.com/infra/infra/+/95489ec3c7bc064b8815cc8a88b93f7bde9db47b/go/src/infra/cros/recovery/config/plans.go#31 to call out that all actions in the closing plan are allowed to fail?   This is too deep in the code to understand why this is the case.",
+      "parentUuid": "d252ad96_d00a68b4",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "123b65d2307a5c2511166b831ecfc846ae960c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
