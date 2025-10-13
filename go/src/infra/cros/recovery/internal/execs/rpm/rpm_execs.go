@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/internal/execs/btpeer"
+	"go.chromium.org/infra/cros/recovery/internal/execs/wifirouter"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
@@ -198,6 +199,15 @@ func deviceHostnameAndRPMOutlet(info *execs.ExecInfo, deviceType string) (string
 			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
 		}
 		return b.GetName(), b.GetRpmOutlet(), nil
+	case "router":
+		r, err := wifirouter.ActiveHost(info)
+		if err != nil {
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: %w", deviceType, err)
+		}
+		if r.GetRPMOutlet() == nil {
+			return "", nil, errors.Fmt("device hostname and rpmoutlet for %q: not specified", deviceType)
+		}
+		return r.GetName(), r.GetRPMOutlet(), nil
 	default:
 		return "", nil, errors.Fmt("device hostname and rpmoutlet: %q incorrect device type", deviceType)
 	}
