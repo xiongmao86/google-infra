@@ -8617,11 +8617,53 @@ plans:
             - Set the WifiRouter state to BROKEN
         - name: Device is ping-able (time:'15s')
           exec_name: cros_ping
+          recoveries:
+            - name: WIFI Router RPM power cycle (ALWAYS_RUN) (time:'2m30s')
+              exec_name: cros_access
+              docs:
+                - Power cycle router if rpm exists
+                - Ensure router is SSHable on after power cycle
+                - Try to wait device to be sshable after the device being rebooted.
+              conditions:
+                - name: Has WIFI router rpm info (RUN_ONCE)
+                  exec_name: device_has_rpm_info
+                  exec_args:
+                    - device_type:router
+                  docs:
+                    - Check if router rpm exists
+              dependencies:
+                - name: Power cycle by RPM
+                  exec_name: device_rpm_power_cycle
+                  exec_args:
+                    - device_type:router
+                  docs:
+                    - Run rpm power cycle on router
         - name: Identify and set WifiRouter device_type
           exec_name: wifi_router_identify_device_type
           docs:
             - Identifies the device type of the test AP by probing the device over ssh.
             - APs that fail to be identified as one of the supported device types will be left in a broken state.
+          recoveries:
+            - name: WIFI Router RPM power cycle (ALWAYS_RUN) (time:'2m30s')
+              exec_name: cros_access
+              docs:
+                - Power cycle router if rpm exists
+                - Ensure router is SSHable on after power cycle
+                - Try to wait device to be sshable after the device being rebooted.
+              conditions:
+                - name: Has WIFI router rpm info (RUN_ONCE)
+                  exec_name: device_has_rpm_info
+                  exec_args:
+                    - device_type:router
+                  docs:
+                    - Check if router rpm exists
+              dependencies:
+                - name: Power cycle by RPM
+                  exec_name: device_rpm_power_cycle
+                  exec_args:
+                    - device_type:router
+                  docs:
+                    - Run rpm power cycle on router
         - name: Check ChromeOS Gale device
           exec_name: sample_pass
           docs:
