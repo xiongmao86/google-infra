@@ -22,6 +22,53 @@
       },
       "revId": "a606aa519189f74e216b4b22ef0893007527b232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d62670c_8a2fd074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-13T22:24:19Z",
+      "side": 1,
+      "message": "Yay!",
+      "parentUuid": "50895208_86020da2",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "a606aa519189f74e216b4b22ef0893007527b232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441ac8b4_0269d09b",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/pull_vbmeta_img.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-13T22:24:19Z",
+      "side": 1,
+      "message": "Which is interesting since cros-dut doesn\u0027t suffer from this problem: https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/dep/infra.git/go/src/infra/cros/cmd/cft/dut/cros-dut/dutssh/adb.go;l\u003d147?q\u003df:adb.go%20f:infra\u0026sq\u003dgit:chromium%2Finfra%2Finfra_superproject@main%20OR%20git:chrome-internal%2Fchromeos%2Fsuperproject@main",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 100
+      },
+      "revId": "a606aa519189f74e216b4b22ef0893007527b232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
