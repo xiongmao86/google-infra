@@ -131,7 +131,13 @@
             "scheduling_args":{
                 "analytics_name":"Bluetooth_Sa_Perbuild",
                 "ctp-fwd-task-name":"Bluetooth_Sa_Perbuild",
-                "qs_account":"unmanaged_p2"
+                "qs_account":"unmanaged_p2",
+                "ap_ro":"11111.111.0",
+                "ap_rw":"22222.222.0",
+                "ec_ro":"33333.333.0",
+                "ec_rw":"44444.444.0",
+                "auto_qual_test_plan":"firmware_qual",
+                "auto_qual_test_runner_tag":"brox.auto-qual-test_plan-qual-brox-jubileum-16080.121.0-RW-AP_EC.faft_pd_0"
             }
         },
         "partner_info":{
