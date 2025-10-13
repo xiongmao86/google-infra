@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfbad952_d5b07f48",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T16:32:29Z",
+      "side": 1,
+      "message": "I named it this way because the chameleon RPM plan follows this format: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_chameleon.go#38\n\nEven if this is part of the wifi plan, is it possible for it to be accidentally used in other plans? eg. `config_cros.go`?",
+      "parentUuid": "3293e631_31a46091",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "406912e3_beac8b87",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8d6a4df_e4fdf586",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T16:32:29Z",
+      "side": 1,
+      "message": "same as above: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_chameleon.go#54",
+      "parentUuid": "406912e3_beac8b87",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85103f15_2915c1e5",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-10T23:24:18Z",
       "side": 1,
       "message": "proposed name `\"Power cycle by RPM\"`",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbeef6cd_a746a990",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T16:32:29Z",
+      "side": 1,
+      "message": "Does this conflict with `labstation_repair.go`? https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/labstation_repair.go#214",
+      "parentUuid": "85103f15_2915c1e5",
       "range": {
         "startLine": 105,
         "startChar": 3,
