@@ -16,6 +16,24 @@
       "message": "maybe use official ftp.gnu.org instead of mirror.",
       "revId": "ce0a5fab8300b92da3e7a4f90b6cfc2720e03fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521d66b1_28023886",
+        "filename": "3pp/make/3pp.pb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1513262
+      },
+      "writtenOn": "2025-10-13T17:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c6955ff_a24926ab",
+      "revId": "ce0a5fab8300b92da3e7a4f90b6cfc2720e03fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
