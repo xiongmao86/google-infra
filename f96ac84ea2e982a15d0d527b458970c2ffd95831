@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553773c0_0704b553",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b65919c_275f039a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "011ff275_3d4b3b8a",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7303cdb5_c5157838",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "011ff275_3d4b3b8a",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 7
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885a9745_0bd1167a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eb8c2971_ea9ccffe",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba26b62_0304311a",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e5470d_a692d6dd",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba26b62_0304311a",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b039f3_5765987e",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-10-13T11:47:38Z",
       "side": 1,
       "message": "Actually, since we are promoting staging to canary and then to stable, we should probably look at the staging commit instead if ToT. I know It won\u0027t make a difference in most cases, but it is kinda more correct.\n\nI think we can read it from `contents` similarly to how we do it for `stable`, but just use `staging` instead.\n\nWDYT?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0feba9f2_8ee0b0c9",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Yeah I actually didn\u0027t think about it that way but seems more reasonable.",
+      "parentUuid": "13b039f3_5765987e",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -156,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf77d025_05ea98fc",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Good point, done",
+      "parentUuid": "993a66d8_54d0d556",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a97167e5_044904bc",
@@ -198,6 +336,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49de6ff5_f3f7041a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "We can do that. I propose that when we agree on that who\u0027s doing the releases we can then assign that person as a reviewer. Currently it was proposed that CBRI metrics oncaller will be doing the release.",
+      "parentUuid": "a97167e5_044904bc",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed621b23_c4d5b767",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "unfortunately setting message for CL is mandatory (which was done by promotion script) and that would override the existing one.",
+      "parentUuid": "bc256d42_e90c79b7",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "221dbab2_0797e167",
         "filename": "recipes/recipes/chromiumdash_promoter.py",
         "patchSetId": 3
@@ -209,6 +389,24 @@
       "writtenOn": "2025-10-13T11:47:38Z",
       "side": 1,
       "message": "Let\u0027s rename the tests to `snake_case` to be consistent with the naming in the rest of the recipes in this repo.",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51764b8c_28d9269a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221dbab2_0797e167",
       "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
