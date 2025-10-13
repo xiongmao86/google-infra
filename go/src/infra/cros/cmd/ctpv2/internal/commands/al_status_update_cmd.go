@@ -10,6 +10,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/google/uuid"
+	"google.golang.org/protobuf/proto"
+
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/luci/common/errors"
@@ -24,6 +27,21 @@ import (
 	"go.chromium.org/infra/cros/cmd/ctpv2/data"
 )
 
+// HarnessType represents the type of test harness detected.
+type HarnessType string
+
+const (
+	HarnessNone     HarnessType = "None"     // No harness information found.
+	HarnessMobly    HarnessType = "Mobly"    // Exclusively Mobly harnesses.
+	HarnessTradefed HarnessType = "Tradefed" // Exclusively Tradefed harnesses.
+	HarnessMixed    HarnessType = "Mixed"    // A mixture of Mobly and Tradefed harnesses.
+)
+
+const (
+	SpongeInvocationIDKey = "sponge_invocation_id" // Sponge results invocation id
+	SpongeURIKey          = "sponge_uri"           // Sponge results URL
+)
+
 // AlStatusUpdateCmd represents al state update cmd.
 type AlStatusUpdateCmd struct {
 	*interfaces.AbstractSingleCmdByNoExecutor
@@ -33,8 +51,9 @@ type AlStatusUpdateCmd struct {
 	BuildsMap map[string]*data.BuildRequest
 
 	// Deps
-	AlStateInfo   *data.AlStateInfo
-	MiddleOutResp *data.MiddleOutResponse
+	AlStateInfo      *data.AlStateInfo
+	MiddleOutResp    *data.MiddleOutResponse
+	InternalTestPlan *testapi.InternalTestplan
 
 	// CTPRequest
 	CtpRequest *testapi.CTPRequest
@@ -121,6 +140,21 @@ func (cmd *AlStatusUpdateCmd) extractDepsFromFilterStateKeeper(
 	cmd.MiddleOutResp = sk.MiddledOutResp
 
 	cmd.ExecutionError = sk.ExecutionError
+
+	// If no plan...
+	if len(sk.TestPlanStates) == 0 {
+		if sk.InitialInternalTestPlan != nil {
+			// Set the first state from initial test plan
+			sk.TestPlanStates = append(sk.TestPlanStates, sk.InitialInternalTestPlan)
+			// Set the cmd input test plan
+			cmd.InternalTestPlan = proto.Clone(sk.InitialInternalTestPlan).(*testapi.InternalTestplan)
+		} else {
+			logging.Warningf(ctx, "cmd %q missing optional dependency: AlStateInfo", cmd.GetCommandType())
+		}
+	} else {
+		// Get the last test plan state and set it as input test plan for current filter
+		cmd.InternalTestPlan = proto.Clone(sk.TestPlanStates[len(sk.TestPlanStates)-1]).(*testapi.InternalTestplan)
+	}
 
 	return nil
 }
@@ -377,6 +411,45 @@ func (cmd *AlStatusUpdateCmd) metadataArgExists(flag, value string) bool {
 	return false
 }
 
+// getTestHarnessType determines the type of test harness(es) used in the test plan.
+func (cmd *AlStatusUpdateCmd) getTestHarnessType(ctx context.Context, resp *testapi.InternalTestplan) HarnessType {
+	if resp == nil {
+		return HarnessNone
+	}
+
+	detectedHarness := HarnessNone
+	for _, tc := range resp.GetTestCases() {
+		harness := tc.GetMetadata().GetTestCaseExec().GetTestHarness()
+		if harness == nil {
+			continue
+		}
+
+		// Determine the harness type for the current test case
+		var currentHarness HarnessType
+		if harness.GetMobly() != nil {
+			currentHarness = HarnessMobly
+		} else if harness.GetTradefed() != nil {
+			currentHarness = HarnessTradefed
+		} else {
+			continue // No supported harness in this test case.
+		}
+
+		// Update the overall detected state
+		if detectedHarness == HarnessNone {
+			// This is the first harness type we've found.
+			detectedHarness = currentHarness
+		} else if detectedHarness != currentHarness {
+			// A different harness type was found, so the plan is mixed.
+			logging.Infof(ctx, "Mixed test harnesses detected (previously %s, now found %s)", detectedHarness, currentHarness)
+			return HarnessMixed
+		}
+		// If the harness is the same as already detected, continue checking.
+	}
+
+	logging.Infof(ctx, "Detected test harness: %s)", detectedHarness)
+	return detectedHarness
+}
+
 func (cmd *AlStatusUpdateCmd) updateInvocationProperties(ctx context.Context) error {
 	var props []*androidbuildinternal.Property
 
@@ -423,6 +496,25 @@ func (cmd *AlStatusUpdateCmd) updateInvocationProperties(ctx context.Context) er
 
 	if common.InvocationSealed(inv) {
 		return fmt.Errorf("cannot update sealed invocation %s. Invocation State: %s", invocationID, inv.SchedulerState)
+	}
+
+	// Update Invocation with Sponge invocation ID only for Mobly Tests.
+	if cmd.getTestHarnessType(ctx, cmd.InternalTestPlan) == HarnessMobly {
+		// To export results to Sponge, the client must generate a UUID and set it as the sponge_invocation_id property.
+		// Sponge uses this ID to link the results to the correct invocation.
+		spongeInvID := uuid.NewString()
+		props = append(props,
+			&androidbuildinternal.Property{
+				Name:  SpongeInvocationIDKey,
+				Value: spongeInvID,
+			},
+			&androidbuildinternal.Property{
+				Name:  SpongeURIKey,
+				Value: fmt.Sprintf("http://sponge2/%s", spongeInvID),
+			},
+		)
+		logging.Infof(ctx, "Adding sponge properties: %v", props)
+
 	}
 
 	inv.Properties = append(inv.Properties, props...)
