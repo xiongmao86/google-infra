@@ -11,8 +11,11 @@ import (
 	"log"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/testing/protocmp"
 
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
@@ -221,7 +224,9 @@ func printServoTopologyItem(logger *log.Logger, item *bols.ServoTopologyItem, in
 }
 
 func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) (err error) {
-	logger.Println("verifyUpdateServoFirmware: Stopping servod before firmware update")
+	logger.Println("verifyUpdateServoFirmware: Preparing for firmware update by stopping any existing servod.")
+
+	// 1. Always stop any potentially running servod instance first to ensure a clean state.
 	stopReq := &bols.StopServodRequest{
 		StationId: &bols.StationIdentifier{
 			ServodPort:    int32(a.servodPort),
@@ -229,10 +234,47 @@ func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args,
 			ServoSerial:   a.servoSerial,
 		},
 	}
-	// TODO(bniche): StopServod before UpdateServoFirmware to be verified on bols_satlab.
 	if _, err := cl.StopServod(ctx, stopReq); err != nil {
-		return fmt.Errorf("failed to stop servod: %w", err)
+		// Tolerate "not found" or similar errors, as servod might not be running, but fail on others.
+		if s, ok := status.FromError(err); ok && s.Code() != codes.NotFound {
+			return fmt.Errorf("failed to stop existing servod before update: %w", err)
+		}
+		logger.Println("verifyUpdateServoFirmware: No running servod to stop, which is okay.")
 	}
+
+	// 2. Attempt to start an empty container. This is for container-based BOLS implementations.
+	startReq := &bols.StartEmptyContainerRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    int32(a.servodPort),
+			ContainerName: a.servodContainer,
+			ServoSerial:   a.servoSerial,
+		},
+		Board: a.board,
+		Model: a.model,
+	}
+
+	if _, err := cl.StartEmptyContainer(ctx, startReq); err != nil {
+		// 3. If the API is unimplemented, log it and continue. This is expected for non-container BOLS.
+		if s, ok := status.FromError(err); ok && s.Code() == codes.Unimplemented {
+			logger.Println("verifyUpdateServoFirmware: StartEmptyContainer is not implemented. Proceeding with update.")
+		} else {
+			// For any other error during start, fail the verification.
+			return fmt.Errorf("failed to start empty container: %w", err)
+		}
+	} else {
+		// 4. If StartEmptyContainer succeeded, defer StopServod to clean up the container upon exit.
+		logger.Println("verifyUpdateServoFirmware: Successfully started empty container.")
+		defer func() {
+			logger.Println("verifyUpdateServoFirmware: Cleaning up by stopping container via StopServod.")
+			cleanupCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+			defer cancel()
+			if _, stopErr := cl.StopServod(cleanupCtx, stopReq); stopErr != nil {
+				logger.Printf("WARNING: failed to stop container during cleanup: %v", stopErr)
+			}
+		}()
+	}
+
+	// At this point, the environment should be ready for the update.
 	logger.Println("verifyUpdateServoFirmware: Verifying UpdateServoFirmware for ", a.servoSerial)
 	req := &bols.UpdateServoFirmwareRequest{
 		StationId: &bols.StationIdentifier{
@@ -242,10 +284,10 @@ func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args,
 		},
 		Force: true,
 	}
-	_, err = cl.UpdateServoFirmware(ctx, req)
-	if err != nil {
+	if _, err := cl.UpdateServoFirmware(ctx, req); err != nil {
 		return fmt.Errorf("failed to send UpdateServoFirmware request to BOLS: %w", err)
 	}
+
 	logger.Println("verifyUpdateServoFirmware: verification was successful")
 	return nil
 }
