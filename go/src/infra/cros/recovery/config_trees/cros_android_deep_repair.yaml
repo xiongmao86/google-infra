@@ -7466,6 +7466,11 @@ plans:
           exec_name: btpeer_state_broken
           docs:
             - The device state BROKEN.
+        - name: Device is pingable (ALWAYS_RUN) (time:'15s')
+          exec_name: cros_ping
+          docs:
+            - Wait device to be pingable.
+            - Waiting time 15 seconds.
           recoveries:
             - name: Btpeer RPM power cycle (ALWAYS_RUN) (time:'2m30s')
               exec_name: cros_access
@@ -7487,16 +7492,32 @@ plans:
                     - device_type:btpeer
                   docs:
                     - Run rpm power cycle on btpeer
-        - name: Device is pingable (ALWAYS_RUN) (time:'15s')
-          exec_name: cros_ping
-          docs:
-            - Wait device to be pingable.
-            - Waiting time 15 seconds.
         - name: Device is SSHable (ALWAYS_RUN)
           exec_name: cros_access
           docs:
             - Try to wait device to be sshable.
             - Waiting time 150 seconds.
+          recoveries:
+            - name: Btpeer RPM power cycle (ALWAYS_RUN) (time:'2m30s')
+              exec_name: cros_access
+              docs:
+                - Power cycle btpeer if rpm exists
+                - Ensure btpeer is SSHable on after power cycle
+                - Try to wait device to be sshable after the device being rebooted.
+              conditions:
+                - name: Has btpeer rpm info (RUN_ONCE)
+                  exec_name: device_has_rpm_info
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Check if btpeer rpm exists
+              dependencies:
+                - name: Power cycle by RPM
+                  exec_name: device_rpm_power_cycle
+                  exec_args:
+                    - device_type:btpeer
+                  docs:
+                    - Run rpm power cycle on btpeer
         - name: Fetch btpeer image release config from GCS (RUN_ONCE)
           exec_name: btpeer_image_fetch_release_config
           docs:
@@ -7743,27 +7764,6 @@ plans:
           exec_name: btpeer_state_working
           docs:
             - The device state WORKING.
-          recoveries:
-            - name: Btpeer RPM power cycle (ALWAYS_RUN) (time:'2m30s')
-              exec_name: cros_access
-              docs:
-                - Power cycle btpeer if rpm exists
-                - Ensure btpeer is SSHable on after power cycle
-                - Try to wait device to be sshable after the device being rebooted.
-              conditions:
-                - name: Has btpeer rpm info (RUN_ONCE)
-                  exec_name: device_has_rpm_info
-                  exec_args:
-                    - device_type:btpeer
-                  docs:
-                    - Check if btpeer rpm exists
-              dependencies:
-                - name: Power cycle by RPM
-                  exec_name: device_rpm_power_cycle
-                  exec_args:
-                    - device_type:btpeer
-                  docs:
-                    - Run rpm power cycle on btpeer
     - name: wifi_router (Allow to fail)
       criticalactions:
         - name: Set WifiRouter state to BROKEN (RUN_ONCE)
