@@ -25,8 +25,9 @@ const (
 	PlanDolos           = "dolos"
 	PlanAMT             = "amt_manager"
 	PlanPASIT           = "pasit"
-	// That is final plan which will run always if present in configuration.
-	// The goal is execution final step to clean up stages if something left
-	// over in the devices.
+	// PlanClosing:
+	// - Final plan, runs if configured.
+	// - Goal: clean up devices.
+	// - Actions can fail, but the plan itself must always succeed.
 	PlanClosing = "close"
 )
