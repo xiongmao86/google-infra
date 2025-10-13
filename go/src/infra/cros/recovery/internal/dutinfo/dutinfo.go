@@ -261,8 +261,9 @@ func createBluetoothPeerHosts(peripherals *ufslab.Peripherals) []*tlw.BluetoothP
 	var bluetoothPeerHosts []*tlw.BluetoothPeer
 	for _, btp := range peripherals.GetBluetoothPeers() {
 		var (
-			hostname string
-			state    tlw.BluetoothPeer_State
+			hostname  string
+			state     tlw.BluetoothPeer_State
+			rpmOutlet *tlw.RPMOutlet
 		)
 		switch d := btp.GetDevice().(type) {
 		case *ufslab.BluetoothPeer_RaspberryPi:
@@ -275,9 +276,16 @@ func createBluetoothPeerHosts(peripherals *ufslab.Peripherals) []*tlw.BluetoothP
 			// event, which helps counterweight that risk.
 			continue
 		}
+		if rpm := btp.GetRpm(); rpm != nil {
+			rpmOutlet = &tlw.RPMOutlet{
+				Hostname: rpm.GetPowerunitName(),
+				Outlet:   rpm.GetPowerunitOutlet(),
+			}
+		}
 		bluetoothPeerHosts = append(bluetoothPeerHosts, &tlw.BluetoothPeer{
-			Name:  hostname,
-			State: state,
+			Name:      hostname,
+			State:     state,
+			RpmOutlet: rpmOutlet,
 		})
 	}
 
