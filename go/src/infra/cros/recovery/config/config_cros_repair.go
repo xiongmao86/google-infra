@@ -102,6 +102,7 @@ func crosRepairActions() map[string]*Action {
 				"Verify tpm_fwver is updated correctly",
 				"Verify tpm_kernver is updated correctly",
 				"Verify present of gsctool",
+				"Verify tast cros executable is present",
 				"Audit battery",
 				"Audit storage (SMART only)",
 				"Audit wifi",
@@ -5121,6 +5122,33 @@ func crosRepairActions() map[string]*Action {
 				"Install ChromeOS by booting from servo USB-drive",
 				"Install OS in recovery mode by booting from servo USB-drive",
 				"Install OS in DEV mode, with force to DEV-mode",
+			},
+		},
+		"Verify tast cros executable is present": {
+			Docs: []string{
+				"Verify tast cros executable is present.",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:test -f /usr/local/libexec/tast/bundles/local/cros",
+			},
+			RecoveryActions: []string{
+				"Quick provision OS",
+				"Repair by powerwash",
+				"Install ChromeOS by booting from servo USB-drive",
+				"Install OS in recovery mode by booting from servo USB-drive",
+				"Install OS in DEV mode, with force to DEV-mode",
+			},
+		},
+		"Mark DUT with force_provision": {
+			Docs: []string{
+				"Mark DUT with force_provision.",
+			},
+			ExecName: "cros_run_command",
+			ExecExtraArgs: []string{
+				"host:dut",
+				"command:touch /mnt/stateful_partition/.force_provision",
 			},
 		},
 		"Reset servo_v4.1 ethernet and wait for ping": {
