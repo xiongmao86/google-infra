@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
@@ -32,6 +33,8 @@ func GetCmdFirmware(authOpts auth.Options) *subcommands.Command {
 			c.addProductionFlag()
 			c.addPatchesFlag()
 			c.addPublishFlag()
+			c.tryRunBase.Flags.StringVar(&c.manifestGSPath, "manifest-gs-path", "", "The manifest version to sync to, i.e. gs://chromeos-manifest-versions/buildspecs/86/13324.71.0.xml")
+			c.tryRunBase.Flags.BoolVar(&c.bumpVersion, "bump-version", true, "Whether the builder should bump the version. (Only for production builds)")
 			return c
 		},
 	}
@@ -40,7 +43,9 @@ func GetCmdFirmware(authOpts auth.Options) *subcommands.Command {
 // firmwareRun tracks relevant info for a given `try firmware` run.
 type firmwareRun struct {
 	tryRunBase
-	propsFile *os.File
+	propsFile      *os.File
+	manifestGSPath string
+	bumpVersion    bool
 }
 
 // Run provides the logic for a `try firmware` command run.
@@ -74,6 +79,19 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 		return CmdError
 	}
 
+	if f.manifestGSPath != "" {
+		propsStruct.Fields["$chromeos/cros_source"] = structpb.NewStructValue(&structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"syncToManifest": structpb.NewStructValue(&structpb.Struct{
+					Fields: map[string]*structpb.Value{
+						"manifestGsPath": structpb.NewStringValue(f.manifestGSPath),
+					},
+				}),
+			},
+		})
+	}
+	propsStruct.Fields["bump_version"] = structpb.NewBoolValue(f.bumpVersion)
+
 	skipPublish := !f.publish
 	if err := bb.SetProperty(propsStruct, "$chromeos/cros_artifacts.skip_publish", skipPublish); err != nil {
 		f.LogErr("%s", err.Error())
@@ -100,6 +118,14 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 	}
 	if f.propsFile == nil {
 		defer os.Remove(propsFile.Name())
+	}
+	if f.dryrun {
+		bytes, err := os.ReadFile(propsFile.Name())
+		if err != nil {
+			f.LogErr("Failed to read file %q: %s", propsFile.Name(), err.Error())
+			return CmdError
+		}
+		f.LogOut("properties file %q = %s", propsFile.Name(), string(bytes))
 	}
 	f.bbAddArgs = append(f.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
 
