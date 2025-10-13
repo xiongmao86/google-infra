@@ -8,7 +8,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"strings"
 	"time"
 
 	"google.golang.org/protobuf/encoding/protojson"
@@ -287,8 +286,7 @@ func logStaleBuilds(fetchedBuilds []*kronpb.Build, requiredBuildsMap map[builds.
 			// as NO_PASSING_BUILD. Otherwise add it to the updated list of
 			// compliant configs.
 			//
-			// TODO(b/443055846): remove AL testing from Kron
-			if isBuildTooOld(fetchedBuild.GetCreateTime(), config.GetLaunchCriteria().GetLaunchProfile(), int64(config.LaunchCriteria.GetDay())) && !strings.HasPrefix(config.GetName(), "AL.") {
+			if isBuildTooOld(fetchedBuild.GetCreateTime(), config.GetLaunchCriteria().GetLaunchProfile(), int64(config.LaunchCriteria.GetDay())) {
 				common.Stdout.Printf("Build for buildTarget %s board %s at milestone %d from long term storage was too old and marked as stale for config %s.", fetchedBuild.BuildTarget, fetchedBuild.Board, fetchedBuild.Milestone, config.Name)
 				schedulingDecision := &kronpb.SchedulingDecision{
 					Type:         kronpb.DecisionType_STALE_BUILD,
