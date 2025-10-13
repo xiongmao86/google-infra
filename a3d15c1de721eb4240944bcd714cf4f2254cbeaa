@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80f7f89d_acd96b0e",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-13T17:28:26Z",
+      "side": 1,
+      "message": "Ah. Thanks for the explanation. Add this as a comment?",
+      "parentUuid": "bdebd273_d4936de2",
+      "range": {
+        "startLine": 501,
+        "startChar": 22,
+        "endLine": 501,
+        "endChar": 31
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec859720_3034527a",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 1
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "This is added in order to provide a one click access to sponge results from ATI for user via the Sponge URI.",
       "parentUuid": "ec859720_3034527a",
+      "range": {
+        "startLine": 504,
+        "startChar": 11,
+        "endLine": 504,
+        "endChar": 32
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a46f6a_bf5a62c6",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-13T17:28:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1282a356_34e5e2a1",
       "range": {
         "startLine": 504,
         "startChar": 11,
