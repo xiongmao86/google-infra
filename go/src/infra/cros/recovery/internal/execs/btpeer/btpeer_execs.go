@@ -23,7 +23,7 @@ import (
 
 // setStateBrokenExec sets state as BROKEN.
 func setStateBrokenExec(ctx context.Context, info *execs.ExecInfo) error {
-	if h, err := activeHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
+	if h, err := ActiveHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
 		return errors.Annotate(err, "set state broken").Err()
 	} else {
 		h.State = tlw.BluetoothPeer_BROKEN
@@ -33,7 +33,7 @@ func setStateBrokenExec(ctx context.Context, info *execs.ExecInfo) error {
 
 // setStateWorkingExec sets state as WORKING.
 func setStateWorkingExec(ctx context.Context, info *execs.ExecInfo) error {
-	if h, err := activeHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
+	if h, err := ActiveHost(info.GetActiveResource(), info.GetChromeos()); err != nil {
 		return errors.Annotate(err, "set state working").Err()
 	} else {
 		h.State = tlw.BluetoothPeer_WORKING
