@@ -22,6 +22,30 @@
       },
       "revId": "123b65d2307a5c2511166b831ecfc846ae960c67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d252ad96_d00a68b4",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-13T17:39:55Z",
+      "side": 1,
+      "message": "It should, but the goal of the plan is to never fail. This is fixed in case a user forgets. I\u0027ve encountered the first case, and I can\u0027t monitor it constantly, so making it a rule will simplify maintenance.",
+      "parentUuid": "bd20ff64_c74e8828",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 524,
+        "endChar": 3
+      },
+      "revId": "123b65d2307a5c2511166b831ecfc846ae960c67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
