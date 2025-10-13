@@ -16,6 +16,23 @@
       "message": "cros try is owned by the CARP team. Sending to their oncall.",
       "revId": "5c899b4c7cf024a5a20b9dc5260b19ac7702c3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ab3beb_f71b8ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2025-10-13T22:33:11Z",
+      "side": 1,
+      "message": "lgtm but could you please add a couple of unit tests for the new flags in firmware_test.go? \n\nhttps://crrev.com/c/4226120 is a past similar CL\n\ncc @gredelston@google.com for FW",
+      "revId": "5c899b4c7cf024a5a20b9dc5260b19ac7702c3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
