@@ -48,8 +48,6 @@
   * [depot_tools_builder](#recipes-depot_tools_builder) &mdash; Recipe to build windows depot_tools bootstrap zipfile.
   * [docker:examples/full](#recipes-docker_examples_full)
   * [docker_image_builder](#recipes-docker_image_builder)
-  * [fleet/device_manager_promoter](#recipes-fleet_device_manager_promoter) &mdash; Promote the fleet Device Manager to canary/prod.
-  * [fleet/fleet_console_backend_promoter](#recipes-fleet_fleet_console_backend_promoter) &mdash; Promote the Fleet Console UI backend to canary/prod.
   * [fleet/promoter](#recipes-fleet_promoter) &mdash; A generic promoter for fleet services.
   * [fleet/rotate_service_account_key](#recipes-fleet_rotate_service_account_key) &mdash; Recipe to check and rotate a Google Cloud service account key.
   * [fleet:examples/full](#recipes-fleet_examples_full)
@@ -1798,28 +1796,6 @@ Recipe to build windows depot_tools bootstrap zipfile.
 
 
 &mdash; **def [RunSteps](/recipes/recipes/docker_image_builder.py#35)(api, arch_type):**
-### *recipes* / [fleet/device\_manager\_promoter](/recipes/recipes/fleet/device_manager_promoter.py)
-
-[DEPS](/recipes/recipes/fleet/device_manager_promoter.py#17): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
-
-
-Promote the fleet Device Manager to canary/prod.
-
-The recipe parse the channel.json to update the canary/prod docker image to the
-same version w/ the staging.
-
-&mdash; **def [RunSteps](/recipes/recipes/fleet/device_manager_promoter.py#49)(api):**
-### *recipes* / [fleet/fleet\_console\_backend\_promoter](/recipes/recipes/fleet/fleet_console_backend_promoter.py)
-
-[DEPS](/recipes/recipes/fleet/fleet_console_backend_promoter.py#15): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
-
-
-Promote the Fleet Console UI backend to canary/prod.
-
-The recipe parse the channel.json to update the canary/prod docker image to the
-same version w/ the staging.
-
-&mdash; **def [RunSteps](/recipes/recipes/fleet/fleet_console_backend_promoter.py#47)(api):**
 ### *recipes* / [fleet/promoter](/recipes/recipes/fleet/promoter.py)
 
 [DEPS](/recipes/recipes/fleet/promoter.py#30): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/time][recipe_engine/recipe_modules/time], [recipe\_engine/url][recipe_engine/recipe_modules/url]
