@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5592e57c_79dfac33",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "We should use consistent quote style in the whole file. Can you please make sure we use single quotes everywhere it is possible?",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b38f5b_b7ae0ba9",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "If we are logging prod version, we should also log the staging version, or maybe just add a clickable link to the diff – it will display both versions and it will be convenient for checking the actual changes from the build page.",
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a08116d_ed4247a6",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "We can unpack the result right away to simplify the code:\n\n```\ncommits, cursor \u003d api.gitiles.log(...)\n```\n\nAnd then just check whether `cursor` is `None` or not to understand if we need the next iteration.",
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1006d145_d4887b7f",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "Why are we using dict and not set here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

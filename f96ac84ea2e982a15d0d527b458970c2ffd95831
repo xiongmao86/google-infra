@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2e468c5_9d552083",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "We can remove the whole try-except statement now since we don\u0027t need to handle the existing dir anymore.",
+      "parentUuid": "f2e5470d_a692d6dd",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13b039f3_5765987e",
         "filename": "recipes/recipes/chromiumdash_promoter.py",
         "patchSetId": 3
@@ -456,6 +480,48 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "49de6ff5_f3f7041a",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408fdad3_54d2fd6e",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "Hmmm, instead of `api.git_cl.upload` we could probably just use the root function like `api.git_cl(\u0027upload\u0027, \u0027--cc\u003d...\u0027, ...)`, but I\u0027m not sure if it\u0027s really that much different from what we currently have...",
+      "parentUuid": "14c6aaaa_658a1b08",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9459ee6e_0449e8d6",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-13T14:54:35Z",
+      "side": 1,
+      "message": "I guess we\u0027ll need extra logic to understand who is oncall on a particular day. I think it\u0027s okay to leave it as it is for now, but can you please add a TODO for adding this later?",
+      "parentUuid": "4a7898fa_5ed1d91a",
       "range": {
         "startLine": 92,
         "startChar": 39,
