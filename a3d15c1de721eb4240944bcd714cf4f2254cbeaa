@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff6a439_a6658ad4",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-13T17:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f419d520_361ac88c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a50445c_8ab6ccea",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-13T16:49:17Z",
       "side": 1,
       "message": "move this under a different const group(separate enum and others)",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3af55c_e7603362",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-13T17:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a50445c_8ab6ccea",
       "range": {
         "startLine": 38,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdebd273_d4936de2",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-13T17:23:22Z",
+      "side": 1,
+      "message": "AnTS\u0027s sponge exporter expects sponge_invocation_id as a invocation property to in order to export to sponge. Client should create the UUID and assign it to this property, and sponge will link the results to that invocation ID.",
+      "parentUuid": "195e9b55_774040ca",
+      "range": {
+        "startLine": 501,
+        "startChar": 22,
+        "endLine": 501,
+        "endChar": 31
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec859720_3034527a",
         "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2025-10-13T16:49:17Z",
       "side": 1,
       "message": "do we need both here keys here? URI just seems to be `http://sponge/ + id`",
+      "range": {
+        "startLine": 504,
+        "startChar": 11,
+        "endLine": 504,
+        "endChar": 32
+      },
+      "revId": "a3d15c1de721eb4240944bcd714cf4f2254cbeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1282a356_34e5e2a1",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/al_status_update_cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-10-13T17:23:22Z",
+      "side": 1,
+      "message": "This is added in order to provide a one click access to sponge results from ATI for user via the Sponge URI.",
+      "parentUuid": "ec859720_3034527a",
       "range": {
         "startLine": 504,
         "startChar": 11,
