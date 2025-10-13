@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f148a1e9_0e7c7af1",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-13T18:20:53Z",
+      "side": 1,
+      "message": "ack. let make it a `WIFI Router...` then. \n\nI treat names similarly to how they are handled in Go: if the plan has a name, the action is assumed to work for the target device, so there\u0027s no need to include that information in the name.",
+      "parentUuid": "dfbad952_d5b07f48",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "406912e3_beac8b87",
         "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
         "patchSetId": 1
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Does this conflict with `labstation_repair.go`? https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/labstation_repair.go#214",
       "parentUuid": "85103f15_2915c1e5",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b51b690_f4b21211",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-13T18:20:53Z",
+      "side": 1,
+      "message": "Labstation plans are separate from the router plan. Running `make trees` will show the resulting structure. Actions from one plan typically do not affect the other. Only Execs are in the global namespace.",
+      "parentUuid": "cbeef6cd_a746a990",
       "range": {
         "startLine": 105,
         "startChar": 3,
