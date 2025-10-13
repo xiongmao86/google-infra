@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9c598a_d7ac6562",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T19:28:18Z",
+      "side": 1,
+      "message": "Done. Renamed to `WIFI Router RPM power cycle`",
+      "parentUuid": "f148a1e9_0e7c7af1",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "406912e3_beac8b87",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "same as above: https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_chameleon.go#54",
       "parentUuid": "406912e3_beac8b87",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d683d49_6c3d463d",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T19:28:18Z",
+      "side": 1,
+      "message": "Renamed to `Has WIFI router rpm info`",
+      "parentUuid": "a8d6a4df_e4fdf586",
       "range": {
         "startLine": 94,
         "startChar": 3,
@@ -197,6 +245,30 @@
       "side": 1,
       "message": "Labstation plans are separate from the router plan. Running `make trees` will show the resulting structure. Actions from one plan typically do not affect the other. Only Execs are in the global namespace.",
       "parentUuid": "cbeef6cd_a746a990",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "c07c7c5f849b7dfd987a3098d5ca99560783b8b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be30a87d_c62490e4",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-13T19:28:18Z",
+      "side": 1,
+      "message": "Done. Renamed to `Power cycle by RPM`",
+      "parentUuid": "4b51b690_f4b21211",
       "range": {
         "startLine": 105,
         "startChar": 3,
