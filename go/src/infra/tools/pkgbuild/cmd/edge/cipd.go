@@ -7,8 +7,11 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -68,7 +71,7 @@ func (pkg *cipdPackage) checkVersion(ctx context.Context, cipdService, version s
 	return nil
 }
 
-func (pkg *cipdPackage) upload(ctx context.Context, workdir, cipdService string, tags, refs []string) (name string, iid string, err error) {
+func (pkg *cipdPackage) upload(ctx context.Context, workdir, cipdService string, tags, refs []string) (digest string, name string, iid string, err error) {
 	cipd := pkg.Action.Metadata.GetCipd()
 	name = cipd.Name
 
@@ -84,14 +87,28 @@ func (pkg *cipdPackage) upload(ctx context.Context, workdir, cipdService string,
 	iid, err = buildCIPD(ctx, cipd, pkg.Handler.OutputDirectory(), out)
 	if err != nil {
 		_ = filesystem.RemoveAll(out)
-		err = errors.Annotate(err, "failed to build cipd package").Err()
+		err = errors.Fmt("failed to build cipd package: %w", err)
 		return
 	}
 
 	if err = registerCIPD(ctx, cipdService, out, append([]string{pkg.derivationTag()}, tags...), refs); err != nil {
-		err = errors.Annotate(err, "failed to register cipd package").Err()
+		err = errors.Fmt("failed to register cipd package: %w", err)
 		return
 	}
+
+	// Calculate the digest for the .cipd file.
+	h := sha256.New()
+	f, err := os.Open(out)
+	if err != nil {
+		err = errors.Fmt("digest: failed to open cipd package: %w", err)
+		return
+	}
+	defer f.Close()
+	if _, err = io.Copy(h, f); err != nil {
+		err = errors.Fmt("digest: failed to read cipd package: digest: %w", err)
+		return
+	}
+	digest = hex.EncodeToString(h.Sum(nil))
 
 	return
 }
