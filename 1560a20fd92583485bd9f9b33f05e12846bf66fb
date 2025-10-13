@@ -164,6 +164,30 @@
       },
       "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470c0d3e_7b1abdf1",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5138,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-13T18:49:44Z",
+      "side": 1,
+      "message": "I understand that `AllowFailAfterRecovery: true` will trigger repair actions, and if they fail, it will allow auto-repair to proceed. Allowing failures in this way is a preventative measure to ensure coverage across all OS versions. If we observe repair failures, we can then triage and fix the issue, instead of raising a P0 due to lower fleet availability due to failed action which may not compatible with a particular OS version. you can track stats of this action in go/paris-actions",
+      "parentUuid": "9ec36d7e_6bb7c011",
+      "range": {
+        "startLine": 5138,
+        "startChar": 3,
+        "endLine": 5138,
+        "endChar": 5
+      },
+      "revId": "1560a20fd92583485bd9f9b33f05e12846bf66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
