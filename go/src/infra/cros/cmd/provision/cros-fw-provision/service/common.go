@@ -487,15 +487,6 @@ func PickAndExtractECImage(ctx context.Context, dut api.DutServiceClient, imageM
 				log.Printf("%q not found", filename)
 				continue
 			}
-			// Try to get npcx_monitor.bin also
-			npcxCandidate := strings.Replace(filename, "ec.bin", "npcx_monitor.bin", 1)
-			log.Printf("Trying %q", npcxCandidate)
-			npcxPath := fmt.Sprintf("%s/npcx_monitor.bin", imageMetadata.ArchiveDir)
-			if ok, err := ExtractFile(ctx, dut, fws.CacheServer, candidate.GSURL, npcxCandidate, npcxPath); err != nil {
-				return "", errors.Wrapf(err, "extract %q", npcxCandidate)
-			} else if !ok {
-				log.Printf("%q not found", npcxCandidate)
-			}
 			// Try to get ec.config also
 			ecConfigCandidate := strings.Replace(filename, "ec.bin", "ec.config", 1)
 			log.Printf("Trying %q", ecConfigCandidate)
