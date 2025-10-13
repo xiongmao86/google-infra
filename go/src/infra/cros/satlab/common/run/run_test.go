@@ -375,8 +375,12 @@ func TestCreateCTPBuilder(t *testing.T) {
 					},
 					TestArgs: &api.AutotestExecutionMetadata{
 						Args: []*api.AutotestExecutionMetadata_Arg{
-							{Flag: "plan", Value: "alpe/platform"}, {Flag: "is_al_run", Value: "true"}, {Flag: "is_partner_run", Value: "true"},
-						}},
+							{Flag: "enable-xts-result-archiver", Value: "true"},
+							{Flag: "plan", Value: "alpe/platform"},
+							{Flag: "is_al_run", Value: "true"},
+							{Flag: "is_partner_run", Value: "true"},
+						},
+					},
 					MaxInShard: 10000,
 				},
 				TimeoutMins:         360,
@@ -442,6 +446,11 @@ func TestCreateCTPBuilder(t *testing.T) {
 						Tags:             []string{"suite:cts"},
 						TestNameExcludes: []string{"*-header"},
 					},
+					TestArgs: &api.AutotestExecutionMetadata{
+						Args: []*api.AutotestExecutionMetadata_Arg{
+							{Flag: "enable-xts-result-archiver", Value: "true"},
+						},
+					},
 				},
 				TimeoutMins:         360,
 				CTPBuildTags:        map[string]string{"label-suite": "AL.TestSuite", "test-type": "suite"},
@@ -487,6 +496,11 @@ func TestCreateCTPBuilder(t *testing.T) {
 					},
 					TagCriteria: &api.TestSuite_TestCaseTagCriteria{
 						TestNames: []string{"tradefed.cts.test1", "tradefed.cts.test2"},
+					},
+					TestArgs: &api.AutotestExecutionMetadata{
+						Args: []*api.AutotestExecutionMetadata_Arg{
+							{Flag: "enable-xts-result-archiver", Value: "true"},
+						},
 					},
 				},
 				TimeoutMins:         360,
