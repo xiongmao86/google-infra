@@ -63,7 +63,7 @@ func (s CrosUpdateFirmwareState) Execute(ctx context.Context, log *log.Logger) (
 	// Reboot if firmware slot changed.
 	if checkFirmwareSlotComm.RebootRequired {
 		// Post firmware update reboot could take longer time, so give it 300 seconds timeout here.
-		rebootComm := commands.NewRebootWithTimeoutCommand(300*time.Second, ctx, s.service)
+		rebootComm := commands.NewRebootWithTimeoutCommand(500*time.Second, ctx, s.service)
 		if err := rebootComm.Execute(log); err != nil {
 			return nil, rebootComm.GetStatus(), fmt.Errorf("%s, %w", rebootComm.GetErrorMessage(), err)
 		}
