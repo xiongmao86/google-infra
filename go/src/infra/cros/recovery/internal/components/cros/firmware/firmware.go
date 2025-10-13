@@ -374,28 +374,15 @@ func extractECImage(ctx context.Context, req *InstallFirmwareImageRequest, tarba
 			return "", "", errors.Annotate(err, "extract ec files").Err()
 		}
 	}
-	// Extract subsidiary binaries for EC
-	// Find a monitor binary for NPCX_UUT chip type, if any.
-	var monitorFiles []string
-	for _, f := range candidatesFiles {
-		monitorFiles = append(monitorFiles, strings.Replace(f, "ec.bin", ecMonitorFileName, 1))
-	}
-	if req.UseCacheToExtractor {
-		_, err := extractFromCache(ctx, run, log, &extractFromCacheRequest{
-			sourceCachePath:        req.DownloadImagePath,
-			destDirPath:            destDir,
-			destFileName:           ecMonitorFileName,
-			candidates:             monitorFiles,
-			metricsFwDst:           "ec_monitor",
-			downloadReattemptCount: req.DownloadImageReattemptCount,
-			downloadReattemptWait:  req.DownloadImageReattemptWait,
-		})
-		if err != nil {
-			log.Debugf("Extract EC files: fail to extract %q file. Error: %s", ecMonitorFileName, err)
-		}
-	} else {
-		if _, _, err := extractFromTarball(ctx, tarballPath, destDir, monitorFiles, run, log); err != nil {
-			log.Debugf("Extract EC files: fail to extract %q file. Error: %s", ecMonitorFileName, err)
+	{
+		// Copy subsidiary binaries for EC
+		// Find a monitor binary for NPCX_UUT chip type, if any.
+		localMonitorPath := "/usr/share/ec-devutils/npcx_monitor.bin"
+		destMonitorPath := filepath.Join(destDir, ecMonitorFileName)
+		if _, err := run(ctx, time.Minute, "cp", localMonitorPath, destMonitorPath); err != nil {
+			log.Debugf("Extract EC files: fail to copy %q from %q to %q. Error: %s", ecMonitorFileName, localMonitorPath, destMonitorPath, err)
+		} else {
+			log.Infof("Extract EC files: successfully copied %q from %q to %q.", ecMonitorFileName, localMonitorPath, destMonitorPath)
 		}
 	}
 	return filepath.Join(destDir, imagePath), fwBoard, nil
