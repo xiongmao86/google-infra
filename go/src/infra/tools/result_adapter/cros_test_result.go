@@ -341,9 +341,16 @@ func genTestResultTags(ctx context.Context, testRun *artifactpb.TestRun, testInv
 		if schedulingMetadata != nil {
 			schedulingArgs := schedulingMetadata.GetSchedulingArgs()
 			requestedArgs := map[string]bool{
-				"analytics_name":    true,
-				"ctp-fwd-task-name": true,
-				"qs_account":        true,
+				"analytics_name":            true,
+				"ctp-fwd-task-name":         true,
+				"qs_account":                true,
+				"ap_ro":                     true,
+				"ap_rw":                     true,
+				"ec_ro":                     true,
+				"ec_rw":                     true,
+				"auto_qual_id":              true,
+				"auto_qual_test_plan":       true,
+				"auto_qual_test_runner_tag": true,
 			}
 			for k, v := range schedulingArgs {
 				if _, ok := requestedArgs[k]; ok {
