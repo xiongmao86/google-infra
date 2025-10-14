@@ -89,7 +89,7 @@ func TestSetPowerStateIP9850(t *testing.T) {
 			state:        PowerStateCycle,
 			outlet:       "3",
 			expectedPath: "/set.cmd?user=testuser+pass=testpassword++cmd=setpowercycle&p63=2",
-			response:     "<!--CGI-DATABEG--><p>p63 cycle ok</p><!--CGI-DATAEND-->",
+			response:     "<!--CGI-DATABEG--><p>p63 cycle ok,</p><!--CGI-DATAEND-->",
 			expectErr:    false,
 		},
 		{
@@ -115,7 +115,7 @@ func TestSetPowerStateIP9850(t *testing.T) {
 			state:          PowerStateCycle,
 			outlet:         "2",
 			expectedPath:   "/set.cmd?user=testuser+pass=testpassword++cmd=setpowercycle&p62=2",
-			response:       "<!--CGI-DATABEG--><p>p62 cycle failed</p><!--CGI-DATAEND-->",
+			response:       "<!--CGI-DATABEG--><p>p62 cycle failed,</p><!--CGI-DATAEND-->",
 			expectErr:      true,
 			expectedErrMsg: "expected 'cycle ok' for outlet. Got: p62 cycle failed",
 		},
@@ -242,7 +242,7 @@ func TestParseIP9850ResponseString(t *testing.T) {
 		},
 		{
 			name:           "Valid CYCLE response",
-			response:       "p63 cycle ok",
+			response:       "p63 cycle ok,",
 			expectedOutlet: "3",
 			expectedState:  PowerStateCycle,
 			expectErr:      false,
@@ -273,7 +273,7 @@ func TestParseIP9850ResponseString(t *testing.T) {
 		},
 		{
 			name:           "Cycle failed",
-			response:       "p63 cycle failed",
+			response:       "p63 cycle failed,",
 			expectedOutlet: "3",
 			expectedState:  PowerStateCycle,
 			expectErr:      true,
