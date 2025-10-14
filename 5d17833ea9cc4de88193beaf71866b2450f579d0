@@ -34,6 +34,24 @@
       "parentUuid": "74c3aeb2_f3813273",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea54510c_427e1aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-10-14T14:20:18Z",
+      "side": 1,
+      "message": "It might be the case that this file should not be in duttopoly, at the end this is used to generate mobly yaml config file, and that yaml config can have different test params passed into it. And also might not fully reflect DUT topology.And I think there will be no question if that file located somewhere else in something like \"config_generator/mobly_driver.go\"",
+      "parentUuid": "c9e4f311_577c2dfe",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
