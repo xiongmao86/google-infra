@@ -16,6 +16,24 @@
       "message": "In general test parameter should not be in DutTopology. DutTopology should be describing test bed configuration. i.e (peripherals, labstation, and maybe wifi secrets) It should be the same regardless test parameter.",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e4f311_577c2dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-10-14T13:49:03Z",
+      "side": 1,
+      "message": "Hi Bryan,\n\nMobly doesn\u0027t allow passing CLI args, and while I totally agree with you there are uses for debugging where passing arguments to a test seem valid to me.\n\nAs an example:\n\n- Collect a bug report on failure or for all tests including passing\n- Block for some delay and leave the DUT in a debugging state and leave the DUT available for some period for manual debugging on a failure.\n\nWe do not intend to use this feature for daily automated runs it is a tool for debugging, and ABTD is only for manually triggered runs anyways.  This is equivalent in CrOS world to [crosfleet test-args](go/crosfleet-cli#launching-tast-tests).\n\nDoes this change your review or do we need to discuss further?",
+      "parentUuid": "74c3aeb2_f3813273",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
