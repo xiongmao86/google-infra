@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da950a4a_f27b527b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1509145
+      },
+      "writtenOn": "2025-10-14T22:24:36Z",
+      "side": 1,
+      "message": "In test_artifact.go change the Update method to remove setWorkUnit and setTestResultId. Keep setInvocationId and add .LegacyTestResultId(-1).",
+      "range": {
+        "startLine": 638,
+        "startChar": 41,
+        "endLine": 638,
+        "endChar": 47
+      },
+      "revId": "6e811dec4d76c8a68dc146681153a2e58a19df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0152606e_fccb12b3",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1509145
+      },
+      "writtenOn": "2025-10-14T22:24:36Z",
+      "side": 1,
+      "message": "You still need to set Work unit id correctly here.",
+      "range": {
+        "startLine": 666,
+        "startChar": 11,
+        "endLine": 666,
+        "endChar": 21
+      },
+      "revId": "6e811dec4d76c8a68dc146681153a2e58a19df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
