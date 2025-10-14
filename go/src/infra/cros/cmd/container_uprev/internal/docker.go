@@ -126,13 +126,13 @@ func buildImage(ctx context.Context, dir, fullname string) (stdout string, stder
 // tagImage runs the `docker tag` command.
 func tagImage(ctx context.Context, localname, fullname string) (stdout string, stderr string, err error) {
 	args := []string{"tag", localname, fullname}
-	return execCommand(ctx, "Tag Image", "docker", args, "", "")
+	return execCommand(ctx, fmt.Sprintf("Tag Image as %s", fullname), "docker", args, "", "")
 }
 
 // pushImage runs the `docker push` command.
 func pushImage(ctx context.Context, fullname string) (stdout string, stderr string, err error) {
 	args := []string{"push", fullname}
-	return execCommand(ctx, "Push Image", "docker", args, "", "")
+	return execCommand(ctx, fmt.Sprintf("Push Image to %s", fullname), "docker", args, "", "")
 }
 
 // buildAndPush builds and pushes the docker image to the artifact
