@@ -52,6 +52,24 @@
       "parentUuid": "c9e4f311_577c2dfe",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3f7bc4_8f0b44ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-14T16:53:48Z",
+      "side": 1,
+      "message": "Agreed with Alexandr. There should be a test config package outside of duttopology to handle the test configs. It may also serve as the entrypoint for user-defined test params.",
+      "parentUuid": "ea54510c_427e1aa0",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
