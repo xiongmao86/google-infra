@@ -106,6 +106,24 @@
       "parentUuid": "c0f226e1_0959dc71",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ef78be_38c6ff4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-14T18:44:22Z",
+      "side": 1,
+      "message": "I\u0027m curious if anyone has used MH to see where these parameters appear in the Mobly config. Also, how are these parameters represented when tests are triggered from TF-\u003eMobly? If we introduce changes and heavily rely on parameters, and they can\u0027t be easily reproduced in ATE or require significant modification, this could become a blocker, as no one will want to modify a working test.",
+      "parentUuid": "73c8d371_26ddd80d",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
