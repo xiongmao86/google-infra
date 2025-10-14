@@ -88,6 +88,24 @@
       "parentUuid": "ba3f7bc4_8f0b44ca",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c8d371_26ddd80d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-10-14T17:24:30Z",
+      "side": 1,
+      "message": "I\u0027d prefer to have this resolved before Jason comes back since I assume any update here would require duttopology push IIUC. @astrousky@google.com I see you\u0027ve been working on mobly_config. is this something you can help with?",
+      "parentUuid": "c0f226e1_0959dc71",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
