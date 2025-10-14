@@ -49,6 +49,7 @@ var CpconPublishStart_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorP
 var CpconPublishUpload_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishUploadCmdType, ExecutorType: executors.CrosPublishExecutorType}
 var ProcessResults_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProcessResultsCmdType, ExecutorType: executors.NoExecutorType}
 var FetchCrashes_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.FetchCrashesCmdType, ExecutorType: executors.NoExecutorType}
+var FetchCoverageData_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.FetchCoverageDataCmdType, ExecutorType: executors.NoExecutorType}
 var UpdateDutState_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateDutStateCmdType, ExecutorType: executors.NoExecutorType}
 var TkoDirectUpload_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoDirectUploadCmdType, ExecutorType: executors.NoExecutorType}
 var SshStartTunnel_SshTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SshStartTunnelCmdType, ExecutorType: executors.SshTunnelExecutorType}
@@ -166,6 +167,9 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTe
 
 	// Fetch crashes before CTR is stopped
 	mainConfigs = append(mainConfigs, FetchCrashes_NoExecutor)
+
+	// Fetch GCOV coverage data (gcda files) before CTR is stopped
+	mainConfigs = append(mainConfigs, FetchCoverageData_NoExecutor)
 
 	// Add support for dynamic command/executor for post-process.
 	if !cftHwStepsConfig.GetSkipPostProcess() {
@@ -356,6 +360,9 @@ func GenerateLocalConfigs(ctx context.Context, sk *data.LocalTestStateKeeper) *c
 	// Fetch crashes before CTR is stopped
 	mainConfigs = append(mainConfigs, FetchCrashes_NoExecutor)
 
+	// Fetch GCOV coverage data (gcda files) before CTR is stopped
+	mainConfigs = append(mainConfigs, FetchCoverageData_NoExecutor)
+
 	mainConfigs = append(mainConfigs,
 		CtrStop_CtrExecutor,
 		SshStopTunnels_SshTunnelExecutor,
@@ -399,6 +406,8 @@ func generateTaskConfigs(inputV2 *api.CrosTestRunnerDynamicRequest, platform com
 				mainConfigs = append(mainConfigs,
 					VMProvisionRelease_CrosVMProvisionExecutor.WithRequired(true))
 			}
+			// Fetch GCOV coverage data (gcda files) before publishing
+			mainConfigs = append(mainConfigs, FetchCoverageData_NoExecutor)
 			mainConfigs = append(mainConfigs,
 				GenericPublish_GenericPublishExecutor.WithRequired(task.Required))
 		case *api.CrosTestRunnerDynamicRequest_Task_Generic:
