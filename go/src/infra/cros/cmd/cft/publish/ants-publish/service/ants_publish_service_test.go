@@ -178,35 +178,71 @@ func TestValidateAntsPublishRequest(t *testing.T) {
 }
 
 func TestArtifactMetadata(t *testing.T) {
+	const (
+		testResultID = "TID_123"
+		workUnitID   = "WUID_456"
+		noMatch      = "NO_MATCH"
+	)
+
 	testCases := []struct {
 		name      string
 		path      string
+		inputTID  string
+		inputWUID string
 		wantPath  string
 		wantTypes []string
+		wantTID   string
+		wantWUID  string
 	}{
 		{
-			name:      "log",
+			name:      "log_with_IDs",
 			path:      "cros-publish-1234/log.txt",
+			inputTID:  testResultID,
+			inputWUID: workUnitID,
 			wantPath:  "cros-publish-1234_log.txt",
 			wantTypes: []string{"text/plain"},
+			wantTID:   testResultID,
+			wantWUID:  workUnitID,
 		},
 		{
-			name:      "xml",
+			name:      "xml_with_IDs",
 			path:      "test/tf/result.xml",
+			inputTID:  testResultID,
+			inputWUID: workUnitID,
 			wantPath:  "test/tf/result.xml",
 			wantTypes: []string{"text/xml"},
+			wantTID:   testResultID,
+			wantWUID:  workUnitID,
 		},
 		{
-			name:      "perfetto-trace",
+			name:      "no_IDs_defaults_to_parent",
 			path:      "foo.perfetto-trace",
+			inputTID:  "",
+			inputWUID: "",
 			wantPath:  "foo.perfetto-trace",
 			wantTypes: []string{"application/octet-stream"},
+			wantTID:   "",
+			wantWUID:  "WU1",
 		},
 		{
-			name:      "zip",
+			name:      "no_match_fallback",
 			path:      "abc/foo.tar.gz",
+			inputTID:  noMatch,
+			inputWUID: workUnitID,
 			wantPath:  "abc/foo.tar.gz",
 			wantTypes: []string{"application/gzip"},
+			wantTID:   "", // NO_MATCH should result in empty/default TID
+			wantWUID:  workUnitID,
+		},
+		{
+			name:      "no_match_no_work_unit",
+			path:      "def/file.txt",
+			inputTID:  noMatch,
+			inputWUID: noMatch,
+			wantPath:  "def/file.txt",
+			wantTypes: []string{"text/plain"},
+			wantTID:   "",
+			wantWUID:  "WU1", // Should fall back to ParentWorkUnitId
 		},
 	}
 	aps := &AntsPublishService{
@@ -217,12 +253,20 @@ func TestArtifactMetadata(t *testing.T) {
 	}
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			got := aps.artifactMetadata(tc.path)
+			got := aps.artifactMetadata(tc.path, tc.inputTID, tc.inputWUID)
 			if got.Name != tc.wantPath {
 				t.Errorf("Unexpected name. want %s got %s", tc.wantPath, got.Name)
 			}
 			if !slices.Contains(tc.wantTypes, got.ContentType) {
 				t.Errorf("Unexpected content type. want %s got %s", tc.wantTypes, got.ContentType)
+			}
+
+			if got.TestResultId != tc.wantTID {
+				t.Errorf("Unexpected TestResultId. want %s got %s", tc.wantTID, got.TestResultId)
+			}
+
+			if got.WorkUnitId != tc.wantWUID {
+				t.Errorf("Unexpected WorkUnitId. want %s got %s", tc.wantWUID, got.WorkUnitId)
 			}
 		})
 	}
@@ -491,6 +535,8 @@ func TestResultEntries(t *testing.T) {
 			PrimaryExecutionInfo: executionInfo,
 			LuciInvocationId:     luciInvID,
 		},
+		testResultMap:     make(map[string]map[string][2]string),
+		moduleWorkUnitMap: make(map[string]string),
 	}
 	buildInfo := &atp.BuildDescriptor{Branch: "git-main_cl_dev"}
 	testCases := []struct {
@@ -968,6 +1014,139 @@ func TestShouldSkipResultUpload(t *testing.T) {
 			got := tc.aps.shouldSkipResultUpload()
 			if got != tc.want {
 				t.Errorf("shouldSkipResultUpload() = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
+func mockArtifactServiceData() *AntsPublishService {
+	testResultMap := map[string]map[string][2]string{
+		"ClassA": {
+			"Method1": {"TR1001", "WU2001"},
+			"Method2": {"TR1002", "WU2001"},
+		},
+		"ClassB": {
+			"Method3": {"TR1003", "WU2002"},
+		},
+		"SpecialClass": {
+			"SpecificMethod": {"TR1004", "WU2003"},
+		},
+	}
+
+	moduleWorkUnitMap := map[string]string{
+		"ClassA":       "WU3001",
+		"SpecialClass": "WU3003",
+	}
+
+	return &AntsPublishService{
+		testResultMap:     testResultMap,
+		moduleWorkUnitMap: moduleWorkUnitMap,
+	}
+}
+
+func TestGetArtifactTestIDs(t *testing.T) {
+	const testArtifactsDir = "/tmp/artifacts/"
+	aps := mockArtifactServiceData()
+	prefix := testArtifactsDir + "LocalTestBed/"
+
+	testCases := []struct {
+		name                string
+		artifactPath        string
+		initialCache        map[string][2]string
+		wantResultID        string
+		wantWorkUnitID      string
+		wantCacheEntryKey   string
+		wantCacheEntryValue [2]string
+	}{
+		{
+			name:                "NoTestBedPath",
+			artifactPath:        testArtifactsDir + "some_root_file.txt",
+			initialCache:        nil,
+			wantResultID:        "",
+			wantWorkUnitID:      "",
+			wantCacheEntryKey:   "",
+			wantCacheEntryValue: [2]string{},
+		},
+		{
+			name:                "DirectCacheHit",
+			artifactPath:        prefix + "ClassB/results/file.log",
+			initialCache:        map[string][2]string{"ClassB/results": {"TR9999", "WU9999"}},
+			wantResultID:        "TR9999",
+			wantWorkUnitID:      "WU9999",
+			wantCacheEntryKey:   "", // No change expected
+			wantCacheEntryValue: [2]string{},
+		},
+		{
+			name:                "SpecificMethodMatch_ClassA_Method1",
+			artifactPath:        prefix + "ClassA/Method1/artifact.txt",
+			initialCache:        make(map[string][2]string),
+			wantResultID:        "TR1001",
+			wantWorkUnitID:      "WU2001",
+			wantCacheEntryKey:   "ClassA/Method1",
+			wantCacheEntryValue: [2]string{"TR1001", "WU2001"},
+		},
+		{
+			name:                "SpecificMethodMatch_ComplexPath",
+			artifactPath:        prefix + "foo/SpecialClass-SpecificMethod-xyz/dump.log",
+			initialCache:        make(map[string][2]string),
+			wantResultID:        "TR1004",
+			wantWorkUnitID:      "WU2003",
+			wantCacheEntryKey:   "foo/SpecialClass-SpecificMethod-xyz",
+			wantCacheEntryValue: [2]string{"TR1004", "WU2003"},
+		},
+		{
+			name:                "ModuleFallback_FoundClassButNoMethodMatch",
+			artifactPath:        prefix + "ClassA/some_generic_artifact.zip",
+			initialCache:        make(map[string][2]string),
+			wantResultID:        "NO_MATCH",
+			wantWorkUnitID:      "WU3001",
+			wantCacheEntryKey:   "ClassA",
+			wantCacheEntryValue: [2]string{"NO_MATCH", "WU3001"},
+		},
+		{
+			name:                "NoMatch_NoClassOrMethodFound",
+			artifactPath:        prefix + "Unknown/Artifacts/log.txt",
+			initialCache:        make(map[string][2]string),
+			wantResultID:        "NO_MATCH",
+			wantWorkUnitID:      "NO_MATCH",
+			wantCacheEntryKey:   "Unknown/Artifacts",
+			wantCacheEntryValue: [2]string{"NO_MATCH", "NO_MATCH"},
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			cache := make(map[string][2]string)
+			for k, v := range tc.initialCache {
+				cache[k] = v
+			}
+			initialCacheSize := len(cache)
+
+			gotResultID, gotWorkUnitID := aps.getArtifactTestIDs(tc.artifactPath, cache)
+
+			if gotResultID != tc.wantResultID {
+				t.Errorf("ResultID mismatch. Got %s, want %s", gotResultID, tc.wantResultID)
+			}
+			if gotWorkUnitID != tc.wantWorkUnitID {
+				t.Errorf("WorkUnitID mismatch. Got %s, want %s", gotWorkUnitID, tc.wantWorkUnitID)
+			}
+
+			if tc.wantCacheEntryKey != "" {
+				if _, ok := tc.initialCache[tc.wantCacheEntryKey]; !ok {
+					if len(cache) != initialCacheSize+1 {
+						t.Fatalf("Cache size mismatch. Expected %d entries, got %d", initialCacheSize+1, len(cache))
+					}
+				}
+
+				gotIDs, ok := cache[tc.wantCacheEntryKey]
+				if !ok {
+					t.Errorf("Expected cache key %q was not set.", tc.wantCacheEntryKey)
+				}
+				if gotIDs != tc.wantCacheEntryValue {
+					t.Errorf("Cache value for key %q mismatch. Got %v, want %v", tc.wantCacheEntryKey, gotIDs, tc.wantCacheEntryValue)
+				}
+			} else if len(cache) != initialCacheSize {
+				t.Errorf("Cache size mismatch. Expected %d entries, got %d", initialCacheSize, len(cache))
 			}
 		})
 	}
