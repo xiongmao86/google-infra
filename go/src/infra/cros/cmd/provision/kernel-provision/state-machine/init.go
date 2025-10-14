@@ -21,8 +21,8 @@ import (
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
 )
 
-// KernelProvisionInitState represents the initialization task needed to ready a
-// dut for a kernel provision.
+// KernelProvisionInitState represents the initialization tasks needed to ready a
+// DUT for kernel provisioning.
 type KernelProvisionInitState struct {
 	service *service.KernelProvisionService
 }
@@ -38,6 +38,13 @@ func (s *KernelProvisionInitState) Execute(ctx context.Context, log *log.Logger)
 	if err := s.storeOriginalGBBFlags(ctx, log); err != nil {
 		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
 	}
+
+	kernelVersion, err := s.service.GetKernelVersion(ctx, log)
+	if err != nil {
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, fmt.Errorf("getting original kernel version: %w", err)
+	}
+	log.Printf("Kernel version before provisioning: %s", kernelVersion)
+
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
