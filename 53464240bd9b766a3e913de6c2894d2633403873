@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4168250_2ff94c34",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T12:31:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3ea584ab_cec7fee6",
+      "revId": "53464240bd9b766a3e913de6c2894d2633403873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9110020c_86819161",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Removed, sorry didn\u0027t see that 😄",
       "parentUuid": "9110020c_86819161",
+      "revId": "53464240bd9b766a3e913de6c2894d2633403873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6e375a_3820e19e",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T12:31:02Z",
+      "side": 1,
+      "message": "Looks like it\u0027s still there though?",
+      "parentUuid": "457a95fc_b3f61c91",
       "revId": "53464240bd9b766a3e913de6c2894d2633403873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
