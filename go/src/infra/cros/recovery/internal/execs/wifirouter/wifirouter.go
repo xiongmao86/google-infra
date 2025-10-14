@@ -17,8 +17,8 @@ import (
 	"go.chromium.org/infra/cros/recovery/tlw"
 )
 
-// activeHost finds active host related to the executed plan.
-func activeHost(info *execs.ExecInfo) (*tlw.WifiRouterHost, error) {
+// ActiveHost finds active router host related to the executed plan.
+func ActiveHost(info *execs.ExecInfo) (*tlw.WifiRouterHost, error) {
 	resource := info.GetActiveResource()
 	chromeos := info.GetChromeos()
 	if chromeos == nil {
@@ -36,7 +36,7 @@ func activeHostRouterController(ctx context.Context, info *execs.ExecInfo) (cont
 	if info.GetDut() == nil {
 		return nil, errors.Reason("dut is nil").Err()
 	}
-	wifiRouterHost, err := activeHost(info)
+	wifiRouterHost, err := ActiveHost(info)
 	if err != nil {
 		return nil, err
 	}
