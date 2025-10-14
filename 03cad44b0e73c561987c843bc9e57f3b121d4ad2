@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c572c12_5c5c875a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-14T19:42:14Z",
+      "side": 1,
+      "message": "I tested this both with a DUT of `ccd_gsc` and `pool:DUT_POOL_QUOTA` (action ran) and a DUT of `servo_micro,ccd_gsc` and `pool:faft-al-gsc` (action skipped).",
+      "revId": "03cad44b0e73c561987c843bc9e57f3b121d4ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb54e3a_4ca31290",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-14T19:42:14Z",
+      "side": 1,
+      "message": "If I\u0027m understanding this correctly, if the underlying conditions fail (eg. `Servo is c2d2 or micro`) then this condition is skipped.",
+      "revId": "03cad44b0e73c561987c843bc9e57f3b121d4ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266759dc_211617ea",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-14T19:42:14Z",
+      "side": 1,
+      "message": "Note that `faft-cr50` is checked as part of `Is not in cr50 pools`, but I put it here anyways for clarity.",
+      "revId": "03cad44b0e73c561987c843bc9e57f3b121d4ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
