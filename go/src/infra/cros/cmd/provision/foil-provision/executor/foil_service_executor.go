@@ -65,11 +65,12 @@ func crossOverProvisionState(dut *labapi.Dut, dutClient api.DutServiceClient, se
 	}
 	servoNexusClient := api.NewServodServiceClient(conn)
 	params := &cross_over.CrossOverParameters{
-		Dut:              dut,
-		TargetImagePath:  req.GetImagePath(),
-		ServoNexusClient: servoNexusClient,
-		PartnerMetadata:  req.GetPartnerMetadata(),
-		KernelPrebuilts:  req.GetKernelPrebuilts(),
+		Dut:               dut,
+		TargetImagePath:   req.GetImagePath(),
+		ServoNexusClient:  servoNexusClient,
+		PartnerMetadata:   req.GetPartnerMetadata(),
+		KernelPrebuilts:   req.GetKernelPrebuilts(),
+		ExecutionMetadata: req.GetExecutionMetadata(),
 	}
 	return cross_over.NewCrossOverInitState(params), nil
 }
