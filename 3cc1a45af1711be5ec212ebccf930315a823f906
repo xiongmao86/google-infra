@@ -39,6 +39,30 @@
       },
       "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9023534d_7f5c0ce0",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-14T18:48:49Z",
+      "side": 1,
+      "message": "btw: will it work when AL-\u003eCROS also?",
+      "parentUuid": "38f0ae83_974d895e",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
