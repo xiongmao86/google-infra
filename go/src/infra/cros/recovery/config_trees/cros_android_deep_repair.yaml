@@ -6561,6 +6561,20 @@ plans:
                     - invert_result:true
                   docs:
                     - Verify that the device is a Chromebook by checking for non-Chromebook boards
+            - name: Is not c2d2/servo micro in select pools
+              exec_name: sample_fail
+              docs:
+                - Some tests cannot run with CCD_TESTLAB_ISSUE on c2d2/servo micro devices.
+                - Exclude this state for faft-al-gsc and faft-cr50 pools.
+              conditions:
+                - name: Servo is in select faft pools (RUN_ONCE)
+                  exec_name: dut_is_in_pool_regex
+                  exec_args:
+                    - regex:(?i)^(faft-al-gsc|faft-cr50)
+                - name: Servo is c2d2 or micro (RUN_ONCE)
+                  exec_name: servo_type_regex_match
+                  exec_args:
+                    - regex:c2d2|servo_micro
           dependencies:
             - name: Set state:CCD_TESTLAB_ISSUE (ALWAYS_RUN)
               exec_name: servo_set_servo_state
