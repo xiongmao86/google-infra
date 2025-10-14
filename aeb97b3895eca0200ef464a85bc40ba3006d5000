@@ -34,6 +34,24 @@
       "parentUuid": "ea73600c_3a969f2f",
       "revId": "aeb97b3895eca0200ef464a85bc40ba3006d5000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73af9e52_e40d3a36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2025-10-14T18:27:49Z",
+      "side": 1,
+      "message": "To further clarify, the latest patch set contains these changes, but I\u0027m not sure how to test them. @zhihuixie@google.com I\u0027ve added you to a chatroom with more context, let me know if you have any additional questions.",
+      "parentUuid": "043a56ed_0cc0585a",
+      "revId": "aeb97b3895eca0200ef464a85bc40ba3006d5000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
