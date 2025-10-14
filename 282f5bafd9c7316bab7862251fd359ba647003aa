@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5809e00c_20cc72e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-14T22:34:16Z",
+      "side": 1,
+      "message": "I like how you use regex.",
+      "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1453a51_42244d37",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-14T22:34:16Z",
+      "side": 1,
+      "message": "that seems very complicated condition.\n\nhere is possible idea as i think the idea is:\n- only apply when has c2d2 or servo_micro\n- fail if that is not a special pool.\n\nso if that is not c2d2 or servo_micro then we need to pass, but if then fail if that is target pool to disable the run.\n```\n\"Do not run on special gsc pools with c2d2/servo_micro\": {\n\tConditions: []string{\n        \t\"Servo is c2d2 or micro\",\n\t},\n\tExecName: \"dut_is_in_pool_regex\",\n\tExecExtraArgs: []string{\n\t\t\"regex:(?i)^(faft-al-gsc|faft-cr50)\",\n\t},\n},\n```\n\nUpdated name as try to set action as condition name and tell where not to run.\n\nAlternative name: `Run with c2d2/servo_micro, except on special GSC pools.`",
+      "range": {
+        "startLine": 801,
+        "startChar": 2,
+        "endLine": 811,
+        "endChar": 4
+      },
+      "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
