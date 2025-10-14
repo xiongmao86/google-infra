@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803dbdf3_3e97a5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-10-14T16:14:23Z",
+      "side": 1,
+      "message": "Azizur, I am not familiar with how go/src/infra/cros/cmd/cros_test_runner/internal/configs/supported_test_execution_configs.go works. Please review this change. Thanks. \n\nRemoving myself from the reviewer list.",
+      "revId": "766f71325b1bfcd8f60ec19286388cd4a1459a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
