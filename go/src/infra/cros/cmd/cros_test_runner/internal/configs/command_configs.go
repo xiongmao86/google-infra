@@ -232,6 +232,9 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.FetchCrashesCmdType:
 		cmd = commands.NewFetchCrashesCmd()
 
+	case commands.FetchCoverageDataCmdType:
+		cmd = commands.NewFetchCoverageDataCmd()
+
 	case commands.UpdateDutStateCmdType:
 		cmd = commands.NewUpdateDutStateCmd()
 
