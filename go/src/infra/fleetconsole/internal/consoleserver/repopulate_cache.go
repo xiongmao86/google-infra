@@ -14,7 +14,6 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -76,21 +75,10 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 
 // publishMetrics publishes metrics for this job.
 func publishMetrics(ctx context.Context, project string) {
-	m := distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
-	m.Add(float64(upsertedDevicesN))
-	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "upserted")
-
-	m = distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
-	m.Add(float64(deletedDevicesN))
-	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "deleted")
-
-	m = distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
-	m.Add(float64(deviceManagerDevicesN))
-	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "device_manager_devices_processed")
-
-	m = distribution.New(metrics.UpdateCacheDevicesPerAction.Bucketer())
-	m.Add(float64(ufsDevicesN))
-	metrics.UpdateCacheDevicesPerAction.Set(ctx, m, project, "ufs_devices_processed")
+	metrics.RepopulateCacheDeviceCount.Set(ctx, upsertedDevicesN, project, "upserted")
+	metrics.RepopulateCacheDeviceCount.Set(ctx, deletedDevicesN, project, "deleted")
+	metrics.RepopulateCacheDeviceCount.Set(ctx, deviceManagerDevicesN, project, "device_manager_devices")
+	metrics.RepopulateCacheDeviceCount.Set(ctx, ufsDevicesN, project, "ufs_devices")
 }
 
 func getDeviceManagerStates(ctx context.Context, client *devicemanagerclient.Client) (map[string]api.DeviceState, error) {
