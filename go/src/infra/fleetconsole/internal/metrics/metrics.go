@@ -6,18 +6,15 @@
 package metrics
 
 import (
-	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
-	"go.chromium.org/luci/common/tsmon/types"
 )
 
 var (
-	UpdateCacheDevicesPerAction = metric.NewNonCumulativeDistribution(
-		"fleet_console/cache_update/devices_per_action",
+	RepopulateCacheDeviceCount = metric.NewInt(
+		"fleet_console/repopulate_cache/device/count",
 		"Counts of devices affected by cache update actions",
-		&types.MetricMetadata{Units: "devices per action"},
-		distribution.FixedWidthBucketer(10, 10000),
+		nil,
 		field.String("project"),
 		field.String("action"),
 	)
