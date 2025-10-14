@@ -81,8 +81,9 @@ func buildMoblyCommand(ctx context.Context, logger *log.Logger, test *api.TestCa
 	return cmd, nil
 }
 
-// runMoblyTest executes a Mobly test.
-func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMetadata,
+// runMoblyTestImpl executes a Mobly test.
+// This is the internal implementation, wrapped by a function variable for testing.
+func runMoblyTestImpl(ctx context.Context, logger *log.Logger, test *api.TestCaseMetadata,
 	serials []string, metadata []*api.Arg, devices []*labapi.Dut, lsnexues map[string]string) error {
 	config := duttopology.NewMoblyConfig(logger, serials, metadata, devices, lsnexues)
 	if err := config.Write(logger, duttopology.MoblyConfigFullPath); err != nil {
@@ -97,6 +98,9 @@ func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMet
 	logger.Printf("Running Mobly: %s", cmd.String())
 	return launchAndReadMobly(cmd, logger)
 }
+
+// runMoblyTest is a function variable that can be swapped out for testing.
+var runMoblyTest = runMoblyTestImpl
 
 // groupTestResultsByParentTest groups test results by parent test.
 func (md *MoblyDriver) groupTestResultsByParentTest(givenTestCaseResults []*api.CrosTestResponse_GivenTestResult) {
@@ -171,18 +175,31 @@ func (md *MoblyDriver) RunTests(ctx context.Context, resultsDir string, req *api
 	defer close(exit)
 	c.KeepAdbAlive(md.logger, serials, exit)
 
+	var testErrors []error
 	for _, test := range tests {
 		resDir := filepath.Join("/tmp", "test", "results", "mobly", test.GetTestCase().GetName())
 		os.Setenv("MOBLY_LOGPATH", resDir)
 
+		testName := test.GetTestCase().GetName()
 		if err := runMoblyTest(ctx, md.logger, test, serials, metadata,
 			device.Devices(req), device.LSNexus(req)); err != nil {
-			return nil, fmt.Errorf("running Mobly test: %w", err)
+			testErrors = append(testErrors, fmt.Errorf("failed to run mobly test %q: %w", testName, err))
+			continue
 		}
 
-		if err := md.processMoblyResults(resDir, test.GetTestCase().GetName(), resp, test.GetTestCaseInfo().GetExtraInfo()); err != nil {
-			return nil, fmt.Errorf("processing Mobly Results: %w", err)
+		if err := md.processMoblyResults(resDir, testName, resp, test.GetTestCaseInfo().GetExtraInfo()); err != nil {
+			testErrors = append(testErrors, fmt.Errorf("failed to process mobly results for test %q: %w", testName, err))
 		}
+	}
+
+	if len(testErrors) > 0 {
+		md.logger.Println("Encountered errors during Mobly test execution:")
+		errorMessages := make([]string, len(testErrors))
+		for i, err := range testErrors {
+			md.logger.Printf("- %v", err)
+			errorMessages[i] = err.Error()
+		}
+		return resp, fmt.Errorf("multiple errors occurred during Mobly test execution: %s", strings.Join(errorMessages, "; "))
 	}
 
 	resp.GivenTestResults = make([]*api.CrosTestResponse_GivenTestResult, 0, len(md.mergedResults))
@@ -228,5 +245,9 @@ func launchAndReadMobly(cmd *exec.Cmd, logger *log.Logger) error {
 		common.TestScanner(stdout, logger, "Mobly")
 	}()
 	wg.Wait()
+
+	if err := cmd.Wait(); err != nil {
+		return fmt.Errorf("waiting for Mobly command: %w", err)
+	}
 	return nil
 }
