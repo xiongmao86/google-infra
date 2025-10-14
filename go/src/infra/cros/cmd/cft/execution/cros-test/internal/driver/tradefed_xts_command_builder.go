@@ -119,10 +119,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 			"--metricsreporter:metrics-folder", logPath, "--max-run-time", maxRuntime,
 		)
 
-		if strings.HasPrefix(plan, "alpe/platform/") || strings.HasPrefix(plan, "avs/") {
-			cmd = append(cmd, "--enable-partial-download-default-rollout=false")
-			logger.Printf("Disabling partial download rollout for PnP plan '%s'.", plan)
-		} else if testType != "csuite" {
+		if testType != "csuite" {
 			cmd = append(cmd, "--cts-use-partial-download")
 		}
 
