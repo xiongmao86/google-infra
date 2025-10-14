@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68131d6e_db387ebb",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T10:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5592e57c_79dfac33",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b38f5b_b7ae0ba9",
@@ -61,6 +85,24 @@
       "writtenOn": "2025-10-13T14:54:35Z",
       "side": 1,
       "message": "If we are logging prod version, we should also log the staging version, or maybe just add a clickable link to the diff – it will display both versions and it will be convenient for checking the actual changes from the build page.",
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ec4432_560f12ed",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T10:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64b38f5b_b7ae0ba9",
       "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +221,30 @@
       "side": 1,
       "message": "Ack. Another way to ensure the order may be just using `sorted` for the `cc_list`:\n\n```\ncc_list \u003d DEFAULT_CC_LIST + sorted(authors)\n```\n\nMight be more straightforward and wouldn\u0027t require a comment.\n\nLeaving this up to you, feel free to just resolve this comment.",
       "parentUuid": "9421bdfe_1ec3af63",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07248e1_b6857b2a",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T10:41:57Z",
+      "side": 1,
+      "message": "Yeah, I did that way cos at some point it needs to be set/dict to filter out duplicates of the authors. So I\u0027m leaving it that way.",
+      "parentUuid": "075a010e_d524c294",
       "range": {
         "startLine": 94,
         "startChar": 14,
