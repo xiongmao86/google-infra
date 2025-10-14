@@ -105,6 +105,24 @@
       "parentUuid": "457a95fc_b3f61c91",
       "revId": "53464240bd9b766a3e913de6c2894d2633403873",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d3b8e7_9db36254",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T12:36:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "de6e375a_3820e19e",
+      "revId": "53464240bd9b766a3e913de6c2894d2633403873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
