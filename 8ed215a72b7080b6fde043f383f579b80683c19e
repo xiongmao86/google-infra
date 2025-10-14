@@ -22,6 +22,30 @@
       },
       "revId": "8ed215a72b7080b6fde043f383f579b80683c19e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4797995_47e1ea0a",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/dolos.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-14T01:10:25Z",
+      "side": 1,
+      "message": "Yes, getDolosStatus works with either the uartname inside the DolosId or the servoSerial inside the StationId",
+      "parentUuid": "99335db1_cc209827",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 4
+      },
+      "revId": "8ed215a72b7080b6fde043f383f579b80683c19e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
