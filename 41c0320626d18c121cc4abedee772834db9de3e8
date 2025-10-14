@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "521c307d_66b45628",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T08:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a08116d_ed4247a6",
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1006d145_d4887b7f",
         "filename": "recipes/recipes/chromiumdash_promoter.py",
         "patchSetId": 6
@@ -71,6 +89,30 @@
       "writtenOn": "2025-10-13T14:54:35Z",
       "side": 1,
       "message": "Why are we using dict and not set here?",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9421bdfe_1ec3af63",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T08:38:31Z",
+      "side": 1,
+      "message": "Insertion order is needed by tests, added a comment about that.",
+      "parentUuid": "1006d145_d4887b7f",
       "range": {
         "startLine": 94,
         "startChar": 14,

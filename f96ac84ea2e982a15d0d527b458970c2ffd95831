@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "006970cc_09eed175",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T08:38:31Z",
+      "side": 1,
+      "message": "My bad, forgot to do that...",
+      "parentUuid": "b2e468c5_9d552083",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13b039f3_5765987e",
         "filename": "recipes/recipes/chromiumdash_promoter.py",
         "patchSetId": 3
@@ -522,6 +546,48 @@
       "side": 1,
       "message": "I guess we\u0027ll need extra logic to understand who is oncall on a particular day. I think it\u0027s okay to leave it as it is for now, but can you please add a TODO for adding this later?",
       "parentUuid": "4a7898fa_5ed1d91a",
+      "range": {
+        "startLine": 92,
+        "startChar": 39,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1bf94f_d45e2ad2",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T08:38:31Z",
+      "side": 1,
+      "message": "yeah, so maybe let\u0027s leave it that way 😄",
+      "parentUuid": "408fdad3_54d2fd6e",
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa00ad37_cfb0789c",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4258823
+      },
+      "writtenOn": "2025-10-14T08:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9459ee6e_0449e8d6",
       "range": {
         "startLine": 92,
         "startChar": 39,
