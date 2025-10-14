@@ -770,6 +770,7 @@ func servoPlanActions() map[string]*Action {
 				"Run only on ChromeOS hardware",
 				"Is not in cr50 pools",
 				"Expected CCD factory settings",
+				"Is not c2d2/servo micro in select pools",
 			},
 			Dependencies: []string{
 				"Set state:CCD_TESTLAB_ISSUE",
@@ -796,6 +797,31 @@ func servoPlanActions() map[string]*Action {
 			},
 			RunControl:    RunControl_RUN_ONCE,
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Is not c2d2/servo micro in select pools": {
+			Docs: []string{
+				"Some tests cannot run with CCD_TESTLAB_ISSUE on c2d2/servo micro devices.",
+				"Exclude this state for faft-al-gsc and faft-cr50 pools.",
+			},
+			Conditions: []string{
+				"Servo is in select faft pools",
+				"Servo is c2d2 or micro",
+			},
+			ExecName: "sample_fail",
+		},
+		"Servo is in select faft pools": {
+			ExecName: "dut_is_in_pool_regex",
+			ExecExtraArgs: []string{
+				"regex:(?i)^(faft-al-gsc|faft-cr50)",
+			},
+			RunControl: RunControl_RUN_ONCE,
+		},
+		"Servo is c2d2 or micro": {
+			ExecName: "servo_type_regex_match",
+			ExecExtraArgs: []string{
+				"regex:c2d2|servo_micro",
+			},
+			RunControl: RunControl_RUN_ONCE,
 		},
 		"Open gsc testlab": {
 			Docs: []string{
