@@ -174,9 +174,10 @@ func parseIP9850ResponseBody(body io.ReadCloser) (string, error) {
 // parseIP9850ResponseString verifies the new power state matches the expected state
 // For setting on/off, the string should look like 'p6x=1' or 'p6x=0',
 // where 'x' is the outlet, '=1' indicates 'on', and '=0' indicates 'off'
-// For power cycling, the string should look like "p6x cycle ok" for outlet 'x'
+// For power cycling, the string should look like "p6x cycle ok," for outlet 'x'
 func parseIP9850ResponseString(s, expectedOutlet string, expectedState PowerState) error {
-	outlets := strings.Split(strings.TrimSpace(s), ",")
+	s = strings.TrimSuffix(strings.TrimSpace(s), ",")
+	outlets := strings.Split(s, ",")
 	if len(outlets) != 1 {
 		return errors.Fmt("expected exactly one outlet response. Got %d: %v", len(outlets), outlets)
 	}
@@ -206,7 +207,7 @@ func parseIP9850ResponseString(s, expectedOutlet string, expectedState PowerStat
 		}
 		return nil
 	default:
-		return errors.Fmt("expectedState %s is unknown! This should not happen!!, expectedState", expectedState)
+		return errors.Fmt("expectedState %s is unknown! This should not happen!!", expectedState)
 	}
 }
 
