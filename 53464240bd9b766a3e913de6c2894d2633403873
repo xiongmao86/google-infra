@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7542f76_845adf07",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Not sure we need this line.",
+      "revId": "53464240bd9b766a3e913de6c2894d2633403873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9110020c_86819161",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Let\u0027s remove this line.",
+      "revId": "53464240bd9b766a3e913de6c2894d2633403873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

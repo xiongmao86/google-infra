@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a615c1e1_101dd2f6",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Looks fine now.",
+      "parentUuid": "5592e57c_79dfac33",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b38f5b_b7ae0ba9",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7aca31_90fdfc46",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "521c307d_66b45628",
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1006d145_d4887b7f",
@@ -113,6 +155,30 @@
       "side": 1,
       "message": "Insertion order is needed by tests, added a comment about that.",
       "parentUuid": "1006d145_d4887b7f",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "41c0320626d18c121cc4abedee772834db9de3e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075a010e_d524c294",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Ack. Another way to ensure the order may be just using `sorted` for the `cc_list`:\n\n```\ncc_list \u003d DEFAULT_CC_LIST + sorted(authors)\n```\n\nMight be more straightforward and wouldn\u0027t require a comment.\n\nLeaving this up to you, feel free to just resolve this comment.",
+      "parentUuid": "9421bdfe_1ec3af63",
       "range": {
         "startLine": 94,
         "startChar": 14,

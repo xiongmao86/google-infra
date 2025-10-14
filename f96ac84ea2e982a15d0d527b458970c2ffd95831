@@ -237,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc0c897_4172b151",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "006970cc_09eed175",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b039f3_5765987e",
@@ -594,6 +618,24 @@
         "endLine": 92,
         "endChar": 40
       },
+      "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7194db7_546990ef",
+        "filename": "recipes/recipes/chromiumdash_promoter.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3578280
+      },
+      "writtenOn": "2025-10-14T10:23:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ba1bf94f_d45e2ad2",
       "revId": "f96ac84ea2e982a15d0d527b458970c2ffd95831",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
