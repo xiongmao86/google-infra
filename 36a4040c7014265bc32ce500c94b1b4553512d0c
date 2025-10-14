@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3b3558_1060f876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545672
+      },
+      "writtenOn": "2025-10-14T20:30:47Z",
+      "side": 1,
+      "message": "Added auto_qual_id in the latest patch set following discussion in go/auto-qual-rate-limiting",
+      "revId": "36a4040c7014265bc32ce500c94b1b4553512d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
