@@ -211,7 +211,7 @@ func (b *BuildServiceImpl) FindMostStableBuild(ctx context.Context, board string
 
 	milestone, err := parser.ExtractMilestoneFrom(resp.GetMilestone())
 	if err != nil {
-		return "", fmt.Errorf("milestone pattern doesn't match %v\n", resp.GetMilestone())
+		return "", fmt.Errorf("milestone pattern doesn't match %v", resp.GetMilestone())
 	}
 
 	return buildToOS(milestone, resp.GetBuildVersion()), nil
@@ -272,12 +272,7 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 
 	// We don't want to list all milestones and use the build version to filter the correct one.
 	// We can use `CheckBuildStageStatus` to get the correct milestone.
-	req := &moblabapipb.CheckBuildStageStatusRequest{
-		Name:   ParseBuildArtifactPath(board, model, fwBuildVersion, site.GetGCSImageBucket()),
-		Filter: "type=firmware",
-	}
-
-	res, err := b.client.CheckBuildStageStatus(ctx, req)
+	fwPath, err := b.FindFWPath(ctx, board, model, fwBuildVersion)
 	if err != nil {
 		return nil, err
 	}
@@ -305,7 +300,7 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 		OsImagePath: osImagePath,
 		FwVersion:   fw,
 		// The source path includes the correct milestone and build
-		FwImage:    res.SourceBuildArtifact.Path,
+		FwImage:    fwPath,
 		DeviceType: osType,
 	}, nil
 
