@@ -87,6 +87,30 @@
       },
       "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d179a314_d30fbd8d",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-14T20:53:08Z",
+      "side": 1,
+      "message": "I still believe line 78 is Android-specific and might not work correctly for ChromeOS.\n\nI\u0027ve examined the code in the cros-over folder and found conditions similar to this, which could be a better fit:\n\n```\nif strings.Contains(s.params.TargetImagePath.GetPath(), \"android-build\") {\n```\n\nEven though it\u0027s a private method, creating a test case would be beneficial in this situation.",
+      "parentUuid": "3d485ae5_9adf531e",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
