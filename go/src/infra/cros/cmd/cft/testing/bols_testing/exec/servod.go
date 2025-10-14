@@ -47,9 +47,6 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyUpdateServoFirmware(ctx, logger, a, cl); err != nil {
 		return err
 	}
-	// if err := verifyFindDolosUART(ctx, logger, a, cl); err != nil {
-	// 	return err
-	// }
 	return nil
 }
 
@@ -282,20 +279,3 @@ func verifyGetServodArray(ctx context.Context, logger *log.Logger, a *args, cl b
 	logger.Println("verifyGetServodArray: verification was successful")
 	return nil
 }
-
-// func verifyFindDolosUART(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) error {
-// 	logger.Println("Verifying FindDolosUART...")
-// 	req := &bols.FindDolosUARTRequest{
-// 		DolosCableSerial: a.dolosSerial,
-// 	}
-// 	resp, err := cl.FindDolosUART(ctx, req)
-// 	if err != nil {
-// 		return fmt.Errorf("failed to call FindDolosUART: %w", err)
-// 	}
-// 	if resp.GetDolosUartName() == "" {
-// 		return fmt.Errorf("got empty uart path from FindDolosUART")
-// 	}
-// 	logger.Printf("Found Dolos UART: %s", resp.GetDolosUartName())
-// 	logger.Println("Verified FindDolosUART Successfully")
-// 	return nil
-// }
