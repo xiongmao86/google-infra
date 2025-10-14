@@ -280,6 +280,7 @@ func createBluetoothPeerHosts(peripherals *ufslab.Peripherals) []*tlw.BluetoothP
 			rpmOutlet = &tlw.RPMOutlet{
 				Hostname: rpm.GetPowerunitName(),
 				Outlet:   rpm.GetPowerunitOutlet(),
+				Type:     convertRPMType(rpm.GetPowerunitType()),
 			}
 		}
 		bluetoothPeerHosts = append(bluetoothPeerHosts, &tlw.BluetoothPeer{
@@ -412,6 +413,7 @@ func createChameleon(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.Chameleon 
 		cham.RPMOutlet = &tlw.RPMOutlet{
 			Hostname: rpm.GetPowerunitName(),
 			Outlet:   rpm.GetPowerunitOutlet(),
+			Type:     convertRPMType(rpm.GetPowerunitType()),
 		}
 	}
 	return cham
@@ -457,6 +459,7 @@ func createWifiRouterHosts(wifi *ufslab.Wifi) []*tlw.WifiRouterHost {
 		if rpm := ufsRouter.GetRpm(); rpm != nil && rpm.GetPowerunitName() != "" && rpm.GetPowerunitOutlet() != "" {
 			tlwRpm.Hostname = rpm.GetPowerunitName()
 			tlwRpm.Outlet = rpm.GetPowerunitOutlet()
+			tlwRpm.Type = convertRPMType(rpm.GetPowerunitType())
 		}
 		routers = append(routers, &tlw.WifiRouterHost{
 			Name:       ufsRouter.GetHostname(),
@@ -507,6 +510,7 @@ func createPasit(ds *ufslab.DutState, pasit *ufslab.Pasit) *tlw.Pasit {
 			newDevice.Rpm = &tlw.RPMOutlet{
 				Hostname: rpm.GetPowerunitName(),
 				Outlet:   rpm.GetPowerunitOutlet(),
+				Type:     convertRPMType(rpm.GetPowerunitType()),
 			}
 		}
 		res.Devices = append(res.Devices, newDevice)
@@ -592,6 +596,7 @@ func createDUTDolos(p *ufslab.Peripherals, ds *ufslab.DutState) *tlw.Dolos {
 		dolosData.RpmOutlet = &tlw.RPMOutlet{
 			Hostname: rpm.GetPowerunitName(),
 			Outlet:   rpm.GetPowerunitOutlet(),
+			Type:     convertRPMType(rpm.GetPowerunitType()),
 		}
 	}
 
