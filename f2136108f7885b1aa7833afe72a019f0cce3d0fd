@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b53c450_4968c64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-14T03:33:04Z",
+      "side": 1,
+      "message": "TODO: test with mallet\nConfig changes can be tested with `mallet` before merging.",
+      "revId": "f2136108f7885b1aa7833afe72a019f0cce3d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
