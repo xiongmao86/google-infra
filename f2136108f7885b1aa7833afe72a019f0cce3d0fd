@@ -51,6 +51,24 @@
       "parentUuid": "f74c14ff_3af80c15",
       "revId": "f2136108f7885b1aa7833afe72a019f0cce3d0fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f5d1a1_67f7c0ef",
+        "filename": "go/src/infra/cros/recovery/config/config_wifirouter.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-14T14:24:15Z",
+      "side": 1,
+      "message": "Works for me. Done.",
+      "parentUuid": "653f5c02_f18b2fe1",
+      "revId": "f2136108f7885b1aa7833afe72a019f0cce3d0fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
