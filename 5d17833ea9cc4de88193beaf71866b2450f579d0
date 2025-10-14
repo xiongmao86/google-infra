@@ -70,6 +70,24 @@
       "parentUuid": "ea54510c_427e1aa0",
       "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f226e1_0959dc71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525322
+      },
+      "writtenOn": "2025-10-14T16:58:30Z",
+      "side": 1,
+      "message": "Okay, is that a blocker for this CL then or are you okay if I put a TODO with a bug for Jason Stanko to deal with when he gets back?\n\nThis is not my codebase and I don\u0027t have the bandwidth to support that refactor.",
+      "parentUuid": "ba3f7bc4_8f0b44ca",
+      "revId": "5d17833ea9cc4de88193beaf71866b2450f579d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
