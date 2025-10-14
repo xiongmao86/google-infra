@@ -113,17 +113,17 @@ func executeContainerUprev(ctx context.Context, dockerKeyFile, cipdLabel, imageT
 	var err error
 	configs := internal.GetConfigs()
 
-	configsByRepoHostname := map[string][]*internal.UprevConfig{}
+	configsByRegistry := map[string][]*internal.UprevConfig{}
 	for _, config := range configs {
 		if len(targetConfigs) > 0 && !slices.Contains(targetConfigs, config.Name) {
 			logging.Infof(ctx, "Skipping build of %q", config.Name)
 			continue
 		}
 		for _, repo := range config.Repositories {
-			if _, ok := configsByRepoHostname[repo.Hostname]; !ok {
-				configsByRepoHostname[repo.Hostname] = []*internal.UprevConfig{}
+			if _, ok := configsByRegistry[repo.Hostname]; !ok {
+				configsByRegistry[repo.Hostname] = []*internal.UprevConfig{}
 			}
-			configsByRepoHostname[repo.Hostname] = append(configsByRepoHostname[repo.Hostname], &internal.UprevConfig{
+			configsByRegistry[repo.Hostname] = append(configsByRegistry[repo.Hostname], &internal.UprevConfig{
 				Name:           config.Name,
 				FirestoreName:  config.FirestoreName,
 				Repositories:   []*internal.Repository{repo},
@@ -141,8 +141,8 @@ func executeContainerUprev(ctx context.Context, dockerKeyFile, cipdLabel, imageT
 	imageCache := &sync.Map{}
 	containerInfosByFirestore := &sync.Map{}
 	wg := &sync.WaitGroup{}
-	for repoHostname, repoConfigs := range configsByRepoHostname {
-		uprevContainers(ctx, wg, containerInfosByFirestore, repoConfigs, imageCache, repoHostname, dockerKeyFile, cipdLabel, imageTag)
+	for registryHostname, registryConfigs := range configsByRegistry {
+		uprevContainers(ctx, wg, containerInfosByFirestore, registryConfigs, imageCache, registryHostname, dockerKeyFile, cipdLabel, imageTag)
 	}
 
 	containerInfosByFirestore.Range(func(key, val any) bool {
@@ -160,16 +160,16 @@ func executeContainerUprev(ctx context.Context, dockerKeyFile, cipdLabel, imageT
 	return err
 }
 
-func uprevContainers(ctx context.Context, wg *sync.WaitGroup, containerInfosByFirestore *sync.Map, repoConfigs []*internal.UprevConfig, imageCache *sync.Map, repoHostname, dockerKeyFile, cipdLabel, imageTag string) {
+func uprevContainers(ctx context.Context, wg *sync.WaitGroup, containerInfosByFirestore *sync.Map, registryConfigs []*internal.UprevConfig, imageCache *sync.Map, registryHostname, dockerKeyFile, cipdLabel, imageTag string) {
 	var err error
-	step, ctx := build.StartStep(ctx, fmt.Sprintf("Repository: %s", repoHostname))
+	step, ctx := build.StartStep(ctx, fmt.Sprintf("Registry: %s", registryHostname))
 	defer step.End(err)
-	if err = internal.GcloudAuth(ctx, repoHostname, dockerKeyFile); err != nil {
+	if err = internal.GcloudAuth(ctx, registryHostname, dockerKeyFile); err != nil {
 		err = errors.Fmt("failed to Gcloud auth: %w", err)
 		return
 	}
 
-	for _, config := range repoConfigs {
+	for _, config := range registryConfigs {
 		wg.Add(1)
 		logging.Infof(ctx, "Running build for %q", config.Name)
 		go uprevContainer(ctx, wg, containerInfosByFirestore, config, imageCache, cipdLabel, imageTag)
