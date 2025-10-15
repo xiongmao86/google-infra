@@ -30,6 +30,7 @@
   * [buildinfra](#recipes-buildinfra) &mdash; Recipe to run ci/try for build repo.
   * [buildinfra_packager](#recipes-buildinfra_packager) &mdash; Recipe to perform packaging for build repo.
   * [chromium_bootstrap/test](#recipes-chromium_bootstrap_test) &mdash; This recipe verifies importing of chromium bootstrap protos.
+  * [chromiumdash_promoter](#recipes-chromiumdash_promoter)
   * [cloudbuildhelper:examples/discover](#recipes-cloudbuildhelper_examples_discover)
   * [cloudbuildhelper:examples/full](#recipes-cloudbuildhelper_examples_full)
   * [cloudbuildhelper:examples/roll](#recipes-cloudbuildhelper_examples_roll)
@@ -1676,6 +1677,12 @@ The protos are exported via a symlink in
 //recipe/recipe_proto/infra/chromium.
 
 &mdash; **def [RunSteps](/recipes/recipes/chromium_bootstrap/test.py#15)(api):**
+### *recipes* / [chromiumdash\_promoter](/recipes/recipes/chromiumdash_promoter.py)
+
+[DEPS](/recipes/recipes/chromiumdash_promoter.py#10): [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+
+
+&mdash; **def [RunSteps](/recipes/recipes/chromiumdash_promoter.py#25)(api):**
 ### *recipes* / [cloudbuildhelper:examples/discover](/recipes/recipe_modules/cloudbuildhelper/examples/discover.py)
 
 [DEPS](/recipes/recipe_modules/cloudbuildhelper/examples/discover.py#6): [cloudbuildhelper](#recipe_modules-cloudbuildhelper), [recipe\_engine/path][recipe_engine/recipe_modules/path]
