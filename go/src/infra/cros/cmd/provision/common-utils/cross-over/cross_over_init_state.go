@@ -37,6 +37,7 @@ type CrossOverParameters struct {
 	PrevError          string
 	PartnerMetadata    *api.PartnerMetadata
 	KernelPrebuilts    *api.KernelPrebuilts
+	ExecutionMetaData  *api.ExecutionMetaData
 }
 
 // CrossOverInitState starts the servod process.

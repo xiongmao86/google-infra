@@ -177,9 +177,11 @@ func (s FullOSImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.
 		if strings.HasSuffix(launchTarget, userImg) {
 			userImgType := "user"
 
-			// TODO: Update the logic check here against metadata passed in to check if signed user image type.
-			if false {
-				userImgType = "signed-user"
+			for _, arg := range s.params.ExecutionMetaData.GetArgs() {
+				if arg.GetFlag() == "useSignedImage" && arg.GetValue() == "true" {
+					userImgType = "signed-user"
+					break
+				}
 			}
 
 			// User images require the debug vendor boot to be flashed in the
