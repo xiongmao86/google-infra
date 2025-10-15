@@ -48,7 +48,7 @@ func EnsureNoNilValuesInDb(ctx context.Context) error {
 	}
 
 	deviceDAO := chromeosdevicedb.FromUfsDevice(d, "THIS IS A TEST")
-	saveDevices(ctx, db, []*chromeosdevicedb.DeviceDAO{deviceDAO})
+	saveDevices(ctx, db, []*chromeosdevicedb.DeviceDAO{deviceDAO}, "Test")
 
 	_, err = chromeosdevicedb.GetLabels(ctx, db, nil)
 	if err != nil {

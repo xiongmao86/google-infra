@@ -33,14 +33,6 @@ const parametersPerDevice = 8
 
 var ufsNamespaces = []string{"os", "os-partner"}
 
-// Metrics
-var (
-	upsertedDevicesN      int64 = 0
-	deletedDevicesN       int64 = 0
-	deviceManagerDevicesN int64 = 0
-	ufsDevicesN           int64 = 0
-)
-
 // RepopulateCache repopulates the AlloyDB cache.
 func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *fleetconsolerpc.RepopulateCacheRequest) (_ *fleetconsolerpc.RepopulateCacheResponse, err error) {
 	deviceManagerClient, err := frontend.deviceManagerClient(ctx, frontend.IsProdEnvironment())
@@ -55,39 +47,31 @@ func (frontend *FleetConsoleFrontend) RepopulateCache(ctx context.Context, req *
 		return nil, err
 	}
 
-	devices, err := getAllDevices(ctx, deviceManagerClient, ufsClient)
+	devices, err := getAllDevices(ctx, deviceManagerClient, ufsClient, frontend.cloudProject)
 	if err != nil {
 		return nil, err
 	}
 	logging.Infof(ctx, "Got %d devices", len(devices))
 
-	saveDevices(ctx, sqldb.MustGetDB(ctx), devices)
+	saveDevices(ctx, sqldb.MustGetDB(ctx), devices, frontend.cloudProject)
 
-	err = deleteOtherDevices(ctx, sqldb.MustGetDB(ctx), devices)
+	err = deleteOtherDevices(ctx, sqldb.MustGetDB(ctx), devices, frontend.cloudProject)
 	if err != nil {
 		logging.Warningf(ctx, "Error while deleting old devices: %v", err)
 	}
 
-	publishMetrics(ctx, frontend.cloudProject)
-
 	return &fleetconsolerpc.RepopulateCacheResponse{}, nil
 }
 
-// publishMetrics publishes metrics for this job.
-func publishMetrics(ctx context.Context, project string) {
-	metrics.RepopulateCacheDeviceCount.Set(ctx, upsertedDevicesN, project, "upserted")
-	metrics.RepopulateCacheDeviceCount.Set(ctx, deletedDevicesN, project, "deleted")
-	metrics.RepopulateCacheDeviceCount.Set(ctx, deviceManagerDevicesN, project, "device_manager_devices")
-	metrics.RepopulateCacheDeviceCount.Set(ctx, ufsDevicesN, project, "ufs_devices")
-}
-
-func getDeviceManagerStates(ctx context.Context, client *devicemanagerclient.Client) (map[string]api.DeviceState, error) {
+func getDeviceManagerStates(ctx context.Context, client *devicemanagerclient.Client, project string) (map[string]api.DeviceState, error) {
 	states := make(map[string]api.DeviceState)
 	devices, err := devicemanagerclient.GetAllDmDevices(ctx, client)
 	if err != nil {
 		return nil, err
 	}
-	deviceManagerDevicesN = int64(len(devices))
+
+	metrics.RepopulateCacheDeviceCount.Set(ctx, int64(len(devices)), project, "device_manager_devices")
+
 	for _, d := range devices {
 		states[d.Id] = d.State
 	}
@@ -115,7 +99,7 @@ func processUfsDevices(ctx context.Context, devicesUfs []*ufsmodel.DeviceLabels,
 	}
 }
 
-func getUfsDevices(ctx context.Context, ufsClient ufsclient.Client, states map[string]api.DeviceState) ([]*chromeosdevicedb.DeviceDAO, error) {
+func getUfsDevices(ctx context.Context, ufsClient ufsclient.Client, states map[string]api.DeviceState, project string) ([]*chromeosdevicedb.DeviceDAO, error) {
 	var ufsErr error
 	devices := make(map[string]*chromeosdevicedb.DeviceDAO)
 
@@ -136,18 +120,18 @@ func getUfsDevices(ctx context.Context, ufsClient ufsclient.Client, states map[s
 	}
 
 	allDevices := slices.Collect(maps.Values(devices))
-	ufsDevicesN = int64(len(allDevices))
+	metrics.RepopulateCacheDeviceCount.Set(ctx, int64(len(allDevices)), project, "ufs_devices")
 	return allDevices, nil
 }
 
-func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client) ([]*chromeosdevicedb.DeviceDAO, error) {
+func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient.Client, ufsClient ufsclient.Client, project string) ([]*chromeosdevicedb.DeviceDAO, error) {
 	var wg sync.WaitGroup
 
 	var states map[string]api.DeviceState
 	var dmErr error
 	wg.Add(1)
 	go func() {
-		states, dmErr = getDeviceManagerStates(ctx, deviceManagerClient)
+		states, dmErr = getDeviceManagerStates(ctx, deviceManagerClient, project)
 		wg.Done()
 	}()
 
@@ -157,7 +141,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 		return nil, fmt.Errorf("failed to get device data: dmErr=%w", dmErr)
 	}
 
-	allDevices, err := getUfsDevices(ctx, ufsClient, states)
+	allDevices, err := getUfsDevices(ctx, ufsClient, states, project)
 	if err != nil {
 		return nil, err
 	}
@@ -165,7 +149,7 @@ func getAllDevices(ctx context.Context, deviceManagerClient *devicemanagerclient
 	return allDevices, nil
 }
 
-func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) {
+func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO, project string) {
 	q := `INSERT INTO "Devices" (
 			id,
 			dut_id,
@@ -187,6 +171,7 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosd
 			realm=EXCLUDED.realm
 		`
 
+	upsertedDevicesN := int64(0)
 	for i, devicesChunk := range slices.Collect(slices.Chunk(devices, maxQueryParametersCount/parametersPerDevice)) {
 		logging.Infof(ctx, "Processing chunk %d with %d devices", i, len(devicesChunk))
 		for _, d := range devicesChunk {
@@ -211,9 +196,11 @@ func saveDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosd
 		logging.Infof(ctx, "Chunk %d affected %d rows", i, rowsAffected)
 		upsertedDevicesN += rowsAffected
 	}
+
+	metrics.RepopulateCacheDeviceCount.Set(ctx, upsertedDevicesN, project, "upserted")
 }
 
-func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO) error {
+func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*chromeosdevicedb.DeviceDAO, project string) error {
 	if len(devices) > maxQueryParametersCount {
 		return fmt.Errorf("cannot perform delete with more than %d devices, got %d", maxQueryParametersCount, len(devices))
 	}
@@ -233,7 +220,9 @@ func deleteOtherDevices(ctx context.Context, dbConnection *sql.DB, devices []*ch
 	}
 
 	n, err := res.RowsAffected()
-	deletedDevicesN += n
+
+	metrics.RepopulateCacheDeviceCount.Set(ctx, n, project, "deleted")
 	logging.Infof(ctx, "Deleted %d devices\n", n)
+
 	return err
 }
