@@ -519,19 +519,27 @@ var dutPlansCases = []struct {
 		tlw.DUTSetupType_CLANK_ONLY,
 		buildbucket.Labqual,
 		[]string{
-			config.PlanServo,
-			config.PlanAndroid,
-			config.PlanClosing},
+			config.PlanCrOSBase,
+			config.PlanCrOS},
+		true,
+	},
+	{
+		"cros dual cros-android labqual",
+		tlw.DUTSetupType_CROS_ANDROID,
+		buildbucket.Labqual,
+		[]string{
+			config.PlanCrOSBase,
+			config.PlanCrOS},
 		true,
 	},
 	{
 		"cros android labqual",
-		tlw.DUTSetupType_CROS_ANDROID,
+		tlw.DUTSetupType_ANDROID,
 		buildbucket.Labqual,
 		[]string{
-			config.PlanServo,
-			config.PlanAndroid,
-			config.PlanClosing},
+			config.PlanCrOSBase,
+			config.PlanCrOS,
+			config.PlanAndroid},
 		true,
 	},
 }
