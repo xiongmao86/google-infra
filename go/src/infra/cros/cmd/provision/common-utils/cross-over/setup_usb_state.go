@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"path/filepath"
 	"time"
 
 	"google.golang.org/protobuf/types/known/anypb"
@@ -44,15 +45,15 @@ func (s SetupUSBState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any
 	for _, provisionOSImagePath := range provisionOSImagePaths {
 		log.Printf("Attempting to download provision OS image from %s", provisionOSImagePath)
 		// TODO: Instead of passing cache server url, we should pass gs path and cros-servod should build cache url from it.
-		provisionImgCacheServerPath := fmt.Sprintf("http://%s:%v/download/%s", s.params.Dut.GetCacheServer().GetAddress().GetAddress(), s.params.Dut.GetCacheServer().GetAddress().GetPort(), provisionOSImagePath[5:])
+		provisionImgCacheServerPath := fmt.Sprintf("http://%s:%v/download/%s", s.params.Dut.GetCacheServer().GetAddress().GetAddress(), s.params.Dut.GetCacheServer().GetAddress().GetPort(), provisionOSImagePath)
 		// TODO: Move these two calls to servod into cros-servod as a composite API SetupUSBKey.
 		// TODO: Deprecate primitive callServod and Exec API.
 		if err = callServodRetry(ctx, log, "download_image_to_usb_dev", provisionImgCacheServerPath, s.params); err == nil {
 			success = true
-			log.Printf("Successfully downloaded provision OS image from %s", provisionOSImagePath)
+			log.Printf("Successfully downloaded provision OS image from caching service %s", provisionOSImagePath)
 			break
 		}
-		log.Printf("Failed to download image from %s: %v", provisionOSImagePath, err)
+		log.Printf("Failed to download image from caching service %s: %v", provisionOSImagePath, err)
 	}
 	if !success {
 		return commonutils.WrapStringInAny("INFRA: unable to download image to usb"), api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, err
@@ -74,8 +75,9 @@ func (s SetupUSBState) getProvisionOSImagePaths(ctx context.Context, log *log.Lo
 	}
 	return []string{
 		// Return images in precedence order, since there will be products/boards that don't have support or builds yet.
-		fmt.Sprintf("gs://%s/provision-images/%s-provision-v10.0.0.bin", bucket, board),
-		fmt.Sprintf("gs://%s/provision-images/%s-provision-v9.0.0.bin", bucket, board),
+		fmt.Sprintf("%s/provision-image.bin", filepath.Dir(s.params.TargetImagePath.GetPath())), // This leverages the newer ab/ artifacts
+		fmt.Sprintf("%s/provision-images/%s-provision-v10.0.0.bin", bucket, board),
+		fmt.Sprintf("%s/provision-images/%s-provision-v9.0.0.bin", bucket, board),
 	}
 }
 
