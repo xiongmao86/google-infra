@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ad3235_2980a35f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-15T03:05:16Z",
+      "side": 1,
+      "message": "```suggestion\nfor _, arg :\u003d range s.params.ExecutionMetaData.GetArgs() {\n    if arg.GetFlag() \u003d\u003d \"useSignedImage\" \u0026\u0026 arg.GetValue() \u003d\u003d \"true\" {\n        userImgType \u003d \"signed-user\"\n        break\n    }\n}\n```\n\nYou could drop the `nil` check",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 4
+      },
+      "revId": "990e5daf7de8379e2dad053a57236abf70ba19c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
