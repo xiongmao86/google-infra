@@ -261,8 +261,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 	switch tn {
 	case buildbucket.Labqual:
 		switch ds {
-		case tlw.DUTSetupType_CROS_ANDROID, tlw.DUTSetupType_CLANK_ONLY:
-			return config.LabqualConfig(), nil
+		case tlw.DUTSetupType_ANDROID, tlw.DUTSetupType_CROS_ANDROID, tlw.DUTSetupType_CLANK_ONLY:
+			return config.LabqualConfig(ds), nil
 		}
 	case buildbucket.Verify:
 		switch ds {
