@@ -16,6 +16,23 @@
       "message": "@juahurta@google.com, could you please take a look at this CL and review it today? ;)",
       "revId": "ffb0af11c7e9e3aef40bd562348ae15358d42be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec8b9b4_80b1d867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-10-15T22:42:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "ffb0af11c7e9e3aef40bd562348ae15358d42be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
