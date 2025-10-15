@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "dfbff6e2d0c67745521b9036e248c107ef0831e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8d327a_c7697fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-10-15T04:18:39Z",
+      "side": 1,
+      "message": "Awkward! You may need to retrain this (`./recipes.py test train`)",
+      "revId": "dfbff6e2d0c67745521b9036e248c107ef0831e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
