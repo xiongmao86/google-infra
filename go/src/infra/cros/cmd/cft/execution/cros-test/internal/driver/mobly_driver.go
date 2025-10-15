@@ -128,12 +128,7 @@ func (md *MoblyDriver) processMoblyResults(resultsDir, testName string, resp *ap
 		return fmt.Errorf("reading Mobly results: %w", err)
 	}
 
-	moduleName, ok := extraInfo["module_name"]
-	if !ok {
-		moduleName = ""
-	}
-
-	allTestCaseResults, givenTestCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd, moduleName)
+	allTestCaseResults, givenTestCaseResults, err := common.TranslateMoblyResults(moblyResultBytes, rd, extraInfo)
 	if err != nil {
 		return fmt.Errorf("translating Mobly results: %w", err)
 	}
