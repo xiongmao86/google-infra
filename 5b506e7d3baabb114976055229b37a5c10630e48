@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43772150_c3f8ac98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-10-15T20:05:53Z",
+      "side": 1,
+      "message": "lgtm, I would like to add Chris for approval, thanks.",
+      "revId": "5b506e7d3baabb114976055229b37a5c10630e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
