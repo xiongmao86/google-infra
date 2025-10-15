@@ -39,6 +39,30 @@
       },
       "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beec91ae_30970483",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-10-15T15:11:15Z",
+      "side": 1,
+      "message": "I renamed it to \"Disallow special gsc pools with c2d2/servo_micro\" and simplified the action. I believe the action should be inverted ie. `dut_not_in_pool_regex`. In either case, PTAL!",
+      "parentUuid": "a1453a51_42244d37",
+      "range": {
+        "startLine": 801,
+        "startChar": 2,
+        "endLine": 811,
+        "endChar": 4
+      },
+      "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
