@@ -62,6 +62,7 @@ cache: consoleadmin
 .PHONY: gen
 gen:
 	go generate api/fleetconsolerpc/gen.go
+	go generate ./...
 
 .PHONY: run
 run:
