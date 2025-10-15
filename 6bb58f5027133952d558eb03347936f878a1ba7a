@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d844a2cf_348ff4ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T20:07:47Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "6bb58f5027133952d558eb03347936f878a1ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d69aa84_de89f210",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T20:07:47Z",
+      "side": 1,
+      "message": "q: In the case of redrix, will this part be brya or redrix?",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "6bb58f5027133952d558eb03347936f878a1ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9afc9ec_455efd49",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T20:07:47Z",
+      "side": 1,
+      "message": "i think the comment can be move to line 103. s whole if block about laverage ab/",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "6bb58f5027133952d558eb03347936f878a1ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
