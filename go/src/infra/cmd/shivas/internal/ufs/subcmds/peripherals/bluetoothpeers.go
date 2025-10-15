@@ -47,6 +47,7 @@ func btpsCmd(mode action) *subcommands.Command {
 
 			c.Flags.StringVar(&c.dutName, "dut", "", "DUT name to update")
 			c.Flags.Var(flag.StringSlice(&c.hostnames), "hostname", "hostname for Bluetooth peer, can be specified multiple times")
+			c.Flags.StringVar(&c.newSpecsFile, "f", "", "File path to json file. Note: Can only use in replace action.")
 
 			return &c
 		},
@@ -62,9 +63,10 @@ type manageBTPsCmd struct {
 
 	dutName   string
 	hostnames []string
-	hostsMap  map[string]bool // set of hostnames
+	hostsMap  map[string]*lab.BluetoothPeer // set of BluetoothPeer
 
-	mode action
+	newSpecsFile string
+	mode         action
 }
 
 // Run executed the BTP management subcommand. It cleans up passed flags and validates them.
@@ -138,7 +140,7 @@ func (c *manageBTPsCmd) newBTPs(current []*lab.BluetoothPeer) ([]*lab.BluetoothP
 		if c.commonFlags.Verbose() {
 			fmt.Println("Removing", current)
 		}
-		return c.passedBTPs(), nil
+		return c.replaceBTPs(current), nil
 	case actionDelete:
 		return c.deleteBTPs(current)
 	default:
@@ -146,28 +148,30 @@ func (c *manageBTPsCmd) newBTPs(current []*lab.BluetoothPeer) ([]*lab.BluetoothP
 	}
 }
 
-// passedBTPs returns a list of BTPs passed on the CLI.
-func (c *manageBTPsCmd) passedBTPs() []*lab.BluetoothPeer {
-	var ret []*lab.BluetoothPeer
-	for _, h := range c.hostnames {
-		ret = append(ret, CreateBluetoothPeer(h))
+// replaceBTPs returns a list of BTPs passed on the CLI.
+func (c *manageBTPsCmd) replaceBTPs(current []*lab.BluetoothPeer) []*lab.BluetoothPeer {
+	if len(c.hostsMap) != 0 {
+		current = make([]*lab.BluetoothPeer, 0, len(c.hostsMap))
+		for _, btpeer := range c.hostsMap {
+			current = append(current, btpeer)
+		}
 	}
-	return ret
+	return current
 }
 
 // addBTPs takes the current list of BTPs and returns a new list with BTPs specified in c added.
 // It returns an error if a duplicate is specified.
 func (c *manageBTPsCmd) addBTPs(current []*lab.BluetoothPeer) ([]*lab.BluetoothPeer, error) {
-	var ret []*lab.BluetoothPeer
 	for _, btp := range current {
 		h := btp.GetRaspberryPi().GetHostname()
-		if c.hostsMap[h] {
+		if _, ok := c.hostsMap[h]; ok {
 			return nil, errors.Fmt("BTP host %s already exists", h)
 		}
-		ret = append(ret, btp)
 	}
-	ret = append(ret, c.passedBTPs()...)
-	return ret, nil
+	for _, btpeer := range c.hostsMap {
+		current = append(current, btpeer)
+	}
+	return current, nil
 }
 
 // deleteBTPs returns a new slice of BTPs by removing those specified in c from current.
@@ -199,6 +203,8 @@ const (
 	errEmptyHostname     = "empty hostname"
 )
 
+var parseJSONFile = utils.ParseJSONFile
+
 // cleanAndValidateFlags returns an error with the result of all validations. It strips whitespaces
 // around hostnames and removes empty ones.
 func (c *manageBTPsCmd) cleanAndValidateFlags() error {
@@ -206,37 +212,50 @@ func (c *manageBTPsCmd) cleanAndValidateFlags() error {
 	if len(c.dutName) == 0 {
 		errStrs = append(errStrs, errDUTMissing)
 	}
-
 	if c.hostsMap == nil {
-		c.hostsMap = map[string]bool{}
+		c.hostsMap = make(map[string]*lab.BluetoothPeer, 0)
 	}
-	var hostnames []string
-	for _, h := range c.hostnames {
-		h = strings.TrimSpace(h)
-
-		// Empty hostname
-		if len(h) == 0 {
-			if c.commonFlags.Verbose() {
-				fmt.Println("Empty hostname specified")
-			}
-			errStrs = append(errStrs, errEmptyHostname)
-			continue
+	if c.newSpecsFile != "" {
+		var jsonFileBtpeerObj lab.Peripherals
+		if err := parseJSONFile(c.newSpecsFile, &jsonFileBtpeerObj); err != nil {
+			return errors.Fmt("json parse error: %w", err)
 		}
-
-		// Duplicate hostname
-		if c.hostsMap[h] {
-			if c.commonFlags.Verbose() {
-				fmt.Println("Duplicate hostname specified:", h)
+		for _, btpeer := range jsonFileBtpeerObj.GetBluetoothPeers() {
+			if hostname := strings.TrimSpace(btpeer.GetRaspberryPi().GetHostname()); hostname == "" {
+				return errors.Fmt("invalid BTP hostname. %s", btpeer)
+			} else {
+				c.hostsMap[hostname] = btpeer
 			}
-			errStrs = append(errStrs, fmt.Sprintf("%s: %s", errDuplicateHostname, h))
-			continue
 		}
-		c.hostsMap[h] = true
-		hostnames = append(hostnames, h)
-	}
-	c.hostnames = hostnames
-	if len(c.hostnames) == 0 {
-		errStrs = append(errStrs, errNoHostname)
+	} else {
+		var hostnames []string
+		for _, h := range c.hostnames {
+			h = strings.TrimSpace(h)
+
+			// Empty hostname
+			if len(h) == 0 {
+				if c.commonFlags.Verbose() {
+					fmt.Println("Empty hostname specified")
+				}
+				errStrs = append(errStrs, errEmptyHostname)
+				continue
+			}
+
+			// Duplicate hostname
+			if _, ok := c.hostsMap[h]; ok {
+				if c.commonFlags.Verbose() {
+					fmt.Println("Duplicate hostname specified:", h)
+				}
+				errStrs = append(errStrs, fmt.Sprintf("%s: %s", errDuplicateHostname, h))
+				continue
+			}
+			c.hostsMap[h] = CreateBluetoothPeer(h)
+			hostnames = append(hostnames, h)
+		}
+		c.hostnames = hostnames
+		if len(c.hostnames) == 0 {
+			errStrs = append(errStrs, errNoHostname)
+		}
 	}
 
 	if len(errStrs) == 0 {
