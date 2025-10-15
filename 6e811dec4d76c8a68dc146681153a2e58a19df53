@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22e6491_da0bd61c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-10-15T22:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da950a4a_f27b527b",
+      "range": {
+        "startLine": 638,
+        "startChar": 41,
+        "endLine": 638,
+        "endChar": 47
+      },
+      "revId": "6e811dec4d76c8a68dc146681153a2e58a19df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0152606e_fccb12b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-14T22:24:36Z",
       "side": 1,
       "message": "You still need to set Work unit id correctly here.",
+      "range": {
+        "startLine": 666,
+        "startChar": 11,
+        "endLine": 666,
+        "endChar": 21
+      },
+      "revId": "6e811dec4d76c8a68dc146681153a2e58a19df53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2b8a2b_c8c49927",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-10-15T22:42:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0152606e_fccb12b3",
       "range": {
         "startLine": 666,
         "startChar": 11,
