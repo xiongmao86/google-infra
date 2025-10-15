@@ -22,6 +22,30 @@
       },
       "revId": "990e5daf7de8379e2dad053a57236abf70ba19c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802593c8_16b7cf3a",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1398801
+      },
+      "writtenOn": "2025-10-15T11:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ad3235_2980a35f",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 4
+      },
+      "revId": "990e5daf7de8379e2dad053a57236abf70ba19c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
