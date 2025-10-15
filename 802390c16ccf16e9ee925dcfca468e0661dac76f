@@ -135,6 +135,30 @@
       },
       "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a857ac_5bac2bd9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T17:14:05Z",
+      "side": 1,
+      "message": "merging as later need to update it to use image from ab/",
+      "parentUuid": "4cbcc3d8_1c31d384",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "802390c16ccf16e9ee925dcfca468e0661dac76f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
