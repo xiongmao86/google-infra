@@ -140,7 +140,7 @@ func MHRepairConfig(ds tlw.DUTSetupType) *Configuration {
 		},
 	}
 	// Browser does not need many plans.
-	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY {
+	if ds == tlw.DUTSetupType_CROS_BROWSER || ds == tlw.DUTSetupType_CLANK_ONLY || ds == tlw.DUTSetupType_ANDROID {
 		simplifyConfigurationForBrowser(c)
 	}
 	return c
