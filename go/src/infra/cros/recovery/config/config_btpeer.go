@@ -28,10 +28,7 @@ func btpeerRepairPlan() *Plan {
 				Docs: []string{
 					"The device state BROKEN.",
 				},
-				ExecName: "btpeer_state_broken",
-				RecoveryActions: []string{
-					"Btpeer RPM power cycle",
-				},
+				ExecName:      "btpeer_state_broken",
 				RunControl:    RunControl_RUN_ONCE,
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
@@ -39,10 +36,7 @@ func btpeerRepairPlan() *Plan {
 				Docs: []string{
 					"The device state WORKING.",
 				},
-				ExecName: "btpeer_state_working",
-				RecoveryActions: []string{
-					"Btpeer RPM power cycle",
-				},
+				ExecName:      "btpeer_state_working",
 				RunControl:    RunControl_RUN_ONCE,
 				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			},
@@ -53,14 +47,20 @@ func btpeerRepairPlan() *Plan {
 				},
 				ExecName:    "cros_ping",
 				ExecTimeout: &durationpb.Duration{Seconds: 15},
-				RunControl:  RunControl_ALWAYS_RUN,
+				RecoveryActions: []string{
+					"Btpeer RPM power cycle",
+				},
+				RunControl: RunControl_ALWAYS_RUN,
 			},
 			"Device is SSHable": {
 				Docs: []string{
 					"Try to wait device to be sshable.",
 					"Waiting time 150 seconds.",
 				},
-				ExecName:   "cros_access",
+				ExecName: "cros_access",
+				RecoveryActions: []string{
+					"Btpeer RPM power cycle",
+				},
 				RunControl: RunControl_ALWAYS_RUN,
 			},
 			"Device has been rebooted recently": {

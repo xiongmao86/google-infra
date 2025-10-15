@@ -2709,14 +2709,20 @@ plans:
     - name: bluetooth_peer (Allow to fail)
       criticalactions:
         - name: 'Set state: BROKEN (''btpeer_state_broken'') (RUN_ONCE)'
+        - name: Device is pingable ('cros_ping') (ALWAYS_RUN) (time:'15s')
           recoveries:
             - name: Btpeer RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
               conditions:
                 - name: Has btpeer rpm info ('device_has_rpm_info') (RUN_ONCE)
               dependencies:
                 - name: Power cycle by RPM ('device_rpm_power_cycle')
-        - name: Device is pingable ('cros_ping') (ALWAYS_RUN) (time:'15s')
         - name: Device is SSHable ('cros_access') (ALWAYS_RUN)
+          recoveries:
+            - name: Btpeer RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+              conditions:
+                - name: Has btpeer rpm info ('device_has_rpm_info') (RUN_ONCE)
+              dependencies:
+                - name: Power cycle by RPM ('device_rpm_power_cycle')
         - name: Fetch btpeer image release config from GCS ('btpeer_image_fetch_release_config') (RUN_ONCE)
           recoveries:
             - name: Restart networking service on btpeer ('btpeer_restart_networking_service')
@@ -2785,12 +2791,6 @@ plans:
           recoveries:
             - name: Reboot device and wait for SSH ('btpeer_reboot') (ALWAYS_RUN) (time:'5m0s')
         - name: 'Set state: WORKING (''btpeer_state_working'') (RUN_ONCE)'
-          recoveries:
-            - name: Btpeer RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
-              conditions:
-                - name: Has btpeer rpm info ('device_has_rpm_info') (RUN_ONCE)
-              dependencies:
-                - name: Power cycle by RPM ('device_rpm_power_cycle')
     - name: wifi_router (Allow to fail)
       criticalactions:
         - name: Set WifiRouter state to BROKEN ('wifi_router_set_state') (RUN_ONCE)
