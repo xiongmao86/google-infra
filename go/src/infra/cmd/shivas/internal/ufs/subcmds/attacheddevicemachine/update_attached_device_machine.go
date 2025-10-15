@@ -136,7 +136,11 @@ func (c *updateAttachedDeviceMachine) innerRun(a subcommands.Application, args [
 		if err = utils.ParseJSONFile(c.newSpecsFile, &machine); err != nil {
 			return err
 		}
-		machine.Realm = ufsUtil.ToUFSRealm(machine.GetLocation().GetZone().String())
+		if machine.GetLocation() != nil && machine.GetLocation().GetZone() != ufspb.Zone_ZONE_UNSPECIFIED {
+			machine.Realm = ufsUtil.ToUFSRealm(machine.GetLocation().GetZone().String())
+		} else {
+			return fmt.Errorf("location.zone is required")
+		}
 	} else {
 		c.parseArgs(&machine)
 	}
