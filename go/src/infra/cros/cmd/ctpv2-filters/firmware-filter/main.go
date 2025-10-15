@@ -474,46 +474,33 @@ WHERE
 		// 5) Old firmware builds
 		// gs://chromeos-image-archive/zork-firmware/R87-13434.283.0/firmware_from_source.tar.bz2
 		bucket := client.Bucket(bucketName)
-		log.Printf("Listing gs://%s/%s", bucketName, fmt.Sprintf("%s-firmware", board))
-		dirIter := bucket.Objects(ctx, &storage.Query{Prefix: fmt.Sprintf("%s-firmware", board), Delimiter: "/"})
+		log.Printf("Listing gs://%s/%s", bucketName, fmt.Sprintf("%s-firmware/", board))
+		verIter := bucket.Objects(ctx, &storage.Query{Prefix: fmt.Sprintf("%s-firmware/", board), Delimiter: "/"})
 		for {
-			attrs, err := dirIter.Next()
+			verAttrs, err := verIter.Next()
 			if err == iterator.Done {
 				break
 			}
 			if err != nil {
-				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, branchPrefix, err)
+				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, fmt.Sprintf("%s-firmware/", board), err)
 			}
-			log.Printf("Found directory gs://%s/%s", bucketName, attrs.Prefix)
-			verPrefix := attrs.Prefix + release + version
-			log.Printf("Listing gs://%s/%s", bucketName, verPrefix)
-			verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
-			for {
-				verAttrs, err := verIter.Next()
-				if err == iterator.Done {
-					break
+			log.Printf("Found version dir gs://%s/%s", bucketName, verAttrs.Prefix)
+			matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+			if matches != nil && matches[2] == version {
+				log.Printf("Found matching version %s", verAttrs.Prefix)
+				fileAttrs, err := bucket.Object(verAttrs.Prefix + suffix).Attrs(ctx)
+				if err == nil {
+					return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
 				}
-				if err != nil {
-					return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, verPrefix, err)
+				if !errors.Is(err, storage.ErrObjectNotExist) {
+					return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+suffix, err)
 				}
-				log.Printf("Found version dir gs://%s/%s", bucketName, verAttrs.Prefix)
-				matches := verRe.FindStringSubmatch(verAttrs.Prefix)
-				if matches != nil && matches[2] == version {
-					log.Printf("Found matching version %s", verAttrs.Prefix)
-					fileAttrs, err := bucket.Object(verAttrs.Prefix + suffix).Attrs(ctx)
-					if err == nil {
-						return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
-					}
-					if !errors.Is(err, storage.ErrObjectNotExist) {
-						return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+suffix, err)
-					}
-					fileAttrs, err = bucket.Object(verAttrs.Prefix + "firmware_from_source.tar.bz2").Attrs(ctx)
-					if err == nil {
-						return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
-					}
-					if !errors.Is(err, storage.ErrObjectNotExist) {
-						return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+"firmware_from_source.tar.bz2", err)
-					}
+				fileAttrs, err = bucket.Object(verAttrs.Prefix + "firmware_from_source.tar.bz2").Attrs(ctx)
+				if err == nil {
+					return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
+				}
+				if !errors.Is(err, storage.ErrObjectNotExist) {
+					return "", fmt.Errorf("%s.Object(%s): %w", bucketName, verAttrs.Prefix+"firmware_from_source.tar.bz2", err)
 				}
 			}
 		}
@@ -563,7 +550,7 @@ WHERE
 		dirName := "firmware-zephyr-postsubmit-firmware/"
 		log.Printf("Listing gs://%s/%s", bucketName, dirName)
 		// Find all the versions in the dir
-		verIter := bucket.Objects(ctx, &storage.Query{Prefix: dirName, Delimiter: "/"})
+		verIter = bucket.Objects(ctx, &storage.Query{Prefix: dirName, Delimiter: "/"})
 		for {
 			verAttrs, err := verIter.Next()
 			if err == iterator.Done {
@@ -572,7 +559,6 @@ WHERE
 			if err != nil {
 				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, dirName, err)
 			}
-			log.Printf("Found version dir gs://%s/%s", bucketName, verAttrs.Prefix)
 			matches := verRe.FindStringSubmatch(verAttrs.Prefix)
 			if matches != nil && matches[2] == version {
 				log.Printf("Found matching version gs://%s/%s", bucketName, verAttrs.Prefix)
