@@ -42,7 +42,7 @@ func (w *TestArtifactsServiceImpl) Update(resourceID string, reader io.Reader, m
 
 	call := w.client.Update(resourceID, metadata)
 
-	return call.InvocationId(metadata.InvocationId).WorkUnitId(metadata.WorkUnitId).Media(reader).Do()
+	return call.InvocationId(metadata.InvocationId).LegacyTestResultId(-1).Media(reader).Do()
 }
 
 // List implmentation for test artifact.
