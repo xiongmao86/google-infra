@@ -67,3 +67,8 @@ wheel: <
   name: "infra/python/wheels/packaging-py3"
   version: "version:23.0"
 >
+
+wheel: <
+  name: "infra/python/wheels/google-crc32c/${vpython_platform}"
+  version: "version:1.7.1.chromium.1"
+>
