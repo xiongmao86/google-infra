@@ -124,6 +124,8 @@ type firmwareTestConfig struct {
 	publish         bool
 	expectedPublish bool
 	branch          string
+	manifestGSPath  string
+	bumpVersion     bool
 }
 
 func doFirmwareTest(t *testing.T, tc *firmwareTestConfig) {
@@ -183,7 +185,9 @@ func doFirmwareTest(t *testing.T, tc *firmwareTestConfig) {
 			publish:              tc.publish,
 			skipProductionPrompt: true,
 		},
-		propsFile: propsFile,
+		propsFile:      propsFile,
+		bumpVersion:    tc.bumpVersion,
+		manifestGSPath: tc.manifestGSPath,
 	}
 	ret := r.Run(nil, nil, nil)
 	assert.IntsEqual(t, ret, Success)
@@ -197,6 +201,19 @@ func doFirmwareTest(t *testing.T, tc *firmwareTestConfig) {
 	} else {
 		assert.Assert(t, !exists || !skipPublish.GetBoolValue())
 	}
+	bumpVersion, exists := properties.GetFields()["bump_version"]
+	if !exists {
+		t.Errorf("bump_version doesn't exist in %s", properties.String())
+	}
+	if bumpVersion.GetBoolValue() != tc.bumpVersion {
+		t.Errorf("bump_version incorrect got %v want %v: %s", bumpVersion.GetBoolValue(), tc.bumpVersion, properties.String())
+	}
+	manifestGSPath, exists := properties.GetFields()["$chromeos/cros_source"].GetStructValue().GetFields()["syncToManifest"].GetStructValue().GetFields()["manifestGsPath"]
+	if tc.manifestGSPath != "" {
+		assert.Assert(t, exists && manifestGSPath.GetStringValue() == tc.manifestGSPath)
+	} else {
+		assert.Assert(t, !exists || manifestGSPath.GetStringValue() == "")
+	}
 }
 
 func TestFirmware_production(t *testing.T) {
@@ -205,6 +222,7 @@ func TestFirmware_production(t *testing.T) {
 		branch:          "firmware-nissa-15217.B",
 		expectedBuilder: "firmware-nissa-15217.B-branch",
 		production:      true,
+		bumpVersion:     true,
 	})
 }
 func TestFirmware_staging(t *testing.T) {
@@ -217,6 +235,7 @@ func TestFirmware_staging(t *testing.T) {
 		actualRelatedChanges: map[string]map[int][]gerrit.Change{
 			"https://chromium-review.googlesource.com": {1234567: {}},
 		},
+		bumpVersion: true,
 	})
 }
 
@@ -228,6 +247,7 @@ func TestFirmware_publish(t *testing.T) {
 		production:      false,
 		publish:         true,
 		expectedPublish: true,
+		bumpVersion:     true,
 	})
 }
 
@@ -244,5 +264,17 @@ func TestFirmware_patches_withAncestors(t *testing.T) {
 			},
 		},
 		expectedPatches: []string{"crrev.com/c/1234560", "crrev.com/c/1234568", "crrev.com/c/1234567"},
+		bumpVersion:     true,
+	})
+}
+
+func TestFirmware_withManifest(t *testing.T) {
+	t.Parallel()
+	doFirmwareTest(t, &firmwareTestConfig{
+		branch:          "firmware-nissa-15217.B",
+		expectedBuilder: "staging-firmware-nissa-15217.B-branch",
+		production:      false,
+		bumpVersion:     false,
+		manifestGSPath:  "gs://chromeos-manifest-versions/staging/109/15217.1033.0-8703368262747138833.xml",
 	})
 }
