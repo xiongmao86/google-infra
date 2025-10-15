@@ -182,7 +182,9 @@ func TestTranslateMoblyResults(t *testing.T) {
 	startTimeProto2 := timestamppb.New(startTime2)
 	duration2 := endTime2.Sub(startTime2)
 	resultsRootDir := "resultsRootDir"
-	moduleName := "MultiDeviceTest2"
+	extraInfo := map[string]string{
+		"module_name": "MultiDeviceTest2",
+	}
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
 			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
@@ -297,7 +299,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 		},
 	}
 
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir, moduleName)
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir, extraInfo)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
@@ -413,6 +415,7 @@ func TestTranslateMoblyResults_EmptyModuleName(t *testing.T) {
 	duration := endTime.Sub(startTime)
 	protoStartTime := timestamppb.New(startTime)
 	expectedStackTrace := "Traceback (most recent call last):\n"
+	extraInfo := map[string]string{}
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
 			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
@@ -488,7 +491,7 @@ func TestTranslateMoblyResults_EmptyModuleName(t *testing.T) {
 			},
 		},
 	}
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, "")
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, extraInfo)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
@@ -510,7 +513,9 @@ func TestTranslateMoblyResults_ErrorCase(t *testing.T) {
 	endTime := time.UnixMilli(1755575608192)
 	duration := endTime.Sub(startTime)
 	protoStartTime := timestamppb.New(startTime)
-	moduleName := "SimpleConnectTest"
+	extraInfo := map[string]string{
+		"module_name": "SimpleConnectTest",
+	}
 	expectedStackTrace := "Traceback (most recent call last):\n"
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
@@ -587,7 +592,7 @@ func TestTranslateMoblyResults_ErrorCase(t *testing.T) {
 			},
 		},
 	}
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, moduleName)
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, extraInfo)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
