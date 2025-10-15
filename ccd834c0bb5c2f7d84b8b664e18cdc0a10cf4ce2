@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13e5423_b2945d70",
+        "filename": "go/src/infra/cros/recovery/config/config_cros.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-15T22:34:47Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "ad0494e8_1a61238f",
+      "range": {
+        "startLine": 143,
+        "startChar": 77,
+        "endLine": 143,
+        "endChar": 111
+      },
+      "revId": "ccd834c0bb5c2f7d84b8b664e18cdc0a10cf4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c805bc_311cc303",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-15T22:24:55Z",
       "side": 1,
       "message": "reduce to use only `DUTSetupType_CROS_ANDROID` as rest probably are not target for labqual.",
+      "range": {
+        "startLine": 264,
+        "startChar": 33,
+        "endLine": 264,
+        "endChar": 92
+      },
+      "revId": "ccd834c0bb5c2f7d84b8b664e18cdc0a10cf4ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3058ca69_4637877d",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-10-15T22:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58c805bc_311cc303",
       "range": {
         "startLine": 264,
         "startChar": 33,
