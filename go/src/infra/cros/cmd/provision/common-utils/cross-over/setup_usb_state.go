@@ -8,7 +8,7 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"path/filepath"
+	"strings"
 	"time"
 
 	"google.golang.org/protobuf/types/known/anypb"
@@ -97,13 +97,26 @@ func (s *SetupUSBState) getProvisionOSImagePaths() []string {
 		bucket = partnerBucket
 	}
 
+	paths := []string{}
+
+	targetImagePath := s.params.TargetImagePath.GetPath()
+	if strings.HasPrefix(targetImagePath, "android-build/") {
+		parts := strings.Split(targetImagePath, "/")
+		if len(parts) >= 5 {
+			buildId := parts[3]
+			buildTarget := parts[4]
+			// This leverages the newer ab/ artifacts.
+			paths = append(paths, fmt.Sprintf("android-build/builds/%s/%s/attempts/latest/artifacts/provision-image.bin", buildId, buildTarget))
+		} else {
+			log.Printf("Malformed android-build target image path: %s", targetImagePath)
+		}
+	}
+
 	// Return images in precedence order, since there will be products/boards that don't have support or builds yet.
-	return []string{
-		// This leverages the newer ab/ artifacts.
-		fmt.Sprintf("%s/provision-image.bin", filepath.Dir(s.params.TargetImagePath.GetPath())),
+	return append(paths,
 		fmt.Sprintf("%s/provision-images/%s-provision-v10.0.0.bin", bucket, board),
 		fmt.Sprintf("%s/provision-images/%s-provision-v9.0.0.bin", bucket, board),
-	}
+	)
 }
 
 // Next returns the next state in the provisioning process.
