@@ -6,15 +6,25 @@ package cross_over
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"google.golang.org/protobuf/types/known/anypb"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
+	"go.chromium.org/infra/cros/cmd/cft/common/adb"
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 )
 
+const (
+	// max number of retry attempts for adb command
+	adbRetryCount = 10
+	// number of seconds to attempt retries for adb command
+	adbRetryTime = 30
+)
+
+// FastbootRebootState reboots the DUT into fastboot mode
 type FastbootRebootState struct {
 	params *CrossOverParameters
 }
@@ -25,11 +35,26 @@ func NewFastbootRebootState(params *CrossOverParameters) commonutils.ServiceStat
 	}
 }
 
+func (s FastbootRebootState) rebootToBootloader(log *log.Logger) error {
+	args := []string{"reboot", "bootloader"}
+
+	if output, err := adb.AdbCmd(args, log, adbRetryCount, adbRetryTime); err != nil {
+		return fmt.Errorf("adb reboot bootloader failed. %w: %s", err, output)
+	}
+
+	return nil
+}
+
 func (s FastbootRebootState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
 	log.Printf("Executing %s", s.Name())
 
-	// TODO: implement logic to reboot DUT in fastboot mode
+	if err := s.rebootToBootloader(log); err != nil {
+		err = fmt.Errorf("failed to reboot to bootloader: %w", err)
+		log.Println(err.Error())
+		return commonutils.WrapStringInAny(err.Error()), api.InstallResponse_STATUS_PROVISIONING_FAILED, err
+	}
 
+	log.Println("successfully rebooted to bootloader")
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
