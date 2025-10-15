@@ -16,6 +16,24 @@
       "message": "https://chromium-review.googlesource.com/c/chromiumos/config/+/7014369 has to be merged first.",
       "revId": "daf95797fd63b0d616bcd570b643729bdef4dfc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a16e92f_837ffcbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-10-15T21:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83db0384_8013de25",
+      "revId": "daf95797fd63b0d616bcd570b643729bdef4dfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
