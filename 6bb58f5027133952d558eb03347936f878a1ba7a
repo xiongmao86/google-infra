@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4246c0d7_fe47ab3f",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-15T20:33:05Z",
+      "side": 1,
+      "message": "In case of products like redrix, it will be in this as it\u0027s own build target.\n\nBecause they are completely separate build targets.\n\nSo this path will work for either.",
+      "parentUuid": "4d69aa84_de89f210",
+      "range": {
+        "startLine": 107,
+        "startChar": 3,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "6bb58f5027133952d558eb03347936f878a1ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9afc9ec_455efd49",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-10-15T20:07:47Z",
       "side": 1,
       "message": "i think the comment can be move to line 103. s whole if block about laverage ab/",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "6bb58f5027133952d558eb03347936f878a1ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65d3271_de746609",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-15T20:33:05Z",
+      "side": 1,
+      "message": "Acknowledged, the AI wants it here so we should listen :)",
+      "parentUuid": "c9afc9ec_455efd49",
       "range": {
         "startLine": 108,
         "startChar": 3,
