@@ -2795,7 +2795,19 @@ plans:
       criticalactions:
         - name: Set WifiRouter state to BROKEN ('wifi_router_set_state') (RUN_ONCE)
         - name: Device is ping-able ('cros_ping') (time:'15s')
+          recoveries:
+            - name: WIFI Router RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+              conditions:
+                - name: Has WIFI router rpm info ('device_has_rpm_info') (RUN_ONCE)
+              dependencies:
+                - name: Power cycle by RPM ('device_rpm_power_cycle')
         - name: Identify and set WifiRouter device_type ('wifi_router_identify_device_type')
+          recoveries:
+            - name: WIFI Router RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+              conditions:
+                - name: Has WIFI router rpm info ('device_has_rpm_info') (RUN_ONCE)
+              dependencies:
+                - name: Power cycle by RPM ('device_rpm_power_cycle')
         - name: Check ChromeOS Gale device ('sample_pass')
           conditions:
             - name: Is ChromeOS Gale ('wifi_router_device_type_in_list') (RUN_ONCE)
@@ -2819,6 +2831,12 @@ plans:
                 - name: Clean up stateful sub space ('cros_run_shell_command')
                   dependencies:
                     - name: Log usage report of stateful partition diskspace (Allow to fail) ('wifi_router_log_usage_report_of_dir') (ALWAYS_RUN)
+          recoveries:
+            - name: WIFI Router RPM power cycle ('cros_access') (ALWAYS_RUN) (time:'2m30s')
+              conditions:
+                - name: Has WIFI router rpm info ('device_has_rpm_info') (RUN_ONCE)
+              dependencies:
+                - name: Power cycle by RPM ('device_rpm_power_cycle')
         - name: Check OpenWrt device ('sample_pass')
           conditions:
             - name: Is OpenWrt ('wifi_router_device_type_in_list') (RUN_ONCE)

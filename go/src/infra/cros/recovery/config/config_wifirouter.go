@@ -53,6 +53,9 @@ func wifiRouterRepairPlan() *Plan {
 			"Device is ping-able": {
 				ExecName:    "cros_ping",
 				ExecTimeout: &durationpb.Duration{Seconds: 15},
+				RecoveryActions: []string{
+					"WIFI Router RPM power cycle",
+				},
 			},
 			"Identify and set WifiRouter device_type": {
 				Docs: []string{
@@ -60,6 +63,9 @@ func wifiRouterRepairPlan() *Plan {
 					"APs that fail to be identified as one of the supported device types will be left in a broken state.",
 				},
 				ExecName: "wifi_router_identify_device_type",
+				RecoveryActions: []string{
+					"WIFI Router RPM power cycle",
+				},
 			},
 			"Reboot device": {
 				Docs: []string{
@@ -68,6 +74,42 @@ func wifiRouterRepairPlan() *Plan {
 				ExecName:    "wifi_router_reboot",
 				ExecTimeout: &durationpb.Duration{Seconds: 200},
 				RunControl:  RunControl_ALWAYS_RUN,
+			},
+			"WIFI Router RPM power cycle": {
+				Docs: []string{
+					"Power cycle router if rpm exists",
+					"Ensure router is SSHable on after power cycle",
+					"Try to wait device to be sshable after the device being rebooted.",
+				},
+				Conditions: []string{
+					"Has WIFI router rpm info",
+				},
+				Dependencies: []string{
+					"Power cycle by RPM",
+				},
+				ExecName:    "cros_access",
+				ExecTimeout: &durationpb.Duration{Seconds: 150},
+				RunControl:  RunControl_ALWAYS_RUN,
+			},
+			"Has WIFI router rpm info": {
+				Docs: []string{
+					"Check if router rpm exists",
+				},
+				ExecName: "device_has_rpm_info",
+				ExecExtraArgs: []string{
+					"device_type:router",
+				},
+				RunControl:    RunControl_RUN_ONCE,
+				MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+			},
+			"Power cycle by RPM": {
+				Docs: []string{
+					"Run rpm power cycle on router",
+				},
+				ExecName: "device_rpm_power_cycle",
+				ExecExtraArgs: []string{
+					"device_type:router",
+				},
 			},
 
 			// Device type conditions.
@@ -132,6 +174,9 @@ func wifiRouterRepairPlan() *Plan {
 					"Device has 50 percent stateful partition diskspace",
 				},
 				ExecName: "sample_pass",
+				RecoveryActions: []string{
+					"WIFI Router RPM power cycle",
+				},
 			},
 			"Device is on stable-version": {
 				Docs: []string{
