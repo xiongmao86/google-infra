@@ -135,6 +135,30 @@
       },
       "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cc32a9_8d420622",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/setup_usb_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-10-15T00:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b72a1a_ec1a4323",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 12
+      },
+      "revId": "3cc1a45af1711be5ec212ebccf930315a823f906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
