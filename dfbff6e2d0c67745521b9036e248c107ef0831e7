@@ -33,6 +33,24 @@
       "message": "Awkward! You may need to retrain this (`./recipes.py test train`)",
       "revId": "dfbff6e2d0c67745521b9036e248c107ef0831e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18cfca2_160cc3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2025-10-15T04:25:47Z",
+      "side": 1,
+      "message": "CQ passed though...",
+      "parentUuid": "1b8d327a_c7697fce",
+      "revId": "dfbff6e2d0c67745521b9036e248c107ef0831e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
