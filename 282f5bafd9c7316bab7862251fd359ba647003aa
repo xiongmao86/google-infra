@@ -63,6 +63,30 @@
       },
       "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1cf108_32651f46",
+        "filename": "go/src/infra/cros/recovery/config/config_servo.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T17:28:14Z",
+      "side": 1,
+      "message": "i am ok with name. just think how it will be read by user when it failed and passed.",
+      "parentUuid": "beec91ae_30970483",
+      "range": {
+        "startLine": 801,
+        "startChar": 2,
+        "endLine": 811,
+        "endChar": 4
+      },
+      "revId": "282f5bafd9c7316bab7862251fd359ba647003aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
