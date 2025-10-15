@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb26959_7f9243ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T23:06:17Z",
+      "side": 1,
+      "message": "LGTM % nit which is not required to fix as your are testing.",
+      "revId": "13a58b6b92ebc97255ab41a7d3ac6942aa66b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66af761a_7840e792",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-15T23:06:17Z",
+      "side": 1,
+      "message": "nits: not sure why do you need ds and switch with that if the config supports only one single type. everything seems like you can just return the default config and keep all logic there.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "13a58b6b92ebc97255ab41a7d3ac6942aa66b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
