@@ -515,23 +515,12 @@ var dutPlansCases = []struct {
 		false,
 	},
 	{
-		"cros clank labqual",
-		tlw.DUTSetupType_CLANK_ONLY,
-		buildbucket.Labqual,
-		[]string{
-			config.PlanServo,
-			config.PlanAndroid,
-			config.PlanClosing},
-		true,
-	},
-	{
-		"cros android labqual",
+		"cros dual cros-android labqual",
 		tlw.DUTSetupType_CROS_ANDROID,
 		buildbucket.Labqual,
 		[]string{
-			config.PlanServo,
-			config.PlanAndroid,
-			config.PlanClosing},
+			config.PlanCrOSBase,
+			config.PlanCrOS},
 		true,
 	},
 }
