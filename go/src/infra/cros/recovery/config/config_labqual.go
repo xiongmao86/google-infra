@@ -4,34 +4,32 @@
 
 package config
 
-// TODO - test this prototype config to establish the AL Labqual workflow
-//
-// ALVerifyConfig provides config to verify lab qualification
-// on AL devices setup.
-func LabqualConfig() *Configuration {
-	androidPlan := labqualPlan()
-	return &Configuration{
-		PlanNames: []string{
-			PlanServo,
-			PlanAndroid,
-			PlanClosing,
-		},
-		Plans: map[string]*Plan{
-			PlanServo:   setAllowFail(servoRepairPlan(), false),
-			PlanAndroid: setAllowFail(androidPlan, false),
-			PlanClosing: setAllowFail(androidClosePlan(), true),
-		},
-	}
+import "go.chromium.org/infra/cros/recovery/tlw"
+
+// LabqualConfig provides config to verify lab qualification
+// on devices setup.
+func LabqualConfig(ds tlw.DUTSetupType) *Configuration {
+	return customLabqualConfig(ds)
 }
 
-// TODO: b/433569601 - Remove ChromeOS-only related actions
-func labqualPlan() *Plan {
-	plan := mhRepairPlan()
-	actions := plan.GetActions()
-	// Deleting-Nothing Call
-	delete(actions, "")
-	return &Plan{
-		CriticalActions: plan.GetCriticalActions(),
-		Actions:         actions,
+func customLabqualConfig(ds tlw.DUTSetupType) *Configuration {
+	conf := defaultLabqualConfiguration()
+	switch ds {
+	case tlw.DUTSetupType_CROS_ANDROID:
+		conf.PlanNames = append(conf.PlanNames, []string{PlanCrOS}...)
+		conf.Plans[PlanCrOS] = setAllowFail(mhRepairPlan(), false)
+	}
+	removeRecoveries(conf)
+	return conf
+}
+
+func defaultLabqualConfiguration() *Configuration {
+	return &Configuration{
+		PlanNames: []string{
+			PlanCrOSBase,
+		},
+		Plans: map[string]*Plan{
+			PlanCrOSBase: setAllowFail(crosBasePlan(basePlanTypeVerify), false),
+		},
 	}
 }
