@@ -35,6 +35,7 @@ cp -a progs progs.bak
 
 toggle_cross
 ./configure --prefix=${CROSS_PREFIX} --host=${CROSS_TRIPLE}
+make clean
 make -j$(nproc)
 
 # Restore native programs
