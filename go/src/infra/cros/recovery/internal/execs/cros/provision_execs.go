@@ -12,6 +12,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"go.chromium.org/infra/cros/recovery/internal/components/cft"
 	"go.chromium.org/infra/cros/recovery/internal/components/cros"
 	"go.chromium.org/infra/cros/recovery/internal/components/servo"
 	"go.chromium.org/infra/cros/recovery/internal/components/urlpath"
@@ -23,17 +24,13 @@ import (
 	"go.chromium.org/infra/cros/recovery/version"
 )
 
-const (
-	provisionOSImagePath = "gs://chromeos-throw-away-bucket/provision-images"
-)
-
 // TODO(b/443827927): Add v10.0.0 when tested by kimjae@. Also remove v8.0.2-a.
 var provisionOSImageVersions = []string{"v9.0.0", "v8.0.2-a"}
 
 // provisionExec performs provisioning of the device.
 //
-// To prevent reboot of device please provide action exec argument 'no_reboot'.
-// To provide custom image data please use 'os_name', 'os_bucket', 'os_image_path'.
+// To prevent reboot of the device, please provide the action exec argument 'no_reboot'.
+// To provide custom image data, please use 'os_name', 'os_bucket', 'os_image_path'.
 func provisionExec(ctx context.Context, info *execs.ExecInfo) error {
 	argsMap := info.GetActionArgs(ctx)
 	osImageName := argsMap.AsString(ctx, "os_name", "")
@@ -70,9 +67,9 @@ func provisionExec(ctx context.Context, info *execs.ExecInfo) error {
 	return errors.WrapIf(err, "cros provision")
 }
 
-// Download image to the USB-drive.
+// Download the image to the USB-drive.
 //
-// To provide custom image data please use 'os_name', 'os_bucket', 'os_image_path'.
+// To provide custom image data, please use 'os_name', 'os_bucket', 'os_image_path'.
 func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 	sv, err := version.ByDut(ctx, info.GetDut())
 	if err != nil {
@@ -91,7 +88,7 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 	log.Debugf(ctx, "Used OS bucket name: %s", osImageBucket)
 	osImagePath := argsMap.AsString(ctx, "os_image_path", fmt.Sprintf("%s/%s", osImageBucket, osImageName))
 	log.Debugf(ctx, "Used OS image path: %s", osImagePath)
-	// Requesting convert GC path to caches service path.
+	// Request conversion of GC path to cache service path.
 	// Example: `http://Addr:8082/download/chromeos-image-archive/board-release/R99-XXXXX.XX.0/`
 	downloadPath, err := info.GetAccess().GetCacheUrl(ctx, info.GetDut().Name, osImagePath)
 	if err != nil {
@@ -120,7 +117,7 @@ func downloadImageToUSBExec(ctx context.Context, info *execs.ExecInfo) error {
 		log.Debugf(ctx, "image_downloader failed. Error: %s", err)
 	}
 
-	// If we fail we can detect issues with USB-drive, so we can mark it for replacement.
+	// If we fail, we can detect issues with the USB-drive, so we can mark it for replacement.
 	// Example:
 	if err != nil && strings.Contains(err.Error(), "Read-only file system:") {
 		log.Debugf(ctx, "USB-drive is read-only, it is recommended to replace the device.")
@@ -151,22 +148,53 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 	if modelsWithSpecialTargetName[board+"|"+model] {
 		productName = model
 	}
+	cachingAddress, err := cft.AddressFromScope(ctx, cft.CacheService)
+	if err != nil {
+		return errors.Reason("download provision image to usb-drive: fail to get cache address").Err()
+	}
+	log.Debugf(ctx, "Using cachingAddress: %s", cachingAddress)
 
-	info.AddObservation(metrics.NewStringObservation("usbkey_model", servoHost.GetUsbDrive().GetManufacturer()))
-	info.AddObservation(metrics.NewStringObservation("usbkey_state", servoHost.GetUsbkeyState().String()))
-	argsMap := info.GetActionArgs(ctx)
-	imageVersions := provisionOSImageVersions
-	// If image version is specified then we will use only that version.
-	if userImageVersion := argsMap.AsString(ctx, "image_version", ""); userImageVersion != "" {
-		log.Debugf(ctx, "Using user specified provision image version: %s", userImageVersion)
-		imageVersions = []string{userImageVersion}
+	var successfulDownloadPath string
+	var imagesPaths []string
+	// If the DUT has an Android version, the build might have a light provision image.
+	if stableVersion, err := version.ByResource(ctx, version.AndroidOSType, info.GetDut(), info.GetDut().Name); err != nil {
+		log.Debugf(ctx, "DUT does not have Android OS version details.")
+	} else if stableVersion.GetOsVersion() != "" && stableVersion.GetOsImagePath() != "" {
+		buildID := stableVersion.GetOsVersion()
+		buildTarget := ""
+		// Today, osImagePath has a value like `android-build/build_explorer/artifacts_list/14272531/brya-trunk_staging-userdebug/brya-ota-14272531.zip`,
+		// so we need to extract the target `brya-trunk_staging-userdebug`.
+		imagePathParts := strings.Split(stableVersion.GetOsImagePath(), "/")
+		if len(imagePathParts) > 4 && imagePathParts[3] == buildID {
+			buildTarget = imagePathParts[4]
+		}
+		if buildTarget != "" {
+			// Example: http://10.128.176.210:8082/download/android-build/builds/14272531/brya-trunk_staging-userdebug/attempts/latest/artifacts/provision-image.bin
+			path := fmt.Sprintf("http://%s/download/android-build/builds/%s/%s/attempts/latest/artifacts/provision-image.bin", cachingAddress, buildID, buildTarget)
+			imagesPaths = append(imagesPaths, path)
+			log.Debugf(ctx, "Added image path: %s", path)
+		} else {
+			log.Debugf(ctx, "DUT has incorrect Android OsImagePath.")
+		}
+	} else {
+		log.Debugf(ctx, "DUT has bad Android OS version details.")
 	}
 
-	provisionPath := provisionOSImagePath
+	// If we fail to get image from android build then we need to try pull it from old bucket.
+	// This is just a fallback option as files should be deleted there soon.
+	// TODO(b/452458466): Remove when no longer needed.
+	gsBucket := "chromeos-throw-away-bucket"
 	// For partners we must use provisioning OS from their bucket
 	if namespace.IsPartner(ctx) {
-		provisionPath = fmt.Sprintf("%s/provision_images", gsCrOSImageBucket)
+		gsBucket = strings.TrimPrefix(gsCrOSImageBucket, "gs://")
 	}
+	for _, imageVersion := range provisionOSImageVersions {
+		// Example: http://10.128.176.210:8082/download/chromeos-throw-away-bucket/provision-images/brya-provision-v9.0.0.bin
+		path := fmt.Sprintf("http://%s/download/%s/provision-images/%s-provision-%s.bin", cachingAddress, gsBucket, productName, imageVersion)
+		imagesPaths = append(imagesPaths, path)
+		log.Debugf(ctx, "Added image path: %s", path)
+	}
+
 	run := info.NewRunner(servoHost.GetName())
 	servod := info.NewServod()
 	fileCheck := true
@@ -174,43 +202,29 @@ func downloadProvisionImageToUSBExec(ctx context.Context, info *execs.ExecInfo) 
 	if err != nil {
 		return errors.Annotate(err, "download provision image to usb-drive: failed to get usb drive path").Err()
 	}
-	var successfulDownloadVersion string
-	for _, imageVersion := range imageVersions {
-		// Example: `gs://chromeos-throw-away-bucket/provision-images/<BOAD>-provision-v<X.X.X-Y>.bin`
-		imagePath := fmt.Sprintf("%s/%s-provision-%s.bin", provisionPath, productName, imageVersion)
-		log.Debugf(ctx, "Trying to download provision image to usb-drive: %s", imagePath)
-
-		// Requesting convert GC path to caches service path.
-		// Example: `http://Addr:8082/download/chromeos-image-archive/board-release/R99-XXXXX.XX.0/`
-		downloadPath, err := info.GetAccess().GetCacheUrl(ctx, info.GetDut().Name, imagePath)
-		if err != nil {
-			log.Debugf(ctx, "Failed to download %q, trying another...", imagePath)
-			continue
-		}
-		_, err = run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, downloadPath))
-		// If we fail we can detect issues with USB-drive, so we can mark it for replacement.
-		// Example:
+	for _, imagePath := range imagesPaths {
+		log.Debugf(ctx, "Trying to download provision image to USB drive: %s", imagePath)
+		_, err = run(ctx, info.GetExecTimeout(), fmt.Sprintf("image_downloader --device=%s --image_path=%s", usbDrivePath, imagePath))
+		// If we fail, we can detect issues with the USB drive, so we can mark it for replacement.
 		if err != nil && strings.Contains(err.Error(), "Read-only file system:") {
-			log.Debugf(ctx, "USB-drive is read-only, it is recommended to replace the device.")
+			log.Debugf(ctx, "USB drive is read-only; it is recommended to replace the device.")
 			metrics.DefaultActionAddObservations(ctx, metrics.NewStringObservation("servo_usb_replacement_reason", "read-only"))
 			servoHost.UsbkeyState = tlw.HardwareState_HARDWARE_NEED_REPLACEMENT
 			break
 		}
 		if err != nil {
-			log.Debugf(ctx, "Download provision image to usb-drive failed. Error: %s", err)
+			log.Debugf(ctx, "Download provision image to USB drive failed. Error: %s", err)
 			continue
 		}
-		log.Debugf(ctx, "Successfully downloaded provision image to usb-drive: %q", imagePath)
-		log.Debugf(ctx, "Download image for USB-drive: %s", downloadPath)
-		successfulDownloadVersion = imageVersion
+		log.Debugf(ctx, "Successfully downloaded provision image to USB drive: %q", imagePath)
+		successfulDownloadPath = imagePath
 		break
 	}
-	if successfulDownloadVersion == "" {
+	if successfulDownloadPath == "" {
 		return errors.Reason("download provision image to usb-drive: failed to download provision image").Err()
 	}
-	metrics.DefaultActionAddObservations(ctx,
-		metrics.NewStringObservation("light_provision_image_version", successfulDownloadVersion))
-
+	info.AddObservation(metrics.NewStringObservation("light_provision_image_version", successfulDownloadPath))
+	log.Infof(ctx, "Successfully downloaded provision image to USB drive")
 	return nil
 }
 
