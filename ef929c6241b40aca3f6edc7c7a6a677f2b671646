@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5943c601_7babdb31",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "I am worried here as we can potentially have ~800K tests. Are there alternatives we can consider?",
+      "range": {
+        "startLine": 286,
+        "startChar": 7,
+        "endLine": 286,
+        "endChar": 20
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d097eb_ec9c767e",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "remove this log statement. This is going to be huge and very noisy",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 4
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335462c6_649cca2c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "Instead of doing it after every BatchInsert() call, can we instead make just one call to get all test results once we are done with all the inserts?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 39
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d9161a_502bc337",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "do this. You can use https://pkg.go.dev/testing#T.TempDir",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 10
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efa8cc8_93a8f4d4",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "rename to wantFunc. You can just make it a bool instead since you are not checking the actual call",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 14
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98407bf9_a188a1b2",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "add this case or remove",
+      "range": {
+        "startLine": 388,
+        "startChar": 9,
+        "endLine": 388,
+        "endChar": 14
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ad87ad_4160191b",
+        "filename": "go/src/infra/cros/cmd/cft/publish/ants-publish/service/ants_publish_service_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "gotErr 😊",
+      "range": {
+        "startLine": 413,
+        "startChar": 31,
+        "endLine": 413,
+        "endChar": 36
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea5f961_fc913b41",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/test_artifacts.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2025-10-16T00:03:42Z",
+      "side": 1,
+      "message": "why is this needed? Add a comment",
+      "range": {
+        "startLine": 45,
+        "startChar": 49,
+        "endLine": 45,
+        "endChar": 67
+      },
+      "revId": "ef929c6241b40aca3f6edc7c7a6a677f2b671646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
