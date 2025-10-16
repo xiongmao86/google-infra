@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "576b045f_23572151",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-16T00:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ab08cc_5d396904",
+      "revId": "ce883522ca532605b5723ff212200e0c7713d980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962e52a7_33ed52e2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-10-16T00:05:26Z",
       "side": 1,
       "message": "http or https?",
+      "revId": "ce883522ca532605b5723ff212200e0c7713d980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9baeab67_b5875648",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/provision_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-10-16T00:21:21Z",
+      "side": 1,
+      "message": "that is cache service which only http.",
+      "parentUuid": "962e52a7_33ed52e2",
       "revId": "ce883522ca532605b5723ff212200e0c7713d980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
