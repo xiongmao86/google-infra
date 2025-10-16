@@ -27,6 +27,11 @@ import (
 	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/device"
 )
 
+const (
+	trendyTeamIDKey = "trendy_team_id"
+	moduleNameKey   = "module_name"
+)
+
 // TestScanner makes a scanner to read from test streams.
 func TestScanner(stream io.Reader, logger *log.Logger, harness string) {
 	reader := bufio.NewReader(stream)
@@ -148,9 +153,10 @@ func BuildIDFomSuites(suites []*api.TestSuite) (string, error) {
 
 // TranslateMoblyResults translate a mobly test result yaml output
 // to test results.
-func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, moduleName string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {
+func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, extraInfo map[string]string) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, error) {
 	reader := bytes.NewReader(moblyYaml)
 	decoder := yaml.NewDecoder(reader)
+
 	var allTestCases []*api.TestCaseResult
 	for {
 		var node yaml.Node
@@ -161,7 +167,7 @@ func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, moduleName s
 		if err != nil {
 			return nil, nil, errors.New("failed to parse yaml file")
 		}
-		result, err := parseResult(&node, resultsRootDir)
+		result, err := parseResult(&node, resultsRootDir, extraInfo)
 		if err != nil {
 			// Current document does not contain results.
 			continue
@@ -169,7 +175,7 @@ func TranslateMoblyResults(moblyYaml []byte, resultsRootDir string, moduleName s
 		allTestCases = append(allTestCases, result)
 	}
 
-	givenTestCases := parseParentChildResults(allTestCases, moduleName)
+	givenTestCases := parseParentChildResults(allTestCases, extraInfo)
 
 	return allTestCases, givenTestCases, nil
 }
@@ -186,9 +192,14 @@ func parseTestCaseId(testCaseId string) (string, string) {
 	return "", testCaseId
 }
 
-func parseParentChildResults(results []*api.TestCaseResult, moduleName string) []*api.CrosTestResponse_GivenTestResult {
+func parseParentChildResults(results []*api.TestCaseResult, extraInfo map[string]string) []*api.CrosTestResponse_GivenTestResult {
 	var givenTestCases []*api.CrosTestResponse_GivenTestResult
 	givenTestCasesMap := make(map[string]*api.CrosTestResponse_GivenTestResult)
+
+	moduleName, ok := extraInfo[moduleNameKey]
+	if !ok {
+		moduleName = ""
+	}
 
 	for _, result := range results {
 		testCaseId := result.TestCaseId.GetValue()
@@ -206,6 +217,7 @@ func parseParentChildResults(results []*api.TestCaseResult, moduleName string) [
 			Verdict:     result.Verdict,
 			Reason:      result.Reason,
 			TestHarness: result.TestHarness,
+			Tags:        result.Tags,
 		}
 
 		if result.Errors != nil {
@@ -234,12 +246,18 @@ func parseParentChildResults(results []*api.TestCaseResult, moduleName string) [
 	return givenTestCases
 }
 
-func parseResult(node *yaml.Node, resultsRootDir string) (*api.TestCaseResult, error) {
+func parseResult(node *yaml.Node, resultsRootDir string, extraInfo map[string]string) (*api.TestCaseResult, error) {
 	if node.Kind != yaml.DocumentNode {
 		// Results are in document block.
 		// Return an error if it is not a document node.
 		return nil, errors.New("not an document node")
 	}
+
+	trendyTeamID, ok := extraInfo[trendyTeamIDKey]
+	if !ok {
+		trendyTeamID = ""
+	}
+
 	for _, c := range node.Content {
 		if c.Kind != yaml.MappingNode {
 			// Result is in map format.
@@ -250,13 +268,13 @@ func parseResult(node *yaml.Node, resultsRootDir string) (*api.TestCaseResult, e
 			// Ignore map that we cannot parse.
 			continue
 		}
-		return fillTestCaseResult(result, resultsRootDir)
+		return fillTestCaseResult(result, resultsRootDir, trendyTeamID)
 	}
 	return nil, errors.New("document does not contain results")
 
 }
 
-func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCaseResult, error) {
+func fillTestCaseResult(raw map[string]any, resultsRootDir string, trendyTeamID string) (*api.TestCaseResult, error) {
 	const (
 		testClassKey  = "Test Class"
 		testNameKey   = "Test Name"
@@ -346,6 +364,10 @@ func fillTestCaseResult(raw map[string]any, resultsRootDir string) (*api.TestCas
 			Name: testID,
 		},
 		TestCaseExec: &api.TestCaseExec{TestHarness: r.TestHarness},
+	}
+
+	if len(trendyTeamID) > 0 {
+		r.Tags = []*api.TestCase_Tag{{Value: fmt.Sprintf("%s:%s", trendyTeamIDKey, trendyTeamID)}}
 	}
 
 	moblyVerdict := strings.ToUpper(result)

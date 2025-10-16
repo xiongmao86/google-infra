@@ -5,6 +5,7 @@
 package common
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -172,6 +173,7 @@ Type: Summary
 `
 
 func TestTranslateMoblyResults(t *testing.T) {
+	trendyTeamID := "12345678"
 	startTime1 := time.UnixMilli(1726178525229)
 	endTime1 := time.UnixMilli(1726178525573)
 	duration1 := endTime1.Sub(startTime1)
@@ -182,7 +184,10 @@ func TestTranslateMoblyResults(t *testing.T) {
 	startTimeProto2 := timestamppb.New(startTime2)
 	duration2 := endTime2.Sub(startTime2)
 	resultsRootDir := "resultsRootDir"
-	moduleName := "MultiDeviceTest2"
+	extraInfo := map[string]string{
+		"module_name":    "MultiDeviceTest2",
+		"trendy_team_id": trendyTeamID,
+	}
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
 			TestCaseId: &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
@@ -198,6 +203,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 			},
 			StartTime: startTimeProto1,
 			Duration:  durationpb.New(duration1),
+			Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
 			TestCaseMetadata: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
@@ -226,6 +232,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 			},
 			StartTime: startTimeProto2,
 			Duration:  durationpb.New(duration2),
+			Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
 			TestCaseMetadata: &api.TestCaseMetadata{
 				TestCase: &api.TestCase{
 					Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
@@ -255,6 +262,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 					},
 					StartTime: startTimeProto1,
 					Duration:  durationpb.New(duration1),
+					Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
 					TestCaseMetadata: &api.TestCaseMetadata{
 						TestCase: &api.TestCase{
 							Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_hello"},
@@ -279,6 +287,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 					},
 					StartTime: startTimeProto2,
 					Duration:  durationpb.New(duration2),
+					Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
 					TestCaseMetadata: &api.TestCaseMetadata{
 						TestCase: &api.TestCase{
 							Id:   &api.TestCase_Id{Value: "MultiDeviceTest.test_multidevice"},
@@ -297,7 +306,7 @@ func TestTranslateMoblyResults(t *testing.T) {
 		},
 	}
 
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir, moduleName)
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyResultYaml), resultsRootDir, extraInfo)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
@@ -407,12 +416,222 @@ Type: Summary
 `
 
 func TestTranslateMoblyResults_EmptyModuleName(t *testing.T) {
+	trendyTeamID := "12345678"
 	resultsRootDir := "test_results"
 	startTime := time.UnixMilli(1755575575597)
 	endTime := time.UnixMilli(1755575608192)
 	duration := endTime.Sub(startTime)
 	protoStartTime := timestamppb.New(startTime)
 	expectedStackTrace := "Traceback (most recent call last):\n"
+	extraInfo := map[string]string{
+		"trendy_team_id": trendyTeamID,
+	}
+	expectedAllTestCases := []*api.TestCaseResult{
+		{
+			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+			ResultDirPath: &_go.StoragePath{
+				HostType: _go.StoragePath_LOCAL,
+				Path:     resultsRootDir,
+			},
+			Verdict: &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+			Reason:  "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+			Errors: []*api.TestCaseResult_Error{
+				{
+					Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					StackTrace: expectedStackTrace,
+				},
+			},
+			TestHarness: &api.TestHarness{
+				TestHarnessType: &api.TestHarness_Mobly_{
+					Mobly: &api.TestHarness_Mobly{},
+				},
+			},
+			StartTime: protoStartTime,
+			Duration:  durationpb.New(duration),
+			Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
+			TestCaseMetadata: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+					Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
+		},
+	}
+	expectedGivenTestCases := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "SimpleConnectTest_Unstable",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+					Verdict:    &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+					Reason:     "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					Errors: []*api.TestCaseResult_Error{
+						{
+							Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+							StackTrace: expectedStackTrace,
+						},
+					},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+					StartTime: protoStartTime,
+					Duration:  durationpb.New(duration),
+					Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
+					TestCaseMetadata: &api.TestCaseMetadata{
+						TestCase: &api.TestCase{
+							Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+							Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
+						},
+						TestCaseExec: &api.TestCaseExec{
+							TestHarness: &api.TestHarness{
+								TestHarnessType: &api.TestHarness_Mobly_{
+									Mobly: &api.TestHarness_Mobly{},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, extraInfo)
+	if err != nil {
+		t.Errorf("Cannot translate mobly result: %s", err)
+	}
+
+	if diff := cmp.Diff(gotAllTestCases, expectedAllTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for allTestCases (-got +want):\n%s", diff)
+	}
+
+	if diff := cmp.Diff(gotGivenTestCases, expectedGivenTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
+	}
+}
+
+func TestTranslateMoblyResults_ErrorCase(t *testing.T) {
+	trendyTeamID := "12345678"
+	resultsRootDir := "test_results"
+	startTime := time.UnixMilli(1755575575597)
+	endTime := time.UnixMilli(1755575608192)
+	duration := endTime.Sub(startTime)
+	protoStartTime := timestamppb.New(startTime)
+	extraInfo := map[string]string{
+		"module_name":    "SimpleConnectTest",
+		"trendy_team_id": trendyTeamID,
+	}
+	expectedStackTrace := "Traceback (most recent call last):\n"
+	expectedAllTestCases := []*api.TestCaseResult{
+		{
+			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+			ResultDirPath: &_go.StoragePath{
+				HostType: _go.StoragePath_LOCAL,
+				Path:     resultsRootDir,
+			},
+			Verdict: &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+			Reason:  "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+			Errors: []*api.TestCaseResult_Error{
+				{
+					Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					StackTrace: expectedStackTrace,
+				},
+			},
+			TestHarness: &api.TestHarness{
+				TestHarnessType: &api.TestHarness_Mobly_{
+					Mobly: &api.TestHarness_Mobly{},
+				},
+			},
+			StartTime: protoStartTime,
+			Duration:  durationpb.New(duration),
+			Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
+			TestCaseMetadata: &api.TestCaseMetadata{
+				TestCase: &api.TestCase{
+					Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+					Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
+				},
+				TestCaseExec: &api.TestCaseExec{
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+				},
+			},
+		},
+	}
+	expectedGivenTestCases := []*api.CrosTestResponse_GivenTestResult{
+		{
+			ParentTest: "SimpleConnectTest",
+			ChildTestCaseResults: []*api.TestCaseResult{
+				{
+					TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+					Verdict:    &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
+					Reason:     "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+					Errors: []*api.TestCaseResult_Error{
+						{
+							Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
+							StackTrace: expectedStackTrace,
+						},
+					},
+					TestHarness: &api.TestHarness{
+						TestHarnessType: &api.TestHarness_Mobly_{
+							Mobly: &api.TestHarness_Mobly{},
+						},
+					},
+					StartTime: protoStartTime,
+					Duration:  durationpb.New(duration),
+					Tags:      []*api.TestCase_Tag{{Value: fmt.Sprintf("trendy_team_id:%s", trendyTeamID)}},
+					TestCaseMetadata: &api.TestCaseMetadata{
+						TestCase: &api.TestCase{
+							Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
+							Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
+						},
+						TestCaseExec: &api.TestCaseExec{
+							TestHarness: &api.TestHarness{
+								TestHarnessType: &api.TestHarness_Mobly_{
+									Mobly: &api.TestHarness_Mobly{},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, extraInfo)
+	if err != nil {
+		t.Errorf("Cannot translate mobly result: %s", err)
+	}
+
+	if diff := cmp.Diff(gotAllTestCases, expectedAllTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for allTestCases (-got +want):\n%s", diff)
+	}
+
+	if diff := cmp.Diff(gotGivenTestCases, expectedGivenTestCases,
+		cmp.Comparer(proto.Equal)); diff != "" {
+		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
+	}
+}
+
+func TestTranslateMoblyResults_EmptyExtraInfo(t *testing.T) {
+	resultsRootDir := "test_results"
+	startTime := time.UnixMilli(1755575575597)
+	endTime := time.UnixMilli(1755575608192)
+	duration := endTime.Sub(startTime)
+	protoStartTime := timestamppb.New(startTime)
+	expectedStackTrace := "Traceback (most recent call last):\n"
+	extraInfo := map[string]string{}
 	expectedAllTestCases := []*api.TestCaseResult{
 		{
 			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
@@ -488,106 +707,7 @@ func TestTranslateMoblyResults_EmptyModuleName(t *testing.T) {
 			},
 		},
 	}
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, "")
-	if err != nil {
-		t.Errorf("Cannot translate mobly result: %s", err)
-	}
-
-	if diff := cmp.Diff(gotAllTestCases, expectedAllTestCases,
-		cmp.Comparer(proto.Equal)); diff != "" {
-		t.Errorf("Got unexpected mobly result for allTestCases (-got +want):\n%s", diff)
-	}
-
-	if diff := cmp.Diff(gotGivenTestCases, expectedGivenTestCases,
-		cmp.Comparer(proto.Equal)); diff != "" {
-		t.Errorf("Got unexpected mobly result for givenTestCases (-got +want):\n%s", diff)
-	}
-}
-
-func TestTranslateMoblyResults_ErrorCase(t *testing.T) {
-	resultsRootDir := "test_results"
-	startTime := time.UnixMilli(1755575575597)
-	endTime := time.UnixMilli(1755575608192)
-	duration := endTime.Sub(startTime)
-	protoStartTime := timestamppb.New(startTime)
-	moduleName := "SimpleConnectTest"
-	expectedStackTrace := "Traceback (most recent call last):\n"
-	expectedAllTestCases := []*api.TestCaseResult{
-		{
-			TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
-			ResultDirPath: &_go.StoragePath{
-				HostType: _go.StoragePath_LOCAL,
-				Path:     resultsRootDir,
-			},
-			Verdict: &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
-			Reason:  "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
-			Errors: []*api.TestCaseResult_Error{
-				{
-					Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
-					StackTrace: expectedStackTrace,
-				},
-			},
-			TestHarness: &api.TestHarness{
-				TestHarnessType: &api.TestHarness_Mobly_{
-					Mobly: &api.TestHarness_Mobly{},
-				},
-			},
-			StartTime: protoStartTime,
-			Duration:  durationpb.New(duration),
-			TestCaseMetadata: &api.TestCaseMetadata{
-				TestCase: &api.TestCase{
-					Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
-					Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
-				},
-				TestCaseExec: &api.TestCaseExec{
-					TestHarness: &api.TestHarness{
-						TestHarnessType: &api.TestHarness_Mobly_{
-							Mobly: &api.TestHarness_Mobly{},
-						},
-					},
-				},
-			},
-		},
-	}
-	expectedGivenTestCases := []*api.CrosTestResponse_GivenTestResult{
-		{
-			ParentTest: "SimpleConnectTest",
-			ChildTestCaseResults: []*api.TestCaseResult{
-				{
-					TestCaseId: &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
-					Verdict:    &api.TestCaseResult_Fail_{Fail: &api.TestCaseResult_Fail{}},
-					Reason:     "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
-					Errors: []*api.TestCaseResult_Error{
-						{
-							Message:    "Failed to connect to the 'OpenWRT-5G-ue8o1' within 20 seconds.",
-							StackTrace: expectedStackTrace,
-						},
-					},
-					TestHarness: &api.TestHarness{
-						TestHarnessType: &api.TestHarness_Mobly_{
-							Mobly: &api.TestHarness_Mobly{},
-						},
-					},
-					StartTime: protoStartTime,
-					Duration:  durationpb.New(duration),
-					TestCaseMetadata: &api.TestCaseMetadata{
-						TestCase: &api.TestCase{
-							Id:   &api.TestCase_Id{Value: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip"},
-							Name: "SimpleConnectTest_Unstable.test_wifi_with_wpa2_tkip",
-						},
-						TestCaseExec: &api.TestCaseExec{
-							TestHarness: &api.TestHarness{
-								TestHarnessType: &api.TestHarness_Mobly_{
-									Mobly: &api.TestHarness_Mobly{},
-								},
-							},
-						},
-					},
-				},
-			},
-		},
-	}
-	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, moduleName)
+	gotAllTestCases, gotGivenTestCases, err := TranslateMoblyResults([]byte(moblyErrorResultYaml), resultsRootDir, extraInfo)
 	if err != nil {
 		t.Errorf("Cannot translate mobly result: %s", err)
 	}
