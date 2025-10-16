@@ -472,6 +472,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
+            default=False,  # incompatible with newer Cython
         ),
         SourceOrPrebuilt(
             'gevent',
@@ -504,6 +505,7 @@ SPECS.update({
             ),
             packaged=[],
             pyversions=['py3'],
+            default=False,  # incompatible with newer Cython
         ),
         SourceOrPrebuilt(
             'google-crc32c',
@@ -526,6 +528,7 @@ SPECS.update({
             pyversions=['py3'],
             patch_version='chromium.1',
             skip_auditwheel=True,
+            default=False,  # old
         ),
         SourceOrPrebuilt(
             'google-crc32c',
@@ -728,6 +731,7 @@ SPECS.update({
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
             arch_map={'linux-arm64-py3.11': ['manylinux2014_aarch64']},
             patch_version='chromium.1',
+            default=False, # Doesn't build
         ),
         SourceOrPrebuilt(
             'pandas',
